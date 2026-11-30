@@ -11,3 +11,5 @@
 Catalog has an interactive full workspace with internal overlays; layout sketches remain illustrative. Desktop anchored popups, rich tooltips and real engine behavior are integration responsibilities until tested.
 
 Target workspace, history mode, responsive sheet and additional map compositions: [Map Design Manifest](MAP_DESIGN_MANIFEST.md). Current sketches remain schematic until implemented and reviewed.
+
+Visual refinement: use the corner hamburger beneath reset for internal controls; fullscreen top-right; history timeline only for the explicitly selected visible route. Horizontal text and full-row summary actions; spatial geometry remains subject to manual approval. See manifest for details.

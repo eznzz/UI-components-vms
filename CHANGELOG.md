@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Map workspace visual refinement
+- Consolidate reference map controls into an internal hamburger, move fullscreen to the top right, keep labels horizontal, and fill popup action rows.
+- Gate timeline by selected visible multi-point history; add temporary hover scaling for DOM objects and controls. Preserve baseline spatial geometry and exact frame assertions. CI/manual review pending.
+
 ## Unreleased — Adjustable embedded map container
 - Host-owned width and height, parent fill and setSize API; compact layout for short embedded blocks and catalog sizing controls. Fullscreen restores embedded dimensions. Add resize and independent instance regressions; exact spatial tests unchanged.
 
