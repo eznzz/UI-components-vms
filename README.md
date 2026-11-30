@@ -67,3 +67,6 @@ The unified typography scale, foundational tokens and development rules are unde
 ## Project status
 
 Early work in progress. This is a UI demo, not a production-ready component library or completed accessibility audit.
+
+### Static checks
+Run `python3 tests/check_foundations.py` from the repository root. This checks token references, semantic color pairs and catalog IDs; it is not browser QA.

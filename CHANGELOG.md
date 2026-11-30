@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased — v0.6.8 candidate
+## Unreleased — foundations follow-up
+- Add semantic state pairs, elevation, icon sizing, layer and density tokens; migrate common spacing and radii.
+- Add catalog specimens and narrow-screen/touch safeguards without converting tables to cards.
+- Add static regression checks; browser and assistive-technology QA remains pending.
+
+## v0.6.8 candidate
 - Add semantic typography roles and shared spacing, control-size and radius tokens.
 - Adopt role tokens in Dashboard, catalog controls, table and chart specimens; preserve original palette and theme storage.
 - Add typography catalog section, constitution, agent rules and roadmap for the approved 17 components.
