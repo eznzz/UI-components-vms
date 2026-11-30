@@ -5,8 +5,8 @@ Core and Map have independent CI jobs. Both remain strict: no skipped failures o
 Core: python3 tests/check_foundations.py --core; node tests/basic.test.cjs; node tests/advanced.test.cjs; node tests/files.test.cjs; syntax check Core JS. Map: python3 tests/check_foundations.py (full repository); node tests/maps.test.cjs; syntax check Map JS.
 Local browser setup: npm install --no-save --no-package-lock @playwright/test@1.51.1; npx playwright install chromium firefox webkit.
 Core: npx playwright test tests/browser.spec.cjs --retries=0.
-Map: npx playwright test tests/maps.browser.spec.cjs --retries=0; npx playwright test tests/maps.browser.spec.cjs --grep "SVG layer" --repeat-each=5 --retries=0.
-Full suite: npx playwright test --retries=0. No assertion is removed. Map repeat job step runs even if the first map browser suite fails.
+Map: npx playwright test tests/maps.browser.spec.cjs --retries=0. Prior engine repeat gate is archived under the explicit visual scope reset; new visual assertions are independent.
+Full suite: npx playwright test --retries=0. Core assertions remain unchanged. New Map visual gates follow the approved roadmap.
 
 ## Visual acceptance gate
 Review actual screenshots from the exact candidate commit, both themes, desktop 1280 and mobile 390. Core: dashboard, foundations, picker, accordion, notification/context overlays. Map: workspace, selected object, fullscreen separately. Verify real font/icon delivery (not just link declarations), spacing, clipping, contrast, flat surfaces and focus. Separate HTML artifacts are published. Screenshots are not approved merely because CI passed.

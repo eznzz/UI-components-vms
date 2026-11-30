@@ -17,8 +17,8 @@ The approved expansion includes exactly 17 new components. No domain-specific da
 
 Reference sources: original VMS catalog; Monitoring Project constitution, mobile QA and confirmation pattern; VMS Custom typography/spacing/control-size experience. Consumer migration is a separate step after canonical review. Do not copy business logic or project-specific CSS wholesale.
 
-## v1.1 candidate — Map Visualization
-23 approved components and patterns in [map standard](maps.md). Foundations, markers, controls, fullscreen, overlays, spatial visualization and layout specimens are in the candidate; optional Leaflet adapter contract included. Real engine integration, anchored popup placement, rich tooltip and heading behavior, visual/AT/mobile QA remain open. No stable release tag.
+## Map Visual Manifest — reset candidate
+See [approved visual roadmap](MAP_VISUAL_ROADMAP.md). Presentation only; no GIS module. Spatial Design follows reset, with manual visual approval at every stage.
 
 ## v1.1 RC — Core acceptance
 Independent Core static/browser gates and visual review before consumer adoption. Map continues independently; full-kit release remains RC.

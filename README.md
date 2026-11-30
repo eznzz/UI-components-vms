@@ -82,10 +82,6 @@ The repository is `eznzz/UMDS-kit`. Universal Monitoring Design System Kit is th
 
 The namespace migration is described in [Namespace migration](docs/namespace-migration.md).
 
-## Map Visualization — v1.1 release candidate
-Explore the [autonomous map catalog](maps/index.html), [map standard](docs/maps.md), [map tokens](docs/map-tokens.md), [layout patterns](docs/map-patterns.md) and [map QA](docs/map-qa.md). Schematic mock data, fullscreen, object summary and optional host-supplied Leaflet adapter. No GIS engine or live monitoring services.
+## UMDS Map Visual Manifest
 
-### Proposed map redesign
-[Map Design Manifest v1.2](docs/MAP_DESIGN_MANIFEST.md) · [WordPress reference audit](docs/map-reference-audit.md). Design proposal only; current catalog remains v1.1 RC.
-
-Map v1.2 candidate: full workspace map with internal overlays; see [catalog](maps/index.html) and [manifest](docs/MAP_DESIGN_MANIFEST.md). Schematic tools are not real GIS operations.
+[Visual catalog](maps/index.html) · [Visual roadmap](docs/MAP_VISUAL_ROADMAP.md) · [Manifest](docs/MAP_DESIGN_MANIFEST.md). Presentation-only specimens, no GIS engine or real data. Spatial geometry awaits manual approval. Previous Map implementation is archived in Git; Core unaffected.

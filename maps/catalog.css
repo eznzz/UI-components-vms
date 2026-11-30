@@ -1,36 +1,6 @@
-/* Catalog layout inherits the canonical Components shell and foundations. */
 .umds-map-catalog .header-actions{flex-wrap:wrap}
-.umds-map-catalog .section{margin:var(--umds-space-6) 0 var(--umds-space-8)}
-.umds-map-catalog .toc a{font-size:var(--umds-type-navigation-size);font-weight:var(--umds-type-navigation-weight);line-height:var(--umds-type-navigation-line)}
-.umds-map-catalog .map-catalog{min-width:0}
-.umds-map-catalog .map-catalog section{min-width:0}
-.umds-map-catalog .map-layouts,.umds-map-catalog .map-specimens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--umds-space-4)}
-.umds-map-catalog .map-layouts article,.umds-map-catalog .map-specimens article{background:var(--umds-color-surface);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-card);padding:var(--umds-space-4);min-width:0}
-.umds-map-catalog .map-layouts h3{margin:0 0 var(--umds-space-3)}
-.umds-map-catalog .map-layouts p,.umds-map-catalog .map-specimens p{margin:var(--umds-space-2) 0 0}
-.umds-map-catalog .layout-sketch{height:6rem;display:flex;gap:var(--umds-space-1);background:var(--umds-color-surface-subtle);padding:var(--umds-space-1);border-radius:var(--umds-radius-control)}
-.umds-map-catalog .layout-sketch i{flex:1;background:var(--umds-color-selected-bg);border:1px solid var(--umds-color-primary)}
-.umds-map-catalog .layout-sketch b{background:var(--umds-color-border);flex:0 0 30%}
-.umds-map-catalog .layout-sketch.detail,.umds-map-catalog .layout-sketch.history{flex-direction:column}
-.umds-map-catalog .map-specimens .umds-map-marker{position:relative;translate:none}
-.umds-map-catalog .map-specimens .umds-map-marker-label{display:none}
-.umds-map-catalog [data-map-part="registry"] button{min-height:var(--umds-control-md)}
-.umds-map-catalog [data-map-part="selection-feedback"]{margin:0;color:var(--umds-color-muted)}
-.umds-map-catalog #state{max-width:100%}
-@media(max-width:760px){.umds-map-catalog .site-header{height:auto;min-height:var(--umds-space-16);flex-wrap:wrap;padding-block:var(--umds-space-2);gap:var(--umds-space-2)}.umds-map-catalog .header-actions{min-width:0}.umds-map-catalog .panel{padding:var(--umds-space-3)}}
-@media(pointer:coarse){.umds-map-catalog [data-map-part="registry"] button{min-height:var(--umds-touch-target)}}
-
-.umds-map-catalog .layout-sketch.overlay{position:relative}.umds-map-catalog .layout-sketch.overlay b{position:absolute;right:var(--umds-space-2);top:var(--umds-space-2);bottom:var(--umds-space-2);width:30%;border:1px solid var(--umds-color-border)}
-.umds-map-catalog [data-map-part="object-registry"]{margin:0}.umds-map-catalog [data-map-part="object-registry"] .section-header{margin:0 0 var(--umds-space-3)}
-
-/* Dynamic status text never changes the fullscreen viewport geometry. */
-.umds-map-catalog [data-map-part="selection-feedback"]{flex:1 1 100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.umds-map-catalog [data-map-part="coordinates"]{display:inline-block;width:18ch;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.umds-map-catalog [data-map-part="count"]{min-width:12ch}
-.umds-map-catalog [data-map-part="history-feedback"]{display:inline-block;flex:0 1 20ch;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-.umds-map-catalog .umds-map-size-demo{display:flex;flex-wrap:wrap;align-items:end;gap:var(--umds-space-3);margin-block:var(--umds-space-3);min-width:0}
-.umds-map-catalog .umds-map-size-demo .field{flex:0 1 11rem;min-width:0;gap:var(--umds-space-1)}
-.umds-map-catalog .umds-map-size-demo input{width:100%;min-width:0;min-height:var(--umds-control-md);padding:0 var(--umds-space-3);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-control);color:var(--umds-color-text);background:var(--umds-color-input-bg);font:inherit}
-.umds-map-catalog .umds-map-size-demo output{flex:1 1 100%;font-size:var(--umds-type-caption-size);color:var(--umds-color-muted);font-variant-numeric:tabular-nums}
-@media(pointer:coarse){.umds-map-catalog .umds-map-size-demo :is(input,button){min-height:var(--umds-touch-target)}.umds-map-catalog .umds-map-size-demo input{font-size:var(--umds-type-mobile-input-size)}}
+.umds-map-catalog .page,.umds-map-catalog .section{min-width:0}
+.umds-map-catalog .umds-map-preview-controls{display:flex;flex-wrap:wrap;gap:var(--umds-space-3);align-items:end;margin-block:var(--umds-space-3)}
+.umds-map-catalog .umds-map-preview-controls .field{min-width:0;flex:0 1 11rem}
+.umds-map-catalog .umds-map-preview-controls :is(input,select){width:100%;min-width:0}
+@media(max-width:760px){.umds-map-catalog .site-header{height:auto;flex-wrap:wrap;padding-block:var(--umds-space-2)}}

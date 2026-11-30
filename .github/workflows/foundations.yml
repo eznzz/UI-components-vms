@@ -34,7 +34,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tests/check_foundations.py
-      - run: python3 tests/check_map_vendor.py
       - run: node tests/maps.test.cjs
       - name: Check Map JavaScript syntax
         shell: bash
@@ -50,17 +49,9 @@ jobs:
       - run: npx playwright test tests/maps.browser.spec.cjs --retries=0 --reporter=line,html
         env:
           PLAYWRIGHT_HTML_OPEN: never
-      - name: Repeat spatial layer visual regression in all three engines
-        if: always()
-        run: npx playwright test tests/maps.browser.spec.cjs --grep "Spatial layer" --repeat-each=5 --retries=0 --reporter=line,html
-        env:
-          PLAYWRIGHT_HTML_OPEN: never
-          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-layer-report
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: umds-map-visual-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            playwright-report/
-            playwright-layer-report/
+          path: playwright-report/
           retention-days: 14

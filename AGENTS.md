@@ -15,3 +15,5 @@ For map UI read docs/maps.md, docs/map-tokens.md, docs/map-patterns.md and docs/
 Flat UI is normative: no decorative shadows on permanent surfaces. Use semantic borders and backgrounds; temporary overlays may use approved popover/dialog elevation. Preserve focus indicators. Require manual visual acceptance before consumer synchronization.
 
 Core and Map have independent QA gates; never weaken or skip Map assertions to accept Core. Full-kit stable release requires both, and consumer synchronization requires explicit scope, pinned hashes and manual visual approval.
+
+Map scope override: follow docs/MAP_VISUAL_ROADMAP.md. Do not build map engines, providers, async data workflows, geographic algorithms, or business actions. Only local presentation specimens. Spatial geometry and each stage require explicit visual approval. Old map engine tests are archived, not current visual requirements. Core checks unchanged.

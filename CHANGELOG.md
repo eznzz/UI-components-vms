@@ -1,3 +1,8 @@
+# Unreleased — Map Visual Manifest reset
+
+- Supersede the prior Map engine implementation, adapter/vendor files, runtime contracts and engine-specific tests with a clean visual-only catalog foundation. Archive remains in Git. Core untouched; spatial geometry awaiting manual approval.
+- Introduce the approved visual roadmap and separate new Map presentation QA.
+
 # Changelog
 
 ## Unreleased — Adjustable embedded map container
