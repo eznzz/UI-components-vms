@@ -81,3 +81,6 @@ All 17 approved new components and shared consolidation patterns are in this can
 The repository is `eznzz/UMDS-kit`. Universal Monitoring Design System Kit is the full documentation name. The kit is sector-neutral; examples use fictional monitored objects. Canonical identifiers are `--umds-*`, `umds-*`, `UMDS*` JavaScript exports and `umds-theme`. Consumers vendor the approved snapshot locally, pin the commit and test their own integrations. See [Namespace migration](docs/namespace-migration.md) for compatibility and migration requirements.
 
 The namespace migration is described in [Namespace migration](docs/namespace-migration.md).
+
+## Map Visualization — v1.1 release candidate
+Explore the [autonomous map catalog](maps/index.html), [map standard](docs/maps.md), [map tokens](docs/map-tokens.md), [layout patterns](docs/map-patterns.md) and [map QA](docs/map-qa.md). Schematic mock data, fullscreen, object summary and optional host-supplied Leaflet adapter. No GIS engine or live monitoring services.

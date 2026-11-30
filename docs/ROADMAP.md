@@ -16,3 +16,6 @@ The approved expansion includes exactly 17 new components. No domain-specific da
 | 1.0 | Release candidate | Not stable; approval and QA required |
 
 Reference sources: original VMS catalog; Monitoring Project constitution, mobile QA and confirmation pattern; VMS Custom typography/spacing/control-size experience. Consumer migration is a separate step after canonical review. Do not copy business logic or project-specific CSS wholesale.
+
+## v1.1 candidate — Map Visualization
+23 approved components and patterns in [map standard](maps.md). Foundations, markers, controls, fullscreen, overlays, spatial visualization and layout specimens are in the candidate; optional Leaflet adapter contract included. Real engine integration, anchored popup placement, rich tooltip and heading behavior, visual/AT/mobile QA remain open. No stable release tag.

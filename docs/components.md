@@ -113,3 +113,6 @@ Load system.css. Use umds-error-page with a semantic heading, human-readable mes
 
 ## Shared patterns — v1.0 RC
 The original Data Table now uses UMDSBasic.pagination; individual selection does not replace the focused checkbox. Density selector is live. patterns.css provides semantic key/value, grouped and editable table variants (umds-data-grid); UMDSPatterns.editableTable delegates local changes to the host, which owns validation and saving. Page Header composes breadcrumbs, title, description and actions. Confirmation uses a native dialog/form method=dialog, cancel autofocus, Promise<boolean> and focus restoration; the host executes destructive actions only on true. Dashboard shell retains existing classes and adds inert closed mobile sidebar. No domain format or backend behavior is added.
+
+## Map Visualization
+See [Map standard](maps.md) and [interactive catalog](../maps/index.html). The 23 map components and patterns reuse existing controls and data presentation. Engine-neutral mock catalog, no backend.
