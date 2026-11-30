@@ -76,3 +76,6 @@ This audit is documentation only. No runtime fixes or new tests included in this
 
 ## Workspace & Lifecycle candidate follow-up
 Addresses A01/A03/A04/A08 and part of M01/M03/M04/M06/M07/M18/M21/M23 through root-scoped composition, independent ID namespaces, cleanup, container responsiveness, label prioritization and anchored placement. Five added browser cases per engine plus unit placement checks; existing exact spatial comparisons untouched. Pending CI and visual acceptance; the original audited baseline and counts remain historical evidence, not revised scores. M26 Combobox and async state contracts remain subsequent work; no claim that all P0 findings are closed.
+
+## Object Collection & Registry candidate
+M10/M11/M17/M18: dynamic layer legend in the internal layers panel, status/category/search filters, explicit reset, total/matching/engine-assigned counts, no-result distinction, semantic Data Grid caption/header scopes and selected row. Existing spatial geometry and baseline audit counts retained; CI and manual review pending. Engine-assigned counts include clustered objects and are not counts of individual visible markers. Exact viewport fit, advanced category semantics and all visual/AT acceptance remain subsequent work.

@@ -109,3 +109,6 @@
 
 ## Unreleased — Map provider workspace integration
 - Connect provider state, refresh/retry, freshness and stable-ID object reconciliation to the reference workspace. Retain prior data on errors, preserve viewport, and isolate instance lifecycle. Add browser cases; CI pending.
+
+## Unreleased — Map object collection and registry
+- Add combined category/status/search filters, filter-only reset, total/matching/engine-assigned counts, accessible selected row and empty states, and synchronized internal layer legend. Preserve spatial geometry and strict pixel comparisons.
