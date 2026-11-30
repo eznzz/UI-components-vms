@@ -43,3 +43,7 @@
 - Add engine-neutral map tokens, primitives, schematic catalog, fullscreen and safe object summary.
 - Add spatial specimens, registry/filter/layer interactions, timeline and state demonstrations, layout sketches and optional Leaflet adapter contract.
 - Add map QA and browser tests. Not a stable release; real engine, mobile and assistive technology validation pending.
+
+## v1.1 RC — layer visibility follow-up
+- Explicit SVG layer visibility and initial state synchronization for routes and zones.
+- Independent browser regression tests for layer hide/restore, filtering, timeline, state and fullscreen retention. Pending CI.
