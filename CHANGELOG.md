@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — v0.8.1
+- Add Notification Center and Context Menu, sharing menu behavior.
+
 ## Unreleased — v0.8.0
 - Add local file selection, validation and preview components with download fallback.
 
