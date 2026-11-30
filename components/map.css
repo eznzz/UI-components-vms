@@ -192,3 +192,6 @@
  .umds-map[data-engine] :is(.umds-map-summary,.umds-map-overlay,.umds-map-timeline,.umds-map-dialog,.umds-map-context) button:not(:disabled):hover{background:var(--umds-color-surface-subtle);scale:1.02}
 }
 .umds-map[data-engine] .umds-map-marker:focus-visible .umds-map-marker-shape,.umds-map[data-engine] .umds-leaflet-cluster:focus-visible{scale:1.12}
+
+/* Mouse/pen hover is explicit even where primary-pointer media queries report no hover. */
+.umds-map[data-engine] .umds-map-marker[data-pointer-hover=true]:not(:disabled) .umds-map-marker-shape{scale:1.12}

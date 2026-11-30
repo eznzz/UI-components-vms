@@ -20,3 +20,5 @@ Embedded container sizing follow-up: independent width/height CSS tokens and set
 Main merge 94b899d97a2c18fd2476ef318995f1bcb7769446: Foundations push CI 46457997760 and Pages 46457996481 both reported success. User UI feedback requires a visual-refinement increment before Data & State Contracts. See manifest; baseline geometry remains unchanged pending manual review. Candidate browser checks are not yet run.
 
 User refinement: hamburger moves from below reset to the top-right horizontal group, immediately left of fullscreen. Menu opens beneath that group; no spatial geometry changes. New CI pending.
+
+PR #12 run 46463528549: Map browser 106/111, repeat 30/30; correction candidate for waypoint popup placement, explicit pointer hover and capture normalization. User provisionally accepted the corner layout; no spatial geometry changes. New CI pending.
