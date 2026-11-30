@@ -51,3 +51,8 @@
 ## v1.1 RC — rendered map layer QA
 - Preserve 99 browser scenarios and replace unreliable SVG descendant visibility checks with actual rendered pixel comparisons against a removed-layer reference and restored state.
 - Keep checkbox, SVG attributes, computed CSS and independent layer assertions; attach diagnostic screenshots. No runtime changes. Pending CI.
+
+## v1.1 RC — manifest conformance
+- Distinguish free-text Autocomplete from list-only Combobox, allow multi-open Accordion, use Font Awesome Free notification/context icons.
+- Retire separate table specimens in favor of Data Grid; retain compatibility helpers.
+- Reuse canonical catalog shell, Inter, shared control roles, Data Grid and token-based map spacing; preserve mock map data and fullscreen behavior. Visual acceptance pending.

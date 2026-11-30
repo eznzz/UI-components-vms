@@ -1,6 +1,6 @@
 # Universal Monitoring Design System Kit — Map Visualization
 
-Map Visualization is an engine-neutral UI family. Import tokens/tokens.css, tokens/map-tokens.css, components/patterns.css, components/map.css, then components/map.js. The autonomous [catalog](../maps/index.html) uses fictional normalized positions, SVG schematic geography and no network calls. It is not a map engine. Host applications supply geographic coordinates, actual basemap, attribution, objects, filters, clustering, routes, permissions and business actions.
+Map Visualization is an engine-neutral UI family. Import tokens/tokens.css, tokens/map-tokens.css, canonical catalog/base controls and Data Grid styles, components/patterns.css, components/map.css, then components/map.js. The autonomous [catalog](../maps/index.html) uses fictional normalized positions, SVG schematic geography and no network calls. It is not a map engine. Host applications supply geographic coordinates, actual basemap, attribution, objects, filters, clustering, routes, permissions and business actions.
 
 ## Component matrix
 
@@ -23,7 +23,7 @@ Map Visualization is an engine-neutral UI family. Import tokens/tokens.css, toke
 | Geofence / Zone | Dashed outline, translucent fill |
 | Event Marker | Symbol and status |
 | Map Filter Panel | Native select; reuse standard controls for larger forms |
-| Map Object Panel | Object Summary using Key / Value Data Table |
+| Map Object Panel | Object Summary using Data Grid |
 | Map Timeline | Native range and formatted time; no playback engine |
 | Map State | Ready, Loading, Empty, Error, Offline specimens |
 | Fullscreen Map Mode | Native Fullscreen API with viewport fallback |
@@ -37,3 +37,5 @@ UMDSMap.fullscreen(container,button,{labels,onResize,native}) returns enter(), e
 UMDSMap.objectSummary(panel,{onAction,onClose}) expects [data-title], tbody, [data-close], [data-actions]. show({title,fields:[{label,value}],actions:[{id,label}]},source) safely inserts text; hide() restores source focus; destroy() detaches listeners. No server actions. Status normalizeStatus() allows default/success/warning/critical/unknown/offline; this is a visual role, not a domain status. validCoordinate(lat,lon) accepts finite numeric coordinates including zero; no projection or geodesy.
 
 Interface theme and basemap are independent. The schematic offers light/dark/gray. Satellite and other real basemaps are host-provided, subject to attribution and license terms. Do not infer danger from sector-specific categories. Use text, shape or icon in addition to color. Map keyboard access must have an equivalent object registry and text data; never require pointer-only interaction.
+
+The map catalog uses the same site-header, layout, toc, page, section, panel and typography classes as Components. Inter 400/500/600/700 and Font Awesome Free 6.5.2 use the same CDN references as the dashboard; offline schematic data and library code remain local, with system-font fallback. All interface controls follow shared roles; only spatial geometry and schematic basemap colors remain map-specific. Object Summary uses the canonical Data Grid with Parameter/Value columns, not a separate table family.
