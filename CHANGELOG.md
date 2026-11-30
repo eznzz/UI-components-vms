@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — v0.7.2
+- Add standalone Accordion, Stepper and Tree View with separate demos.
+
 ## Unreleased — v0.7.1
 - Add shared picker and menu primitives and four advanced control demos.
 

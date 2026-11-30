@@ -98,3 +98,6 @@ Verify Light/Dark, long labels, keyboard, touch and narrow viewports. Browser an
 
 ## Advanced controls — v0.7.1 candidate
 Load advanced.css and advanced.js after tokens and basic.css. VMSAdvanced.picker takes options ({value,label,disabled}), mode auto/combo/multi, initial value, localized labels and onChange; use unique listbox IDs and labeled inputs. Autocomplete permits free text, Combobox clears unmatched text on leaving, MultiSelect uses removable chips. Arrow keys, Enter, Escape and outside dismissal are supported. VMSAdvanced.menu(trigger,list,{onAction}) uses menuitem buttons and restores focus on action/Escape. Host owns destructive confirmation and async data. Popup collision, screen readers and touch require browser QA.
+
+## Structural components — v0.7.2 candidate
+Load structural.css and structural.js. Accordion uses native details/summary; VMSStructural.accordion(root,{single}) optionally limits open panels. Stepper uses ordered list, aria-current=step and completed status, with go(index) and current getter; host controls validation and navigation. Tree View uses tree/treeitem/group semantics, roving tabindex, Up/Down/Home/End, Right/Left expansion, Enter/Space selection. Provide localized accessible names, unique values, and onSelect callback. Browser and AT QA pending.

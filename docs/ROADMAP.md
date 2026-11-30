@@ -7,7 +7,7 @@ The approved expansion includes exactly 17 new components. No domain-specific da
 | 0.6.6–0.6.8 | Typography, shared foundations, constitution | Initial candidate; further token migration and QA pending |
 | 0.7.0 | Breadcrumbs, Textarea, Tag / Chip, Progress Bar, Pagination | Implemented in candidate; browser QA pending |
 | 0.7.1 | Dropdown Menu, Autocomplete, Combobox, MultiSelect | Candidate implemented; browser QA pending |
-| 0.7.2 | Accordion, Stepper, Tree View | Planned |
+| 0.7.2 | Accordion, Stepper, Tree View | Candidate implemented; browser QA pending |
 | 0.8.0 | File Upload, File Preview | Planned |
 | 0.8.1 | Notification Center, Context Menu | Planned |
 | 0.8.2 | Error Page | Planned |
