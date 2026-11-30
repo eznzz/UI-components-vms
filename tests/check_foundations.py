@@ -1,20 +1,12 @@
 from pathlib import Path
 import re
-import sys
-core_only = '--core' in sys.argv
 root = Path(__file__).resolve().parents[1]
 tokens = (root / "tokens/tokens.css").read_text()
 defined = set(re.findall(r"(--umds-[\w-]+)\s*:", tokens))
-map_defined = set() if core_only else set(re.findall(r"(--umds-[\w-]+)\s*:", (root / "tokens/map-tokens.css").read_text()))
-def is_map(p):
-    rel = p.relative_to(root).as_posix()
-    return rel.startswith("maps/") or rel in {"components/map.css", "tokens/map-tokens.css"}
 for p in root.rglob("*.css"):
-    if core_only and is_map(p):
-        continue
     refs = set(re.findall(r"var\((--umds-[\w-]+)", p.read_text()))
-    assert not refs - (defined | map_defined), (p, refs - (defined | map_defined))
-for p in [root / "index.html", root / "components/index.html"] + ([] if core_only else [root / "maps/index.html"]):
+    assert not refs - defined, (p, refs - defined)
+for p in [root / "index.html", root / "components/index.html"]:
     ids = re.findall(r'\bid="([^"]+)"', p.read_text())
     assert len(ids) == len(set(ids)), p
 def luminance(h):
@@ -33,7 +25,5 @@ aliases = dict(re.findall(r"(--vms-[\w-]+):\s*var\((--umds-[\w-]+)\)", legacy))
 assert set(aliases.values()) == defined
 assert all(old.replace("--vms-", "--umds-") == new for old,new in aliases.items())
 for p in [root / "style.css", root / "tokens/tokens.css", * (root / "components").glob("*.css"), root / "index.html", root / "components/index.html"]:
-    if core_only and is_map(p):
-        continue
     assert not re.search(r"\bvms-|\bVMS\b", p.read_text()), p
 print("Namespace and token alias checks passed")
