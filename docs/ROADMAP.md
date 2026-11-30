@@ -11,7 +11,7 @@ The approved expansion includes exactly 17 new components. No domain-specific da
 | 0.8.0 | File Upload, File Preview | Candidate implemented; browser QA pending |
 | 0.8.1 | Notification Center, Context Menu | Candidate implemented; browser QA pending |
 | 0.8.2 | Error Page | Candidate implemented; browser QA pending |
-| 0.8.3 | Data Table variants, Page Header, App Shell, Confirmation Dialog | Candidate implemented; browser QA pending |
+| 0.8.3 | Data Grid consolidation, Page Header, App Shell, Confirmation Dialog | Candidate implemented; browser QA pending |
 | 0.9 | Browser/AT QA, regression tests, integration | Static and browser test suite in candidate; review results before release |
 | 1.0 | Release candidate | Not stable; approval and QA required |
 
