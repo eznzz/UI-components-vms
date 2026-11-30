@@ -1,3 +1,6 @@
+## Unreleased — Source-derived Map Visual Manifest
+- Document M01–M36 with source evidence, proposed UMDS adaptations and manual review criteria. No geometry approved, no runtime changes or source code imported.
+
 # Unreleased — Map Visual Manifest reset
 
 - Supersede the prior Map engine implementation, adapter/vendor files, runtime contracts and engine-specific tests with a clean visual-only catalog foundation. Archive remains in Git. Core untouched; spatial geometry awaiting manual approval.
