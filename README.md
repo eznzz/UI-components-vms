@@ -1,4 +1,4 @@
-# UI components for VMS
+# Universal Monitoring Design System Kit
 
 A lightweight, framework-free dashboard template and a growing design system for enterprise interfaces.
 
@@ -57,7 +57,7 @@ Open `index.html` in a browser. Fonts and Font Awesome icons load from third-par
 
 ## v0.6.8 candidate — foundations and constitution
 
-The unified typography scale, foundational tokens and development rules are under review. The 17 new components are planned, not yet implemented. See [Constitution](docs/DESIGN_SYSTEM_CONSTITUTION.md), [Typography](docs/typography.md), [Roadmap](docs/ROADMAP.md) and [Changelog](CHANGELOG.md).
+The unified typography scale, foundational tokens and development rules are under review. This milestone established the foundations; all 17 approved components are now included in the v1.0 release candidate. See [Constitution](docs/DESIGN_SYSTEM_CONSTITUTION.md), [Typography](docs/typography.md), [Roadmap](docs/ROADMAP.md) and [Changelog](CHANGELOG.md).
 
 ## Documentation
 
@@ -76,3 +76,6 @@ Breadcrumbs, Textarea, Tag / Chip, Progress Bar and standalone Pagination are av
 
 ## v1.0 release candidate
 All 17 approved new components and shared consolidation patterns are in this candidate. See [Integration](docs/integration.md), [QA](docs/qa.md), [Constitution](docs/DESIGN_SYSTEM_CONSTITUTION.md) and [Roadmap](docs/ROADMAP.md). Not a stable release; browser and manual verification required.
+
+## Naming and distribution
+The repository is `eznzz/UMDS-kit`. Universal Monitoring Design System Kit is the full documentation name. The kit is sector-neutral; examples use fictional monitored objects. Existing `--vms-*`, `vms-*`, `VMS*` JavaScript exports and `vms-theme` are compatibility contracts, not product branding. Consumers vendor the approved snapshot locally, pin the commit and test their own integrations. A technical namespace migration is a separate compatibility-tested increment.

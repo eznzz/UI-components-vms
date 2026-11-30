@@ -1,4 +1,4 @@
-# Typography — VMS v0.6.8 candidate
+# Typography — Universal Monitoring Design System Kit v0.6.8 candidate
 
 Inter is the primary family; retain the existing fallback stack. Supported weights are 400, 500, 600, 700. Use semantic role tokens in [tokens.css](../tokens/tokens.css), with rem-based sizing. The following values assume a 16px root; do not lock the root font size or disable browser zoom.
 
