@@ -5,4 +5,4 @@ Monitoring Project adoption: separate PR after canonical approval; preserve its 
 
 Vendor approved files into consumer repositories; preserve local adapters and record a version manifest with commit and file integrity hashes. Do not load library code from GitHub at runtime. Use canonical UMDS identifiers and follow the migration guide for legacy consumers. Third-party fonts/icons currently use CDNs; offline availability requires a separate asset migration.
 
-Map consumers may import tokens/map-tokens.css after tokens/tokens.css, then patterns.css, map.css and map.js. Do not import map-demo.js into product modules. The optional maps/adapters/leaflet.js and leaflet.css require a host-provided map engine and layers. See [Map standard](maps.md).
+Map consumers may import tokens/map-tokens.css after tokens/tokens.css, then canonical catalog/base controls and Data Grid styles, patterns.css, map.css and map.js. Do not import map-demo.js into product modules. The optional maps/adapters/leaflet.js and leaflet.css require a host-provided map engine and layers. See [Map standard](maps.md).

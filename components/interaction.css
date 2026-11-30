@@ -12,3 +12,8 @@
 .umds-context-list{position:fixed;inset:auto;z-index:var(--umds-z-dropdown);min-width:10rem;max-width:calc(100vw - 2rem);max-height:70vh;overflow:auto}
 .umds-notifications :focus-visible,.umds-context :focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}
 @media(pointer:coarse){.umds-notifications button,.umds-context button{min-height:var(--umds-touch-target)}}
+
+.umds-notification-trigger,.umds-context-trigger{display:inline-flex;align-items:center;justify-content:center;gap:var(--umds-space-2);min-width:var(--umds-control-md);font-weight:var(--umds-type-button-weight);line-height:var(--umds-type-button-line)}
+.umds-notification-trigger i,.umds-context-trigger i{font-size:var(--umds-icon-md)}
+.umds-notification-count{font-size:var(--umds-type-badge-size);font-weight:var(--umds-type-badge-weight);line-height:var(--umds-type-badge-line);background:var(--umds-color-primary);color:var(--umds-color-on-primary);border-radius:var(--umds-radius-pill);padding:0 var(--umds-space-2)}
+@media(pointer:coarse){.umds-notification-trigger,.umds-context-trigger{min-width:var(--umds-touch-target)}}

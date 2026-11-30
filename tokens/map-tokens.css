@@ -1,5 +1,6 @@
 /* Universal Monitoring Design System Kit — spatial presentation tokens. */
 :root {
+ --umds-demo-heading:0deg;
  --umds-map-radius:var(--umds-radius-panel);
  --umds-map-marker-size:1rem;
  --umds-map-marker-border:3px;

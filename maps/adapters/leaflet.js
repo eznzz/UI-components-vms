@@ -9,7 +9,7 @@ function connect(map,{container,onSelect=()=>{}}={}){
  const resize=()=>map.invalidateSize({pan:false});container.ownerDocument.addEventListener("fullscreenchange",resize);
  const cleanups=new Set();
  function bindObject(layer,object){const handler=()=>onSelect(object,layer);layer.on("click",handler);const cleanup=()=>{layer.off("click",handler);cleanups.delete(cleanup);};cleanups.add(cleanup);return cleanup;}
- return {resize,bindObject,reset(bounds){if(bounds&&typeof map.fitBounds==="function")map.fitBounds(bounds);},destroy(){observer?.disconnect();container.ownerDocument.removeEventListener("fullscreenchange",resize);for(const cleanup of cleanups)cleanup();container.classList.remove("umds-leaflet");}};
+ return {resize,bindObject,getView(){return {center:map.getCenter(),zoom:map.getZoom()};},setView(view){map.setView(view.center,view.zoom);},fitBounds(bounds){map.fitBounds(bounds);},setLayerVisible(layer,visible){if(visible&&!map.hasLayer(layer))map.addLayer(layer);else if(!visible&&map.hasLayer(layer))map.removeLayer(layer);},reset(bounds){if(bounds&&typeof map.fitBounds==="function")map.fitBounds(bounds);},destroy(){observer?.disconnect();container.ownerDocument.removeEventListener("fullscreenchange",resize);for(const cleanup of cleanups)cleanup();container.classList.remove("umds-leaflet");}};
 }
 return {connect};
 });

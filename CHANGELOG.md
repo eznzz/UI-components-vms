@@ -1,5 +1,31 @@
 # Changelog
 
+## Unreleased — Map reference architecture reset
+- Replace the schematic SVG catalog engine with pinned local Leaflet and MarkerCluster, geographic fixture and independent logical layers rendered into an opaque full-frame Canvas. Preserve UMDS internal overlays and exact visual regression requirements; add backing-buffer checks, actual pan/zoom/cluster, geographic history, waypoint data, distance and zone cancellation. No remote map service. CI and visual/device acceptance pending.
+
+## Unreleased — Independent map paint roots
+- Separate schematic basemap, zone and track SVG surfaces with shared projection; add pixel difference localization and per-root geometry checks. Exact assertions retained; CI pending.
+
+## Unreleased — Map workspace stabilization
+- Keep selected object when opening tools, add fit-all and reset transform origin, clear selection/follow when filtered out, and keep selection feedback inside workspace.
+- Test actual fullscreen spatial captures with persistent overlay mask and exact pixel checks; log diagnostics on differences. CI pending; no confirmed Chromium fix yet.
+
+## Unreleased — Map QA correction
+- Declare directional heading default, use viewport fullscreen for catalog overlays and preserve focus/Escape ordering. Stabilize actual SVG screen-space capture without weakening exact pixel assertions. CI pending.
+
+## Unreleased — v1.2 map workspace candidate
+- Full-width canvas with internal registry, summary, tools and history dialog; preserve fullscreen state. Add schematic search, timeline/playback, opacity, measure/zone edit, export and adapter view/layer contracts. Extend browser tests without relaxing pixel checks. CI, real-engine integration and visual review pending.
+
+## Proposed — Map Design Manifest v1.2
+- Audit provided WordPress VMS map CSS/JS/PHP as functional reference; specify unified visual roles, responsive workspace, semantic channels and 36 map patterns with staged acceptance. Documentation only; no runtime or consumer changes.
+
+## Unreleased — Map restore diagnosis
+- Distinguish ordinary layer toggling from test-only DOM removal/reinsertion; attach geometry and exact pixel differences for each phase. Retain existing strict assertions and add repeated-hide and ordinary-restore checks. Runtime unchanged; CI pending.
+
+## Unreleased — v1.1 RC Core acceptance
+- Separate Core and Map static/browser gates and report artifacts; retain strict Map pixel comparisons and run the 30-execution repeat step even after initial Map failures.
+- Align current documentation with the approved Flat UI, typography, component catalog and independent acceptance policy. Visual approval and new CI evidence remain pending.
+
 ## Unreleased — v1.0 RC
 - Consolidate table pagination, focus, density and semantic table variants; add Page Header and safe Confirmation pattern.
 - Preserve existing dashboard shell; prevent tabbing into closed mobile sidebar.
@@ -51,3 +77,14 @@
 ## v1.1 RC — rendered map layer QA
 - Preserve 99 browser scenarios and replace unreliable SVG descendant visibility checks with actual rendered pixel comparisons against a removed-layer reference and restored state.
 - Keep checkbox, SVG attributes, computed CSS and independent layer assertions; attach diagnostic screenshots. No runtime changes. Pending CI.
+
+## v1.1 RC — manifest conformance
+- Distinguish free-text Autocomplete from list-only Combobox, allow multi-open Accordion, use Font Awesome Free notification/context icons.
+- Retire separate table specimens in favor of Data Grid; retain compatibility helpers.
+- Reuse canonical catalog shell, Inter, shared control roles, Data Grid and token-based map spacing; preserve mock map data and fullscreen behavior. Visual acceptance pending.
+
+- Synchronize Combobox Font Awesome chevron with disclosure state; remove misleading decorative shadow from radius specimens. Existing elevation tokens retained pending policy review.
+
+- Adopt normative Flat UI; remove dashboard card/topbar/switch decorative shadows, retain optional overlay shadows and focus rings; legacy panel elevation resolves to none. Add visual review artifacts and acceptance gate.
+
+- Stabilize SVG layer visual regression with font readiness, spatial-only captures and consecutive identical frames; keep exact pixel comparisons and add a 30-execution repeat gate. No runtime changes.
