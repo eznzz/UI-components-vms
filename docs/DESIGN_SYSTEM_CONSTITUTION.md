@@ -1,4 +1,4 @@
-# Universal Monitoring Design System Kit Constitution — v1.0 release candidate
+# Universal Monitoring Design System Kit Constitution — v1.1 release candidate
 
 ## Scope and authority
 The canonical UI source is eznzz/UMDS-kit. The system is framework-free HTML/CSS/JS and independent of WordPress, PHP, databases and application business logic. Monitoring Project and VMS Custom are consumers/reference implementations, not competing standards. Preserve the current palette, Inter, Dashboard shell, existing public classes and demo URLs. Domain rules, permissions, licenses, sector-specific formats and calculation logic are out of scope; present application-provided data through Data Table. 
@@ -37,3 +37,6 @@ Follow [Map standard](maps.md), [Map tokens](map-tokens.md), [Map patterns](map-
 
 ## Flat UI (normative)
 Permanent surfaces (cards, panels, controls, grids, sidebar, topbar, map canvas) have no decorative shadows. Separate them with semantic surface colors, borders and spacing. Temporary overlays (dropdown, context menu, notification panel, modal, toast, map popup and mobile overlay drawer) may use the shared popover/dialog shadow only where needed. The legacy shadow-panel token remains defined as none for compatibility. Focus rings and spatial marker outlines are not elevation and must remain visible. Spacing / Radius specimens demonstrate geometry without shadows. Use Font Awesome Free 6.5.2 for UI icons. Visual approval of desktop/mobile and Light/Dark screenshots is required before consumer synchronization.
+
+## Independent acceptance
+Core (foundations, components, charts and shared shell) and Map Visualization have separate static, browser and visual review gates. Preserve all Map tests; a red Map gate does not invalidate a separately approved Core-only snapshot, but prevents full-kit stable release and Map adoption. Consumers must explicitly exclude unapproved Map files and record pinned hashes. See [QA](qa.md).

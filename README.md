@@ -29,7 +29,7 @@ When GitHub Pages is enabled, visit `/components/` on the published site.
 | Input border | `#CBD5E1` | `#4B5563` |
 | Input focus | `#24518F` | `#81B4F1` |
 
-Outlined input: 40px minimum height, 6px radius, 14px text. More states and variants are planned.
+Outlined input: 40px minimum height, 6px radius, 14px text. See the component standards for implemented states.
 
 ## Data Visualization (v0.6.5)
 
@@ -37,7 +37,7 @@ Responsive Line, Bar, Donut, Area and KPI/Sparkline examples are now included in
 
 ## Essential Components (v0.6.4)
 
-Search/Filters, Date Range, Status Badge, Switch/Radio, Alert/Validation, Tooltip, Skeleton and Empty State are documented in [Component Catalog](components/index.html). Data visualization is the next planned increment (v0.6.5).
+Search/Filters, Date Range, Status Badge, Switch/Radio, Alert/Validation, Tooltip, Skeleton and Empty State are documented in [Component Catalog](components/index.html). Data visualization was added in v0.6.5.
 
 ## Advanced Components (v0.6)
 
@@ -66,7 +66,7 @@ The unified typography scale, foundational tokens and development rules are unde
 
 ## Project status
 
-Early work in progress. This is a UI demo, not a production-ready component library or completed accessibility audit.
+v1.1 RC: Core and Map are reviewed independently. Neither automated smoke tests nor catalog examples establish production readiness or WCAG compliance. See [current status](CURRENT.md) and [QA](docs/qa.md).
 
 ### Static checks
 Run `python3 tests/check_foundations.py` from the repository root. This checks token references, semantic color pairs and catalog IDs; it is not browser QA.

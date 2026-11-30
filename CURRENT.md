@@ -1,0 +1,15 @@
+# CURRENT — Universal Monitoring Design System Kit
+
+2026-11-30 — v1.1 RC, not stable. PR #9, design-system/manifest-conformance.
+Approved main baseline: 87ea1ac00af594fc311e4403bdc928c837e42395 (99/99 browser).
+Last measured candidate before this change: 76205edc8a6488d880833adbb51bdb21aabfdcfd.
+PR and push static passed; both browser runs 121/123; two Chromium SVG layer restore failures in each. Repeat gate skipped on both. No Core browser failure recorded. New independent CI results pending.
+[PR CI](https://github.com/eznzz/UMDS-kit/actions/runs/46409291876) · [Push CI](https://github.com/eznzz/UMDS-kit/actions/runs/46409281792).
+
+Approved: framework-free HTML/CSS/JS, canonical UMDS namespace, documented VMS compatibility only; Flat UI, Inter 400/500/600/700, Font Awesome Free 6.5.2, shared Light/Dark geometry, one Data Grid family, free-text Autocomplete versus ID Combobox, multi-open Accordion default. No redesign or new component families.
+
+Core and Map now have independent QA gates. Review actual Core screenshots at 390/1280 in both themes, verify font delivery, clipping, contrast and focus. Physical mobile, screen reader and WCAG review remain open. Map regression stays strict; no GIS/live data claim. Map work resumes after Core changes; diagnose Chromium restore discrepancy before accepting Map.
+
+Monitoring Project and WordPress unchanged in this cycle. Consumer adoption requires separately reviewed pinned local Core files with manifest SHA/blob hashes, preserving business VMS, local adapters, mobile date frames and product logic. Do not merge the old integration branch wholesale.
+
+Canonical standards: docs/DESIGN_SYSTEM_CONSTITUTION.md, docs/foundations.md, docs/typography.md, docs/components.md, docs/qa.md, docs/maps.md, docs/map-qa.md, AGENTS.md and CHANGELOG.md.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — v1.1 RC Core acceptance
+- Separate Core and Map static/browser gates and report artifacts; retain strict Map pixel comparisons and run the 30-execution repeat step even after initial Map failures.
+- Align current documentation with the approved Flat UI, typography, component catalog and independent acceptance policy. Visual approval and new CI evidence remain pending.
+
 ## Unreleased — v1.0 RC
 - Consolidate table pagination, focus, density and semantic table variants; add Page Header and safe Confirmation pattern.
 - Preserve existing dashboard shell; prevent tabbing into closed mobile sidebar.

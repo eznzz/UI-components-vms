@@ -1,4 +1,4 @@
-# Foundations — Universal Monitoring Design System Kit v0.6.8 candidate
+# Foundations — Universal Monitoring Design System Kit v1.1 RC
 
 The canonical design tokens live in [`tokens/tokens.css`](../tokens/tokens.css). Both the Dashboard and the component catalog load it **before** their own layout and component stylesheets.
 
@@ -37,7 +37,7 @@ Component-specific geometry (sidebar width) remains local to the Dashboard. This
 
 Shared semantic values are defined in `tokens/tokens.css` on `:root` for light mode and `body.dark` for dark mode. **Component aliases that reference semantic values must be declared on `body` (or directly on the consuming component), not only on `:root`.** CSS custom properties on `:root` are resolved there; aliases resolved against light tokens can otherwise be inherited unchanged even when `body.dark` overrides the underlying tokens. Dashboard and catalog now resolve their aliases on `body`, and primary-colored marks use `--umds-color-on-primary` for readable dark-mode text.
 
-Smoke-test both pages: switch Light → Dark → Light, reload, follow Dashboard ↔ Catalog links, and confirm that theme selection persists; check primary button contrast, sidebar active item, input backgrounds, status indicators and table rows. Full browser and assistive-technology testing remains pending.
+Smoke-test both pages: switch Light → Dark → Light, reload, follow Dashboard ↔ Catalog links, and confirm that theme selection persists; check primary button contrast, sidebar active item, input backgrounds, status indicators and table rows. Browser smoke tests exist; full manual and assistive-technology testing remains pending.
 
 ## Extended semantic and geometry tokens
 

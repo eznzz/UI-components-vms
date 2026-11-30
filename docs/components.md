@@ -1,4 +1,4 @@
-# Component Standards — Universal Monitoring Design System Kit v0.5
+# Component Standards — Universal Monitoring Design System Kit v1.1 RC
 
 All interactive components must support visible keyboard focus, semantic HTML, and readable text in both themes. The demos are examples, not production-certified accessibility implementations.
 
@@ -33,7 +33,7 @@ All interactive components must support visible keyboard focus, semantic HTML, a
 - Check both light and dark modes and reduced-motion preferences.
 
 ## Remaining work
-Component-level automated tests, responsive touch target auditing, validation patterns, and full keyboard screen-reader QA are planned for v0.9.
+Component and browser smoke tests are implemented; coverage is not exhaustive. Touch targets, validation edge cases and screen-reader QA still require review.
 
 
 ## Data Table — v0.6
@@ -83,7 +83,7 @@ More standalone patterns such as uploads, breadcrumbs and dedicated pagination w
 - Next QA: cross-browser rendering, screen-reader testing, threshold contrast, localization and integration with real data APIs.
 
 ## Planned expansion
-See [Roadmap](ROADMAP.md) for the 17 approved additions. Use [Typography](typography.md) and the [Constitution](DESIGN_SYSTEM_CONSTITUTION.md) for new work. Planned components are not yet implemented.
+See [Roadmap](ROADMAP.md) for the 17 approved additions. Use [Typography](typography.md) and the [Constitution](DESIGN_SYSTEM_CONSTITUTION.md) for new work. The approved expansion is implemented in the candidate; historical version labels below identify increments.
 
 ## Basic components — v0.7.0
 Load tokens/tokens.css then components/basic.css; optionally load basic.js for interactive helpers (window.UMDSBasic). basic-demo.js is catalog-only. No backend or framework dependency.
@@ -94,13 +94,13 @@ Load tokens/tokens.css then components/basic.css; optionally load basic.js for i
 - Progress Bar: native progress, labeled, value/max for determinate and no value for indeterminate. Host updates values and reports completion/error separately. Do not use as an input control.
 - Pagination: labeled nav; UMDSBasic.pagination(container, {total,pageSize,page,labels,onChange}) returns update(page,total,pageSize) and page getter. 1-based pages, clamped boundaries, zero results, compact ellipsis, localized labels, native buttons and focus on current page after navigation. Caller supplies data fetching and announces new content. Standalone; existing Data Table paging remains unchanged until consolidation.
 
-Verify Light/Dark, long labels, keyboard, touch and narrow viewports. Browser and AT QA pending.
+Verify Light/Dark, long labels, keyboard, touch and narrow viewports. Browser smoke coverage exists; full manual and AT QA remain pending.
 
 ## Advanced controls — v0.7.1 candidate
 Load advanced.css and advanced.js after tokens and basic.css. UMDSAdvanced.picker takes options ({value,label,disabled}), mode auto/combo/multi, initial value, localized labels and onChange; use unique listbox IDs and labeled inputs. Autocomplete uses a magnifying-glass prefix and emits free text (including selected suggestion labels); Combobox uses an explicit chevron toggle to show all choices, emits option IDs, and clears unmatched text on leaving. MultiSelect uses removable chips. Arrow keys, Enter, Escape and outside dismissal are supported. UMDSAdvanced.menu(trigger,list,{onAction}) uses menuitem buttons and restores focus on action/Escape. Host owns destructive confirmation and async data. Popup collision, screen readers and touch require browser QA.
 
 ## Structural components — v0.7.2 candidate
-Load structural.css and structural.js. Accordion uses native details/summary; UMDSStructural.accordion(root,{single}) defaults to multiple open panels; single:true remains an explicit host option. Stepper uses ordered list, aria-current=step and completed status, with go(index) and current getter; host controls validation and navigation. Tree View uses tree/treeitem/group semantics, roving tabindex, Up/Down/Home/End, Right/Left expansion, Enter/Space selection. Provide localized accessible names, unique values, and onSelect callback. Browser and AT QA pending.
+Load structural.css and structural.js. Accordion uses native details/summary; UMDSStructural.accordion(root,{single}) defaults to multiple open panels; single:true remains an explicit host option. Stepper uses ordered list, aria-current=step and completed status, with go(index) and current getter; host controls validation and navigation. Tree View uses tree/treeitem/group semantics, roving tabindex, Up/Down/Home/End, Right/Left expansion, Enter/Space selection. Provide localized accessible names, unique values, and onSelect callback. Browser smoke coverage exists; full manual and AT QA remain pending.
 
 ## File components — v0.8.0 candidate
 Load files.css and files.js. File Upload supports native selection, drag/drop, maximum byte/count and MIME/extension rules, removal and preview callbacks. UMDSFiles.upload(root, options) returns files getter and destroy. It does not upload files; host supplies server-side validation, transport, progress and security checks. File Preview accepts local File objects; UMDSFiles.preview(root).show(file) supports raster images, sandboxed browser PDF and bounded plain text, with download fallback. Object URLs are revoked on replacement/clear/destroy. No HTML or SVG execution. Test PDF and mobile browser support; client-side MIME and extension checks are not security boundaries.
