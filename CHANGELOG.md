@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — v0.7.0 candidate
+- Add five basic components, independent styles and helpers, catalog demos, documentation and pagination unit checks.
+- Existing Data Table pagination is preserved; integration and browser/AT QA pending.
+
 ## Unreleased — foundations follow-up
 - Add semantic state pairs, elevation, icon sizing, layer and density tokens; migrate common spacing and radii.
 - Add catalog specimens and narrow-screen/touch safeguards without converting tables to cards.

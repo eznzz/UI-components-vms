@@ -84,3 +84,14 @@ More standalone patterns such as uploads, breadcrumbs and dedicated pagination w
 
 ## Planned expansion
 See [Roadmap](ROADMAP.md) for the 17 approved additions. Use [Typography](typography.md) and the [Constitution](DESIGN_SYSTEM_CONSTITUTION.md) for new work. Planned components are not yet implemented.
+
+## Basic components — v0.7.0
+Load tokens/tokens.css then components/basic.css; optionally load basic.js for interactive helpers (window.VMSBasic). basic-demo.js is catalog-only. No backend or framework dependency.
+
+- Breadcrumbs: labeled nav, ordered list, real links, aria-current=page on final item; wrap long labels. No invented links in production.
+- Textarea: native textarea, visible label, optional maxlength/counter, readonly/disabled/error states; associate help/error via aria-describedby. textareaCounter(input, output) returns cleanup. Host validates content; counter uses native UTF-16 length matching maxlength.
+- Tag / Chip: static span, toggle button with aria-pressed, removable span with a separately labeled button. toggleChip(button, callback) and removableChip(chip, button, {onRemove, fallback}) return cleanup. Supply a focusable fallback when the last chip is removed. Status Badge remains distinct from selectable tags.
+- Progress Bar: native progress, labeled, value/max for determinate and no value for indeterminate. Host updates values and reports completion/error separately. Do not use as an input control.
+- Pagination: labeled nav; VMSBasic.pagination(container, {total,pageSize,page,labels,onChange}) returns update(page,total,pageSize) and page getter. 1-based pages, clamped boundaries, zero results, compact ellipsis, localized labels, native buttons and focus on current page after navigation. Caller supplies data fetching and announces new content. Standalone; existing Data Table paging remains unchanged until consolidation.
+
+Verify Light/Dark, long labels, keyboard, touch and narrow viewports. Browser and AT QA pending.
