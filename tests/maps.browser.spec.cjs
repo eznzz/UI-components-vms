@@ -26,7 +26,23 @@ for(const [control,group,other] of [["tracks","route-layer","zone-layer"],["zone
   await page.setViewportSize({width:1280,height:900});
   await page.goto("/maps/");
   const toggle=page.locator("#"+control),layer=page.locator("#"+group),otherLayer=page.locator("#"+other),scene=page.locator("#scene");
-  async function capture(name){const png=await scene.screenshot({animations:"disabled",caret:"hide",scale:"css"});await testInfo.attach(group+"-"+name,{body:png,contentType:"image/png"});return png;}
+  // Stabilize fonts and isolate the spatial SVG from HTML marker labels and focus rings.
+  // The full map UI is still captured separately by the manifest/fullscreen visual reviews.
+  await page.evaluate(()=>document.fonts.ready);
+  const svg=scene.locator("svg");
+  const shot={animations:"disabled",caret:"hide",scale:"css",style:"#markers{visibility:hidden!important} #scene, #scene *{transition:none!important;animation:none!important}"};
+  async function capture(name){
+   await page.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
+   let previous=await svg.screenshot(shot);
+   for(let attempt=0;attempt<6;attempt++){
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    const current=await svg.screenshot(shot);
+    if(await pixelDiff(page,previous,current)===0){await testInfo.attach(group+"-"+name,{body:current,contentType:"image/png"});return current;}
+    previous=current;
+   }
+   await testInfo.attach(group+"-"+name+"-unstable",{body:previous,contentType:"image/png"});
+   throw Error("SVG rendering did not stabilize: "+group+" / "+name);
+  }
   await expect(toggle).toBeChecked();await expect(layer).toHaveAttribute("data-visible","true");await expect(layer).toHaveCSS("display","inline");await expect(otherLayer).toHaveCSS("display","inline");
   await page.mouse.move(0,0);
   const visible=await capture("visible");
