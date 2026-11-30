@@ -84,3 +84,6 @@ The namespace migration is described in [Namespace migration](docs/namespace-mig
 
 ## Map Visualization — v1.1 release candidate
 Explore the [autonomous map catalog](maps/index.html), [map standard](docs/maps.md), [map tokens](docs/map-tokens.md), [layout patterns](docs/map-patterns.md) and [map QA](docs/map-qa.md). Schematic mock data, fullscreen, object summary and optional host-supplied Leaflet adapter. No GIS engine or live monitoring services.
+
+### Proposed map redesign
+[Map Design Manifest v1.2](docs/MAP_DESIGN_MANIFEST.md) · [WordPress reference audit](docs/map-reference-audit.md). Design proposal only; current catalog remains v1.1 RC.

@@ -15,3 +15,5 @@ Monitoring Project and WordPress unchanged in this cycle. Consumer adoption requ
 Canonical standards: docs/DESIGN_SYSTEM_CONSTITUTION.md, docs/foundations.md, docs/typography.md, docs/components.md, docs/qa.md, docs/maps.md, docs/map-qa.md, AGENTS.md and CHANGELOG.md.
 
 Core/Map separation committed as e3eb7044eff40ba04a29cab843063da8e3ce421b. Independent Core static and Map static passed in PR run 46410718249; browser jobs in progress when checked. Map diagnostic follow-up adds ordinary-toggle versus DOM-reinsert comparisons; new CI evidence and visual approval pending.
+
+Map Design Manifest v1.2 proposal added: docs/MAP_DESIGN_MANIFEST.md and docs/map-reference-audit.md. Based on static review of provided WordPress map files and canonical Core. 36 patterns inventoried/planned; implementation and visual acceptance pending. WordPress untouched. Existing strict Map CI remains unchanged.

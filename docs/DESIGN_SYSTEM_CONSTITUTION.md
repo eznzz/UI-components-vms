@@ -40,3 +40,5 @@ Permanent surfaces (cards, panels, controls, grids, sidebar, topbar, map canvas)
 
 ## Independent acceptance
 Core (foundations, components, charts and shared shell) and Map Visualization have separate static, browser and visual review gates. Preserve all Map tests; a red Map gate does not invalidate a separately approved Core-only snapshot, but prevents full-kit stable release and Map adoption. Consumers must explicitly exclude unapproved Map files and record pinned hashes. See [QA](qa.md).
+
+The [proposed Map Design Manifest](MAP_DESIGN_MANIFEST.md) extends these rules for spatial compositions; it is under review and does not supersede approved Core foundations or existing release gates.

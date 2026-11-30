@@ -9,3 +9,5 @@
 - Attribution remains visible in normal and expanded modes. No host attribution may be hidden by design-system styles.
 
 Catalog layout sketches are illustrative, not four complete independent application screens. Desktop anchored popups, rich tooltips and real engine behavior are integration responsibilities until tested.
+
+Target workspace, history mode, responsive sheet and additional map compositions: [Map Design Manifest](MAP_DESIGN_MANIFEST.md). Current sketches remain schematic until implemented and reviewed.

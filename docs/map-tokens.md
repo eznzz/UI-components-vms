@@ -5,3 +5,5 @@ The optional tokens/map-tokens.css extends, not replaces, the 130 foundation tok
 Map surface/status/route colors resolve inside .umds-map, so body.dark inheritance works. Basemap palette is separate: schematic light, dark, gray. Real tile colors are host/provider-owned. Map-only hard-coded palette and geometry are documented exceptions for spatial contrast, not new general UI colors. Test overlays against actual basemaps including satellite; color alone must never encode status.
 
 UI spacing follows foundation tokens; marker/route geometry and schematic basemap colors are spatial exceptions. Map control icons use Font Awesome Free at the shared 16px icon size; 40px controls and 44px touch controls. Panel title uses 17/600/24, input 14/400/20, mobile input 16/400/24, data compact 13/400/18.
+
+Proposed redesign dimensions, typography and spatial/semantic separation are specified in [Map Design Manifest](MAP_DESIGN_MANIFEST.md). No runtime token values changed by the design proposal.

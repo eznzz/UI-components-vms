@@ -39,3 +39,6 @@ UMDSMap.objectSummary(panel,{onAction,onClose}) expects [data-title], tbody, [da
 Interface theme and basemap are independent. The schematic offers light/dark/gray. Satellite and other real basemaps are host-provided, subject to attribution and license terms. Do not infer danger from sector-specific categories. Use text, shape or icon in addition to color. Map keyboard access must have an equivalent object registry and text data; never require pointer-only interaction.
 
 The map catalog uses the same site-header, layout, toc, page, section, panel and typography classes as Components. Inter 400/500/600/700 and Font Awesome Free 6.5.2 use the same CDN references as the dashboard; offline schematic data and library code remain local, with system-font fallback. All interface controls follow shared roles; only spatial geometry and schematic basemap colors remain map-specific. Object Summary uses the canonical Data Grid with Parameter/Value columns, not a separate table family.
+
+## Proposed map redesign
+See [Map Design Manifest v1.2](MAP_DESIGN_MANIFEST.md) and [WordPress reference audit](map-reference-audit.md). The existing matrix above describes the current v1.1 schematic; the expanded manifest is a proposed target, not a claim of implementation. Existing APIs and strict QA remain in force.

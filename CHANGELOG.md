@@ -1,5 +1,8 @@
 # Changelog
 
+## Proposed — Map Design Manifest v1.2
+- Audit provided WordPress VMS map CSS/JS/PHP as functional reference; specify unified visual roles, responsive workspace, semantic channels and 36 map patterns with staged acceptance. Documentation only; no runtime or consumer changes.
+
 ## Unreleased — Map restore diagnosis
 - Distinguish ordinary layer toggling from test-only DOM removal/reinsertion; attach geometry and exact pixel differences for each phase. Retain existing strict assertions and add repeated-hide and ordinary-restore checks. Runtime unchanged; CI pending.
 
