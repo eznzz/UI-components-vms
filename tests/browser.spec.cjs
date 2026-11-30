@@ -27,3 +27,10 @@ for(const width of [320,360,375,390,428,600,768,1024,1280,1440,1920])test("respo
  expect(report.scrollWidth,JSON.stringify(report,null,2)).toBeLessThanOrEqual(report.viewport+1);
 });
 test("mobile shell",async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto("/");await expect(page.locator("#sidebar")).toHaveJSProperty("inert",true);await page.locator("#burger").click();await expect(page.locator("#sidebar")).toHaveJSProperty("inert",false);await page.keyboard.press("Escape");await expect(page.locator("#burger")).toBeFocused();});
+
+test("namespace and legacy theme migration",async({page})=>{
+ await page.addInitScript(()=>{if(!localStorage.getItem("umds-theme"))localStorage.setItem("vms-theme","dark");});await page.goto("/components/");await expect(page.locator("body")).toHaveClass(/dark/);expect(await page.evaluate(()=>localStorage.getItem("umds-theme"))).toBe("dark");
+ expect(await page.evaluate(()=>["Basic","Advanced","Structural","Files","Interaction","Patterns"].every(n=>window["UMDS"+n]&&window["UMDS"+n]===window["VMS"+n]))).toBe(true);
+ await page.addStyleTag({url:"/tokens/legacy-vms.css"});expect(await page.evaluate(()=>{const s=getComputedStyle(document.body);return s.getPropertyValue("--vms-color-primary").trim()===s.getPropertyValue("--umds-color-primary").trim()&&s.getPropertyValue("--umds-color-primary").trim()==="#81B4F1";})).toBe(true);
+ await page.locator("#theme-toggle").click();expect(await page.evaluate(()=>[localStorage.getItem("umds-theme"),localStorage.getItem("vms-theme")])).toEqual(["light","light"]);
+});

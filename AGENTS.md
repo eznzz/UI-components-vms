@@ -6,4 +6,6 @@ Use canonical tokens, existing components and native semantics; preserve Light/D
 
 Before release review, follow [Integration](docs/integration.md) and [QA](docs/qa.md). Never import catalog-only scripts in consumers. Keep release candidate status until verification is recorded.
 
-Use the full documentation name Universal Monitoring Design System Kit. Keep examples sector-neutral and preserve existing technical VMS identifiers until a reviewed compatibility migration. Synchronize consumers only after upstream approval.
+Use the full documentation name Universal Monitoring Design System Kit. Keep examples sector-neutral and use canonical UMDS identifiers; preserve only the documented compatibility bridges. Synchronize consumers only after upstream approval.
+
+Read [Namespace migration](docs/namespace-migration.md). Keep canonical code in the UMDS namespace; legacy names are permitted only for explicit compatibility and historical references.

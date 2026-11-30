@@ -18,7 +18,7 @@ The canonical UI source is eznzz/UMDS-kit. The system is framework-free HTML/CSS
 - Keep charts independent of form controls; every chart has a text equivalent. No domain-specific chart or map requirement.
 
 ## Integration and CSS
-- Load tokens before base styles and components, then patterns and narrowly scoped application adapters. Avoid global overrides and unjustified !important. Maintain a single vms namespace; migration aliases must be documented.
+- Load tokens before base styles and components, then patterns and narrowly scoped application adapters. Avoid global overrides and unjustified !important. Maintain a single umds namespace; migration aliases must be documented.
 - Components receive labels, data and callbacks from the host; never embed business data, PHP or server assumptions. Support RU/EN and long strings without clipping. Demo data are fictional.
 - Consumers pin a reviewed release/commit and record the version. Do not edit consumer repositories while developing the canonical system. Adopt the manifest via a separate reviewed change preserving product architecture; migrate code only in explicit increments.
 
@@ -30,4 +30,4 @@ Definition of Done: token usage, documented examples, no unrelated regression, i
 Review changes via PR; record rationale and affected consumers. Keep README, docs and catalog aligned. Add changes to CHANGELOG. Existing project-specific rules remain in consumers. This release candidate consolidates the agreed policy; browser/AT validation and consumer migration remain incremental. See [Integration](integration.md) and [QA](qa.md).
 
 ## Naming and autonomous distribution
-Use the full name Universal Monitoring Design System Kit in documentation; the repository is `eznzz/UMDS-kit`. The kit is industry-neutral across transportation, infrastructure, industrial and other monitoring systems. Existing VMS technical identifiers are retained as compatibility contracts until a separately reviewed migration. No domain-specific statuses or business rules are normative. Consumers embed approved files locally, pin the upstream revision and record adapted files; no runtime loading from the upstream repository or Git submodules. Update upstream first, then synchronize consumers in reviewed PRs.
+Use the full name Universal Monitoring Design System Kit in documentation; the repository is `eznzz/UMDS-kit`. The kit is industry-neutral across transportation, infrastructure, industrial and other monitoring systems. The UMDS namespace is canonical; transitional compatibility is documented in [Namespace migration](namespace-migration.md). No domain-specific statuses or business rules are normative. Consumers embed approved files locally, pin the upstream revision and record adapted files; no runtime loading from the upstream repository or Git submodules. Update upstream first, then synchronize consumers in reviewed PRs.
