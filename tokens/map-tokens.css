@@ -2,6 +2,7 @@
 :root {
  --umds-demo-heading:0deg;
  --umds-map-radius:var(--umds-radius-panel);
+ --umds-map-embedded-min-height:32rem;
  --umds-map-marker-size:1rem;
  --umds-map-marker-border:3px;
  --umds-map-marker-selected-size:1.75rem;

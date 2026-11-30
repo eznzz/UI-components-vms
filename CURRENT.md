@@ -12,3 +12,5 @@ Current scope: UMDS Map only. [Map conformance audit](docs/MAP_CONFORMANCE_AUDIT
 Canonical standards: docs/DESIGN_SYSTEM_CONSTITUTION.md, docs/foundations.md, docs/typography.md, docs/components.md, docs/qa.md, docs/maps.md, docs/MAP_DESIGN_MANIFEST.md, docs/map-qa.md, AGENTS.md and CHANGELOG.md. Historical CI diagnostics remain in map-qa.md. Physical mobile, screenshot review, screen readers, zoom/reflow, contrast and host integration remain open.
 
 Workspace & Lifecycle candidate (PR #11): root-scoped mount/destroy, namespaced DOM, container-responsive compact toolbar and sheet, safe anchored placement/fallback, exclusive fullscreen and cleanup. New QA expects 99 map browser cases + 30 repeat, not yet measured. Rendering and exact comparisons unchanged. See docs/maps.md for mount API and docs/MAP_CONFORMANCE_AUDIT.md for open findings.
+
+PR #11 CI 46452455200: Map browser 99/99 + 30/30 repeat, Core static/browser green (54/54). Map static failed on missing map-only embedded minimum-height token. Registered the existing 32rem default without changing the layout or tests; follow-up CI pending.
