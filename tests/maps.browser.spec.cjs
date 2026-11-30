@@ -90,3 +90,50 @@ test("history changes spatial route and preserves zero values",async({page})=>{
 test("map context menu and zone cancel restore",async({page})=>{
  await page.goto("/maps/");await page.locator("#fullscreen").click();await page.locator("#map-context-trigger").click();await expect(page.locator("#map-context-menu")).toBeVisible();await page.locator("#map-context-menu [data-action=tools]").click();await expect(page.locator("#map-tools")).toBeVisible();const before=await page.evaluate(()=>UMDSMapDemo.getLayer("zones").points);await page.locator("#edit-zone").click();await page.locator("#zone-width").fill("50");expect(await page.evaluate(()=>UMDSMapDemo.getLayer("zones").points)).not.toEqual(before);await page.locator("#cancel-zone").click();expect(await page.evaluate(()=>UMDSMapDemo.getLayer("zones").points)).toEqual(before);
 });
+
+test("two mounted workspaces isolate IDs, controls, state and destroy/remount",async({page})=>{
+ const errors=[];page.on("pageerror",e=>errors.push(e.message));await page.setViewportSize({width:1440,height:1000});await page.goto("/maps/");
+ await page.evaluate(()=>{const h=document.createElement("section");h.id="second-host";h.style.width="520px";document.querySelector("main").append(h);window.second=UMDSMapCatalog.create(h);});
+ const second=page.locator("#second-host .umds-map"),part=id=>second.locator('[data-map-part="'+id+'"]');
+ await expect(second).toHaveAttribute("data-narrow","true");await expect(page.locator("#demo-map")).toHaveAttribute("data-narrow","false");
+ expect(await page.evaluate(()=>{const ids=[...document.querySelectorAll("[id]")].map(e=>e.id);return ids.length===new Set(ids).size;})).toBe(true);
+ expect(await page.evaluate(()=>{const root=second.root;return [...root.querySelectorAll("[for],[aria-controls],[aria-labelledby]")].every(e=>["for","aria-controls","aria-labelledby"].every(a=>!e.hasAttribute(a)||e.getAttribute(a).split(/\s+/).every(id=>root.contains(document.getElementById(id)))));})).toBe(true);
+ await part("map-filter-toggle").click();await part("basemap").selectOption("dark");await part("tracks").uncheck();await part("filter").selectOption("warning");
+ await expect(part("count")).toHaveText("Объектов: 1");await expect(page.locator("#count")).toHaveText("Объектов: 16");await expect(page.locator("#demo-map")).toHaveAttribute("data-basemap","light");
+ expect(await page.evaluate(()=>[UMDSMapDemo.getLayer("routes").visible,second.engine.getLayer("routes").visible])).toEqual([true,false]);
+ await part("open-registry").click();await part("registry").locator("button:visible").click();await expect(part("summary")).toHaveAttribute("data-placement","sheet");await expect(part("summary")).toContainText("Event C");await expect(page.locator("#summary")).toBeHidden();
+ await page.evaluate(()=>{window.firstFrame=UMDSMapDemo.canvas.dataset.frame;second.destroy();second.destroy();});
+ await expect(part("map-raster")).toHaveCount(0);expect(await page.evaluate(()=>UMDSMapWorkspace.get(document.querySelector("#second-host .umds-map")))).toBeNull();
+ expect(await page.evaluate(()=>{const ids=[...document.querySelectorAll("[id]")].map(e=>e.id);return ids.length===new Set(ids).size;})).toBe(true);
+ await page.evaluate(()=>{window.second=UMDSMapWorkspace.mount(document.querySelector("#second-host .umds-map"),{fixture:UMDSMapFixture});});
+ await expect(part("count")).toHaveText("Объектов: 16");expect(await page.evaluate(()=>second.engine.getLayer("routes").visible)).toBe(true);expect(errors).toEqual([]);
+});
+test("fullscreen ownership and destruction restore document isolation",async({page})=>{
+ await page.goto("/maps/");await page.evaluate(()=>{const h=document.createElement("section");h.id="other-map-host";document.querySelector("main").append(h);window.otherMap=UMDSMapCatalog.create(h);});
+ await page.locator("#fullscreen").click();await expect(page.locator("#demo-map")).toHaveAttribute("data-expanded","true");
+ expect(await page.evaluate(()=>document.querySelector("#other-map-host").inert)).toBe(true);
+ await page.evaluate(()=>otherMap.part("fullscreen").click());expect(await page.evaluate(()=>otherMap.root.dataset.expanded==="true")).toBe(false);
+ await page.keyboard.press("Escape");await expect(page.locator("#demo-map")).toHaveAttribute("data-expanded","false");
+ expect(await page.evaluate(()=>document.querySelector("#other-map-host").inert)).toBe(false);
+ await page.locator("#other-map-host [data-map-part=fullscreen]").click();await expect(page.locator("#other-map-host .umds-map")).toHaveAttribute("data-expanded","true");
+ await page.evaluate(()=>otherMap.destroy());expect(await page.evaluate(()=>({overflow:document.body.style.overflow,primary:document.querySelector("#workspace").inert}))).toEqual({overflow:"",primary:false});
+ await page.locator("#fullscreen").click();await expect(page.locator("#demo-map")).toHaveAttribute("data-expanded","true");await page.keyboard.press("Escape");
+});
+for(const size of [{width:320,height:480},{width:667,height:320}])test("compact fullscreen keeps map and essential controls reachable "+size.width,async({page},info)=>{
+ await page.setViewportSize(size);await page.goto("/maps/");await page.locator("#fullscreen").click();await expect(page.locator("#demo-map")).toHaveAttribute("data-expanded","true");await expect(page.locator("#demo-map")).toHaveAttribute("data-compact","true");
+ const canvas=await page.locator("#canvas").boundingBox();expect(canvas.height).toBeGreaterThan(100);expect(canvas.y+canvas.height).toBeLessThanOrEqual(size.height+1);
+ for(const id of ["fullscreen","open-registry","open-tools","map-filter-toggle"])await expect(page.locator("#"+id)).toBeInViewport();
+ await page.locator("#map-filter-toggle").click();await expect(page.locator("#basemap")).toBeVisible();await page.locator("#map-filter-toggle").click();
+ await page.locator("#open-registry").click();await expect(page.locator("#object-registry")).toBeVisible();expect(await page.locator("#canvas").boundingBox()).toEqual(canvas);
+ await page.locator("#registry button").first().click();await expect(page.locator("#summary")).toBeVisible();await expect(page.locator("#summary [data-close]")).toBeInViewport();
+ if(size.width===320)await expect(page.locator("#summary")).toHaveAttribute("data-placement","sheet");
+ await info.attach("compact-fullscreen",{body:await page.screenshot(),contentType:"image/png"});
+ await page.keyboard.press("Escape");await expect(page.locator("#summary")).toBeHidden();await page.keyboard.press("Escape");await expect(page.locator("#demo-map")).toHaveAttribute("data-expanded","false");
+});
+test("popup placement avoids controls and keyboard focus returns",async({page})=>{
+ await page.setViewportSize({width:1280,height:900});await page.goto("/maps/");await page.locator("#fullscreen").click();const marker=page.locator("#markers button[data-object-id=OBJ-01]");await marker.focus();await page.keyboard.press("Enter");
+ await expect(page.locator("#summary [data-close]")).toBeFocused();
+ const result=await page.evaluate(()=>{const panel=document.querySelector("#summary"),b=panel.getBoundingClientRect(),m=document.querySelector("#markers button[data-object-id=OBJ-01]").getBoundingClientRect(),r=x=>({x:x.left,y:x.top,w:x.width,h:x.height});return {placement:panel.dataset.placement,overlap:UMDSMap.intersects(r(b),r(m)),visible:document.querySelector("#markers button[data-object-id=OBJ-01] .umds-map-marker-label").dataset.occluded};});
+ if(result.placement!=="inspector")expect(result.overlap).toBe(false);expect(result.visible).toBe("false");
+ await page.keyboard.press("Escape");await expect(marker).toBeFocused();
+});

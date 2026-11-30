@@ -48,3 +48,25 @@ Registry, tools, object summary and native history dialog are descendants of the
 
 ## Local Leaflet reference catalog
 The reference catalog uses locally pinned Leaflet 1.9.4 and MarkerCluster 1.5.3, with a fictional geographic-coordinate fixture and an opaque Canvas full-frame renderer. This is an optional catalog implementation, not a requirement for host integrations. No remote tile service. The host remains responsible for real basemap attribution, data, permissions, and calculations. See [QA](map-qa.md) for exact frame acceptance and [manifest](MAP_DESIGN_MANIFEST.md) for remaining work.
+
+## Reusable reference workspace (v1.2 RC)
+Load the same assets and workspace markup as maps/index.html, then mount a connected .umds-map root with the documented part IDs (or data-map-part plus IDs). The composition no longer owns the page theme, fixture selection, global state selector or specimens. The reference catalog bootstrap is separate.
+
+```js
+const instance = UMDSMapWorkspace.mount(root, {
+  fixture: UMDSMapFixture,
+  engineFactory: UMDSMapReference.create
+});
+instance.resize();            // after host layout changes
+instance.setState("stale");   // reference specimen, not transport
+instance.getSelection();      // selected ID or null
+instance.destroy();           // idempotent
+```
+
+- mount requires the complete reference workspace markup and fixture shape; engineFactory must implement the reference engine contract. It is not yet a production data/provider API. Do not mount twice without destroy.
+- Each instance gets a unique ID namespace and local part lookup. ARIA references and labels are rewritten. The catalog primary retains legacy IDs for regression compatibility only. Use classes/data-map-part in new integrations. The returned part(name) provides local element access while mounted.
+- Destroy disconnects workspace and engine observers, cancels playback and pending export URLs, removes registered handlers, releases fullscreen ownership, closes dialogs and restores the namespaced initial markup. It leaves the host root mounted in the DOM. Mount again on that root for a fresh instance. An engineFactory which throws before returning must clean its own partial allocation.
+- The host owns theme and embedded height. Set --umds-map-embedded-min-height on the root for a different reference height. Compact layout is based on actual root width and short expanded height; the desktop page width is not used as a proxy.
+- Fullscreen is exclusive within one document. The viewport fallback keeps the same mounted instance, restores inert and body overflow, and supports Escape. Native mode remains available via the engine-neutral fullscreen helper; the reference composition uses viewport fullscreen.
+- Popup placement tries right/left/bottom/top against anchor exclusion and reserved controls/scale/attribution. When no anchored position fits, use an internal inspector or narrow sheet. Inspector/sheet can cover part of the map; real-device collision and attribution review remains required.
+- The reference still uses local fictional data; asynchronous data, provider contracts, advanced map tools and production integration are subsequent increments. See MAP_CONFORMANCE_AUDIT.md.

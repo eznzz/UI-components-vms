@@ -73,3 +73,6 @@ Audited main: `2a0c633ed95f55ba5e0d7e80b99958c5e02e8e1f` (merged PR #9). Scope: 
 5. Visual/device acceptance A10, full manifest traceability with evidence, release decision. No scope expansion, no weakening of exact pixel or 30-repeat gate.
 
 This audit is documentation only. No runtime fixes or new tests included in this change; the next implementation PR must close named findings and attach test evidence. Priorities are recommendations derived from the manifest, not new approved release criteria.
+
+## Workspace & Lifecycle candidate follow-up
+Addresses A01/A03/A04/A08 and part of M01/M03/M04/M06/M07/M18/M21/M23 through root-scoped composition, independent ID namespaces, cleanup, container responsiveness, label prioritization and anchored placement. Five added browser cases per engine plus unit placement checks; existing exact spatial comparisons untouched. Pending CI and visual acceptance; the original audited baseline and counts remain historical evidence, not revised scores. M26 Combobox and async state contracts remain subsequent work; no claim that all P0 findings are closed.

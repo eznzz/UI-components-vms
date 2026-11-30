@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Map workspace & lifecycle
+- Extract reusable reference workspace from catalog bootstrap, namespace DOM and ID references, clean up mounted state and isolate fullscreen ownership.
+- Use container-responsive compact layout, selected marker label priority and collision-aware anchored popup/tooltip placement with inspector/sheet fallback. Remove obsolete schematic SVG rules.
+- Add lifecycle, two-instance, short fullscreen and keyboard focus regression checks; exact Canvas and screenshot checks unchanged. CI pending.
+
 ## Unreleased — Map v1.2 conformance audit
 - Record verified post-merge baseline (Map 84+30, Core 54), classify M01–M36 and prioritize lifecycle/workspace/data contracts before optional tools. Documentation only; no runtime or test changes.
 

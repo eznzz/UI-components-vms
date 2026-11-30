@@ -14,17 +14,17 @@
 .umds-map-catalog .layout-sketch.detail,.umds-map-catalog .layout-sketch.history{flex-direction:column}
 .umds-map-catalog .map-specimens .umds-map-marker{position:relative;translate:none}
 .umds-map-catalog .map-specimens .umds-map-marker-label{display:none}
-.umds-map-catalog #registry button{min-height:var(--umds-control-md)}
-.umds-map-catalog #selection-feedback{margin:0;color:var(--umds-color-muted)}
+.umds-map-catalog [data-map-part="registry"] button{min-height:var(--umds-control-md)}
+.umds-map-catalog [data-map-part="selection-feedback"]{margin:0;color:var(--umds-color-muted)}
 .umds-map-catalog #state{max-width:100%}
 @media(max-width:760px){.umds-map-catalog .site-header{height:auto;min-height:var(--umds-space-16);flex-wrap:wrap;padding-block:var(--umds-space-2);gap:var(--umds-space-2)}.umds-map-catalog .header-actions{min-width:0}.umds-map-catalog .panel{padding:var(--umds-space-3)}}
-@media(pointer:coarse){.umds-map-catalog #registry button{min-height:var(--umds-touch-target)}}
+@media(pointer:coarse){.umds-map-catalog [data-map-part="registry"] button{min-height:var(--umds-touch-target)}}
 
 .umds-map-catalog .layout-sketch.overlay{position:relative}.umds-map-catalog .layout-sketch.overlay b{position:absolute;right:var(--umds-space-2);top:var(--umds-space-2);bottom:var(--umds-space-2);width:30%;border:1px solid var(--umds-color-border)}
-.umds-map-catalog #object-registry{margin:0}.umds-map-catalog #object-registry .section-header{margin:0 0 var(--umds-space-3)}
+.umds-map-catalog [data-map-part="object-registry"]{margin:0}.umds-map-catalog [data-map-part="object-registry"] .section-header{margin:0 0 var(--umds-space-3)}
 
 /* Dynamic status text never changes the fullscreen viewport geometry. */
-.umds-map-catalog #selection-feedback{flex:1 1 100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.umds-map-catalog #coordinates{display:inline-block;width:18ch;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.umds-map-catalog #count{min-width:12ch}
-.umds-map-catalog #history-feedback{display:inline-block;flex:0 1 20ch;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.umds-map-catalog [data-map-part="selection-feedback"]{flex:1 1 100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.umds-map-catalog [data-map-part="coordinates"]{display:inline-block;width:18ch;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.umds-map-catalog [data-map-part="count"]{min-width:12ch}
+.umds-map-catalog [data-map-part="history-feedback"]{display:inline-block;flex:0 1 20ch;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

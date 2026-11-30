@@ -7,11 +7,11 @@ function layerStore(initial){
  const data=new Map(Object.entries(initial).map(([id,v])=>[id,clone(v)]));
  return {get:id=>data.has(id)?clone(data.get(id)):null,has:id=>data.has(id),set(id,value){if(!value||typeof value.visible!=="boolean")throw new TypeError("Layer visibility required");data.set(id,clone(value));},remove(id){const old=this.get(id);data.delete(id);return old;},visible(id,value){const old=this.get(id);if(!old)throw new Error("Unknown spatial layer "+id);old.visible=!!value;this.set(id,old);}};
 }
-function create({container,root=container,fixture,makeMarker,onViewport=()=>{},onManual=()=>{},onClick=()=>{},onWaypoint=()=>{}}){
+function create({container,root=container,fixture,makeMarker,onViewport=()=>{},onManual=()=>{},onClick=()=>{},onWaypoint=()=>{},partId=()=>null}){
  const L=globalThis.L;if(!L?.map||!L.markerClusterGroup)throw new Error("Pinned Leaflet and MarkerCluster required");
  const map=L.map(container,{zoomControl:false,attributionControl:false,preferCanvas:true,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false,inertia:false,trackResize:false,zoomSnap:.5,zoomDelta:1,minZoom:8,maxZoom:18,worldCopyJump:false});
- const canvas=container.ownerDocument.createElement("canvas");canvas.id="map-raster";canvas.className="umds-map-raster";canvas.setAttribute("aria-hidden","true");container.prepend(canvas);
- const pane=map.createPane("umdsObjects");pane.id="markers";pane.style.zIndex="600";
+ const canvas=container.ownerDocument.createElement("canvas");canvas.dataset.mapPart="map-raster";const rasterId=partId("map-raster");if(rasterId)canvas.id=rasterId;canvas.className="umds-map-raster";canvas.setAttribute("aria-hidden","true");container.prepend(canvas);
+ const pane=map.createPane("umdsObjects");pane.dataset.mapPart="markers";const markerId=partId("markers");if(markerId)pane.id=markerId;pane.style.zIndex="600";
  const cluster=L.markerClusterGroup({clusterPane:"umdsObjects",animate:false,animateAddingMarkers:false,showCoverageOnHover:false,removeOutsideVisibleBounds:false,maxClusterRadius:45,iconCreateFunction(c){const count=c.getChildCount(),span=container.ownerDocument.createElement("span");span.textContent=String(count);span.setAttribute("aria-hidden","true");return L.divIcon({html:span,className:"umds-leaflet-cluster",iconSize:[40,40],iconAnchor:[20,20]});}});
  const points=L.layerGroup().addTo(map);cluster.addTo(map);
  const entries=new Map(),shown=new Set();
