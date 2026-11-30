@@ -11,8 +11,8 @@ The approved expansion includes exactly 17 new components. No domain-specific da
 | 0.8.0 | File Upload, File Preview | Candidate implemented; browser QA pending |
 | 0.8.1 | Notification Center, Context Menu | Candidate implemented; browser QA pending |
 | 0.8.2 | Error Page | Candidate implemented; browser QA pending |
-| 0.8.3 | Proposed consolidation: Data Table variants, Page Header, App Shell, Confirmation Dialog | Proposed, review separately |
-| 0.9 | Browser/AT QA, regression tests, integration | Planned; checks begin earlier |
-| 1.0 | Reviewed stable release | Planned |
+| 0.8.3 | Data Table variants, Page Header, App Shell, Confirmation Dialog | Candidate implemented; browser QA pending |
+| 0.9 | Browser/AT QA, regression tests, integration | Static and browser test suite in candidate; review results before release |
+| 1.0 | Release candidate | Not stable; approval and QA required |
 
 Reference sources: original VMS catalog; Monitoring Project constitution, mobile QA and confirmation pattern; VMS Custom typography/spacing/control-size experience. Consumer migration is a separate step after canonical review. Do not copy business logic or project-specific CSS wholesale.

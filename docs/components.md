@@ -110,3 +110,6 @@ Notification Center: VMSInteraction.notifications(root,{items,labels,onChange,on
 
 ## Error Page — v0.8.2 candidate
 Load system.css. Use vms-error-page with a semantic heading, human-readable message, optional error code, and real recovery actions. 403, 404, 500 and 503 examples are catalog-only. Host supplies localized content, real HTTP status, retry logic and routing; never expose stack traces or secrets. No JS dependency for the reusable template.
+
+## Shared patterns — v1.0 RC
+The original Data Table now uses VMSBasic.pagination; individual selection does not replace the focused checkbox. Density selector is live. patterns.css provides semantic key/value, grouped and editable table variants (vms-data-grid); VMSPatterns.editableTable delegates local changes to the host, which owns validation and saving. Page Header composes breadcrumbs, title, description and actions. Confirmation uses a native dialog/form method=dialog, cancel autofocus, Promise<boolean> and focus restoration; the host executes destructive actions only on true. Dashboard shell retains existing classes and adds inert closed mobile sidebar. No domain format or backend behavior is added.

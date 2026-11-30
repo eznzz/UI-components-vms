@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — v1.0 RC
+- Consolidate table pagination, focus, density and semantic table variants; add Page Header and safe Confirmation pattern.
+- Preserve existing dashboard shell; prevent tabbing into closed mobile sidebar.
+- Add integration and QA documentation and browser smoke test suite. Stable release and consumer migration pending.
+
 ## Unreleased — v0.8.2
 - Add reusable Error Page pattern and 403/404/500/503 catalog variants.
 
