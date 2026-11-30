@@ -78,4 +78,6 @@ Breadcrumbs, Textarea, Tag / Chip, Progress Bar and standalone Pagination are av
 All 17 approved new components and shared consolidation patterns are in this candidate. See [Integration](docs/integration.md), [QA](docs/qa.md), [Constitution](docs/DESIGN_SYSTEM_CONSTITUTION.md) and [Roadmap](docs/ROADMAP.md). Not a stable release; browser and manual verification required.
 
 ## Naming and distribution
-The repository is `eznzz/UMDS-kit`. Universal Monitoring Design System Kit is the full documentation name. The kit is sector-neutral; examples use fictional monitored objects. Existing `--vms-*`, `vms-*`, `VMS*` JavaScript exports and `vms-theme` are compatibility contracts, not product branding. Consumers vendor the approved snapshot locally, pin the commit and test their own integrations. A technical namespace migration is a separate compatibility-tested increment.
+The repository is `eznzz/UMDS-kit`. Universal Monitoring Design System Kit is the full documentation name. The kit is sector-neutral; examples use fictional monitored objects. Canonical identifiers are `--umds-*`, `umds-*`, `UMDS*` JavaScript exports and `umds-theme`. Consumers vendor the approved snapshot locally, pin the commit and test their own integrations. See [Namespace migration](docs/namespace-migration.md) for compatibility and migration requirements.
+
+The namespace migration is described in [Namespace migration](docs/namespace-migration.md).
