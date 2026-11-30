@@ -112,3 +112,6 @@
 
 ## Unreleased — Map object collection and registry
 - Add combined category/status/search filters, filter-only reset, total/matching/engine-assigned counts, accessible selected row and empty states, and synchronized internal layer legend. Preserve spatial geometry and strict pixel comparisons.
+
+## Unreleased — Map track and waypoint contracts
+- Add engine-neutral route normalization and gap policy, independent planned paths, nearest waypoint hit, endpoint semantics and chronological selection synchronized with history timeline. Keep baseline geometry and exact regression assertions.

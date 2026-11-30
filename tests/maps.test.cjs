@@ -31,3 +31,13 @@ async function testDataState(){
  console.log("Async map data state, latest request, freshness, cancellation and mock contracts passed");
 }
 testDataState().catch(error=>{console.error(error);process.exitCode=1;});
+
+const track=require("../maps/track-contract.js");
+const point=(lat,lng,time="2026-11-30T12:00:00Z",extra={})=>({lat,lng,time,...extra});
+const route=track.normalizeActual([point(0,0,undefined,{speed:0,course:0}),point(1,1,"2026-11-30T13:00:00+01:00",{id:"same-time"}),point(2,2,"2026-11-30T12:15:00Z",{breakBefore:true}),point(3,3,"2026-11-30T12:30:00Z")]);
+assert.equal(route[0].speed,0);assert.equal(route[0].course,0);assert.equal(route[1].speed,null);assert.equal(route[1].time,route[0].time);assert.equal(route[0].lat,0);assert.equal(route[1].id,"same-time");
+assert.deepEqual(track.segments(route).map(s=>s.length),[2,2]);assert.deepEqual(track.segments([{lat:0,lng:179},{lat:0,lng:-179}]).map(s=>s.length),[1,1]);assert.deepEqual(track.segments([{lat:0,lng:0},{lat:90,lng:0},{lat:1,lng:1}],{maxLatitude:85.0511287798}).map(s=>s.length),[1,1]);
+assert.deepEqual(track.normalizePlanned([[0,0],{lat:1,lng:1,breakBefore:true}]),[{lat:0,lng:0,breakBefore:false},{lat:1,lng:1,breakBefore:true}]);assert.equal(track.roleAt(0,1),"start-end");assert.equal(track.roleAt(0,4),"start");assert.equal(track.roleAt(3,4),"end");assert.equal(track.roleAt(1,4),"waypoint");assert.equal(track.roleAt(0,0),null);
+assert.equal(track.nearest([{x:5,y:0,id:"far"},{x:1,y:0,id:"near"}],0,0).id,"near");assert.equal(track.nearest([{x:11,y:0}],0,0),null);assert.equal(track.prefix(route,2).length,3);assert.equal(track.prefix(route,-1).length,0);
+assert.throws(()=>track.normalizeActual([point(91,0)]),TypeError);assert.throws(()=>track.normalizeActual([point(0,0,"2026-11-30T12:00:00")]),TypeError);assert.throws(()=>track.normalizeActual([point(0,0,undefined,{speed:-1})]),TypeError);assert.throws(()=>track.normalizeActual([point(0,0,undefined,{course:360})]),TypeError);assert.throws(()=>track.normalizeActual([point(0,0,"2026-11-30T13:00:00Z"),point(1,1)]),RangeError);assert.throws(()=>track.normalizeActual([point(0,0,undefined,{id:"x"}),point(1,1,undefined,{id:"x"})]),TypeError);
+console.log("Track contracts: zero/missing, chronological order, gaps, projection, endpoints, nearest hit and prefix passed");

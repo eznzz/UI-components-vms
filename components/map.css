@@ -211,3 +211,5 @@
 .umds-map-layer-legend [data-inactive=true]{text-decoration:line-through}
 .umds-map [data-map-part=registry] tr[aria-current=true]>td{background:var(--umds-color-selected-bg)}
 .umds-map [data-map-part=map-layer-legend-summary][data-routes=false][data-zones=false]{text-decoration:line-through;color:var(--umds-color-muted)}
+
+.umds-map [data-map-part=map-waypoint-select]{max-width:100%;min-width:0}

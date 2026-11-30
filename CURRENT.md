@@ -26,3 +26,5 @@ PR #12 run 46463528549: Map browser 106/111, repeat 30/30; correction candidate 
 Data workspace integration candidate: actual provider refresh, nonblocking state banner and retry, UTC observation/receipt timestamps, ID reconciliation for complete/partial data and abort on destroy. Dependent on PR #12 regression fixes and PR #13 controller. No renderer geometry changes; async history provider pending.
 
 Object Collection & Registry candidate (M10/M11/M17/M18): category/status/search, reset, separate counts, accessible selected row and dynamic legend. Depends on provider workspace integration; no spatial geometry changes. PR #13 merged; PR #12/#14 capture-mask initialization fixed; CI pending.
+
+Track & Waypoint Contracts candidate: engine-neutral normalization, explicit gaps/dateline policy, planned-only rendering, nearest waypoint and accessible chronological selection. No spatial geometry changes; async history and fit policy next. CI pending.

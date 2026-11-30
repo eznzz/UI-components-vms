@@ -97,3 +97,6 @@ Provider workspace candidate: `UMDSMapWorkspace.mount(root,{fixture,provider,ini
 
 ## Object collection and registry
 Filters apply immediately (status, host category, text across title/ID/category) and combine by AND. Reset changes only object filters; basemap/layers/view remain unchanged. `getObjectCounts()` returns total, matching and rendered (IDs assigned to the engine, including clustered objects; not individual on-screen icons). `resetObjectFilters()` clears only the object filters. Registry uses the canonical Data Grid, selected row via aria-current, and distinguishes no matches from no available objects. Categories are derived from currently available data; an active unavailable category remains selectable until reset. Internal legend reflects route/zone toggles and matching status counts. CI/manual review pending.
+
+## Track and waypoint contract candidate
+See [Track & Waypoint Contracts](MAP_TRACK_CONTRACTS.md). Actual samples are chronological and timezone-aware, explicit breaks and dateline jumps split paths, planned-only rendering is supported. Reference Web Mercator skips out-of-projection route points, not silently clamping. Native chronological selector inside layer panel supports single point and timeline selection. No geometry changes; async history provider and fit policy remain open.

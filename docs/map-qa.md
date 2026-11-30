@@ -53,3 +53,5 @@ PR #12 push run 46463528549: Core and Map static green, Core browser green, Map 
 Provider integration candidate: real in-map refresh, retry, offline/partial/empty, stable selected ID and viewport, object add/remove, supersession, two-instance isolation and destroy. Existing exact layer assertions unchanged; CI and visual/device checks pending.
 
 Registry candidate: add browser assertions for combined status/category/search, counts, empty/reset, selected row and legend layer independence. Spatial assertions unchanged. PR #12/#14 previous failures were caused by Playwright addStyleTag rejecting empty content; initialize with a nonempty CSS comment, retaining the exact capture and repeat gates. New CI pending.
+
+Track candidate QA: contract tests for gaps, dateline, projection, null versus zero, chronology and nearest hit; browser planned-only restoration and explicit gap without viewport reset; chronological selector and single-point endpoint. Existing exact spatial comparisons and repeat gate unchanged. CI/manual review pending.

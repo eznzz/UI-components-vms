@@ -79,3 +79,6 @@ Addresses A01/A03/A04/A08 and part of M01/M03/M04/M06/M07/M18/M21/M23 through ro
 
 ## Object Collection & Registry candidate
 M10/M11/M17/M18: dynamic layer legend in the internal layers panel, status/category/search filters, explicit reset, total/matching/engine-assigned counts, no-result distinction, semantic Data Grid caption/header scopes and selected row. Existing spatial geometry and baseline audit counts retained; CI and manual review pending. Engine-assigned counts include clustered objects and are not counts of individual visible markers. Exact viewport fit, advanced category semantics and all visual/AT acceptance remain subsequent work.
+
+## Track & Waypoint Contracts candidate
+M12/M13/M14/A05 partial: explicit breaks, dateline discontinuity, Mercator route clipping policy, planned-only path, stable host waypoint IDs/UTC/null values, nearest hit, chronological selector, textual start/end role and timeline synchronization. No automatic interpolation or geodesic calculation. Async history and dateline-aware fit, manual spatial geometry and accessibility acceptance remain open. Original audit ratings unchanged until evidence.

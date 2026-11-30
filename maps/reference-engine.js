@@ -2,6 +2,8 @@
 (function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.UMDSMapReference=api;})(globalThis,function(){
 "use strict";
 const clone=x=>JSON.parse(JSON.stringify(x));
+const track=typeof module==="object"&&module.exports?require("./track-contract.js"):globalThis.UMDSMapTrack;
+const MAX_MERCATOR_LAT=85.0511287798;
 const coord=p=>Array.isArray(p)?p:[p.lat,p.lng];
 function layerStore(initial){
  const data=new Map(Object.entries(initial).map(([id,v])=>[id,clone(v)]));
@@ -37,7 +39,13 @@ function create({container,root=container,fixture,makeMarker,onViewport=()=>{},o
   for(const polygon of fixture.land){if(path(polygon,true)){ctx.fillStyle=s.color("land");ctx.fill();ctx.strokeStyle=s.color("outline");ctx.lineWidth=1;ctx.stroke();}}
   for(const road of fixture.roads)line(road,s.color("road"),4);
   const z=layers.get("zones");if(z?.visible&&path(z.points,true)){ctx.save();ctx.fillStyle=s.color("warning");ctx.globalAlpha=s.number("zone-opacity")*z.opacity;ctx.fill();ctx.globalAlpha=z.opacity;ctx.strokeStyle=s.color("warning");ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.stroke();ctx.restore();}
-  const t=layers.get("routes");waypoints=[];if(t?.visible&&t.points.length){const p=t.points;line(p,s.color("casing"),s.number("route-casing-width"));line(p,s.color("route"),s.number("route-width"));line(t.planned,s.color("route"),s.number("route-width"),[7,5]);p.forEach((pt,i)=>{const q=project(pt);waypoints.push({index:i,point:pt,x:q.x,y:q.y});if(i===0)dot(pt,7,s.color("success"),s.color("casing"));else if(i===p.length-1){ctx.fillStyle=s.color("route");ctx.fillRect(q.x-6,q.y-6,12,12);ctx.lineWidth=2;ctx.strokeStyle=s.color("casing");ctx.strokeRect(q.x-6,q.y-6,12,12);}else dot(pt,s.number("waypoint-radius"),s.color("route"),s.color("casing"));});}
+  const t=layers.get("routes");waypoints=[];if(t?.visible){
+   const p=t.points??[],actual=track.segments(p,{maxLatitude:MAX_MERCATOR_LAT}),planned=track.segments(t.planned??[],{maxLatitude:MAX_MERCATOR_LAT});
+   for(const segment of actual)line(segment,s.color("casing"),s.number("route-casing-width"));
+   for(const segment of actual)line(segment,s.color("route"),s.number("route-width"));
+   for(const segment of planned)line(segment,s.color("route"),s.number("route-width"),[7,5]);
+   p.forEach((pt,i)=>{if(Math.abs(coord(pt)[0])>MAX_MERCATOR_LAT)return;const q=project(pt);waypoints.push({index:i,point:pt,x:q.x,y:q.y});const role=track.roleAt(i,p.length);if(role==="start"||role==="start-end")dot(pt,7,s.color("success"),s.color("casing"));else if(role==="end"){ctx.fillStyle=s.color("route");ctx.fillRect(q.x-6,q.y-6,12,12);ctx.lineWidth=2;ctx.strokeStyle=s.color("casing");ctx.strokeRect(q.x-6,q.y-6,12,12);}else dot(pt,s.number("waypoint-radius"),s.color("route"),s.color("casing"));});
+  }
   const m=layers.get("measurement");if(m?.visible&&m.points.length){line(m.points,s.color("default"),2,[5,4]);for(const p of m.points)dot(p,4,s.color("default"),s.color("casing"));}
   canvas.dataset.frame=String(++frame);
  }
@@ -45,7 +53,7 @@ function create({container,root=container,fixture,makeMarker,onViewport=()=>{},o
  function update(){paint();labelClusters();onViewport();}
  map.on("move zoom resize",update);map.on("moveend zoomend",labelClusters);cluster.on("animationend spiderfied unspiderfied",labelClusters);
  map.on("dragstart",onManual);container.addEventListener("wheel",onManual,{passive:true});
- map.on("click",e=>{const q=e.containerPoint;const hit=waypoints.find(p=>Math.hypot(p.x-q.x,p.y-q.y)<=10);if(onClick(e.latlng)===true)return;if(hit)onWaypoint(hit.point,hit.index);});
+ map.on("click",e=>{const q=e.containerPoint;const hit=track.nearest(waypoints,q.x,q.y,10);if(onClick(e.latlng)===true)return;if(hit)onWaypoint(hit.point,hit.index);});
  fitAll();
  function setObjects(ids){const next=new Set(ids);for(const [id,e] of entries){const group=e.object.clustered?cluster:points;if(next.has(id)&&!shown.has(id)){group.addLayer(e.marker);shown.add(id);}else if(!next.has(id)&&shown.has(id)){group.removeLayer(e.marker);shown.delete(id);}}labelClusters();}
  setObjects(fixture.objects.map(o=>o.id));
@@ -60,7 +68,7 @@ function create({container,root=container,fixture,makeMarker,onViewport=()=>{},o
  const resize=()=>{if(destroyed)return;const before=map.getSize();if(before.x!==container.clientWidth||before.y!==container.clientHeight){const center=map.getCenter(),zoom=map.getZoom();map.invalidateSize({pan:true,animate:false});map.setView(center,zoom,{animate:false,reset:true});}update();};
  const observer=new ResizeObserver(resize);observer.observe(container);
  L.control.scale({imperial:false,position:"bottomleft",maxWidth:100}).addTo(map);
- function setLayer(id,data){layers.set(id,data);paint();}
+ function setLayer(id,data){if(id==="routes"){track.segments(data.points??[]);track.segments(data.planned??[]);}layers.set(id,data);paint();}
  function setLayerVisible(id,visible){layers.visible(id,visible);paint();}
  function getView(){const c=map.getCenter();return {center:[c.lat,c.lng],zoom:map.getZoom()};}
  function setView(v){map.setView(v.center,v.zoom,{animate:false});}
