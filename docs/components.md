@@ -95,3 +95,6 @@ Load tokens/tokens.css then components/basic.css; optionally load basic.js for i
 - Pagination: labeled nav; VMSBasic.pagination(container, {total,pageSize,page,labels,onChange}) returns update(page,total,pageSize) and page getter. 1-based pages, clamped boundaries, zero results, compact ellipsis, localized labels, native buttons and focus on current page after navigation. Caller supplies data fetching and announces new content. Standalone; existing Data Table paging remains unchanged until consolidation.
 
 Verify Light/Dark, long labels, keyboard, touch and narrow viewports. Browser and AT QA pending.
+
+## Advanced controls — v0.7.1 candidate
+Load advanced.css and advanced.js after tokens and basic.css. VMSAdvanced.picker takes options ({value,label,disabled}), mode auto/combo/multi, initial value, localized labels and onChange; use unique listbox IDs and labeled inputs. Autocomplete permits free text, Combobox clears unmatched text on leaving, MultiSelect uses removable chips. Arrow keys, Enter, Escape and outside dismissal are supported. VMSAdvanced.menu(trigger,list,{onAction}) uses menuitem buttons and restores focus on action/Escape. Host owns destructive confirmation and async data. Popup collision, screen readers and touch require browser QA.

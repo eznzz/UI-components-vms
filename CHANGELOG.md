@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — v0.7.1
+- Add shared picker and menu primitives and four advanced control demos.
+
 ## Unreleased — v0.7.0 candidate
 - Add five basic components, independent styles and helpers, catalog demos, documentation and pagination unit checks.
 - Existing Data Table pagination is preserved; integration and browser/AT QA pending.
