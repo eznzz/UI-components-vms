@@ -8,3 +8,4 @@ jobs:
       - run: python3 tests/check_foundations.py
       - run: node tests/basic.test.cjs
       - run: node tests/advanced.test.cjs
+      - run: node tests/files.test.cjs

@@ -101,3 +101,6 @@ Load advanced.css and advanced.js after tokens and basic.css. VMSAdvanced.picker
 
 ## Structural components — v0.7.2 candidate
 Load structural.css and structural.js. Accordion uses native details/summary; VMSStructural.accordion(root,{single}) optionally limits open panels. Stepper uses ordered list, aria-current=step and completed status, with go(index) and current getter; host controls validation and navigation. Tree View uses tree/treeitem/group semantics, roving tabindex, Up/Down/Home/End, Right/Left expansion, Enter/Space selection. Provide localized accessible names, unique values, and onSelect callback. Browser and AT QA pending.
+
+## File components — v0.8.0 candidate
+Load files.css and files.js. File Upload supports native selection, drag/drop, maximum byte/count and MIME/extension rules, removal and preview callbacks. VMSFiles.upload(root, options) returns files getter and destroy. It does not upload files; host supplies server-side validation, transport, progress and security checks. File Preview accepts local File objects; VMSFiles.preview(root).show(file) supports raster images, sandboxed browser PDF and bounded plain text, with download fallback. Object URLs are revoked on replacement/clear/destroy. No HTML or SVG execution. Test PDF and mobile browser support; client-side MIME and extension checks are not security boundaries.

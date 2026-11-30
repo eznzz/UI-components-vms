@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — v0.8.0
+- Add local file selection, validation and preview components with download fallback.
+
 ## Unreleased — v0.7.2
 - Add standalone Accordion, Stepper and Tree View with separate demos.
 
