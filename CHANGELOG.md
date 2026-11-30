@@ -56,3 +56,5 @@
 - Distinguish free-text Autocomplete from list-only Combobox, allow multi-open Accordion, use Font Awesome Free notification/context icons.
 - Retire separate table specimens in favor of Data Grid; retain compatibility helpers.
 - Reuse canonical catalog shell, Inter, shared control roles, Data Grid and token-based map spacing; preserve mock map data and fullscreen behavior. Visual acceptance pending.
+
+- Synchronize Combobox Font Awesome chevron with disclosure state; remove misleading decorative shadow from radius specimens. Existing elevation tokens retained pending policy review.

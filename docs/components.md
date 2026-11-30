@@ -116,3 +116,5 @@ The original Data Table now uses UMDSBasic.pagination; individual selection does
 
 ## Map Visualization
 See [Map standard](maps.md) and [interactive catalog](../maps/index.html). The 23 map components and patterns reuse existing controls and data presentation. Engine-neutral mock catalog, no backend.
+
+Combobox disclosure uses Font Awesome Free `fa-chevron-down` when closed and `fa-chevron-up` when open, synchronized with aria-expanded. Autocomplete uses `fa-magnifying-glass`.

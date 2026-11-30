@@ -25,3 +25,5 @@
 .umds-picker-toggle{position:absolute;inset-inline-end:0;top:0;bottom:0;width:var(--umds-control-md);border:0;border-inline-start:1px solid var(--umds-color-border);border-radius:0 var(--umds-radius-control) var(--umds-radius-control) 0;background:var(--umds-color-surface);cursor:pointer}
 .umds-picker-toggle i{font-size:var(--umds-icon-sm)}
 @media(pointer:coarse){.umds-picker-field input{font-size:var(--umds-type-mobile-input-size);min-height:var(--umds-touch-target)}.umds-picker-toggle{width:var(--umds-touch-target)}}
+
+.umds-picker-toggle i{color:var(--umds-color-muted);pointer-events:none}
