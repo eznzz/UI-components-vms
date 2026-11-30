@@ -47,3 +47,7 @@
 ## v1.1 RC — layer visibility follow-up
 - Explicit SVG layer visibility and initial state synchronization for routes and zones.
 - Independent browser regression tests for layer hide/restore, filtering, timeline, state and fullscreen retention. Pending CI.
+
+## v1.1 RC — rendered map layer QA
+- Preserve 99 browser scenarios and replace unreliable SVG descendant visibility checks with actual rendered pixel comparisons against a removed-layer reference and restored state.
+- Keep checkbox, SVG attributes, computed CSS and independent layer assertions; attach diagnostic screenshots. No runtime changes. Pending CI.
