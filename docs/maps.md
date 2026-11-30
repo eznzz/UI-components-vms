@@ -42,3 +42,6 @@ The map catalog uses the same site-header, layout, toc, page, section, panel and
 
 ## Proposed map redesign
 See [Map Design Manifest v1.2](MAP_DESIGN_MANIFEST.md) and [WordPress reference audit](map-reference-audit.md). The existing matrix above describes the current v1.1 schematic; the expanded manifest is a proposed target, not a claim of implementation. Existing APIs and strict QA remain in force.
+
+## v1.2 candidate workspace
+Registry, tools, object summary and native history dialog are descendants of the map; no adjacent panel. Fullscreen retains the mounted workspace. Search, layer opacity, date validation, playback, fictional measurement/zone editing and JSON view export are demo-only. Real provider and geographic operations remain host responsibilities. See manifest implementation status.

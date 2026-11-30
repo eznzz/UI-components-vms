@@ -20,3 +20,6 @@ One run passed 123/123, the other 122/123: Chromium zone restore differed by 19 
 Both runs at 76205ed ended 121/123: Chromium route and zone restoration failed (PR: 962 and 942 changed pixels respectively). Hidden-versus-removed passed. Separate real UI hide/show and repeated hide from the test-only removal/reinsertion reference. Capture all states and attach geometry, screen CTM, scroll position, device pixel ratio and per-phase exact pixel differences. All existing zero-difference assertions remain; new ordinary toggle and repeated-hide assertions are also exact. No runtime defect is assumed until new evidence identifies it.
 
 The [Map Design Manifest](MAP_DESIGN_MANIFEST.md) defines additional acceptance cases for future increments. Existing strict regression and repeat checks remain unchanged; no new component is accepted by documentation alone.
+
+## v1.2 candidate
+New fullscreen overlay geometry, search, history validation, opacity, fictional measurement and Escape tests; existing exact comparisons retained. Pixel capture now explicitly scrolls SVG into view before initial capture; whether this resolves Chromium discrepancy is unverified. Actual Leaflet runtime and visual/device acceptance pending.

@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — v1.2 map workspace candidate
+- Full-width canvas with internal registry, summary, tools and history dialog; preserve fullscreen state. Add schematic search, timeline/playback, opacity, measure/zone edit, export and adapter view/layer contracts. Extend browser tests without relaxing pixel checks. CI, real-engine integration and visual review pending.
+
 ## Proposed — Map Design Manifest v1.2
 - Audit provided WordPress VMS map CSS/JS/PHP as functional reference; specify unified visual roles, responsive workspace, semantic channels and 36 map patterns with staged acceptance. Documentation only; no runtime or consumer changes.
 

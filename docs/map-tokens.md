@@ -7,3 +7,5 @@ Map surface/status/route colors resolve inside .umds-map, so body.dark inheritan
 UI spacing follows foundation tokens; marker/route geometry and schematic basemap colors are spatial exceptions. Map control icons use Font Awesome Free at the shared 16px icon size; 40px controls and 44px touch controls. Panel title uses 17/600/24, input 14/400/20, mobile input 16/400/24, data compact 13/400/18.
 
 Proposed redesign dimensions, typography and spatial/semantic separation are specified in [Map Design Manifest](MAP_DESIGN_MANIFEST.md). No runtime token values changed by the design proposal.
+
+Workspace overlays use shared panel geometry and tokens; no adjacent registry column or new theme palette. Candidate overlay width 25rem clamped to canvas; narrow overlays are bottom sheets. Visual review pending.

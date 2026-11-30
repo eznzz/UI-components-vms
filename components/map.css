@@ -65,3 +65,30 @@
 .umds-map-timeline label{font-size:var(--umds-type-label-size);font-weight:var(--umds-type-label-weight);line-height:var(--umds-type-label-line)}
 .umds-map-toolbar [data-fullscreen-label]{max-width:100%;white-space:normal}
 @media(pointer:coarse){.umds-map .umds-map-summary [data-close]{flex-basis:var(--umds-touch-target);width:var(--umds-touch-target)}}
+
+/* v1.2: all workspace panels are descendants of the canvas, never adjacent columns. */
+.umds-map-canvas{isolation:isolate;min-height:32rem}
+.umds-map-scene{z-index:0}
+.umds-map-overlay{position:absolute;z-index:6;top:var(--umds-space-3);right:var(--umds-space-3);width:min(25rem,calc(100% - 5rem));max-height:calc(100% - 4rem);overflow:auto;background:var(--umds-color-surface);color:var(--umds-color-text);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-panel);padding:var(--umds-space-4)}
+.umds-map-overlay[hidden],.umds-map-tooltip[hidden],.umds-map [hidden]{display:none!important}
+.umds-map-overlay header,.umds-map-overlay .section-header{display:flex;align-items:center;justify-content:space-between;gap:var(--umds-space-2);margin:0 0 var(--umds-space-3)}
+.umds-map-overlay h2,.umds-map-dialog h2{margin:0;font-size:var(--umds-type-panel-size);font-weight:var(--umds-type-panel-weight);line-height:var(--umds-type-panel-line)}
+.umds-map-overlay .panel{padding:0;border:0;box-shadow:none}
+.umds-map-overlay .field,.umds-map-dialog .field{margin-block:var(--umds-space-3)}
+.umds-map :is(input[type=search],input[type=datetime-local],input[type=number]){max-width:100%;min-width:0;min-height:var(--umds-control-md);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-control);padding:0 var(--umds-space-3);background:var(--umds-color-input-bg);color:var(--umds-color-text);font:inherit}
+.umds-map-tool-actions{display:flex;flex-wrap:wrap;gap:var(--umds-space-2)}
+.umds-map-tool-actions button{max-width:100%;white-space:normal}
+.umds-map-tooltip{position:absolute;z-index:2;pointer-events:none;padding:var(--umds-space-2);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-sm);background:var(--umds-color-surface);color:var(--umds-color-text);font-size:var(--umds-type-caption-size);box-shadow:var(--umds-shadow-popover);max-width:calc(100% - 2rem)}
+.umds-map-dialog{color:var(--umds-color-text);background:var(--umds-color-surface);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-card);padding:var(--umds-space-4);width:min(26rem,calc(100% - 2rem));max-height:90dvh;overflow:auto;box-shadow:var(--umds-shadow-dialog)}
+.umds-map-dialog::backdrop{background:rgba(0,0,0,.4)}
+.umds-map-summary{z-index:7;max-height:calc(100% - 4rem)}
+.umds-map-marker[data-kind=directional] .umds-map-marker-shape{border-radius:0;clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%);transform:rotate(var(--umds-demo-heading,0deg))}
+.umds-map-marker[data-kind=directional]:not([data-heading]) .umds-map-marker-shape{clip-path:none;border-radius:50%;transform:none}
+.umds-map-toolbar button[aria-pressed=true],.umds-map-tool-actions button[aria-pressed=true]{border-color:var(--umds-color-primary);background:var(--umds-color-selected-bg)}
+.umds-map-attribution{z-index:8;box-shadow:none}
+.umds-map[data-expanded=true]{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.umds-map[data-expanded=true] .umds-map-canvas{flex:1 0 12rem;min-height:0}
+.umds-map[data-expanded=true] .umds-map-toolbar{flex:0 0 auto}
+.umds-map [data-close],.umds-map [data-dismiss]{min-width:var(--umds-control-md);min-height:var(--umds-control-md)}
+@media(max-width:600px){.umds-map-overlay,.umds-map-summary{top:auto;bottom:var(--umds-space-8);left:var(--umds-space-2);right:var(--umds-space-2);width:auto;max-height:55%;padding:var(--umds-space-3)}.umds-map-summary[data-sheet-expanded=true]{max-height:80%}.umds-map-toolbar{gap:var(--umds-space-2);padding:var(--umds-space-2)}.umds-map-toolbar button{min-height:var(--umds-touch-target)}.umds-map-toolbar button span{font-size:var(--umds-type-caption-size)}.umds-map-legend{gap:var(--umds-space-1);padding:var(--umds-space-2)}.umds-map-timeline{gap:var(--umds-space-2)}}
+@media(pointer:coarse){.umds-map button{min-height:var(--umds-touch-target)}.umds-map :is(input[type=search],input[type=datetime-local],input[type=number]){font-size:var(--umds-type-mobile-input-size);min-height:var(--umds-touch-target)}}

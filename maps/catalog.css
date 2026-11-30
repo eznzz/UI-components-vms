@@ -19,3 +19,6 @@
 .umds-map-catalog #state{max-width:100%}
 @media(max-width:760px){.umds-map-catalog .site-header{height:auto;min-height:var(--umds-space-16);flex-wrap:wrap;padding-block:var(--umds-space-2);gap:var(--umds-space-2)}.umds-map-catalog .header-actions{min-width:0}.umds-map-catalog .panel{padding:var(--umds-space-3)}}
 @media(pointer:coarse){.umds-map-catalog #registry button{min-height:var(--umds-touch-target)}}
+
+.umds-map-catalog .layout-sketch.overlay{position:relative}.umds-map-catalog .layout-sketch.overlay b{position:absolute;right:var(--umds-space-2);top:var(--umds-space-2);bottom:var(--umds-space-2);width:30%;border:1px solid var(--umds-color-border)}
+.umds-map-catalog #object-registry{margin:0}.umds-map-catalog #object-registry .section-header{margin:0 0 var(--umds-space-3)}

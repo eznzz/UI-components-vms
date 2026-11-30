@@ -87,3 +87,5 @@ Explore the [autonomous map catalog](maps/index.html), [map standard](docs/maps.
 
 ### Proposed map redesign
 [Map Design Manifest v1.2](docs/MAP_DESIGN_MANIFEST.md) · [WordPress reference audit](docs/map-reference-audit.md). Design proposal only; current catalog remains v1.1 RC.
+
+Map v1.2 candidate: full workspace map with internal overlays; see [catalog](maps/index.html) and [manifest](docs/MAP_DESIGN_MANIFEST.md). Schematic tools are not real GIS operations.
