@@ -31,10 +31,11 @@ for(const [control,group,other] of [["tracks","route-layer","zone-layer"],["zone
   await page.evaluate(()=>document.fonts.ready);
   const svg=scene.locator("svg");
   const shot={animations:"disabled",caret:"hide",scale:"css",style:"html{scroll-behavior:auto!important} #markers{visibility:hidden!important} #scene, #scene *{transition:none!important;animation:none!important}"};
-  await svg.scrollIntoViewIfNeeded();
-  await page.evaluate(()=>{document.activeElement?.blur();});
+  await page.addStyleTag({content:"#demo-map{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;z-index:9999!important;overflow:hidden!important;border:0!important;border-radius:0!important} #demo-map #canvas{flex:none!important;width:100%!important;height:480px!important;min-height:480px!important} #demo-map #scene{transform:none!important} #demo-map #markers{visibility:hidden!important} #demo-map .umds-map-controls,#demo-map .umds-map-attribution{visibility:hidden!important} #demo-map #scene svg{width:100%!important;height:480px!important}"}); 
+  await page.evaluate(()=>{window.scrollTo(0,0);document.activeElement?.blur();});
   const observations={};
   async function capture(name){
+   await page.evaluate(()=>{window.scrollTo(0,0);document.activeElement?.blur();});
    observations[name]=await svg.evaluate(el=>{
     const rect=node=>{const r=node.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};};
     const matrix=node=>{const m=node.getScreenCTM();return m?{a:m.a,b:m.b,c:m.c,d:m.d,e:m.e,f:m.f}:null;};
@@ -73,6 +74,7 @@ for(const [control,group,other] of [["tracks","route-layer","zone-layer"],["zone
   await toggle.check();await expect(toggle).toBeChecked();await expect(layer).toHaveAttribute("data-visible","true");await expect(layer).toHaveAttribute("display","inline");await expect(layer).toHaveCSS("display","inline");await expect(otherLayer).toHaveCSS("display","inline");
   await page.mouse.move(0,0);
   const restored=await capture("restored");
+  for(const [name,obs] of Object.entries(observations)){expect(obs.rect,"SVG viewport geometry: "+name).toEqual(observations.visible.rect);expect(obs.matrix,"SVG viewport transform: "+name).toEqual(observations.visible.matrix);}
   const differences={
    hide:await pixelDiff(page,visible,hidden),
    toggleRestore:await pixelDiff(page,visible,restoredByToggle),

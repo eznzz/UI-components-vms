@@ -19,3 +19,5 @@ Core/Map separation committed as e3eb7044eff40ba04a29cab843063da8e3ce421b. Indep
 Map Design Manifest v1.2 proposal added: docs/MAP_DESIGN_MANIFEST.md and docs/map-reference-audit.md. Based on static review of provided WordPress map files and canonical Core. 36 patterns inventoried/planned; implementation and visual acceptance pending. WordPress untouched. Existing strict Map CI remains unchanged.
 
 User-approved layout correction: map fills workspace; no adjacent panel. All panels open within canvas/fullscreen. v1.2 schematic candidate implemented in one commit; strict CI and visual/real-engine acceptance pending. No consumer edits.
+
+Correction after run 46412957973: Core passed, Map static failed and browser 68/72. Heading default, viewport fullscreen and deterministic screen-space SVG capture correction committed; new CI pending.

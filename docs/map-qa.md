@@ -23,3 +23,6 @@ The [Map Design Manifest](MAP_DESIGN_MANIFEST.md) defines additional acceptance 
 
 ## v1.2 candidate
 New fullscreen overlay geometry, search, history validation, opacity, fictional measurement and Escape tests; existing exact comparisons retained. Pixel capture now explicitly scrolls SVG into view before initial capture; whether this resolves Chromium discrepancy is unverified. Actual Leaflet runtime and visual/device acceptance pending.
+
+## Fullscreen and pixel capture correction
+Run 46412957973: Core gates passed; Map static rejected undeclared heading property; Map browser 68/72, including Chromium route/zone restoration and native fullscreen Firefox/WebKit overlay failures. Declare heading default. Catalog fullscreen now uses viewport expansion (same mounted map, browser-native fullscreen remains optional in public API) so Escape closes inner panels before exiting and history dialog does not conflict with native fullscreen. Remove identity scale transform at zoom 1. Pixel tests keep real rendered SVG and real controls in one fixed viewport, remove scrolling/focus/overlay variation and assert invariant SVG geometry/CTM before exact pixel comparisons. No pixel tolerance, retry or skip added. New CI required.

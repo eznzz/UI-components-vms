@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Map QA correction
+- Declare directional heading default, use viewport fullscreen for catalog overlays and preserve focus/Escape ordering. Stabilize actual SVG screen-space capture without weakening exact pixel assertions. CI pending.
+
 ## Unreleased — v1.2 map workspace candidate
 - Full-width canvas with internal registry, summary, tools and history dialog; preserve fullscreen state. Add schematic search, timeline/playback, opacity, measure/zone edit, export and adapter view/layer contracts. Extend browser tests without relaxing pixel checks. CI, real-engine integration and visual review pending.
 
