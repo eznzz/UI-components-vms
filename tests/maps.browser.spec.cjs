@@ -31,7 +31,13 @@ for(const [control,group,other] of [["tracks","route-layer","zone-layer"],["zone
   await page.evaluate(()=>document.fonts.ready);
   const svg=scene.locator("svg");
   const shot={animations:"disabled",caret:"hide",scale:"css",style:"#markers{visibility:hidden!important} #scene, #scene *{transition:none!important;animation:none!important}"};
+  const observations={};
   async function capture(name){
+   observations[name]=await svg.evaluate(el=>{
+    const rect=node=>{const r=node.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};};
+    const matrix=node=>{const m=node.getScreenCTM();return m?{a:m.a,b:m.b,c:m.c,d:m.d,e:m.e,f:m.f}:null;};
+    return {rect:rect(el),scene:rect(el.parentElement),scrollX:window.scrollX,scrollY:window.scrollY,dpr:devicePixelRatio,transform:getComputedStyle(el.parentElement).transform,matrix:matrix(el),groups:[...el.querySelectorAll("g[id]")].map(g=>({id:g.id,display:getComputedStyle(g).display,rect:rect(g),matrix:matrix(g)}))};
+   });
    await page.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
    let previous=await svg.screenshot(shot);
    for(let attempt=0;attempt<6;attempt++){
@@ -49,18 +55,35 @@ for(const [control,group,other] of [["tracks","route-layer","zone-layer"],["zone
   await toggle.uncheck();await expect(toggle).not.toBeChecked();await expect(layer).toHaveAttribute("data-visible","false");await expect(layer).toHaveAttribute("display","none");await expect(layer).toHaveCSS("display","none");await expect(otherLayer).toHaveCSS("display","inline");
   await page.mouse.move(0,0);
   const hidden=await capture("hidden");
+  // First exercise the real UI without test-only DOM surgery.
+  await toggle.check();await expect(toggle).toBeChecked();await expect(layer).toHaveAttribute("data-visible","true");await expect(layer).toHaveAttribute("display","inline");await expect(layer).toHaveCSS("display","inline");await expect(otherLayer).toHaveCSS("display","inline");
+  await page.mouse.move(0,0);
+  const restoredByToggle=await capture("restored-by-toggle");
+  await toggle.uncheck();await expect(toggle).not.toBeChecked();await expect(layer).toHaveAttribute("data-visible","false");await expect(layer).toHaveAttribute("display","none");await expect(layer).toHaveCSS("display","none");
+  await page.mouse.move(0,0);
+  const hiddenAgain=await capture("hidden-again");
   // An independent reference: remove precisely this group from the rendered scene.
   // Keep the same live DOM node and restore its original position before toggling.
   const slot=await layer.evaluateHandle(el=>{const slot=document.createComment("layer QA reference");el.replaceWith(slot);return {el,slot};});
   let removed;
   try{await expect(layer).toHaveCount(0);removed=await capture("removed-reference");}
   finally{await slot.evaluate(({el,slot})=>slot.replaceWith(el));await slot.dispose();}
-  expect(await pixelDiff(page,visible,hidden),"Hiding a layer must visibly change the map").toBeGreaterThan(100);
-  expect(await pixelDiff(page,hidden,removed),"Hidden layer must render exactly as if removed").toBe(0);
   await toggle.check();await expect(toggle).toBeChecked();await expect(layer).toHaveAttribute("data-visible","true");await expect(layer).toHaveAttribute("display","inline");await expect(layer).toHaveCSS("display","inline");await expect(otherLayer).toHaveCSS("display","inline");
   await page.mouse.move(0,0);
   const restored=await capture("restored");
-  expect(await pixelDiff(page,visible,restored),"Restoring a layer must restore the original pixels").toBe(0);
+  const differences={
+   hide:await pixelDiff(page,visible,hidden),
+   toggleRestore:await pixelDiff(page,visible,restoredByToggle),
+   secondHide:await pixelDiff(page,hidden,hiddenAgain),
+   removedReference:await pixelDiff(page,hidden,removed),
+   reinsertRestore:await pixelDiff(page,visible,restored)
+  };
+  await testInfo.attach(group+"-diagnostics",{body:JSON.stringify({observations,differences},null,2),contentType:"application/json"});
+  expect(differences.hide,"Hiding a layer must visibly change the map").toBeGreaterThan(100);
+  expect.soft(differences.toggleRestore,"Ordinary UI toggle must restore the original pixels").toBe(0);
+  expect.soft(differences.secondHide,"Repeated hiding must produce the same pixels").toBe(0);
+  expect.soft(differences.removedReference,"Hidden layer must render exactly as if removed").toBe(0);
+  expect(differences.reinsertRestore,"Restoring a layer must restore the original pixels").toBe(0);
  });
 }
 test("map filtering and registry",async({page})=>{

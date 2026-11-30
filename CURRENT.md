@@ -13,3 +13,5 @@ Core and Map now have independent QA gates. Review actual Core screenshots at 39
 Monitoring Project and WordPress unchanged in this cycle. Consumer adoption requires separately reviewed pinned local Core files with manifest SHA/blob hashes, preserving business VMS, local adapters, mobile date frames and product logic. Do not merge the old integration branch wholesale.
 
 Canonical standards: docs/DESIGN_SYSTEM_CONSTITUTION.md, docs/foundations.md, docs/typography.md, docs/components.md, docs/qa.md, docs/maps.md, docs/map-qa.md, AGENTS.md and CHANGELOG.md.
+
+Core/Map separation committed as e3eb7044eff40ba04a29cab843063da8e3ce421b. Independent Core static and Map static passed in PR run 46410718249; browser jobs in progress when checked. Map diagnostic follow-up adds ordinary-toggle versus DOM-reinsert comparisons; new CI evidence and visual approval pending.

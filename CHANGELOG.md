@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Map restore diagnosis
+- Distinguish ordinary layer toggling from test-only DOM removal/reinsertion; attach geometry and exact pixel differences for each phase. Retain existing strict assertions and add repeated-hide and ordinary-restore checks. Runtime unchanged; CI pending.
+
 ## Unreleased — v1.1 RC Core acceptance
 - Separate Core and Map static/browser gates and report artifacts; retain strict Map pixel comparisons and run the 30-execution repeat step even after initial Map failures.
 - Align current documentation with the approved Flat UI, typography, component catalog and independent acceptance policy. Visual approval and new CI evidence remain pending.
