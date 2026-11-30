@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Independent map paint roots
+- Separate schematic basemap, zone and track SVG surfaces with shared projection; add pixel difference localization and per-root geometry checks. Exact assertions retained; CI pending.
+
 ## Unreleased — Map workspace stabilization
 - Keep selected object when opening tools, add fit-all and reset transform origin, clear selection/follow when filtered out, and keep selection feedback inside workspace.
 - Test actual fullscreen spatial captures with persistent overlay mask and exact pixel checks; log diagnostics on differences. CI pending; no confirmed Chromium fix yet.

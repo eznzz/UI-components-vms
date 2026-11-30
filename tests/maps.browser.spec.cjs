@@ -21,6 +21,15 @@ async function pixelDiff(page,a,b){
   return changed;
  },{a:a.toString("base64"),b:b.toString("base64")});
 }
+// Spatial localization for failed exact comparisons; no threshold or tolerance.
+async function diffRegion(page,a,b){
+ return page.evaluate(async ({a,b})=>{
+  async function pixels(src){const im=new Image();im.src="data:image/png;base64,"+src;await im.decode();const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const ctx=c.getContext("2d");ctx.drawImage(im,0,0);return {w:c.width,p:ctx.getImageData(0,0,c.width,c.height).data};}
+  const x=await pixels(a),y=await pixels(b);let minX=Infinity,minY=Infinity,maxX=-1,maxY=-1,maxChannelDelta=0;const buckets={};
+  for(let i=0;i<x.p.length;i+=4){let delta=0;for(let j=0;j<4;j++)delta=Math.max(delta,Math.abs(x.p[i+j]-y.p[i+j]));if(!delta)continue;const px=(i/4)%x.w,py=Math.floor(i/4/x.w);minX=Math.min(minX,px);minY=Math.min(minY,py);maxX=Math.max(maxX,px);maxY=Math.max(maxY,py);maxChannelDelta=Math.max(maxChannelDelta,delta);const k=Math.floor(px/64)+","+Math.floor(py/64);buckets[k]=(buckets[k]||0)+1;}
+  return {bounds:maxX<0?null:{minX,minY,maxX,maxY},maxChannelDelta,buckets};
+ },{a:a.toString("base64"),b:b.toString("base64")});
+}
 for(const [control,group,other] of [["tracks","route-layer","zone-layer"],["zones","zone-layer","route-layer"]]){
  test("SVG layer "+group+" hides and restores",async({page},testInfo)=>{
   await page.setViewportSize({width:1280,height:900});
@@ -29,7 +38,7 @@ for(const [control,group,other] of [["tracks","route-layer","zone-layer"],["zone
   // Stabilize fonts and isolate the spatial SVG from HTML marker labels and focus rings.
   // The full map UI is still captured separately by the manifest/fullscreen visual reviews.
   await page.evaluate(()=>document.fonts.ready);
-  const svg=scene.locator("svg");
+  const svg=scene.locator("#base-svg");
   // Use the actual public fullscreen implementation, not forced test layout.
   await page.locator("#fullscreen").click();await expect(page.locator("#demo-map")).toHaveAttribute("data-expanded","true");
   // Keep the spatial capture mask stable throughout the whole test. Do not
@@ -48,7 +57,7 @@ for(const [control,group,other] of [["tracks","route-layer","zone-layer"],["zone
    observations[name]=await svg.evaluate(el=>{
     const rect=node=>{const r=node.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};};
     const matrix=node=>{const m=node.getScreenCTM();return m?{a:m.a,b:m.b,c:m.c,d:m.d,e:m.e,f:m.f}:null;};
-    return {rect:rect(el),scene:rect(el.parentElement),scrollX:window.scrollX,scrollY:window.scrollY,dpr:devicePixelRatio,transform:getComputedStyle(el.parentElement).transform,matrix:matrix(el),groups:[...el.querySelectorAll("g[id]")].map(g=>({id:g.id,display:getComputedStyle(g).display,rect:rect(g),matrix:matrix(g)}))};
+    return {rect:rect(el),scene:rect(el.parentElement),scrollX:window.scrollX,scrollY:window.scrollY,dpr:devicePixelRatio,transform:getComputedStyle(el.parentElement).transform,matrix:matrix(el),roots:[...el.parentElement.querySelectorAll("svg.umds-map-spatial-layer")].map(s=>({id:s.id,rect:rect(s),matrix:matrix(s)})),groups:[...el.parentElement.querySelectorAll("svg g[id]")].map(g=>({id:g.id,display:getComputedStyle(g).display,rect:rect(g),matrix:matrix(g)}))};
    });
    await page.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
    let previous=await page.screenshot(shot);
@@ -83,7 +92,7 @@ for(const [control,group,other] of [["tracks","route-layer","zone-layer"],["zone
   await toggle.check();await expect(toggle).toBeChecked();await expect(layer).toHaveAttribute("data-visible","true");await expect(layer).toHaveAttribute("display","inline");await expect(layer).toHaveCSS("display","inline");await expect(otherLayer).toHaveCSS("display","inline");
   await page.mouse.move(0,0);
   const restored=await capture("restored");
-  for(const [name,obs] of Object.entries(observations)){expect(obs.rect,"SVG viewport geometry: "+name).toEqual(observations.visible.rect);expect(obs.matrix,"SVG viewport transform: "+name).toEqual(observations.visible.matrix);}
+  for(const [name,obs] of Object.entries(observations)){expect(obs.rect,"SVG viewport geometry: "+name).toEqual(observations.visible.rect);expect(obs.matrix,"SVG viewport transform: "+name).toEqual(observations.visible.matrix);expect(obs.roots,"All independent spatial roots: "+name).toEqual(observations.visible.roots);}
   const differences={
    hide:await pixelDiff(page,visible,hidden),
    toggleRestore:await pixelDiff(page,visible,restoredByToggle),
@@ -91,8 +100,9 @@ for(const [control,group,other] of [["tracks","route-layer","zone-layer"],["zone
    removedReference:await pixelDiff(page,hidden,removed),
    reinsertRestore:await pixelDiff(page,visible,restored)
   };
-  await testInfo.attach(group+"-diagnostics",{body:JSON.stringify({observations,differences},null,2),contentType:"application/json"});
-  if(Object.entries(differences).some(([key,value])=>key!=="hide"&&value!==0))console.log("SVG diagnostics",JSON.stringify({group,clip,observations,differences}));
+  const regions={toggleRestore:await diffRegion(page,visible,restoredByToggle),secondHide:await diffRegion(page,hidden,hiddenAgain),removedReference:await diffRegion(page,hidden,removed),reinsertRestore:await diffRegion(page,visible,restored)};
+  await testInfo.attach(group+"-diagnostics",{body:JSON.stringify({observations,differences,regions},null,2),contentType:"application/json"});
+  if(Object.entries(differences).some(([key,value])=>key!=="hide"&&value!==0))console.log("SVG diagnostics",JSON.stringify({group,clip,observations,differences,regions}));
   expect(differences.hide,"Hiding a layer must visibly change the map").toBeGreaterThan(100);
   expect.soft(differences.toggleRestore,"Ordinary UI toggle must restore the original pixels").toBe(0);
   expect.soft(differences.secondHide,"Repeated hiding must produce the same pixels").toBe(0);

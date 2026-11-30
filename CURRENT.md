@@ -23,3 +23,5 @@ User-approved layout correction: map fills workspace; no adjacent panel. All pan
 Correction after run 46412957973: Core passed, Map static failed and browser 68/72. Heading default, viewport fullscreen and deterministic screen-space SVG capture correction committed; new CI pending.
 
 Monitoring Project Core integration and visual review confirmed by consumer. No consumer edits in this map increment. Run 46414228597 Core and Map static passed; Map browser 70/72. New candidate changes capture mechanics (actual fullscreen, stable mask and clip, exact comparisons retained) and keeps selection while opening tools, adds fit-all/reset origin and clears invalid follow/selection. Root cause and new CI not confirmed. Real engine integration remains pending.
+
+Run 46434734510: Core and Map static green; Map repeat 20/30, Chromium geometry invariant but pixel mismatch persists. Candidate isolates basemap, zone and route SVG paint roots, retains exact full viewport comparison and adds spatial difference localization. No consumer changes. CI pending.

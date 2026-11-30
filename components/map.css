@@ -95,3 +95,8 @@
 
 /* A selected object remains selected when another internal panel is shown. */
 .umds-map-legend #selection-feedback{min-width:0;overflow-wrap:anywhere}
+
+/* Independent spatial surfaces: shared viewport/projection, isolated paint roots. */
+.umds-map-scene > .umds-map-spatial-layer{position:absolute;inset:0;pointer-events:none}
+.umds-map-scene > #markers{position:absolute;inset:0;pointer-events:none}
+.umds-map-scene > #markers > .umds-map-marker{pointer-events:auto}
