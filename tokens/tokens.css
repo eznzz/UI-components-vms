@@ -93,7 +93,7 @@
   --umds-z-toast: 200;
   --umds-z-overlay: 999;
   --umds-z-sidebar: 1000;
-  --umds-shadow-panel: 0 4px 20px rgba(0,0,0,.1);
+  --umds-shadow-panel: none;
   --umds-shadow-popover: 0 8px 30px rgba(0,0,0,.2);
   --umds-shadow-dialog: 0 20px 60px rgba(0,0,0,.25);
   --umds-color-info: #24518F;
@@ -144,7 +144,7 @@ body.dark {
   --umds-color-selected-bg: #263C58;
   --umds-color-disabled-text: #9CA3AF;
   --umds-color-overlay: rgba(0,0,0,.65);
-  --umds-shadow-panel: 0 4px 20px rgba(0,0,0,.4);
+  --umds-shadow-panel: none;
   --umds-shadow-popover: 0 8px 30px rgba(0,0,0,.45);
   --umds-shadow-dialog: 0 20px 60px rgba(0,0,0,.5);
   --umds-color-primary: #81B4F1;

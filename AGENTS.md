@@ -11,3 +11,5 @@ Use the full documentation name Universal Monitoring Design System Kit. Keep exa
 Read [Namespace migration](docs/namespace-migration.md). Keep canonical code in the UMDS namespace; legacy names are permitted only for explicit compatibility and historical references.
 
 For map UI read docs/maps.md, docs/map-tokens.md, docs/map-patterns.md and docs/map-qa.md. Keep maps engine-neutral, mock demos offline-capable and domain logic in the consumer. Preserve attribution, accessible object registry, independent theme/basemap and fullscreen focus restoration.
+
+Flat UI is normative: no decorative shadows on permanent surfaces. Use semantic borders and backgrounds; temporary overlays may use approved popover/dialog elevation. Preserve focus indicators. Require manual visual acceptance before consumer synchronization.

@@ -5,3 +5,6 @@ Manual matrix: both themes, 320/360/375/390/428/600/768/1024/1280/1440/1920 widt
 Local browser setup: npm install --no-save --no-package-lock @playwright/test@1.51.1; npx playwright install chromium firefox webkit; npx playwright test. The CI browser job runs the same suite. Browser tests are smoke checks, not full visual regression or accessibility coverage.
 
 Map family adds [Map QA](map-qa.md); mock tests do not validate live map providers or geospatial correctness.
+
+## Visual acceptance gate
+Review actual screenshots from the exact candidate commit, in Light/Dark, desktop 1280 and mobile 390, including dashboard, picker states, accordion, notification/context overlays, map workspace, selected object and fullscreen. Check typography, font/icon delivery, spacing, clipping, contrast, flat permanent surfaces and focus visibility. CI generates an HTML report and screenshot attachments; passing automated assertions does not constitute manual visual approval.

@@ -58,3 +58,5 @@
 - Reuse canonical catalog shell, Inter, shared control roles, Data Grid and token-based map spacing; preserve mock map data and fullscreen behavior. Visual acceptance pending.
 
 - Synchronize Combobox Font Awesome chevron with disclosure state; remove misleading decorative shadow from radius specimens. Existing elevation tokens retained pending policy review.
+
+- Adopt normative Flat UI; remove dashboard card/topbar/switch decorative shadows, retain optional overlay shadows and focus rings; legacy panel elevation resolves to none. Add visual review artifacts and acceptance gate.

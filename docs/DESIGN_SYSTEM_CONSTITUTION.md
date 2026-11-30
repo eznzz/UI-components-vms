@@ -7,7 +7,7 @@ The canonical UI source is eznzz/UMDS-kit. The system is framework-free HTML/CSS
 - The canonical values live in [tokens.css](../tokens/tokens.css). Follow [Foundations](foundations.md) and [Typography](typography.md). No competing token files or unreviewed hard-coded colors, sizes and type roles. Exceptions (icons, optical adjustments, third-party adapters) require an explicit rationale.
 - Light and Dark share typography, spacing and geometry. Use semantic foreground/background pairs, especially primary/on-primary. Resolve theme-dependent aliases at the consuming scope or body.
 - Use a 4px spacing scale (4, 8, 12, 16, 20, 24, 32, 40, 48, 64 at 16px reference root), control sizes 32/40/48 and radius 6 for controls, 8 for panels, 12 for cards/modals, 999 for pills. Component-specific exceptions must be documented.
-- Semantic warning/info/destructive colors, elevation, icon sizing, density and breakpoint policies are defined in Foundations. Apply tokens incrementally; browser verification and remaining migration are required.
+- Semantic warning/info/destructive colors, Flat UI, icon sizing, density and breakpoint policies are defined in Foundations. Apply tokens incrementally; browser verification and remaining migration are required.
 - Preserve the original Sidebar/Topbar/Content shell. Extend shared patterns rather than duplicating shell logic. Breakpoints may be content-driven; document them.
 
 ## Components and patterns
@@ -34,3 +34,6 @@ Use the full name Universal Monitoring Design System Kit in documentation; the r
 
 ## Map Visualization
 Follow [Map standard](maps.md), [Map tokens](map-tokens.md), [Map patterns](map-patterns.md) and [Map QA](map-qa.md). Reuse Data Grid and existing controls. Separate interface theme from basemap; use text/shape in addition to status color. Fullscreen retains map state and restores focus. Keep object information inside the map with a responsive bottom sheet and accessible registry. Host owns coordinates, tile licenses/attribution, routes, clustering, real data and business actions. Never bundle live monitoring services into the kit.
+
+## Flat UI (normative)
+Permanent surfaces (cards, panels, controls, grids, sidebar, topbar, map canvas) have no decorative shadows. Separate them with semantic surface colors, borders and spacing. Temporary overlays (dropdown, context menu, notification panel, modal, toast, map popup and mobile overlay drawer) may use the shared popover/dialog shadow only where needed. The legacy shadow-panel token remains defined as none for compatibility. Focus rings and spatial marker outlines are not elevation and must remain visible. Spacing / Radius specimens demonstrate geometry without shadows. Use Font Awesome Free 6.5.2 for UI icons. Visual approval of desktop/mobile and Light/Dark screenshots is required before consumer synchronization.
