@@ -195,3 +195,10 @@
 
 /* Mouse/pen hover is explicit even where primary-pointer media queries report no hover. */
 .umds-map[data-engine] .umds-map-marker[data-pointer-hover=true]:not(:disabled) .umds-map-marker-shape{scale:1.12}
+
+/* Provider state: nonblocking status banner; full-canvas message only if no displayed data. */
+.umds-map[data-engine] .umds-map-state[data-retained=true]{inset:auto;top:calc(var(--umds-touch-target) + var(--umds-space-4));left:50%;translate:-50% 0;width:max-content;max-width:calc(100% - var(--umds-space-8));max-height:40%;overflow:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--umds-space-2);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-panel);padding:var(--umds-space-2) var(--umds-space-3)}
+.umds-map[data-engine] .umds-map-state[data-retained=false]{inset:calc(var(--umds-touch-target) + var(--umds-space-4)) var(--umds-space-2) var(--umds-space-8);align-content:center;gap:var(--umds-space-2);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-panel);overflow:auto}
+.umds-map[data-engine] [data-map-part=map-freshness]{font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line);color:var(--umds-color-muted);overflow-wrap:normal;word-break:normal}
+
+.umds-map[data-engine] .umds-map-state[data-retained=true]{z-index:8}

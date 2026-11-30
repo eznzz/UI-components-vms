@@ -89,3 +89,8 @@ instance.setSize({ width: null, height: null }); // restore cascade defaults
 ```
 
 Numeric values are positive CSS pixels, CSS strings are validated against the axis property, null removes the local override, omitted fields remain unchanged. Both supplied values are validated before applying either. ResizeObserver recalculates engine size, canvas backing store and responsive layout on host resize; the same mounted map, viewport, selection and layer state remain. Fullscreen uses the viewport and returns to configured embedded sizes. Controls and overlays remain inside the workspace. Tiny or zero-sized hosts are not guaranteed to fit every control: the catalog offers 280–1200px for manual height testing, not a universal hard minimum. Catalog controls are outside the map and are not required in host integrations. CI and device review pending.
+
+## Data lifecycle foundation
+See [Map Data & State Contracts](MAP_DATA_STATE_CONTRACTS.md) for the engine-neutral async controller and deterministic local provider. Workspace integration is pending.
+
+Provider workspace candidate: `UMDSMapWorkspace.mount(root,{fixture,provider,initialSnapshot,now,staleAfterMs})` with `refresh(options)`, `retry(options)`, `getDataState()`, `recheckFreshness()` and existing destroy. See MAP_DATA_STATE_CONTRACTS.md. Dynamic object reconciliation uses stable IDs; no implicit fit. History, zones and basemap are separate fixture layers and are not replaced by the object provider. Existing catalog visual state specimens remain independent.

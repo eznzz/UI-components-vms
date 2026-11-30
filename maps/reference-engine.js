@@ -15,9 +15,10 @@ function create({container,root=container,fixture,makeMarker,onViewport=()=>{},o
  const cluster=L.markerClusterGroup({clusterPane:"umdsObjects",animate:false,animateAddingMarkers:false,showCoverageOnHover:false,removeOutsideVisibleBounds:false,maxClusterRadius:45,iconCreateFunction(c){const count=c.getChildCount(),span=container.ownerDocument.createElement("span");span.textContent=String(count);span.setAttribute("aria-hidden","true");return L.divIcon({html:span,className:"umds-leaflet-cluster",iconSize:[40,40],iconAnchor:[20,20]});}});
  const points=L.layerGroup().addTo(map);cluster.addTo(map);
  const entries=new Map(),shown=new Set();
- for(const o of fixture.objects){const button=makeMarker(o);button.dataset.objectId=o.id;L.DomEvent.disableClickPropagation(button);L.DomEvent.disableScrollPropagation(button);
+ function addObject(o){const button=makeMarker(o);button.dataset.objectId=o.id;L.DomEvent.disableClickPropagation(button);L.DomEvent.disableScrollPropagation(button);
  const icon=L.divIcon({html:button,className:"umds-leaflet-object",iconSize:[44,44],iconAnchor:[22,22]});
  const marker=L.marker([o.lat,o.lng],{icon,pane:"umdsObjects",keyboard:false,interactive:false,autoPanOnFocus:false});entries.set(o.id,{object:o,marker,button});}
+ for(const o of fixture.objects)addObject(o);
  const layers=layerStore({routes:{visible:true,points:fixture.history,planned:fixture.planned},zones:{visible:true,points:fixture.zone,opacity:1},measurement:{visible:false,points:[]}});
  let destroyed=false,frame=0,waypoints=[];
  const bounds=L.latLngBounds([[-.042,-.064],[.044,.065]]);
@@ -48,6 +49,14 @@ function create({container,root=container,fixture,makeMarker,onViewport=()=>{},o
  fitAll();
  function setObjects(ids){const next=new Set(ids);for(const [id,e] of entries){const group=e.object.clustered?cluster:points;if(next.has(id)&&!shown.has(id)){group.addLayer(e.marker);shown.add(id);}else if(!next.has(id)&&shown.has(id)){group.removeLayer(e.marker);shown.delete(id);}}labelClusters();}
  setObjects(fixture.objects.map(o=>o.id));
+ function replaceObjects(next){
+  const wanted=new Map(next.map(o=>[o.id,o]));
+  for(const [id,entry] of entries){const incoming=wanted.get(id);if(incoming===entry.object)continue;
+   if(shown.has(id)){(entry.object.clustered?cluster:points).removeLayer(entry.marker);shown.delete(id);}entries.delete(id);
+  }
+  for(const o of next)if(!entries.has(o.id))addObject(o);
+  labelClusters();
+ }
  const resize=()=>{if(destroyed)return;const before=map.getSize();if(before.x!==container.clientWidth||before.y!==container.clientHeight){const center=map.getCenter(),zoom=map.getZoom();map.invalidateSize({pan:true,animate:false});map.setView(center,zoom,{animate:false,reset:true});}update();};
  const observer=new ResizeObserver(resize);observer.observe(container);
  L.control.scale({imperial:false,position:"bottomleft",maxWidth:100}).addTo(map);
@@ -57,7 +66,7 @@ function create({container,root=container,fixture,makeMarker,onViewport=()=>{},o
  function setView(v){map.setView(v.center,v.zoom,{animate:false});}
  function focusObject(id){const e=entries.get(id);if(!e)return false;const p=e.marker.getLatLng();map.setView(p,Math.max(15,map.getZoom()),{animate:false});if(e.object.clustered&&shown.has(id))cluster.zoomToShowLayer(e.marker,()=>labelClusters());return true;}
  function setPosition(id,position){const e=entries.get(id);if(e)e.marker.setLatLng(coord(position));}
- const api={map,canvas,getView,setView,fitAll,fitPoints(points){if(points.length===1)map.setView(coord(points[0]),15,{animate:false});else if(points.length>1)map.fitBounds(L.latLngBounds(points.map(coord)),{padding:[36,36],maxZoom:15,animate:false});},resize,paint,setObjects,focusObject,setPosition,project:p=>map.latLngToContainerPoint(coord(p)),unproject:p=>map.containerPointToLatLng(p),distance:(a,b)=>map.distance(coord(a),coord(b)),getLayer:id=>layers.get(id),setLayer,setLayerVisible,removeLayer(id){const old=layers.remove(id);paint();return old;},getObjectPosition(id){const e=entries.get(id);return e?[e.marker.getLatLng().lat,e.marker.getLatLng().lng]:null;},getVisibleIds:()=>[...shown],clusterCount:()=>cluster.getLayers().length,zoomBy(delta){map.setZoom(Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),map.getZoom()+delta)),{animate:false});},panBy(v){map.panBy(v,{animate:false});},destroy(){if(destroyed)return;destroyed=true;observer.disconnect();container.removeEventListener("wheel",onManual);map.remove();canvas.remove();}};
+ const api={map,canvas,getView,setView,fitAll,fitPoints(points){if(points.length===1)map.setView(coord(points[0]),15,{animate:false});else if(points.length>1)map.fitBounds(L.latLngBounds(points.map(coord)),{padding:[36,36],maxZoom:15,animate:false});},resize,paint,setObjects,replaceObjects,focusObject,setPosition,project:p=>map.latLngToContainerPoint(coord(p)),unproject:p=>map.containerPointToLatLng(p),distance:(a,b)=>map.distance(coord(a),coord(b)),getLayer:id=>layers.get(id),setLayer,setLayerVisible,removeLayer(id){const old=layers.remove(id);paint();return old;},getObjectPosition(id){const e=entries.get(id);return e?[e.marker.getLatLng().lat,e.marker.getLatLng().lng]:null;},getVisibleIds:()=>[...shown],clusterCount:()=>cluster.getLayers().length,zoomBy(delta){map.setZoom(Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),map.getZoom()+delta)),{animate:false});},panBy(v){map.panBy(v,{animate:false});},destroy(){if(destroyed)return;destroyed=true;observer.disconnect();container.removeEventListener("wheel",onManual);map.remove();canvas.remove();}};
  update();return api;
 }
 return {create,layerStore};

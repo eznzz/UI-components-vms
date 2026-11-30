@@ -103,3 +103,9 @@
 - Adopt normative Flat UI; remove dashboard card/topbar/switch decorative shadows, retain optional overlay shadows and focus rings; legacy panel elevation resolves to none. Add visual review artifacts and acceptance gate.
 
 - Stabilize SVG layer visual regression with font readiness, spatial-only captures and consecutive identical frames; keep exact pixel comparisons and add a 30-execution repeat gate. No runtime changes.
+
+## Unreleased — Map data lifecycle foundation
+- Add an isolated engine-neutral provider/state controller and local scripted provider with request cancellation, deduplication, latest-request-wins, last-good snapshot, timestamp and freshness semantics. Add unit coverage and contract documentation; workspace UI integration remains pending.
+
+## Unreleased — Map provider workspace integration
+- Connect provider state, refresh/retry, freshness and stable-ID object reconciliation to the reference workspace. Retain prior data on errors, preserve viewport, and isolate instance lifecycle. Add browser cases; CI pending.

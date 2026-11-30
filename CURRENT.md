@@ -22,3 +22,5 @@ Main merge 94b899d97a2c18fd2476ef318995f1bcb7769446: Foundations push CI 4645799
 User refinement: hamburger moves from below reset to the top-right horizontal group, immediately left of fullscreen. Menu opens beneath that group; no spatial geometry changes. New CI pending.
 
 PR #12 run 46463528549: Map browser 106/111, repeat 30/30; correction candidate for waypoint popup placement, explicit pointer hover and capture normalization. User provisionally accepted the corner layout; no spatial geometry changes. New CI pending.
+
+Data workspace integration candidate: actual provider refresh, nonblocking state banner and retry, UTC observation/receipt timestamps, ID reconciliation for complete/partial data and abort on destroy. Dependent on PR #12 regression fixes and PR #13 controller. No renderer geometry changes; async history provider pending.

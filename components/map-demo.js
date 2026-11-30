@@ -1,9 +1,11 @@
 /* Catalog bootstrap. The workspace itself is reusable and owns no page globals. */
 (()=>{"use strict";
 const root=document.getElementById("demo-map"),template=root.cloneNode(true),themeButton=document.getElementById("theme"),fixture=UMDSMapFixture;
-const instance=UMDSMapWorkspace.mount(root,{fixture,legacyIds:true});
+const seed=()=>({objects:fixture.objects,observedAt:"2026-11-30T12:45:00Z",completeness:"complete"});
+const defaults=()=>({fixture,provider:UMDSMapReferenceProvider.create({fixture,delayMs:180}),initialSnapshot:seed()});
+const instance=UMDSMapWorkspace.mount(root,{...defaults(),legacyIds:true});
 window.UMDSMapDemo=instance.engine;
-window.UMDSMapCatalog={primary:instance,create(host,options={}){const el=template.cloneNode(true);el.removeAttribute("id");el.dataset.mapPart="demo-map";host.append(el);try{return UMDSMapWorkspace.mount(el,{fixture,...options});}catch(error){el.remove();throw error;}}};
+window.UMDSMapCatalog={primary:instance,create(host,options={}){const el=template.cloneNode(true);el.removeAttribute("id");el.dataset.mapPart="demo-map";host.append(el);try{return UMDSMapWorkspace.mount(el,{...defaults(),...options});}catch(error){el.remove();throw error;}}};
 function theme(d){document.body.classList.toggle("dark",d);themeButton.setAttribute("aria-pressed",String(d));themeButton.querySelector("[data-theme-label]").textContent=d?"Светлая тема":"Тёмная тема";const icon=themeButton.querySelector("i");icon.classList.toggle("fa-moon",!d);icon.classList.toggle("fa-sun",d);document.querySelectorAll("[data-engine=leaflet-canvas]").forEach(el=>UMDSMapWorkspace.get(el)?.engine.paint());}
 let stored;try{stored=localStorage.getItem("umds-theme")||localStorage.getItem("vms-theme");}catch(_){}theme(stored==="dark"||(!stored&&matchMedia("(prefers-color-scheme: dark)").matches));try{localStorage.setItem("umds-theme",document.body.classList.contains("dark")?"dark":"light");}catch(_){}
 window.addEventListener("storage",e=>{if(e.key==="umds-theme"||e.key==="vms-theme")theme(e.newValue==="dark");});
