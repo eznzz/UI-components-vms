@@ -2,16 +2,20 @@ name: Foundations static checks
 on: [push, pull_request]
 jobs:
   static:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - run: python3 tests/check_foundations.py
       - run: node tests/basic.test.cjs
       - run: node tests/advanced.test.cjs
       - run: node tests/files.test.cjs
-      - run: find . -name '*.js' -not -path './node_modules/*' -exec node --check {} \\;
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -o pipefail
+          git ls-files -z '*.js' '*.cjs' | xargs -0 -r -n 1 node --check
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - run: npm install --no-save --no-package-lock @playwright/test@1.51.1
