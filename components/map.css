@@ -202,3 +202,12 @@
 .umds-map[data-engine] [data-map-part=map-freshness]{font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line);color:var(--umds-color-muted);overflow-wrap:normal;word-break:normal}
 
 .umds-map[data-engine] .umds-map-state[data-retained=true]{z-index:8}
+
+/* Registry additions reuse the canonical Data Grid and control primitives. */
+.umds-map-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.umds-map-registry-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--umds-space-2);margin-block:var(--umds-space-2)}
+.umds-map-registry-meta output,.umds-map-layer-legend,.umds-map [data-map-part=registry-empty]{font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line);color:var(--umds-color-muted)}
+.umds-map-layer-legend p{margin-block:var(--umds-space-1);overflow-wrap:normal;word-break:normal}
+.umds-map-layer-legend [data-inactive=true]{text-decoration:line-through}
+.umds-map [data-map-part=registry] tr[aria-current=true]>td{background:var(--umds-color-selected-bg)}
+.umds-map [data-map-part=map-layer-legend-summary][data-routes=false][data-zones=false]{text-decoration:line-through;color:var(--umds-color-muted)}
