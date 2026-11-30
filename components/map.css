@@ -47,3 +47,6 @@
 .umds-map[data-expanded=true]:not(:fullscreen){position:fixed;inset:0;z-index:var(--umds-z-sidebar)}
 .umds-map:is(:fullscreen,[data-expanded=true]) .umds-map-canvas{min-height:0;flex:1 0 14rem}
 @media(max-width:600px){.umds-map-canvas{min-height:30rem}.umds-map-summary{top:auto;bottom:1.75rem;left:var(--umds-space-2);right:var(--umds-space-2);width:auto;max-height:48%;padding:var(--umds-space-2)}.umds-map-marker-label{display:none}.umds-map-toolbar .umds-pattern-button{min-height:var(--umds-touch-target)}}
+
+/* SVG presentation state must hide the entire subtree in every engine. */
+.umds-map-scene svg g[data-visible=false]{display:none}
