@@ -21,3 +21,5 @@ Map Design Manifest v1.2 proposal added: docs/MAP_DESIGN_MANIFEST.md and docs/ma
 User-approved layout correction: map fills workspace; no adjacent panel. All panels open within canvas/fullscreen. v1.2 schematic candidate implemented in one commit; strict CI and visual/real-engine acceptance pending. No consumer edits.
 
 Correction after run 46412957973: Core passed, Map static failed and browser 68/72. Heading default, viewport fullscreen and deterministic screen-space SVG capture correction committed; new CI pending.
+
+Monitoring Project Core integration and visual review confirmed by consumer. No consumer edits in this map increment. Run 46414228597 Core and Map static passed; Map browser 70/72. New candidate changes capture mechanics (actual fullscreen, stable mask and clip, exact comparisons retained) and keeps selection while opening tools, adds fit-all/reset origin and clears invalid follow/selection. Root cause and new CI not confirmed. Real engine integration remains pending.

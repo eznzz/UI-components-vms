@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Map workspace stabilization
+- Keep selected object when opening tools, add fit-all and reset transform origin, clear selection/follow when filtered out, and keep selection feedback inside workspace.
+- Test actual fullscreen spatial captures with persistent overlay mask and exact pixel checks; log diagnostics on differences. CI pending; no confirmed Chromium fix yet.
+
 ## Unreleased — Map QA correction
 - Declare directional heading default, use viewport fullscreen for catalog overlays and preserve focus/Escape ordering. Stabilize actual SVG screen-space capture without weakening exact pixel assertions. CI pending.
 

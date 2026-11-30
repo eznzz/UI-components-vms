@@ -18,7 +18,7 @@ function fullscreen(container,button,{labels={enter:"Full screen",exit:"Exit ful
 }
 function objectSummary(panel,{onAction=()=>{},onClose=()=>{}}={}){
  const doc=panel.ownerDocument,title=panel.querySelector("[data-title]"),rows=panel.querySelector("tbody"),close=panel.querySelector("[data-close]"),actions=panel.querySelector("[data-actions]");let current=null,trigger=null;
- function hide(){panel.hidden=true;current=null;if(trigger?.isConnected)trigger.focus();trigger=null;onClose();}
+ function hide({restoreFocus=true,notify=true}={}){panel.hidden=true;current=null;if(restoreFocus&&trigger?.isConnected)trigger.focus();trigger=null;if(notify)onClose();}
  function show(object,source){current=object;trigger=source||null;title.textContent=String(object.title??"");rows.replaceChildren();for(const field of object.fields||[]){const tr=doc.createElement("tr"),th=doc.createElement("th"),td=doc.createElement("td");th.scope="row";th.textContent=String(field.label??"");td.textContent=String(field.value??"");tr.append(th,td);rows.append(tr);}actions.replaceChildren();for(const action of object.actions||[]){const b=doc.createElement("button");b.type="button";b.className="umds-pattern-button";b.textContent=String(action.label??"");b.addEventListener("click",()=>onAction(action.id,current));actions.append(b);}panel.hidden=false;}
  close.addEventListener("click",hide);const key=e=>{if(e.key==="Escape"&&!panel.hidden){e.stopPropagation();e.preventDefault();hide();}};panel.addEventListener("keydown",key);
  return {show,hide,get current(){return current;},destroy(){close.removeEventListener("click",hide);panel.removeEventListener("keydown",key);actions.replaceChildren();panel.hidden=true;}};

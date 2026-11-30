@@ -30,9 +30,18 @@ for(const [control,group,other] of [["tracks","route-layer","zone-layer"],["zone
   // The full map UI is still captured separately by the manifest/fullscreen visual reviews.
   await page.evaluate(()=>document.fonts.ready);
   const svg=scene.locator("svg");
-  const shot={animations:"disabled",caret:"hide",scale:"css",style:"html{scroll-behavior:auto!important} #markers{visibility:hidden!important} #scene, #scene *{transition:none!important;animation:none!important}"};
-  await page.addStyleTag({content:"#demo-map{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;z-index:9999!important;overflow:hidden!important;border:0!important;border-radius:0!important} #demo-map #canvas{flex:none!important;width:100%!important;height:480px!important;min-height:480px!important} #demo-map #scene{transform:none!important} #demo-map #markers{visibility:hidden!important} #demo-map .umds-map-controls,#demo-map .umds-map-attribution{visibility:hidden!important} #demo-map #scene svg{width:100%!important;height:480px!important}"}); 
+  // Use the actual public fullscreen implementation, not forced test layout.
+  await page.locator("#fullscreen").click();await expect(page.locator("#demo-map")).toHaveAttribute("data-expanded","true");
+  // Keep the spatial capture mask stable throughout the whole test. Do not
+  // install/remove screenshot styles or scroll the SVG on every frame.
+  await page.addStyleTag({content:"html{scroll-behavior:auto!important} #markers,#demo-map .umds-map-controls,#demo-map .umds-map-attribution,#map-tooltip{visibility:hidden!important} #scene,#scene *{transition:none!important;animation:none!important}"});
   await page.evaluate(()=>{window.scrollTo(0,0);document.activeElement?.blur();});
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const bounds=await svg.boundingBox();expect(bounds).not.toBeNull();
+  const clip={x:Math.ceil(bounds.x),y:Math.ceil(bounds.y),width:Math.floor(bounds.x+bounds.width)-Math.ceil(bounds.x),height:Math.floor(bounds.y+bounds.height)-Math.ceil(bounds.y)};
+  expect(clip.width).toBeGreaterThan(0);expect(clip.height).toBeGreaterThan(0);
+  expect(clip.y+clip.height).toBeLessThanOrEqual(900);
+  const shot={animations:"allow",caret:"initial",scale:"css",clip};
   const observations={};
   async function capture(name){
    await page.evaluate(()=>{window.scrollTo(0,0);document.activeElement?.blur();});
@@ -42,10 +51,10 @@ for(const [control,group,other] of [["tracks","route-layer","zone-layer"],["zone
     return {rect:rect(el),scene:rect(el.parentElement),scrollX:window.scrollX,scrollY:window.scrollY,dpr:devicePixelRatio,transform:getComputedStyle(el.parentElement).transform,matrix:matrix(el),groups:[...el.querySelectorAll("g[id]")].map(g=>({id:g.id,display:getComputedStyle(g).display,rect:rect(g),matrix:matrix(g)}))};
    });
    await page.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
-   let previous=await svg.screenshot(shot);
+   let previous=await page.screenshot(shot);
    for(let attempt=0;attempt<6;attempt++){
     await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-    const current=await svg.screenshot(shot);
+    const current=await page.screenshot(shot);
     if(await pixelDiff(page,previous,current)===0){await testInfo.attach(group+"-"+name,{body:current,contentType:"image/png"});return current;}
     previous=current;
    }
@@ -83,6 +92,7 @@ for(const [control,group,other] of [["tracks","route-layer","zone-layer"],["zone
    reinsertRestore:await pixelDiff(page,visible,restored)
   };
   await testInfo.attach(group+"-diagnostics",{body:JSON.stringify({observations,differences},null,2),contentType:"application/json"});
+  if(Object.entries(differences).some(([key,value])=>key!=="hide"&&value!==0))console.log("SVG diagnostics",JSON.stringify({group,clip,observations,differences}));
   expect(differences.hide,"Hiding a layer must visibly change the map").toBeGreaterThan(100);
   expect.soft(differences.toggleRestore,"Ordinary UI toggle must restore the original pixels").toBe(0);
   expect.soft(differences.secondHide,"Repeated hiding must produce the same pixels").toBe(0);
@@ -117,4 +127,16 @@ test("fullscreen overlays never resize canvas and history stays inside map",asyn
  await page.locator("#history-mode").click();await expect(page.locator("#history-dialog")).toBeVisible();await page.locator("#history-from").fill("2026-11-30T13:00");await page.locator("#history-form button[type=submit]").click();await expect(page.locator("#history-error")).not.toBeEmpty();await page.locator("#history-from").fill("2026-11-30T12:00");await page.locator("#history-form button[type=submit]").click();await expect(page.locator("#demo-map")).toHaveAttribute("data-mode","history");
  await page.locator("#open-tools").click();await expect(page.locator("#map-tools")).toBeVisible();await page.locator("#layer-opacity").fill("50");await expect(page.locator("#zone-layer")).toHaveCSS("opacity","0.5");await page.locator("#measure-map").click();await expect(page.locator("#measure-result")).toHaveText("50 усл. ед.");await info.attach("fullscreen-tools",{body:await page.screenshot({animations:"disabled"}),contentType:"image/png"});
  await page.keyboard.press("Escape");await expect(page.locator("#map-tools")).toBeHidden();await expect(page.locator("#demo-map")).toHaveAttribute("data-expanded","true");await page.locator("#fullscreen").click();
+});
+
+test("selected object survives internal tools and fit controls",async({page})=>{
+ await page.setViewportSize({width:1280,height:900});await page.goto("/maps/");await page.locator("#fullscreen").click();
+ const canvas=await page.locator("#canvas").boundingBox();const marker=page.locator("#markers button").first();
+ await marker.click();await expect(marker).toHaveAttribute("aria-pressed","true");await page.locator("#open-tools").click();
+ await expect(page.locator("#summary")).toBeHidden();await expect(marker).toHaveAttribute("aria-pressed","true");
+ await page.locator("#fit-selection").click();await expect(page.locator("#tool-feedback")).toContainText("Station A");await expect(page.locator("#scene")).toHaveCSS("transform","matrix(1.5, 0, 0, 1.5, 0, 0)");
+ await page.locator("#fit-all").click();await expect(page.locator("#scene")).toHaveCSS("transform","none");expect(await page.locator("#canvas").boundingBox()).toEqual(canvas);
+ await page.locator("#follow-map").click();await expect(page.locator("#follow-map")).toHaveAttribute("aria-pressed","true");await page.locator("#filter").selectOption("offline");
+ await expect(marker).toHaveAttribute("aria-pressed","false");await expect(page.locator("#follow-map")).toHaveAttribute("aria-pressed","false");
+ await page.keyboard.press("Escape");await expect(page.locator("#map-tools")).toBeHidden();await expect(page.locator("#demo-map")).toHaveAttribute("data-expanded","true");
 });
