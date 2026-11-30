@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Map reference architecture reset
+- Replace the schematic SVG catalog engine with pinned local Leaflet and MarkerCluster, geographic fixture and independent logical layers rendered into an opaque full-frame Canvas. Preserve UMDS internal overlays and exact visual regression requirements; add backing-buffer checks, actual pan/zoom/cluster, geographic history, waypoint data, distance and zone cancellation. No remote map service. CI and visual/device acceptance pending.
+
 ## Unreleased — Independent map paint roots
 - Separate schematic basemap, zone and track SVG surfaces with shared projection; add pixel difference localization and per-root geometry checks. Exact assertions retained; CI pending.
 

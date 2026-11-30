@@ -100,3 +100,21 @@
 .umds-map-scene > .umds-map-spatial-layer{position:absolute;inset:0;pointer-events:none}
 .umds-map-scene > #markers{position:absolute;inset:0;pointer-events:none}
 .umds-map-scene > #markers > .umds-map-marker{pointer-events:auto}
+
+/* Leaflet reference: engine is one isolated spatial surface; UI remains outside the engine. */
+.umds-map-engine{overflow:hidden;outline-offset:-2px;font-family:var(--umds-font-body)}
+.umds-map-engine .leaflet-map-pane{z-index:1}
+.umds-map-raster{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+.umds-map-engine .umds-leaflet-object{background:none;border:0;pointer-events:none;overflow:visible}
+.umds-map-engine .umds-leaflet-object .umds-map-marker{position:relative;left:0;top:0;translate:none;pointer-events:auto}
+.umds-map-engine .umds-leaflet-cluster{display:grid;place-items:center;background:var(--umds-color-primary);color:var(--umds-color-on-primary);border:var(--umds-map-marker-border) solid var(--umds-map-casing);border-radius:50%;font-size:var(--umds-type-data-size);font-weight:var(--umds-type-label-weight);cursor:pointer}
+.umds-map-engine .umds-leaflet-cluster:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:3px}
+.umds-map-engine .leaflet-control-scale-line{background:var(--umds-color-surface);color:var(--umds-color-text);border-color:var(--umds-color-text);font-size:var(--umds-type-caption-size);text-shadow:none}
+.umds-map-engine .leaflet-bottom.leaflet-left{bottom:var(--umds-space-2)}
+.umds-map-summary[data-anchored=true]{right:auto;max-width:calc(100% - 2rem)}
+.umds-map-context{z-index:var(--umds-z-overlay);position:absolute;inset:auto;width:min(14rem,calc(100% - 1rem));max-height:calc(100% - 1rem)}
+.umds-map-coordinate-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--umds-space-2);align-items:center}
+.umds-map-coordinate-fields input{width:100%}
+.umds-map #measure-result{display:block;margin-block:var(--umds-space-2)}
+.umds-map #coordinates{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.umds-map-summary[data-anchored=true]{left:var(--umds-space-2)!important;right:var(--umds-space-2);top:auto!important;max-width:none}.umds-map-engine .leaflet-control-scale{margin-left:var(--umds-space-2)}}

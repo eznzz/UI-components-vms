@@ -45,3 +45,6 @@ See [Map Design Manifest v1.2](MAP_DESIGN_MANIFEST.md) and [WordPress reference 
 
 ## v1.2 candidate workspace
 Registry, tools, object summary and native history dialog are descendants of the map; no adjacent panel. Fullscreen retains the mounted workspace. Search, layer opacity, date validation, playback, fictional measurement/zone editing and JSON view export are demo-only. Real provider and geographic operations remain host responsibilities. See manifest implementation status.
+
+## Local Leaflet reference catalog
+The reference catalog uses locally pinned Leaflet 1.9.4 and MarkerCluster 1.5.3, with a fictional geographic-coordinate fixture and an opaque Canvas full-frame renderer. This is an optional catalog implementation, not a requirement for host integrations. No remote tile service. The host remains responsible for real basemap attribution, data, permissions, and calculations. See [QA](map-qa.md) for exact frame acceptance and [manifest](MAP_DESIGN_MANIFEST.md) for remaining work.

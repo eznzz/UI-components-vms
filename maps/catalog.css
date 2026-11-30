@@ -22,3 +22,9 @@
 
 .umds-map-catalog .layout-sketch.overlay{position:relative}.umds-map-catalog .layout-sketch.overlay b{position:absolute;right:var(--umds-space-2);top:var(--umds-space-2);bottom:var(--umds-space-2);width:30%;border:1px solid var(--umds-color-border)}
 .umds-map-catalog #object-registry{margin:0}.umds-map-catalog #object-registry .section-header{margin:0 0 var(--umds-space-3)}
+
+/* Dynamic status text never changes the fullscreen viewport geometry. */
+.umds-map-catalog #selection-feedback{flex:1 1 100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.umds-map-catalog #coordinates{display:inline-block;width:18ch;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.umds-map-catalog #count{min-width:12ch}
+.umds-map-catalog #history-feedback{display:inline-block;flex:0 1 20ch;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

@@ -1,0 +1,2 @@
+# Local reference dependencies
+Leaflet 1.9.4 (BSD-2-Clause) and Leaflet.markercluster 1.5.3 (MIT), copied from versioned cdnjs distribution and upstream license files. See SOURCES.json for source blob hashes. The reference uses custom div icons, custom controls and an offline vector fixture; default Leaflet marker/layer-control image assets are intentionally not used. No tile provider or location service is bundled. Core does not import these files. Third-party font/icon CDN links remain in the catalog shell.
