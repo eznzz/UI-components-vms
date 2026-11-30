@@ -1,6 +1,6 @@
 # UMDS Map Design Manifest — v1.2 proposal
 
-Status: v1.2 candidate schematic implementation, CI and visual approval pending. 2026-11-30. Extends the v1.1 RC Constitution, Foundations, Typography and Components; those remain authoritative for common UI. Map is an optional engine-neutral family, not a second design system.
+Status: v1.2 candidate reference implementation (Leaflet + Canvas); baseline CI green, full conformance and visual approval pending. 2026-11-30. Extends the v1.1 RC Constitution, Foundations, Typography and Components; those remain authoritative for common UI. Map is an optional engine-neutral family, not a second design system.
 
 ## 1. Purpose and reference
 Use the working WordPress VMS map as a functional reference, not a CSS or business-logic source. Reference audit: [WordPress map audit](map-reference-audit.md). The kit must support embedded maps, multi-object monitoring, single-object detail, historical tracks and full workspace/fullscreen. Use fictional generic objects in the catalog. No PHP, private endpoints, real object records, contacts, credentials, API fetches or tile-provider dependency in Core.
@@ -83,3 +83,6 @@ One-commit candidate: in-canvas registry, tools, summary, dialog, mobile sheet, 
 
 ## Reference architecture reset — implementation direction
 The catalog now uses a locally pinned Leaflet + MarkerCluster engine, with fictional geographic coordinates and one deterministic, opaque Canvas renderer for spatial basemap, routes, zones and measurement. Independent logical layer data replace shared SVG groups. HTML/Leaflet marker and cluster interaction, keyboard registry and anchored inspector remain separate from spatial paint. The engine owns projection and viewport; the reference fixture owns data; UI owns selection, panels, filters, history and actions. No remote tiles or real locations are represented. Consumer engine adapters remain independent. Exact browser pixel checks and Canvas buffer checks are mandatory. Full implementation acceptance remains pending CI and manual review. Area measurement, vertex editing, asynchronous production data and true export/share are not yet accepted; zone resize and JSON view export are reference-only specimens.
+
+## Current conformance evidence
+See [M01–M36 conformance audit](MAP_CONFORMANCE_AUDIT.md) for current reference implementation status, findings and next delivery sequence. The original roadmap status column above is historical planning terminology, not current acceptance. Baseline main CI is green; manual acceptance and remaining normative behavior are open.

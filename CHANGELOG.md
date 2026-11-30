@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Map v1.2 conformance audit
+- Record verified post-merge baseline (Map 84+30, Core 54), classify M01–M36 and prioritize lifecycle/workspace/data contracts before optional tools. Documentation only; no runtime or test changes.
+
 ## Unreleased — Map reference architecture reset
 - Replace the schematic SVG catalog engine with pinned local Leaflet and MarkerCluster, geographic fixture and independent logical layers rendered into an opaque full-frame Canvas. Preserve UMDS internal overlays and exact visual regression requirements; add backing-buffer checks, actual pan/zoom/cluster, geographic history, waypoint data, distance and zone cancellation. No remote map service. CI and visual/device acceptance pending.
 
