@@ -115,3 +115,6 @@
 
 ## Unreleased — Map track and waypoint contracts
 - Add engine-neutral route normalization and gap policy, independent planned paths, nearest waypoint hit, endpoint semantics and chronological selection synchronized with history timeline. Keep baseline geometry and exact regression assertions.
+
+## Unreleased — Async history and inspector
+- Add cancellable async history provider with UTC range validation, pending/error/retry and empty success. Host owns object action permissions and details callback. Preserve spatial geometry and exact regression tests.

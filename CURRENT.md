@@ -28,3 +28,5 @@ Data workspace integration candidate: actual provider refresh, nonblocking state
 Object Collection & Registry candidate (M10/M11/M17/M18): category/status/search, reset, separate counts, accessible selected row and dynamic legend. Depends on provider workspace integration; no spatial geometry changes. PR #13 merged; PR #12/#14 capture-mask initialization fixed; CI pending.
 
 Track & Waypoint Contracts candidate: engine-neutral normalization, explicit gaps/dateline policy, planned-only rendering, nearest waypoint and accessible chronological selection. No spatial geometry changes; async history and fit policy next. CI pending.
+
+Async History & Inspector candidate: injected async history provider, cancel/retry/empty, host action callbacks, no transport, prior route retained on failure. CI pending; shared Date Range and manual review open.

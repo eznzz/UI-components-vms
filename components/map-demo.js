@@ -2,7 +2,7 @@
 (()=>{"use strict";
 const root=document.getElementById("demo-map"),template=root.cloneNode(true),themeButton=document.getElementById("theme"),fixture=UMDSMapFixture;
 const seed=()=>({objects:fixture.objects,observedAt:"2026-11-30T12:45:00Z",completeness:"complete"});
-const defaults=()=>({fixture,provider:UMDSMapReferenceProvider.create({fixture,delayMs:180}),initialSnapshot:seed()});
+const defaults=()=>({fixture,provider:UMDSMapReferenceProvider.create({fixture,delayMs:180}),initialSnapshot:seed(),historyProvider:UMDSMapHistory.reference({fixture,delayMs:100}),onObjectAction:({object,root})=>{root.querySelector('[data-map-part="action-feedback"]').textContent="Подробнее · "+object.id+" · "+object.title;}});
 const instance=UMDSMapWorkspace.mount(root,{...defaults(),legacyIds:true});
 window.UMDSMapDemo=instance.engine;
 window.UMDSMapCatalog={primary:instance,create(host,options={}){const el=template.cloneNode(true);el.removeAttribute("id");el.dataset.mapPart="demo-map";host.append(el);try{return UMDSMapWorkspace.mount(el,{...defaults(),...options});}catch(error){el.remove();throw error;}}};

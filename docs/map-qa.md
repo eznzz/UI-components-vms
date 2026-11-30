@@ -55,3 +55,5 @@ Provider integration candidate: real in-map refresh, retry, offline/partial/empt
 Registry candidate: add browser assertions for combined status/category/search, counts, empty/reset, selected row and legend layer independence. Spatial assertions unchanged. PR #12/#14 previous failures were caused by Playwright addStyleTag rejecting empty content; initialize with a nonempty CSS comment, retaining the exact capture and repeat gates. New CI pending.
 
 Track candidate QA: contract tests for gaps, dateline, projection, null versus zero, chronology and nearest hit; browser planned-only restoration and explicit gap without viewport reset; chronological selector and single-point endpoint. Existing exact spatial comparisons and repeat gate unchanged. CI/manual review pending.
+
+Async history candidate: unit request races, cancellation, offline, empty, range validation and local fixture; browser pending, retry, late cancellation, unchanged live viewport and empty history. Existing spatial gates unchanged. CI pending.

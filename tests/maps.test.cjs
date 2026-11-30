@@ -41,3 +41,18 @@ assert.deepEqual(track.normalizePlanned([[0,0],{lat:1,lng:1,breakBefore:true}]),
 assert.equal(track.nearest([{x:5,y:0,id:"far"},{x:1,y:0,id:"near"}],0,0).id,"near");assert.equal(track.nearest([{x:11,y:0}],0,0),null);assert.equal(track.prefix(route,2).length,3);assert.equal(track.prefix(route,-1).length,0);
 assert.throws(()=>track.normalizeActual([point(91,0)]),TypeError);assert.throws(()=>track.normalizeActual([point(0,0,"2026-11-30T12:00:00")]),TypeError);assert.throws(()=>track.normalizeActual([point(0,0,undefined,{speed:-1})]),TypeError);assert.throws(()=>track.normalizeActual([point(0,0,undefined,{course:360})]),TypeError);assert.throws(()=>track.normalizeActual([point(0,0,"2026-11-30T13:00:00Z"),point(1,1)]),RangeError);assert.throws(()=>track.normalizeActual([point(0,0,undefined,{id:"x"}),point(1,1,undefined,{id:"x"})]),TypeError);
 console.log("Track contracts: zero/missing, chronological order, gaps, projection, endpoints, nearest hit and prefix passed");
+
+const historyApi=require("../maps/history-provider.js");
+async function testHistoryProvider(){
+ const params={objectId:"OBJ-02",from:"2026-11-30T12:00:00Z",to:"2026-11-30T12:45:00Z"},calls=[];
+ const h=historyApi.create({load(args){const d=deferred();calls.push({...args,...d});return d.promise;}});
+ const a=h.request(params);assert.equal(h.request(params),a);await Promise.resolve();const b=h.request({...params,objectId:"OBJ-01"});await Promise.resolve();assert.equal(calls[0].signal.aborted,true);calls[1].resolve(fixture.historyFor("OBJ-01"));assert.equal((await b).points.length,1);assert.equal((await a).outcome,"cancelled");calls[0].resolve(fixture.history);
+ const c=h.request(params);await Promise.resolve();calls[2].reject(Object.assign(new Error("private"),{code:"offline"}));assert.equal((await c).outcome,"offline");
+ const d=h.request(params);await Promise.resolve();calls[3].resolve([]);assert.deepEqual((await d).points,[]);
+ const e=h.request(params);await Promise.resolve();calls[4].resolve([{...fixture.history[0],time:"2026-11-30T11:00:00Z"}]);assert.equal((await e).outcome,"error");
+ const dying=h.request(params);await Promise.resolve();h.destroy();assert.equal(calls[5].signal.aborted,true);assert.equal((await dying).outcome,"cancelled");assert.equal((await h.request(params)).outcome,"destroyed");
+ assert.throws(()=>historyApi.query({...params,to:params.from}),RangeError);
+ const mock=historyApi.create(historyApi.reference({fixture}));assert.equal((await mock.request(params)).points.length,4);mock.destroy();
+ console.log("Async history request contract passed");
+}
+testHistoryProvider().catch(error=>{console.error(error);process.exitCode=1;});
