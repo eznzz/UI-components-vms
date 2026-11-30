@@ -10,7 +10,7 @@ The approved expansion includes exactly 17 new components. No domain-specific da
 | 0.7.2 | Accordion, Stepper, Tree View | Candidate implemented; browser QA pending |
 | 0.8.0 | File Upload, File Preview | Candidate implemented; browser QA pending |
 | 0.8.1 | Notification Center, Context Menu | Candidate implemented; browser QA pending |
-| 0.8.2 | Error Page | Planned |
+| 0.8.2 | Error Page | Candidate implemented; browser QA pending |
 | 0.8.3 | Proposed consolidation: Data Table variants, Page Header, App Shell, Confirmation Dialog | Proposed, review separately |
 | 0.9 | Browser/AT QA, regression tests, integration | Planned; checks begin earlier |
 | 1.0 | Reviewed stable release | Planned |

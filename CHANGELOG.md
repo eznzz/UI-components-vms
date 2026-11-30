@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — v0.8.2
+- Add reusable Error Page pattern and 403/404/500/503 catalog variants.
+
 ## Unreleased — v0.8.1
 - Add Notification Center and Context Menu, sharing menu behavior.
 

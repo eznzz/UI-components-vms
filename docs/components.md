@@ -107,3 +107,6 @@ Load files.css and files.js. File Upload supports native selection, drag/drop, m
 
 ## Interaction components — v0.8.1 candidate
 Notification Center: VMSInteraction.notifications(root,{items,labels,onChange,onOpen}), items carry id/title/message/time/read; update and destroy methods. Read state, mark all, accessible disclosure and Escape dismissal; host persists state. Context Menu: VMSInteraction.contextMenu(target,trigger,list,{onAction}) reuses advanced menu keyboard support and supports right-click, Shift+F10 and visible button. Host supplies actions; destructive actions require confirmation. Viewport placement is bounded; test clipping, focus and touch in browsers.
+
+## Error Page — v0.8.2 candidate
+Load system.css. Use vms-error-page with a semantic heading, human-readable message, optional error code, and real recovery actions. 403, 404, 500 and 503 examples are catalog-only. Host supplies localized content, real HTTP status, retry logic and routing; never expose stack traces or secrets. No JS dependency for the reusable template.
