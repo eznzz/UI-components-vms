@@ -70,3 +70,9 @@ Early work in progress. This is a UI demo, not a production-ready component libr
 
 ### Static checks
 Run `python3 tests/check_foundations.py` from the repository root. This checks token references, semantic color pairs and catalog IDs; it is not browser QA.
+
+## v0.7.0 Basic components candidate
+Breadcrumbs, Textarea, Tag / Chip, Progress Bar and standalone Pagination are available in the catalog. Import `tokens/tokens.css`, `components/basic.css` and optionally `components/basic.js`; keep demo JS separate. See [component standards](docs/components.md).
+
+## v1.0 release candidate
+All 17 approved new components and shared consolidation patterns are in this candidate. See [Integration](docs/integration.md), [QA](docs/qa.md), [Constitution](docs/DESIGN_SYSTEM_CONSTITUTION.md) and [Roadmap](docs/ROADMAP.md). Not a stable release; browser and manual verification required.

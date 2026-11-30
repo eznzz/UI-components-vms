@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased — v1.0 RC
+- Consolidate table pagination, focus, density and semantic table variants; add Page Header and safe Confirmation pattern.
+- Preserve existing dashboard shell; prevent tabbing into closed mobile sidebar.
+- Add integration and QA documentation and browser smoke test suite. Stable release and consumer migration pending.
+
+## Unreleased — v0.8.2
+- Add reusable Error Page pattern and 403/404/500/503 catalog variants.
+
+## Unreleased — v0.8.1
+- Add Notification Center and Context Menu, sharing menu behavior.
+
+## Unreleased — v0.8.0
+- Add local file selection, validation and preview components with download fallback.
+
+## Unreleased — v0.7.2
+- Add standalone Accordion, Stepper and Tree View with separate demos.
+
+## Unreleased — v0.7.1
+- Add shared picker and menu primitives and four advanced control demos.
+
+## Unreleased — v0.7.0 candidate
+- Add five basic components, independent styles and helpers, catalog demos, documentation and pagination unit checks.
+- Existing Data Table pagination is preserved; integration and browser/AT QA pending.
+
 ## Unreleased — foundations follow-up
 - Add semantic state pairs, elevation, icon sizing, layer and density tokens; migrate common spacing and radii.
 - Add catalog specimens and narrow-screen/touch safeguards without converting tables to cards.

@@ -100,3 +100,21 @@ body{color-scheme:light;font-size:var(--vms-type-body-size);font-weight:var(--vm
 @media(max-width:480px){.site-header{height:auto;min-height:68px;flex-wrap:wrap;padding-block:var(--vms-space-2)}.header-actions{flex-wrap:wrap}.toc{max-width:100%;overflow-x:auto}.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:var(--vms-space-3)}.vms-toast-region{right:var(--vms-space-3);bottom:var(--vms-space-3)}}
 .foundation-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:var(--vms-space-3)}
 .foundation-sample{padding:var(--vms-space-3);border:1px solid var(--line);border-radius:var(--vms-radius-panel)}
+
+/* Catalog navigation remains scrollable as the component list grows. */
+@media(min-width:761px){.toc{max-height:calc(100dvh - 88px);overflow-y:auto}}
+.data-table[data-density=compact] th{height:var(--vms-row-compact);padding-block:var(--vms-space-1)}
+.data-table[data-density=comfortable] th{height:var(--vms-row-comfortable)}
+
+/* Narrow viewport: allow intrinsic content to shrink; preserve local table/tab scrolling. */
+@media(max-width:480px){
+ .section,.panel,.section-header,.section-header>div,.demo-row,.demo-row>*,.table-footer,.table-toolbar,.grid-form,.grid-form>*,.foundation-grid>*,.typography-specimens,.header-actions{min-width:0;max-width:100%}
+ .section-header{flex-wrap:wrap;gap:var(--vms-space-2)}
+ .section-header,.panel,.hero,footer{overflow-wrap:anywhere}
+ .grid-form,.table-toolbar,.typography-specimens{grid-template-columns:minmax(0,1fr)}
+ .table-scroll,.vms-tabs,.toc{min-width:0;max-width:100%}
+ .button,.theme-button,.vms-pattern-button{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+ .vms-progress input[type=range]{min-width:0;max-width:100%;width:100%}
+ .vms-tooltip [role=tooltip]{max-width:min(240px,calc(100vw - 64px))}
+ .vms-notification-panel{inset-inline-start:0;inset-inline-end:auto;width:min(24rem,100%)}
+}

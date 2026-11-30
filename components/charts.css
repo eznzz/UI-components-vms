@@ -18,3 +18,5 @@
 
 .chart-panel svg text { font-family: var(--vms-font-body); font-size: var(--vms-type-chart-label-size); font-weight: var(--vms-type-chart-label-weight); }
 .chart-panel svg text.vms-chart-total { font-size: var(--vms-type-page-title-size); font-weight: var(--vms-weight-bold); }
+
+@media(max-width:480px){.chart-grid{grid-template-columns:minmax(0,1fr)}.chart-panel,.vms-chart,.chart-panel details{min-width:0;max-width:100%}.chart-panel details{overflow-x:auto}}

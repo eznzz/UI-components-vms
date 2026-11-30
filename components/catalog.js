@@ -21,7 +21,8 @@ const sorted=()=>{
  const term=search.value.toLocaleLowerCase('ru').trim(),status=filter.value;
  return records.filter(r=>(!status||r.status===status)&&(!term||r.name.toLocaleLowerCase('ru').includes(term)||r.imo.includes(term))).sort((a,b)=>sortDir*String(a[sortKey]).localeCompare(String(b[sortKey]),'ru'));
 };
-function render(){
+const pager=window.VMSBasic.pagination(byId('table-pagination'),{total:records.length,pageSize,labels:{previous:'Предыдущая страница',next:'Следующая страница',page:n=>'Страница '+n,range:(a,b,t)=>a+'–'+b+' / '+t},onChange:n=>{page=n-1;render(true);}});
+function render(fromPager=false){
  const rows=sorted(),pageCount=Math.max(1,Math.ceil(rows.length/pageSize));page=Math.min(page,pageCount-1);
  const visible=rows.slice(page*pageSize,(page+1)*pageSize);
  tbody.replaceChildren();
@@ -30,7 +31,7 @@ function render(){
  const tr=document.createElement('tr');
  const selection=document.createElement('td');const checkbox=document.createElement('input');
  checkbox.type='checkbox';checkbox.checked=selected.has(row.imo);checkbox.setAttribute('aria-label','Выбрать судно '+row.name);
- checkbox.addEventListener('change',()=>{checkbox.checked?selected.add(row.imo):selected.delete(row.imo);render();});
+ checkbox.addEventListener('change',()=>{checkbox.checked?selected.add(row.imo):selected.delete(row.imo);syncSelection(visible);});
  selection.append(checkbox);tr.append(selection);
  for(const key of ['name','imo','status','updated']){
   const td=document.createElement('td');
@@ -40,14 +41,9 @@ function render(){
  }
  tbody.append(tr);
  });
- const checked=visible.filter(r=>selected.has(r.imo)).length;
- all.checked=visible.length>0&&checked===visible.length;
- all.indeterminate=checked>0&&checked<visible.length;
- all.disabled=!visible.length;
- byId('table-page').textContent=(page+1)+' / '+pageCount;
+ syncSelection(visible);
+ if(!fromPager)pager.update(page+1,rows.length,pageSize);
  byId('table-summary').textContent='Показано '+visible.length+' из '+rows.length+' записей';
- byId('table-selection').textContent='Выбрано строк: '+selected.size;
- byId('table-prev').disabled=page===0;byId('table-next').disabled=page>=pageCount-1;
  document.querySelectorAll('[data-sort]').forEach(button=>{
   const active=button.dataset.sort===sortKey;
   button.setAttribute('aria-pressed',String(active));
@@ -55,13 +51,18 @@ function render(){
   button.closest('th').setAttribute('aria-sort',active?(sortDir===1?'ascending':'descending'):'none');
  });
 }
+function syncSelection(visible){
+ const checked=visible.filter(r=>selected.has(r.imo)).length;
+ all.checked=visible.length>0&&checked===visible.length;
+ all.indeterminate=checked>0&&checked<visible.length;
+ all.disabled=!visible.length;
+ byId('table-selection').textContent='Выбрано строк: '+selected.size;
+}
 [search,filter].forEach(el=>el.addEventListener(el===search?'input':'change',()=>{page=0;render();}));
 all.addEventListener('change',()=>{sorted().slice(page*pageSize,(page+1)*pageSize).forEach(r=>all.checked?selected.add(r.imo):selected.delete(r.imo));render();});
 document.querySelectorAll('[data-sort]').forEach(button=>button.addEventListener('click',()=>{
  const next=button.dataset.sort;sortDir=next===sortKey?-sortDir:1;sortKey=next;page=0;render();
 }));
-byId('table-prev').addEventListener('click',()=>{if(page>0){page--;render();}});
-byId('table-next').addEventListener('click',()=>{if((page+1)*pageSize<sorted().length){page++;render();}});
 render();
 })();
 

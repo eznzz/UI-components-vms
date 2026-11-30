@@ -1,4 +1,4 @@
-# VMS Design System Constitution — v0.6.8 candidate
+# VMS Design System Constitution — v1.0 release candidate
 
 ## Scope and authority
 The canonical UI source is eznzz/UI-components-vms. The system is framework-free HTML/CSS/JS and independent of WordPress, PHP, databases and application business logic. Monitoring Project and VMS Custom are consumers/reference implementations, not competing standards. Preserve the current palette, Inter, Dashboard shell, existing public classes and demo URLs. Domain rules, permissions, licenses, maritime formats and calculation logic are out of scope; present application-provided data through Data Table. 
@@ -13,7 +13,7 @@ The canonical UI source is eznzz/UI-components-vms. The system is framework-free
 ## Components and patterns
 - Reuse existing components first. Separate reusable CSS/JS behavior from catalog-only demos and product data. Use native semantics where possible; avoid page-specific IDs in reusable modules.
 - New components have documented variants, applicable default/hover/active/focus/disabled/loading/error/empty states, keyboard and touch interaction, and both themes.
-- Data Table is the default family for structured data: standard, compact, key/value, grouped and editable variants are planned; preserve semantic headers and managed horizontal scroll. Mobile card mode is not the default.
+- Data Table is the default family for structured data: standard, compact, key/value, grouped and editable variants are provided as candidate examples; preserve semantic headers and managed horizontal scroll. Mobile card mode is not the default.
 - The approved expansion is listed in [Roadmap](ROADMAP.md). Do not add unrelated families without review.
 - Keep charts independent of form controls; every chart has a text equivalent. No domain-specific chart or map requirement.
 
@@ -27,4 +27,4 @@ Target WCAG 2.2 AA; no compliance claim without testing. Verify semantics, acces
 Definition of Done: token usage, documented examples, no unrelated regression, interaction tests, keyboard and theme checks, responsive tests, changelog and known limitations. Automated checks complement manual browser and assistive-technology testing. No release is deemed stable solely because documentation exists.
 
 ## Governance
-Review changes via PR; record rationale and affected consumers. Keep README, docs and catalog aligned. Add changes to CHANGELOG. Existing project-specific rules remain in consumers. This candidate establishes the proposed policy; migration and validation are incremental.
+Review changes via PR; record rationale and affected consumers. Keep README, docs and catalog aligned. Add changes to CHANGELOG. Existing project-specific rules remain in consumers. This release candidate consolidates the agreed policy; browser/AT validation and consumer migration remain incremental. See [Integration](integration.md) and [QA](qa.md).
