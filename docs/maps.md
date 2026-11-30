@@ -103,3 +103,5 @@ See [Track & Waypoint Contracts](MAP_TRACK_CONTRACTS.md). Actual samples are chr
 
 ## Async history candidate
 Mount accepts historyProvider.load({objectId,from,to,signal,requestId}), returning chronological actual points within the inclusive UTC interval. The local fixture provider is asynchronous. A modal pending request disables duplicate submission and date inputs, cancellation/destroy aborts, errors preserve the displayed route and allow retry. Empty success is explicit history with no timeline; existing successful history fit/live view restoration retained. Optional canObjectAction(action,object) and onObjectAction({action,object,root}) callbacks keep permissions/actions host-owned; absent details callback hides Details. Callback is synchronous; host owns navigation and error handling. Shared Date Range integration and general permission review remain pending. No production transport.
+
+UTC form boundary: native datetime-local values may omit seconds; normalize to explicit seconds and Z before strict track validation. Escape/cancel abort immediately; stale close events must not cancel a reopened dialog.

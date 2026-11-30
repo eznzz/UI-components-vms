@@ -56,3 +56,5 @@ async function testHistoryProvider(){
  console.log("Async history request contract passed");
 }
 testHistoryProvider().catch(error=>{console.error(error);process.exitCode=1;});
+
+assert.equal(historyApi.utcFormValue("2026-11-30T12:00"),"2026-11-30T12:00:00Z");assert.equal(historyApi.utcFormValue("2026-11-30T12:00:03"),"2026-11-30T12:00:03Z");assert.equal(historyApi.utcFormValue("2026-11-30T12:00:03.123"),"2026-11-30T12:00:03.123Z");assert.throws(()=>historyApi.utcFormValue("2026-11-30T12:00Z"),TypeError);assert.throws(()=>historyApi.utcFormValue(""),TypeError);

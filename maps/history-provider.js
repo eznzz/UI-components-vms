@@ -1,6 +1,10 @@
 /* Async history contract. The host owns transport, authorization and actual data. */
 (function(root,factory){const api=factory(typeof module==="object"&&module.exports?require("./track-contract.js"):root.UMDSMapTrack);if(typeof module==="object"&&module.exports)module.exports=api;else root.UMDSMapHistory=api;})(globalThis,function(track){
 "use strict";
+function utcFormValue(value){
+ if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/.test(value))throw new TypeError("Invalid UTC form value");
+ return value+(value.length===16?":00":"")+"Z";
+}
 function query(input){
  if(!input||typeof input.objectId!=="string"||!input.objectId.trim())throw new TypeError("History object ID required");
  const normalize=time=>track.normalizeActual([{lat:0,lng:0,time}])[0].time;
@@ -34,5 +38,5 @@ function reference({fixture,delayMs=0}={}){
   if(signal?.aborted){abort();return;}signal?.addEventListener("abort",abort,{once:true});timer=setTimeout(()=>{cleanup();try{resolve(structuredClone(fixture.period(from,to,objectId)));}catch(e){reject(e);}},delayMs);
  });}};
 }
-return Object.freeze({create,query,reference});
+return Object.freeze({create,query,reference,utcFormValue});
 });
