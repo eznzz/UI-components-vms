@@ -29,7 +29,7 @@ for(const [control,id,other] of [["tracks","routes","zones"],["zones","zones","r
  const originalView=await page.evaluate(()=>UMDSMapDemo.getView()),originalBox=await raster.boundingBox(),originalOther=await page.evaluate(id=>UMDSMapDemo.getLayer(id),other);
  const toggle=page.locator("#"+control),shots={};
  // Spatial comparison excludes transient and control chrome, just as the accepted baseline; actual controls remain usable between captures.
- const mask=await page.addStyleTag({content:""});
+ const mask=await page.addStyleTag({content:"/* Spatial capture mask, initially inactive. */"});
  async function setVisible(visible){await openFilters(page);await (visible?toggle.check():toggle.uncheck());await closeFilters(page);}
  async function state(visible){await expect(toggle).toHaveJSProperty("checked",visible);expect(await page.evaluate(id=>UMDSMapDemo.getLayer(id)?.visible,id)).toBe(visible);}
  async function capture(name){await page.mouse.move(0,0);await mask.evaluate(el=>el.textContent="#demo-map .umds-map-controls,#demo-map .umds-map-fullscreen{visibility:hidden!important}");try{await page.evaluate(async()=>{document.activeElement?.blur();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});expect(await raster.boundingBox()).toEqual(originalBox);expect(await page.evaluate(()=>UMDSMapDemo.getView())).toEqual(originalView);expect(await page.evaluate(id=>UMDSMapDemo.getLayer(id),other)).toEqual(originalOther);
