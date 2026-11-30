@@ -70,3 +70,22 @@ instance.destroy();           // idempotent
 - Fullscreen is exclusive within one document. The viewport fallback keeps the same mounted instance, restores inert and body overflow, and supports Escape. Native mode remains available via the engine-neutral fullscreen helper; the reference composition uses viewport fullscreen.
 - Popup placement tries right/left/bottom/top against anchor exclusion and reserved controls/scale/attribution. When no anchored position fits, use an internal inspector or narrow sheet. Inspector/sheet can cover part of the map; real-device collision and attribution review remains required.
 - The reference still uses local fictional data; asynchronous data, provider contracts, advanced map tools and production integration are subsequent increments. See MAP_CONFORMANCE_AUDIT.md.
+
+## Adjustable embedded workspace
+The host controls the outer width and height independently with `--umds-map-embedded-width` (default 100%) and `--umds-map-embedded-height` (default auto). For a definite-height parent, set both to 100%; for fixed or responsive dimensions use CSS lengths, percentages, clamp(), or a host layout. The legacy `--umds-map-embedded-min-height` token retains 32rem as the natural canvas basis for auto-height flow, not a hard minimum that overrides the host's definite height.
+
+```css
+.map-host { width: 100%; height: 480px; }
+.map-host > .umds-map {
+  --umds-map-embedded-width: 100%;
+  --umds-map-embedded-height: 100%;
+}
+```
+
+```js
+instance.setSize({ width: "75%", height: 480 });
+instance.setSize({ height: "clamp(320px, 60vh, 720px)" });
+instance.setSize({ width: null, height: null }); // restore cascade defaults
+```
+
+Numeric values are positive CSS pixels, CSS strings are validated against the axis property, null removes the local override, omitted fields remain unchanged. Both supplied values are validated before applying either. ResizeObserver recalculates engine size, canvas backing store and responsive layout on host resize; the same mounted map, viewport, selection and layer state remain. Fullscreen uses the viewport and returns to configured embedded sizes. Controls and overlays remain inside the workspace. Tiny or zero-sized hosts are not guaranteed to fit every control: the catalog offers 280–1200px for manual height testing, not a universal hard minimum. Catalog controls are outside the map and are not required in host integrations. CI and device review pending.

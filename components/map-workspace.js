@@ -36,7 +36,7 @@ function place(el,point,{anchorRadius=22,gap=12}={}){const c=$("canvas");return 
 function hideTip(){tip.hidden=true;if(tipOwner)tipOwner.removeAttribute("aria-describedby");tipOwner=null;}
 function positionSummary(){if(!engine||summary.hidden||!selection)return;const p=engine.project(engine.getObjectPosition(selection));summary.style.left="";summary.style.top="";summary.style.right="";summary.dataset.anchored="false";summary.dataset.placement=root.dataset.narrow==="true"?"sheet":"inspector";if(root.dataset.narrow==="true")return;const result=place(summary,p);if(result){summary.dataset.anchored="true";summary.dataset.placement=result.side;summary.style.left=result.x+"px";summary.style.top=result.y+"px";}}
 function labelsLayout(){if(!engine)return;const c=$("canvas"),occupied=obstacles();if(!summary.hidden)occupied.push(localRect(summary));const list=[...markers.values()].filter(b=>b.isConnected&&b.getClientRects().length).sort((a,b)=>Number(b.getAttribute("aria-pressed")==="true")-Number(a.getAttribute("aria-pressed")==="true"));for(const b of list){const label=b.querySelector(".umds-map-marker-label"),selected=b.getAttribute("aria-pressed")==="true";label.dataset.occluded="false";const rect=localRect(label);const fits=rect.w>0&&rect.x>=0&&rect.y>=0&&rect.x+rect.w<=c.clientWidth&&rect.y+rect.h<=c.clientHeight;const blocked=occupied.some(o=>api.intersects(rect,o));label.dataset.occluded=String(!selected&&(!fits||blocked||root.dataset.narrow==="true"));if(label.dataset.occluded==="false")occupied.push(rect);}}
-function layout(){if(destroyed)return;const narrow=root.clientWidth<=600,compact=narrow||(root.dataset.expanded==="true"&&root.clientHeight<=520);root.dataset.narrow=String(narrow);root.dataset.compact=String(compact);positionSummary();labelsLayout();}
+function layout(){if(destroyed)return;const narrow=root.clientWidth<=600,short=root.clientHeight<=520,compact=narrow||short;root.dataset.narrow=String(narrow);root.dataset.short=String(short);root.dataset.compact=String(compact);positionSummary();labelsLayout();}
 
 function select(o,source){if(!o)return;if($("object-registry").contains(source))source=$("open-registry");closeOverlay("object-registry",false);closeOverlay("map-tools",false);hideTip();if(selection!==o.id)stopFollow();selection=o.id;if(o.clustered)engine.focusObject(o.id);const p=engine.getObjectPosition(o.id);panel.show({title:o.title,fields:[{label:"ID",value:o.id},{label:"Статус",value:labels[o.status]},{label:"Категория",value:o.category},{label:"Координаты",value:p.map(v=>v.toFixed(5)).join(", ")},{label:"Обновлено",value:"12:45 UTC"}],actions:[{id:"history",label:"История"},{id:"details",label:"Подробнее"}]},source);$("action-feedback").textContent="";sync();positionSummary();labelsLayout();summary.querySelector("[data-close]").focus({preventScroll:true});}
 function makeMarker(o,specimen=false){const b=doc.createElement("button");b.type="button";b.className="umds-map-marker";b.dataset.kind=o.kind;b.dataset.status=o.status;b.setAttribute("aria-label",o.title+" · "+(labels[o.status]||o.status));b.setAttribute("aria-pressed","false");if(Number.isFinite(o.heading)&&o.heading>=0&&o.heading<360){b.dataset.heading=String(o.heading);b.style.setProperty("--umds-demo-heading",o.heading+"deg");}const shape=doc.createElement("span");shape.className="umds-map-marker-shape";shape.setAttribute("aria-hidden","true");shape.textContent=o.symbol||"";const label=doc.createElement("span");label.className="umds-map-marker-label";label.textContent=o.title;b.append(shape,label);if(specimen){b.disabled=true;return b;}markers.set(o.id,b);b.onclick=()=>select(o,b);const show=e=>{if(e.pointerType==="touch"||!engine||!summary.hidden||!$("object-registry").hidden||!$("map-tools").hidden)return;hideTip();const p=engine.project(engine.getObjectPosition(o.id));tip.textContent=o.title+" · "+labels[o.status]+" · "+o.category;tip.hidden=false;const result=place(tip,p,{gap:8});if(!result){hideTip();return;}tip.style.left=result.x+"px";tip.style.top=result.y+"px";tipOwner=b;b.setAttribute("aria-describedby",tip.id);};const hide=()=>{if(tipOwner===b)hideTip();};on(b,"pointerenter",show);on(b,"pointerleave",hide);on(b,"focus",show);on(b,"blur",hide);on(b,"click",hide);on(b,"keydown",e=>{if(e.key==="Escape"&&!tip.hidden){hide();e.preventDefault();e.stopPropagation();}});return b;}
@@ -85,7 +85,24 @@ $("save-zone").onclick=()=>{savedZone=engine.getLayer("zones").points;savedZoneW
 $("export-view").onclick=()=>{const blob=new Blob([JSON.stringify({demo:true,basemap:root.dataset.basemap,mode,view:engine.getView(),selection,layers:{routes:$("tracks").checked,zones:$("zones").checked}},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=doc.createElement("a");a.href=url;a.download="umds-map-demo.json";a.click();const task=setTimeout(()=>{URL.revokeObjectURL(url);exportsPending.delete(url);},1000);exportsPending.set(url,task);};
 const exportsPending=new Map();
 function destroy(){if(destroyed)return;destroyed=true;stopPlayback();hideTip();layoutObserver?.disconnect();abort.abort();for(const [url,t] of exportsPending){clearTimeout(t);URL.revokeObjectURL(url);}exportsPending.clear();if($("history-dialog").open)$("history-dialog").close();context.destroy();full.destroy();panel.destroy();engine.destroy();mounted.delete(root);restoreMarkup();}
-const instance={root,engine,part:id=>destroyed?null:$(id),setState:s=>{if(!destroyed)setState(s);},makeSpecimen:o=>makeMarker(o,true),getSelection:()=>selection,get destroyed(){return destroyed;},destroy,resize(){if(!destroyed){layout();engine.resize();}},pause:stopPlayback};
+// Size describes the outer workspace, not the geographic canvas alone.
+function setSize(size={}){
+ if(destroyed)return false;
+ const changes=[];
+ for(const axis of ["width","height"]){
+  if(!Object.prototype.hasOwnProperty.call(size,axis))continue;
+  const value=size[axis];let css=null;
+  if(value!==null){
+   if(typeof value==="number"){if(!Number.isFinite(value)||value<=0)throw new RangeError(axis+" must be positive");css=value+"px";}
+   else if(typeof value==="string"&&value.trim()&&win.CSS.supports(axis,value.trim()))css=value.trim();
+   else throw new TypeError("Invalid map "+axis);
+  }
+  changes.push(["--umds-map-embedded-"+axis,css]);
+ }
+ for(const [name,value] of changes){if(value===null)root.style.removeProperty(name);else root.style.setProperty(name,value);}
+ layout();engine.resize();return true;
+}
+const instance={root,engine,setSize,part:id=>destroyed?null:$(id),setState:s=>{if(!destroyed)setState(s);},makeSpecimen:o=>makeMarker(o,true),getSelection:()=>selection,get destroyed(){return destroyed;},destroy,resize(){if(!destroyed){layout();engine.resize();}},pause:stopPlayback};
 layoutObserver=new ResizeObserver(()=>{layout();});layoutObserver.observe(root);layoutObserver.observe($("canvas"));
 setMode("live");sync();layout();mounted.set(root,instance);return instance;
 }

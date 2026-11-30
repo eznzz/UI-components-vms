@@ -107,7 +107,11 @@
 
 /* Container-responsive workspace (not viewport-responsive). */
 .umds-map[data-engine]{min-height:0}
-.umds-map[data-engine]:not([data-expanded=true]) .umds-map-canvas{min-height:var(--umds-map-embedded-min-height,32rem)}
+.umds-map[data-engine]:not([data-expanded=true]):not(:fullscreen){width:var(--umds-map-embedded-width);height:var(--umds-map-embedded-height);max-width:100%}
+/* In auto-height flow the basis supplies the normal canvas height. In a
+   definite-height host it is allowed to shrink; it is not a hard minimum. */
+.umds-map[data-engine]:not([data-expanded=true]):not(:fullscreen) .umds-map-canvas{flex:1 1 var(--umds-map-embedded-min-height);min-height:0}
+.umds-map[data-engine] :is(.umds-map-toolbar,.umds-map-legend,.umds-map-timeline){flex-shrink:0}
 .umds-map[data-engine][data-expanded=true]{overflow:hidden}
 .umds-map[data-engine][data-expanded=true] .umds-map-canvas{flex:1 1 0;min-height:0}
 .umds-map-filters{display:flex;flex:1 1 26rem;min-width:0;gap:var(--umds-space-3);flex-wrap:wrap;align-items:end}
@@ -140,3 +144,12 @@
 .umds-map[data-compact=true] .umds-map-controls{max-height:calc(100% - 3rem);overflow:auto}
 .umds-map[data-compact=true] .umds-map-summary [data-close]{flex-basis:var(--umds-touch-target);width:var(--umds-touch-target)}
 .umds-map[data-narrow=true] .umds-map-marker-label{max-width:6rem}
+
+/* Short embedded containers share the short-workspace treatment, without
+   changing the outer dimensions or adding a persistent sidebar. */
+.umds-map[data-engine][data-short=true]:not([data-expanded=true]){overflow:hidden}
+.umds-map[data-short=true]:not([data-expanded=true]) .umds-map-toolbar{max-height:34%;overflow:auto}
+.umds-map[data-short=true]:not([data-expanded=true]) .umds-map-legend{padding:var(--umds-space-1) var(--umds-space-2);gap:var(--umds-space-1)}
+.umds-map[data-short=true]:not([data-expanded=true]) .umds-map-legend>span:not([data-map-part=selection-feedback]){display:none}
+.umds-map[data-short=true]:not([data-expanded=true])[data-mode=live] .umds-map-timeline{display:none}
+.umds-map[data-short=true]:not([data-expanded=true]) .umds-map-timeline{max-height:25%;overflow:auto;padding:var(--umds-space-1) var(--umds-space-2);gap:var(--umds-space-1)}

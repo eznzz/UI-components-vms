@@ -137,3 +137,34 @@ test("popup placement avoids controls and keyboard focus returns",async({page})=
  if(result.placement!=="inspector")expect(result.overlap).toBe(false);expect(result.visible).toBe("false");
  await page.keyboard.press("Escape");await expect(marker).toBeFocused();
 });
+
+test("embedded size controls and fullscreen restore preserve view and layers",async({page},info)=>{
+ await page.setViewportSize({width:1440,height:1000});await page.goto("/maps/");
+ const initial=await page.locator("#demo-map").boundingBox();
+ await page.locator("#tracks").uncheck();await page.locator("#zoom-in").click();
+ const view=await page.evaluate(()=>UMDSMapDemo.getView());
+ await page.locator("#map-size-width").fill("60");await page.locator("#map-size-height").fill("400");await page.locator("#map-size-form button[type=submit]").click();
+ await expect(page.locator("#demo-map")).toHaveCSS("height","400px");await expect(page.locator("#demo-map")).toHaveAttribute("data-short","true");
+ const small=await page.locator("#demo-map").boundingBox();expect(Math.abs(small.width-initial.width*.6)).toBeLessThan(2);expect(small.height).toBe(400);
+ await expect.poll(()=>page.evaluate(()=>{const s=UMDSMapDemo.map.getSize(),c=UMDSMapDemo.canvas;return s.x===c.clientWidth&&s.y===c.clientHeight&&c.width===Math.round(s.x*devicePixelRatio)&&c.height===Math.round(s.y*devicePixelRatio);})).toBe(true);
+ expect((await page.locator("#canvas").boundingBox()).height).toBeGreaterThan(100);
+ expect(await page.evaluate(()=>UMDSMapDemo.getLayer("routes").visible)).toBe(false);expect(await page.evaluate(()=>UMDSMapDemo.getView().zoom)).toBe(view.zoom);
+ await expect.poll(()=>page.evaluate(v=>Math.hypot(...UMDSMapDemo.getView().center.map((x,i)=>x-v.center[i])),view)).toBeLessThan(.001);
+ await page.locator("#open-registry").click();await expect(page.locator("#object-registry")).toBeVisible();const open=await page.locator("#demo-map").boundingBox();expect([open.width,open.height]).toEqual([small.width,small.height]);await page.keyboard.press("Escape");
+ await page.locator("#fullscreen").click();await expect(page.locator("#demo-map")).toHaveAttribute("data-expanded","true");await expect(page.locator("#demo-map")).toHaveCSS("height","1000px");await page.keyboard.press("Escape");
+ await expect(page.locator("#demo-map")).toHaveCSS("height","400px");const restored=await page.locator("#demo-map").boundingBox();expect([restored.width,restored.height]).toEqual([small.width,small.height]);
+ expect(await page.evaluate(()=>UMDSMapDemo.getLayer("routes").visible)).toBe(false);await info.attach("embedded-custom-size",{body:await page.locator("#demo-map").screenshot(),contentType:"image/png"});
+ await page.locator("#map-size-reset").click();await expect.poll(async()=>{const b=await page.locator("#demo-map").boundingBox();return Math.abs(b.width-initial.width)<2&&b.height>400;}).toBe(true);
+});
+test("parent-sized embedded maps respond independently without explicit resize",async({page})=>{
+ await page.setViewportSize({width:1440,height:1000});await page.goto("/maps/");
+ await page.evaluate(()=>{const h=document.createElement("section");h.id="sizing-host";h.style.width="520px";h.style.height="420px";document.querySelector("main").append(h);window.sized=UMDSMapCatalog.create(h);sized.setSize({width:"100%",height:"100%"});});
+ const second=page.locator("#sizing-host .umds-map"),primary=await page.locator("#demo-map").boundingBox();
+ await expect(second).toHaveCSS("width","520px");await expect(second).toHaveCSS("height","420px");
+ await page.evaluate(()=>{const h=document.querySelector("#sizing-host");h.style.width="360px";h.style.height="300px";});
+ await expect(second).toHaveCSS("width","360px");await expect(second).toHaveCSS("height","300px");await expect(second).toHaveAttribute("data-narrow","true");
+ await expect.poll(()=>page.evaluate(()=>{const s=sized.engine.map.getSize(),c=sized.engine.canvas;return s.x===c.clientWidth&&s.y===c.clientHeight&&c.width===Math.round(s.x*devicePixelRatio)&&c.height===Math.round(s.y*devicePixelRatio);})).toBe(true);
+ const b=await page.locator("#demo-map").boundingBox();expect([b.width,b.height]).toEqual([primary.width,primary.height]);
+ expect(await page.evaluate(()=>{const before=sized.root.style.getPropertyValue("--umds-map-embedded-width");try{sized.setSize({width:300,height:-2});return false;}catch(e){return before===sized.root.style.getPropertyValue("--umds-map-embedded-width");}})).toBe(true);
+ await page.evaluate(()=>sized.destroy());
+});

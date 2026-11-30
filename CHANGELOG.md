@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Adjustable embedded map container
+- Host-owned width and height, parent fill and setSize API; compact layout for short embedded blocks and catalog sizing controls. Fullscreen restores embedded dimensions. Add resize and independent instance regressions; exact spatial tests unchanged.
+
 ## Unreleased — Map workspace & lifecycle
 - Extract reusable reference workspace from catalog bootstrap, namespace DOM and ID references, clean up mounted state and isolate fullscreen ownership.
 - Use container-responsive compact layout, selected marker label priority and collision-aware anchored popup/tooltip placement with inspector/sheet fallback. Remove obsolete schematic SVG rules.

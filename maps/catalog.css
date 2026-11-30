@@ -28,3 +28,9 @@
 .umds-map-catalog [data-map-part="coordinates"]{display:inline-block;width:18ch;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .umds-map-catalog [data-map-part="count"]{min-width:12ch}
 .umds-map-catalog [data-map-part="history-feedback"]{display:inline-block;flex:0 1 20ch;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.umds-map-catalog .umds-map-size-demo{display:flex;flex-wrap:wrap;align-items:end;gap:var(--umds-space-3);margin-block:var(--umds-space-3);min-width:0}
+.umds-map-catalog .umds-map-size-demo .field{flex:0 1 11rem;min-width:0;gap:var(--umds-space-1)}
+.umds-map-catalog .umds-map-size-demo input{width:100%;min-width:0;min-height:var(--umds-control-md);padding:0 var(--umds-space-3);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-control);color:var(--umds-color-text);background:var(--umds-color-input-bg);font:inherit}
+.umds-map-catalog .umds-map-size-demo output{flex:1 1 100%;font-size:var(--umds-type-caption-size);color:var(--umds-color-muted);font-variant-numeric:tabular-nums}
+@media(pointer:coarse){.umds-map-catalog .umds-map-size-demo :is(input,button){min-height:var(--umds-touch-target)}.umds-map-catalog .umds-map-size-demo input{font-size:var(--umds-type-mobile-input-size)}}
