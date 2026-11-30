@@ -12,5 +12,18 @@ test("catalog interactions and keyboard",async({page})=>{
  await page.locator("#theme-toggle").click();const theme=await page.locator("#theme-toggle").getAttribute("aria-pressed");await page.reload();await expect(page.locator("#theme-toggle")).toHaveAttribute("aria-pressed",theme);
  expect(errors).toEqual([]);
 });
-for(const width of [320,390,768,1024,1440])test("responsive "+width,async({page})=>{await page.setViewportSize({width,height:900});await page.goto("/components/");await expect(page.locator("html")).toBeVisible();const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);expect(overflow).toBe(false);});
+for(const width of [320,360,375,390,428,600,768,1024,1280,1440,1920])test("responsive "+width,async({page})=>{
+ await page.setViewportSize({width,height:900});await page.goto("/components/");await expect(page.locator("html")).toBeVisible();
+ await page.evaluate(()=>document.fonts.ready);
+ const report=await page.evaluate(()=>{
+  const viewport=document.documentElement.clientWidth,scrollWidth=document.documentElement.scrollWidth;
+  const offenders=[...document.querySelectorAll("body *")].filter(el=>{
+   const r=el.getBoundingClientRect();if(!r.width||!r.height||r.right<=viewport+1)return false;
+   for(let p=el.parentElement;p&&p!==document.body;p=p.parentElement){const s=getComputedStyle(p);if(["auto","scroll","hidden","clip"].includes(s.overflowX)&&p.getBoundingClientRect().right<=viewport+1)return false;}
+   return true;
+  }).slice(0,25).map(el=>({tag:el.tagName,id:el.id,classes:el.getAttribute("class"),right:Math.round(el.getBoundingClientRect().right),width:Math.round(el.getBoundingClientRect().width)}));
+  return {viewport,scrollWidth,offenders};
+ });
+ expect(report.scrollWidth,JSON.stringify(report,null,2)).toBeLessThanOrEqual(report.viewport+1);
+});
 test("mobile shell",async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto("/");await expect(page.locator("#sidebar")).toHaveJSProperty("inert",true);await page.locator("#burger").click();await expect(page.locator("#sidebar")).toHaveJSProperty("inert",false);await page.keyboard.press("Escape");await expect(page.locator("#burger")).toBeFocused();});

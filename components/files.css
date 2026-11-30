@@ -14,3 +14,7 @@
 .vms-file-preview-body iframe{width:100%;height:24rem;border:0}
 .vms-file-preview-body pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-family:var(--vms-font-mono)}
 @media(pointer:coarse){.vms-file-upload button,.vms-file-preview button,.vms-file-preview a{min-height:var(--vms-touch-target)}}
+
+/* Native file controls have browser-dependent intrinsic widths. */
+.vms-file-upload,.vms-file-preview,.vms-file-drop,.vms-file-list,.vms-file-preview-body{min-width:0;grid-template-columns:minmax(0,1fr)}
+.vms-file-drop input{box-sizing:border-box;width:100%;min-width:0;max-width:100%}

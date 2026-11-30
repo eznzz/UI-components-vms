@@ -9,3 +9,7 @@
 .vms-error-actions .vms-error-primary{background:var(--vms-color-primary);color:var(--vms-color-on-primary);border-color:var(--vms-color-primary)}
 .vms-error-actions :focus-visible{outline:2px solid var(--vms-color-focus);outline-offset:2px}
 @media(pointer:coarse){.vms-error-actions a,.vms-error-actions button{min-height:var(--vms-touch-target)}}
+
+.vms-error-page{min-width:0;grid-template-columns:minmax(0,1fr)}
+.vms-error-page>*{min-width:0;max-width:100%}
+@media(max-width:480px){.vms-error-page{padding:var(--vms-space-3)}.vms-error-actions{min-width:0;max-width:100%}.vms-error-actions :is(a,button){max-width:100%;overflow-wrap:anywhere}}
