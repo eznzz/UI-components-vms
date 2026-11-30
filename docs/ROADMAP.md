@@ -1,0 +1,18 @@
+# VMS roadmap
+
+The approved expansion includes exactly 17 new components. No domain-specific data formats; Data Table remains the data presentation family. Versions below are planning labels, not released tags.
+
+| Increment | Scope | Status |
+| --- | --- | --- |
+| 0.6.6–0.6.8 | Typography, shared foundations, constitution | Initial candidate; further token migration and QA pending |
+| 0.7.0 | Breadcrumbs, Textarea, Tag / Chip, Progress Bar, Pagination | Planned |
+| 0.7.1 | Dropdown Menu, Autocomplete, Combobox, MultiSelect | Planned |
+| 0.7.2 | Accordion, Stepper, Tree View | Planned |
+| 0.8.0 | File Upload, File Preview | Planned |
+| 0.8.1 | Notification Center, Context Menu | Planned |
+| 0.8.2 | Error Page | Planned |
+| 0.8.3 | Proposed consolidation: Data Table variants, Page Header, App Shell, Confirmation Dialog | Proposed, review separately |
+| 0.9 | Browser/AT QA, regression tests, integration | Planned; checks begin earlier |
+| 1.0 | Reviewed stable release | Planned |
+
+Reference sources: original VMS catalog; Monitoring Project constitution, mobile QA and confirmation pattern; VMS Custom typography/spacing/control-size experience. Consumer migration is a separate step after canonical review. Do not copy business logic or project-specific CSS wholesale.

@@ -81,3 +81,6 @@ More standalone patterns such as uploads, breadcrumbs and dedicated pagination w
 - Donut categories also have a textual color legend; information is never conveyed by color alone.
 - Demo data are fictional. No chart should be interpreted as real fleet or port operational statistics.
 - Next QA: cross-browser rendering, screen-reader testing, threshold contrast, localization and integration with real data APIs.
+
+## Planned expansion
+See [Roadmap](ROADMAP.md) for the 17 approved additions. Use [Typography](typography.md) and the [Constitution](DESIGN_SYSTEM_CONSTITUTION.md) for new work. Planned components are not yet implemented.

@@ -55,6 +55,10 @@ Both the Dashboard and the component catalog import [`tokens/tokens.css`](tokens
 
 Open `index.html` in a browser. Fonts and Font Awesome icons load from third-party CDNs when online.
 
+## v0.6.8 candidate — foundations and constitution
+
+The unified typography scale, foundational tokens and development rules are under review. The 17 new components are planned, not yet implemented. See [Constitution](docs/DESIGN_SYSTEM_CONSTITUTION.md), [Typography](docs/typography.md), [Roadmap](docs/ROADMAP.md) and [Changelog](CHANGELOG.md).
+
 ## Documentation
 
 - [Foundations](docs/foundations.md)

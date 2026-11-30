@@ -1,4 +1,4 @@
-# Foundations — VMS Design System v0.4
+# Foundations — VMS Design System v0.6.8 candidate
 
 The canonical design tokens live in [`tokens/tokens.css`](../tokens/tokens.css). Both the Dashboard and the component catalog load it **before** their own layout and component stylesheets.
 
@@ -15,8 +15,12 @@ The canonical design tokens live in [`tokens/tokens.css`](../tokens/tokens.css).
 | `--vms-color-focus` | `#24518F` | `#81B4F1` |
 | `--vms-color-error` | `#B42330` | `#FFA8AE` |
 
+## Typography and geometry
+
+See [Typography](typography.md) for semantic roles. Shared spacing, control sizes and radius tokens are defined in the canonical CSS; geometry migration is incremental. The constitution defines scope and review requirements.
+
 ## Input
-Outlined; height `--vms-input-height: 40px`, radius `--vms-input-radius: 6px`, font size `14px`, horizontal padding `12px`. Keep a visible label above each field. Support focus, error, read-only and disabled with accessible explanations.
+Outlined; height `--vms-input-height: 40px`, radius `--vms-input-radius: 6px`, font size `--vms-input-font-size` (14px at a 16px root), horizontal padding `12px`. Keep a visible label above each field. Support focus, error, read-only and disabled with accessible explanations.
 
 ## Usage
 ```html
