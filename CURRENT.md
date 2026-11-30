@@ -18,3 +18,5 @@ PR #11 CI 46452455200: Map browser 99/99 + 30/30 repeat, Core static/browser gre
 Embedded container sizing follow-up: independent width/height CSS tokens and setSize API, parent-fill mode, auto-height default and interactive catalog form. Expected Map browser 105 + 30 repeat; CI pending. No fixed 512px minimum on explicitly sized hosts.
 
 Main merge 94b899d97a2c18fd2476ef318995f1bcb7769446: Foundations push CI 46457997760 and Pages 46457996481 both reported success. User UI feedback requires a visual-refinement increment before Data & State Contracts. See manifest; baseline geometry remains unchanged pending manual review. Candidate browser checks are not yet run.
+
+User refinement: hamburger moves from below reset to the top-right horizontal group, immediately left of fullscreen. Menu opens beneath that group; no spatial geometry changes. New CI pending.
