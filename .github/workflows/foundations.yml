@@ -13,7 +13,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          git ls-files -z '*.js' '*.cjs' ':!maps/**' ':!components/map.js' ':!components/map-demo.js' ':!tests/maps*' | xargs -0 -r -n 1 node --check
+          git ls-files -z '*.js' '*.cjs' ':!maps/**' ':!components/map.js' ':!components/map-demo.js' ':!components/map-workspace.js' ':!tests/maps*' | xargs -0 -r -n 1 node --check
   browser:
     runs-on: ubuntu-24.04
     steps:

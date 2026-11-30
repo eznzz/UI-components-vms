@@ -86,3 +86,8 @@ The catalog now uses a locally pinned Leaflet + MarkerCluster engine, with ficti
 
 ## Current conformance evidence
 See [M01–M36 conformance audit](MAP_CONFORMANCE_AUDIT.md) for current reference implementation status, findings and next delivery sequence. The original roadmap status column above is historical planning terminology, not current acceptance. Baseline main CI is green; manual acceptance and remaining normative behavior are open.
+
+## Workspace & Lifecycle candidate
+The optional reference composition exposes UMDSMapWorkspace.mount(root, {fixture, engineFactory}) and idempotent destroy. Stable local part roles replace global IDs; default IDs are unique, and label/ARIA ID references are rewritten. Theme and catalog specimens stay outside the workspace. Compact layout follows the mounted container; fullscreen ownership is exclusive per document. Anchored placement tests reserved rectangles; fallback to inspector/sheet if no safe anchored position. Selected labels have priority. Acceptance pending expanded CI and manual review; host transport and full integration contract remain open.
+
+Embedded workspace sizing must be host-owned and independently configurable in both axes; 100% parent fill, explicit CSS height, responsive lengths and runtime resize are supported by the reference contract. Fullscreen temporarily overrides embedded dimensions; no remount, implicit fit/reset or layer changes. Short-container layout adapts to actual dimensions. Default canvas basis is not a hard minimum. Acceptance pending resize QA.

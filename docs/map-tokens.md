@@ -9,3 +9,7 @@ UI spacing follows foundation tokens; marker/route geometry and schematic basema
 Proposed redesign dimensions, typography and spatial/semantic separation are specified in [Map Design Manifest](MAP_DESIGN_MANIFEST.md). No runtime token values changed by the design proposal.
 
 Workspace overlays use shared panel geometry and tokens; no adjacent registry column or new theme palette. Candidate overlay width 25rem clamped to canvas; narrow overlays are bottom sheets. Visual review pending.
+
+Workspace sizing: `--umds-map-embedded-min-height:32rem` (512px at a 16px root) is the default minimum canvas height for embedded reference maps; the host may override it on the map root. Expanded fullscreen sizing is independent. This token is map-only and preserves the previous CSS fallback value.
+
+Adjustable outer workspace: `--umds-map-embedded-width:100%` and `--umds-map-embedded-height:auto` are map-only sizing defaults. `--umds-map-embedded-min-height:32rem` is the natural canvas basis in auto-height flow; a definite-height host can shrink or grow it. These are geometry configuration, not fixed product dimensions. See [maps.md](maps.md) for sizing API and parent-height example.
