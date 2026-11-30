@@ -114,7 +114,4 @@ Load system.css. Use umds-error-page with a semantic heading, human-readable mes
 ## Shared patterns — v1.0 RC
 The original Data Table now uses UMDSBasic.pagination; individual selection does not replace the focused checkbox. Density selector is live. Data Grid is the only catalog family for structured tabular data. Separate Key / Value, Grouped and Editable Table specimens are retired; existing umds-data-grid CSS and editableTable helper remain compatibility primitives, not separate normative components. Host owns validation and saving. Page Header composes breadcrumbs, title, description and actions. Confirmation uses a native dialog/form method=dialog, cancel autofocus, Promise<boolean> and focus restoration; the host executes destructive actions only on true. Dashboard shell retains existing classes and adds inert closed mobile sidebar. No domain format or backend behavior is added.
 
-## Map Visualization
-See [Map standard](maps.md) and [interactive catalog](../maps/index.html). The 23 map components and patterns reuse existing controls and data presentation. Engine-neutral mock catalog, no backend.
-
 Combobox disclosure uses Font Awesome Free `fa-chevron-down` when closed and `fa-chevron-up` when open, synchronized with aria-expanded. Autocomplete uses `fa-magnifying-glass`.
