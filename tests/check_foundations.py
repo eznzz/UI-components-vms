@@ -1,0 +1,21 @@
+from pathlib import Path
+import re
+root = Path(__file__).resolve().parents[1]
+tokens = (root / "tokens/tokens.css").read_text()
+defined = set(re.findall(r"(--vms-[\w-]+)\s*:", tokens))
+for p in root.rglob("*.css"):
+    refs = set(re.findall(r"var\((--vms-[\w-]+)", p.read_text()))
+    assert not refs - defined, (p, refs - defined)
+for p in [root / "index.html", root / "components/index.html"]:
+    ids = re.findall(r'\bid="([^"]+)"', p.read_text())
+    assert len(ids) == len(set(ids)), p
+def luminance(h):
+    vals = [int(h[i:i+2],16)/255 for i in (1,3,5)]
+    vals = [x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4 for x in vals]
+    return sum(x*y for x,y in zip(vals,(.2126,.7152,.0722)))
+for block in re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}",tokens):
+    colors = dict(re.findall(r"--vms-color-([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;",block))
+    for a,b in [("primary","on-primary"),("destructive","on-destructive"),("info","info-bg"),("warning","warning-bg"),("success","success-bg"),("error","error-bg")]:
+        x,y=sorted([luminance(colors[a]),luminance(colors[b])])
+        assert (y+.05)/(x+.05)>=4.5,(a,b)
+print("Foundation static checks passed")
