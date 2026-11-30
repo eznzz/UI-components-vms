@@ -9,6 +9,7 @@ jobs:
       - run: node tests/basic.test.cjs
       - run: node tests/advanced.test.cjs
       - run: node tests/files.test.cjs
+      - run: node tests/maps.test.cjs
       - name: Check JavaScript syntax
         shell: bash
         run: |

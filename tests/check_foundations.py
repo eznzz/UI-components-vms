@@ -3,10 +3,11 @@ import re
 root = Path(__file__).resolve().parents[1]
 tokens = (root / "tokens/tokens.css").read_text()
 defined = set(re.findall(r"(--umds-[\w-]+)\s*:", tokens))
+map_defined = set(re.findall(r"(--umds-[\w-]+)\s*:", (root / "tokens/map-tokens.css").read_text()))
 for p in root.rglob("*.css"):
     refs = set(re.findall(r"var\((--umds-[\w-]+)", p.read_text()))
-    assert not refs - defined, (p, refs - defined)
-for p in [root / "index.html", root / "components/index.html"]:
+    assert not refs - (defined | map_defined), (p, refs - (defined | map_defined))
+for p in [root / "index.html", root / "components/index.html", root / "maps/index.html"]:
     ids = re.findall(r'\bid="([^"]+)"', p.read_text())
     assert len(ids) == len(set(ids)), p
 def luminance(h):

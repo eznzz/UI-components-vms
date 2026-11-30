@@ -38,3 +38,8 @@
 
 ## v0.6.5
 - Existing chart catalog and KPI examples (see README).
+
+## v1.1 RC — Map Visualization
+- Add engine-neutral map tokens, primitives, schematic catalog, fullscreen and safe object summary.
+- Add spatial specimens, registry/filter/layer interactions, timeline and state demonstrations, layout sketches and optional Leaflet adapter contract.
+- Add map QA and browser tests. Not a stable release; real engine, mobile and assistive technology validation pending.

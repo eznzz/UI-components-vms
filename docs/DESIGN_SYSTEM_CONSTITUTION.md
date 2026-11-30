@@ -15,7 +15,7 @@ The canonical UI source is eznzz/UMDS-kit. The system is framework-free HTML/CSS
 - New components have documented variants, applicable default/hover/active/focus/disabled/loading/error/empty states, keyboard and touch interaction, and both themes.
 - Data Table is the default family for structured data: standard, compact, key/value, grouped and editable variants are provided as candidate examples; preserve semantic headers and managed horizontal scroll. Mobile card mode is not the default.
 - The approved expansion is listed in [Roadmap](ROADMAP.md). Do not add unrelated families without review.
-- Keep charts independent of form controls; every chart has a text equivalent. No domain-specific chart or map requirement.
+- Keep charts independent of form controls; every chart has a text equivalent. Map Visualization is a separate engine-neutral UI family; no domain-specific chart or map requirement.
 
 ## Integration and CSS
 - Load tokens before base styles and components, then patterns and narrowly scoped application adapters. Avoid global overrides and unjustified !important. Maintain a single umds namespace; migration aliases must be documented.
@@ -31,3 +31,6 @@ Review changes via PR; record rationale and affected consumers. Keep README, doc
 
 ## Naming and autonomous distribution
 Use the full name Universal Monitoring Design System Kit in documentation; the repository is `eznzz/UMDS-kit`. The kit is industry-neutral across transportation, infrastructure, industrial and other monitoring systems. The UMDS namespace is canonical; transitional compatibility is documented in [Namespace migration](namespace-migration.md). No domain-specific statuses or business rules are normative. Consumers embed approved files locally, pin the upstream revision and record adapted files; no runtime loading from the upstream repository or Git submodules. Update upstream first, then synchronize consumers in reviewed PRs.
+
+## Map Visualization
+Follow [Map standard](maps.md), [Map tokens](map-tokens.md), [Map patterns](map-patterns.md) and [Map QA](map-qa.md). Reuse Data Table and existing controls. Separate interface theme from basemap; use text/shape in addition to status color. Fullscreen retains map state and restores focus. Keep object information inside the map with a responsive bottom sheet and accessible registry. Host owns coordinates, tile licenses/attribution, routes, clustering, real data and business actions. Never bundle live monitoring services into the kit.

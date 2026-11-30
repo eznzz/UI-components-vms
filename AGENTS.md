@@ -9,3 +9,5 @@ Before release review, follow [Integration](docs/integration.md) and [QA](docs/q
 Use the full documentation name Universal Monitoring Design System Kit. Keep examples sector-neutral and use canonical UMDS identifiers; preserve only the documented compatibility bridges. Synchronize consumers only after upstream approval.
 
 Read [Namespace migration](docs/namespace-migration.md). Keep canonical code in the UMDS namespace; legacy names are permitted only for explicit compatibility and historical references.
+
+For map UI read docs/maps.md, docs/map-tokens.md, docs/map-patterns.md and docs/map-qa.md. Keep maps engine-neutral, mock demos offline-capable and domain logic in the consumer. Preserve attribution, accessible object registry, independent theme/basemap and fullscreen focus restoration.
