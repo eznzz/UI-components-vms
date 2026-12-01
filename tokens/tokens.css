@@ -6,6 +6,10 @@
   --umds-chart-block-size: 14rem;
   --umds-chart-spark-block-size: 4rem;
   --umds-chart-max-inline: 40rem;
+  --umds-chart-compact-limit: 6;
+  --umds-chart-category-inline: 6rem;
+  --umds-chart-axis-inline: 4rem;
+  --umds-chart-donut-inline: 20rem;
   --umds-form-field-max: 28rem;
   --umds-floating-min: 20.625rem;
   --umds-floating-max: 30rem;
