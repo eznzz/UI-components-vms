@@ -257,6 +257,24 @@ for(const dark of [false,true])test("Unified material and automatic opaque fallb
  await page.reload();await expect(body).toHaveAttribute("data-umds-appearance","liquid");await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();await expect(page.locator("#umdsGlass")).toBeChecked();await page.locator("#umdsGlass").locator("..").click();await expect(body).toHaveAttribute("data-umds-appearance","solid");await expect(sheet).toBeHidden();await expect(layer).toBeHidden();await expect(page.locator("#umdsWallpaperPicker")).toBeHidden();await page.reload();await expect(body).toHaveAttribute("data-umds-appearance","solid");
 });
 
+test("Liquid detached tiles share the canonical 24px radius",async({page})=>{
+ const preferences={theme:"light",appearance:"liquid",typography:"standard",wallpaper:"midnight"};
+ const expectRadius=async selector=>{const tile=page.locator(selector).first();await expect(tile).toBeAttached();for(const corner of ["top-left","top-right","bottom-right","bottom-left"])await expect(tile).toHaveCSS("border-"+corner+"-radius","24px");};
+ for(const width of [390,1280]){
+  await page.setViewportSize({width,height:900});await page.goto("/");
+  await page.evaluate(p=>localStorage.setItem("umds-preferences:demo",JSON.stringify(p)),preferences);await page.reload();
+  const body=page.locator("body");await expect(body).toHaveAttribute("data-umds-appearance","liquid");
+  if(await body.getAttribute("data-liquid-capable")!=="true")test.skip(true,"Browser does not support live Liquid Glass");
+  if(width<768)await page.locator("#umdsMobileBurger").click();
+  for(const selector of ["#sidebar","#main-content",".umds-compact-footer","#overview",".umds-compact-kpis>div"])await expectRadius(selector);
+  await page.locator(width<768?".umds-mobile-notifications":".umds-desktop-notifications").click();await expectRadius("#umdsNotificationPopup");await page.keyboard.press("Escape");
+  await page.goto("/components/");await expect(body).toHaveAttribute("data-umds-appearance","liquid");
+  for(const selector of [".toc",".page",".panel"])await expectRadius(selector);
+  await page.locator("#adv-combo .umds-picker-toggle").click();await expectRadius("#adv-combo-list");await page.keyboard.press("Escape");
+  await page.locator("#notification-demo .umds-notification-trigger").click();await expectRadius("#notification-demo .umds-notification-panel");
+ }
+});
+
 for(const dark of [false,true])test("Unified catalog and legacy URL migration "+(dark?"dark":"light"),async({page})=>{
  await page.goto("/");await page.evaluate(d=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:d?"dark":"light",appearance:"glass",typography:"large",wallpaper:"prism"})),dark);
  for(const path of ["/components/","/components/?layout=standard","/classic.html","/compact.html","/workspace.html","/?layout=standard"]){
