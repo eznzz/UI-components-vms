@@ -10,15 +10,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tokens/tokens.css?v=32">
+  <link rel="stylesheet" href="tokens/tokens.css?v=33">
   <link rel="stylesheet" href="style.css?v=1.1-rc4">
   <link rel="stylesheet" href="components/patterns.css">
   <link rel="stylesheet" href="components/charts.css">
-  <link rel="stylesheet" href="components/compact-shell.css?v=32">
+  <link rel="stylesheet" href="components/compact-shell.css?v=33">
 </head>
 <body>
 <div class="app umds-shell-compact" data-umds-account="demo" data-umds-unread="2" data-umds-activity='{"overview":0,"reports":3,"objects":2,"settings":1,"files":5}'> 
-  <header class="umds-mobile-header"><button type="button" class="burger umds-mobile-burger" id="umdsMobileBurger" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button><span class="umds-mobile-brand">UMDS</span><a class="umds-mobile-notifications" data-umds-center href="#notifications" aria-label="Уведомления, требуют внимания: 2"><span class="umds-nav-glyph has-count"><i class="fa-solid fa-bell icon" aria-hidden="true"></i><span class="umds-nav-count" data-umds-count="attention" data-count-kind="attention" aria-hidden="true">2</span></span></a></header>
+  <header class="umds-mobile-header"><button type="button" class="burger umds-mobile-burger" id="umdsMobileBurger" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button><span class="umds-mobile-brand">UMDS</span><a class="umds-mobile-notifications" data-umds-center aria-haspopup="dialog" aria-controls="umdsNotificationPopup" aria-expanded="false" href="#notifications" aria-label="Уведомления, требуют внимания: 2"><span class="umds-nav-glyph has-count"><i class="fa-solid fa-bell icon" aria-hidden="true"></i><span class="umds-nav-count" data-umds-count="attention" data-count-kind="attention" aria-hidden="true">2</span></span></a></header>
   <div class="umds-mobile-overlay" hidden></div>
   <aside class="sidebar" id="sidebar">
     <div class="sidebar__logo"><div class="sidebar__logo-mark"><i class="fa-solid fa-chart-line"></i></div><span class="sidebar__logo-text">UMDS</span></div>
@@ -33,25 +33,32 @@
       </ul>
     </nav>
     <button type="button" class="umds-rail-toggle" aria-label="Свернуть меню" aria-controls="umdsPrimaryNav" aria-expanded="true"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-    <div class="sidebar__footer"><nav class="sidebar__nav umds-notification-area" aria-label="Центр уведомлений"><a href="#notifications" data-umds-center aria-label="Уведомления, требуют внимания: 2"><span class="umds-nav-glyph has-count"><i class="fa-solid fa-bell icon" aria-hidden="true"></i><span class="umds-nav-count" data-umds-count="attention" data-count-kind="attention" aria-hidden="true">2</span></span><span class="umds-nav-label">Уведомления</span></a></nav><div class="user-menu" id="userMenu">
+    <div class="sidebar__footer"><nav class="sidebar__nav umds-notification-area" aria-label="Центр уведомлений"><a href="#notifications" data-umds-center aria-haspopup="dialog" aria-controls="umdsNotificationPopup" aria-expanded="false" aria-label="Уведомления, требуют внимания: 2"><span class="umds-nav-glyph has-count"><i class="fa-solid fa-bell icon" aria-hidden="true"></i><span class="umds-nav-count" data-umds-count="attention" data-count-kind="attention" aria-hidden="true">2</span></span><span class="umds-nav-label">Уведомления</span></a></nav><div class="user-menu" id="userMenu">
         <button class="user-menu__trigger" id="userTrigger" aria-label="Личный кабинет" aria-controls="userDropdown" aria-expanded="false" type="button">
           <span class="avatar" aria-hidden="true">А</span><span class="name">Профиль</span>
         </button>
         <div class="user-menu__dropdown" id="userDropdown">
           <div class="user-menu__header"><div class="avatar">А</div><div class="info"><strong>Администратор</strong><small>demo@example.com</small></div></div>
           <ul class="user-menu__list">
-            <li><a href="#settings"><i class="fa-solid fa-user icon" aria-hidden="true"></i> Мой профиль</a></li>
-            <li><a href="#settings"><i class="fa-solid fa-sliders icon" aria-hidden="true"></i> Настройки аккаунта</a></li>
-            <li><a href="#notifications"><i class="fa-solid fa-bell icon" aria-hidden="true"></i> Уведомления</a></li>
-            <li class="divider" aria-hidden="true"></li>
-            <li><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"><span><i class="fa-solid fa-moon icon" id="themeIcon"></i><span id="themeLabel">Тёмная тема</span></span><span class="theme-toggle__switch" aria-hidden="true"></span></button></li>
+            <li><button type="button" id="umdsProfileOpen"><i class="fa-solid fa-user icon" aria-hidden="true"></i> Мой профиль</button></li>
+            <li><button type="button" id="umdsThemeOpen"><i class="fa-solid fa-desktop icon" aria-hidden="true"></i> Системная тема <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></li>
             <li class="divider" aria-hidden="true"></li>
             <li><button type="button" disabled aria-disabled="true"><i class="fa-solid fa-right-from-bracket icon" aria-hidden="true"></i> Выйти (демо)</button></li>
           </ul>
+          <div id="umdsProfilePanel" hidden><button type="button" data-umds-back>← Назад</button><h3>Мой профиль</h3><p>Администратор · demo@example.com</p><p>Персональные данные (демо)</p></div>
+          <div id="umdsThemePanel" hidden><button type="button" data-umds-back>← Назад</button><h3>Системная тема</h3>
+            <fieldset><legend>Цветовая тема</legend><label><input type="radio" name="umds-theme-choice" value="light"> Светлая</label><label><input type="radio" name="umds-theme-choice" value="dark"> Тёмная</label><label><input type="radio" name="umds-theme-choice" value="auto"> Автоматически</label></fieldset>
+            <label><input type="checkbox" id="umdsGlass"> Режим стекла</label><fieldset><legend>Размер шрифта</legend><label><input type="radio" name="umds-type-choice" value="small"> Мелкий</label><label><input type="radio" name="umds-type-choice" value="standard"> Стандартный</label><label><input type="radio" name="umds-type-choice" value="large"> Крупный</label></fieldset>
+          </div>
         </div>
       </div></div>
   </aside>
   
+  <section id="umdsNotificationPopup" class="umds-notification-popup" role="dialog" aria-labelledby="umdsPopupTitle" hidden>
+    <div class="umds-popup-header"><h2 id="umdsPopupTitle">Уведомления</h2><button type="button" id="umdsPopupMore" aria-label="Действия с уведомлениями" aria-expanded="false" aria-controls="umdsPopupActions">⋯</button><button type="button" id="umdsPopupClose" aria-label="Закрыть уведомления">×</button></div>
+    <div id="umdsPopupActions" hidden><button type="button" id="umdsSeenAll">Отметить все просмотренными</button></div>
+    <ul id="umdsRecentEvents" class="umds-event-list"></ul><a href="#notifications" id="umdsAllNotifications">Все уведомления →</a>
+  </section>
   <div class="main">
 
     <main class="content" id="main-content">
@@ -73,8 +80,8 @@
     <footer class="umds-compact-footer"><nav aria-label="Дополнительная навигация"><a href="classic.html">Классический вид</a><a href="components/index.html">Компоненты</a><a href="docs/DESIGN_SYSTEM_CONSTITUTION.md">Документация</a><a href="https://github.com/eznzz/UMDS-kit/issues">Поддержка</a></nav><span>© 2026 UMDS · v1.1 RC</span></footer>
   </div>
 </div>
-<script src="script.js?v=32"></script>
-<script src="components/compact-shell-demo.js?v=32"></script>
+<script src="script.js?v=33"></script>
+<script src="components/compact-shell-demo.js?v=33"></script>
 
 </body>
 </html>
