@@ -347,7 +347,7 @@ for(const width of [390,1280])test("Glass wallpaper collections follow resolved 
  const open=async()=>{if(width<768)await page.locator("#umdsMobileBurger").click();await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();};
  const background=()=>body.evaluate(el=>getComputedStyle(el,"::before").backgroundImage);
  const supported=await page.evaluate(()=>CSS.supports("background-color","color-mix(in srgb,white 94%,transparent)")&&(CSS.supports("backdrop-filter","blur(12px)")||CSS.supports("-webkit-backdrop-filter","blur(12px)")));
- const assertWallpaper=async(name)=>{if(supported){await expect.poll(background).toContain(name+".webp");expect(await body.evaluate(el=>getComputedStyle(el,"::before").filter)).toBe("blur(16px)");expect(await body.evaluate(el=>getComputedStyle(el).filter)).toBe("none");expect(await page.locator(".content__card").first().evaluate(el=>getComputedStyle(el).filter)).toBe("none");const url=await body.evaluate(el=>getComputedStyle(el,"::before").backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1]);const size=await page.evaluate(async url=>{const img=new Image();img.src=url;await img.decode();return [img.naturalWidth,img.naturalHeight]},url);expect(size).toEqual([1920,1080]);}};
+ const assertWallpaper=async(name)=>{if(supported){await expect.poll(background).toContain(name+".webp");expect(await body.evaluate(el=>(getComputedStyle(el,"::before").filter||getComputedStyle(el,"::before").webkitFilter||getComputedStyle(el,"::before").getPropertyValue("-webkit-filter")))).toBe("blur(16px)");expect(await body.evaluate(el=>(getComputedStyle(el).filter||getComputedStyle(el).webkitFilter||getComputedStyle(el).getPropertyValue("-webkit-filter")))).toBe("none");expect(await page.locator(".content__card").first().evaluate(el=>(getComputedStyle(el).filter||getComputedStyle(el).webkitFilter||getComputedStyle(el).getPropertyValue("-webkit-filter")))).toBe("none");const url=await body.evaluate(el=>getComputedStyle(el,"::before").backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1]);const size=await page.evaluate(async url=>{const img=new Image();img.src=url;await img.decode();return [img.naturalWidth,img.naturalHeight]},url);expect(size).toEqual([1920,1080]);}};
  await open();await expect(picker).toBeHidden();expect(await background()).toBe("none");
  await glass.locator('..').click();await expect(picker).toBeVisible();await expect(page.locator("#umdsWallpaperName")).toHaveText("Midnight Depth");await assertWallpaper("midnight-depth-light");
  await page.locator("#umdsWallpaperNext").click();await expect(page.locator("#umdsWallpaperName")).toHaveText("Prism Glass");await assertWallpaper("prism-glass-light");
@@ -384,4 +384,16 @@ test("system preferences reuse Switch and Radio within a single container",async
  await page.setViewportSize({width:1280,height:900});await page.goto("/");await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();
  const container=page.locator("#umdsThemePanel .umds-theme-controls");await expect(container.locator(".umds-radio-group")).toHaveCount(2);await expect(container.getByRole("radio")).toHaveCount(6);await expect(container.getByRole("switch")).toHaveCount(1);
  await container.locator(".umds-switch").click();await expect(container.getByRole("switch")).toBeChecked();await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","glass");await expect(container.locator("#umdsWallpaperPicker")).toBeVisible();
+});
+
+for(const width of [390,1440])test("visual acceptance matrix six appearances "+width,async({page},info)=>{
+ await page.setViewportSize({width,height:900});for(const [theme,appearance,wallpaper] of [["light","solid","midnight"],["dark","solid","midnight"],["light","glass","midnight"],["dark","glass","midnight"],["light","glass","prism"],["dark","glass","prism"]]){
+  await page.goto("/");await page.evaluate(p=>localStorage.setItem("umds-preferences:demo",JSON.stringify(p)),{theme,appearance,wallpaper,typography:"standard"});await page.reload();await page.evaluate(()=>document.fonts.ready);
+  const body=page.locator("body");await expect(body).toHaveAttribute("data-umds-appearance",appearance);await expect(body).toHaveAttribute("data-umds-wallpaper",wallpaper);
+  if(theme==="dark")await expect(body).toHaveClass(/dark/);else await expect(body).not.toHaveClass(/dark/);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
+  await info.attach([theme,appearance,wallpaper,width].join("-"),{body:await page.screenshot({animations:"disabled",fullPage:true}),contentType:"image/png"});
+  const bell=page.locator(width<768?".umds-mobile-notifications":".umds-notification-area a");await bell.click();await expect(page.locator("#umdsNotificationPopup")).toBeVisible();
+  await info.attach(["notification",theme,appearance,wallpaper,width].join("-"),{body:await page.screenshot({animations:"disabled"}),contentType:"image/png"});await page.keyboard.press("Escape");
+ }
 });
