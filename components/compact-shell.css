@@ -183,3 +183,14 @@
 #umdsRecentGridScroll .umds-notification-grid{table-layout:auto;width:100%}
 #umdsRecentGridScroll .umds-notification-item-link{display:block}
 #umdsRecentGridScroll .umds-notification-item-link :is(strong,.umds-event-meta){display:block}
+
+/* Wallpaper picker uses the active resolved theme; only visible with Glass. */
+.umds-wallpaper-switcher{display:grid;grid-template-columns:var(--umds-touch-target) minmax(0,1fr) var(--umds-touch-target);align-items:center;gap:var(--umds-space-1)}
+.umds-wallpaper-switcher button{display:grid;place-items:center;min-height:var(--umds-touch-target);width:100%;border:0;border-radius:var(--umds-radius-control);background:transparent;color:var(--umds-color-text);cursor:pointer;font:inherit}
+.umds-wallpaper-switcher button:hover{background:var(--umds-color-surface-subtle)}
+.umds-wallpaper-switcher button:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}
+.umds-wallpaper-specimen{min-width:0;display:grid;gap:var(--umds-space-1);text-align:center;font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line);font-weight:var(--umds-type-caption-weight)}
+.umds-wallpaper-preview{width:100%;aspect-ratio:16 / 9;background-color:var(--umds-color-surface-subtle);border-radius:var(--umds-radius-control);border:1px solid var(--umds-color-border)}
+.umds-wallpaper-indicators{display:flex;justify-content:center;gap:var(--umds-space-2)}
+.umds-wallpaper-indicators span{width:var(--umds-unseen-marker-size);height:var(--umds-unseen-marker-size);border-radius:50%;background:var(--umds-color-border)}
+body[data-umds-wallpaper=midnight] [data-wallpaper-indicator=midnight],body[data-umds-wallpaper=prism] [data-wallpaper-indicator=prism]{background:var(--umds-color-primary)}
