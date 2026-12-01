@@ -6,6 +6,11 @@
 - Replace Glass runtime filters altogether with offline-softened raster assets and static alpha surfaces; floating interaction surfaces are opaque; preserve original art and native badge states. Remove remaining sidebar notification styles.
 - Expanded responsive test matrix through 3840 CSS px, all 31 catalog section containers, three typography sizes and six visual modes. Recreated constitution and audit documentation; candidate CI and manual acceptance pending.
 
+## Unreleased — Data-aware charts and Optical Glass cascade
+
+- Compact plots for up to six categories, full-width trends with fixed 224px plot height, and explicit width selection. Preserve Data Grid width and accessibility.
+- Fix merged Optical Glass rail specificity regression (76% rather than 78% tint); last CI 174/180, new candidate pending.
+
 ## Unreleased — Optical Glass material
 
 - Replace near-opaque 94% shell and card surfaces with 76%/78% optical tint, 32% nested KPI tint, directional gradient and inset rim. No live filters or actual refraction; preserve static artwork, opaque menus and data surfaces. Visual acceptance pending.
