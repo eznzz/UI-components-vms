@@ -27,3 +27,5 @@ Inactive Module: verify exact colors, unchanged geometry, no href/tab stop/aria-
 Responsive navigation gate: desktop internal toggle bounds and single-line labels, both widths, per-account preference persistence and isolation, mobile closed drawer/inert content and focus restoration, count 0/1/9/10/99, clipping at 320/360/375/390/428/767 widths, both themes. Manual touch/AT/device visual QA required.
 
 Regression: verify all navigation glyphs 16px across the viewport/theme matrix; all canonical desktop labels including active Notifications fit on one line. Verify internal toggle geometry and permanent visibility; preserve mobile focus restoration after fragment navigation.
+
+Check independent module and attention counts, badge bounds in both desktop widths and mobile drawer, header bell, no Burger badge, filters, explicit seen vs acknowledgment, visible New marker and state in grid and cards, no selection/status loss. Device and AT review pending.

@@ -90,7 +90,7 @@
     let mode = 'expanded', opened = false;
     const load = () => { try { mode = localStorage.getItem(key()) === 'collapsed' ? 'collapsed' : 'expanded'; } catch (_) { mode = 'expanded'; } };
     function measureLabels() {
-      const labels = [...nav.querySelectorAll('.umds-nav-label')];
+      const labels = [...rail.querySelectorAll('.umds-nav-label')];
       const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
       if (!ctx || !labels.length || mq.matches || mode === 'collapsed') return;
       let width = 0;
@@ -119,12 +119,17 @@
       }
     }
     function count() {
-      const n = Number(root.dataset.umdsUnread);
-      const unread = Number.isSafeInteger(n) && n > 0 ? n : 0;
-      root.querySelectorAll('[data-umds-count]').forEach(b => { b.hidden = unread === 0; b.textContent = unread > 9 ? '9+' : String(unread); b.closest('.umds-nav-glyph')?.classList.toggle('has-count',unread > 0); });
-      root.querySelectorAll('[data-umds-unread-total]').forEach(el => {el.textContent = String(unread);});
-      nav.querySelector('a[href="#notifications"]')?.setAttribute('aria-label','Уведомления, непрочитанных: ' + unread);
-      burger.setAttribute('aria-label',(opened?'Закрыть меню':'Открыть меню')+', непрочитанных: '+unread);
+      const safe=n=>Number.isSafeInteger(Number(n))&&Number(n)>0?Number(n):0;
+      const attention=safe(root.dataset.umdsUnread);
+      let activity={};try{const parsed=JSON.parse(root.dataset.umdsActivity||'{}');if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))activity=parsed;}catch(_){}
+      root.querySelectorAll('[data-umds-count]').forEach(b=>{
+        const urgent=b.dataset.countKind==='attention', id=b.dataset.umdsCount;
+        const n=urgent?attention:safe(Object.hasOwn(activity,id)?activity[id]:0);
+        b.hidden=n===0;b.textContent=n>9?'9+':String(n);b.closest('.umds-nav-glyph')?.classList.toggle('has-count',n>0);
+        const link=b.closest('a');if(link){const label=link.querySelector('.umds-nav-label')?.textContent.trim()||'Уведомления';link.setAttribute('aria-label',label+(urgent?', требуют внимания: ':', новые события: ')+n);}
+      });
+      root.querySelectorAll('[data-umds-unread-total]').forEach(el=>el.textContent=String(attention));
+      burger.setAttribute('aria-label',opened?'Закрыть меню':'Открыть меню');
     }
     function drawer(value, restore = false) {
       opened = mq.matches && !!value;
@@ -147,6 +152,7 @@
     toggle.addEventListener('click',()=>setMode(mode==='collapsed'?'expanded':'collapsed'));
     burger.addEventListener('click',()=>drawer(!opened,opened));
     overlay.addEventListener('click',()=>drawer(false,true));
+    root.querySelector('.umds-mobile-notifications')?.addEventListener('click',()=>{if(opened)drawer(false);});
     rail.addEventListener('click',e=>{
       if(!opened) return;
       const link=e.target.closest('a[href]');
@@ -165,7 +171,7 @@
       if (!opened) return;
       if(e.key==='Escape'){if(root.querySelector('#userMenu.open'))return; e.preventDefault();drawer(false,true);}
       if(e.key==='Tab'){
-        const focusable=[burger,...rail.querySelectorAll('a[href],button:not(:disabled)')].filter(el=>el.getClientRects().length && getComputedStyle(el).visibility!=='hidden');
+        const focusable=[burger,root.querySelector('.umds-mobile-notifications'),...rail.querySelectorAll('a[href],button:not(:disabled)')].filter(el=>el&&el.getClientRects().length && getComputedStyle(el).visibility!=='hidden');
         const first=focusable[0],last=focusable[focusable.length-1];
         if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
         else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
@@ -180,7 +186,7 @@
     new MutationObserver(records=>{
       if(records.some(r=>r.attributeName==='data-umds-account')){load();setMode(mode,false);drawer(false);}
       count();
-    }).observe(root,{attributes:true,attributeFilter:['data-umds-account','data-umds-unread']});
+    }).observe(root,{attributes:true,attributeFilter:['data-umds-account','data-umds-unread','data-umds-activity']});
     root.addEventListener('umds:sidebar-mode-set',e=>setMode(e.detail?.mode,false));
   }
 

@@ -23,3 +23,5 @@ Next: Core static/browser CI, manual visual and accessibility review, then expli
 2026-12-01 — PR #29 merged, Pages succeeded (46634917153); static job passed, browser run 46634918652: 76 passed, 8 failed (mobile focus after fragment navigation; Firefox hover visibility). Owner approved 112px expanded rail, adaptive label sizing and internal toggle after nav. Candidate addresses these errors; CI pending.
 
 2026-12-01 — PR #30 merged at 7826785; Pages passed (46636556271), all 84 browser tests passed, static validator failed on unregistered runtime rail-label-width (46636558986). Candidate registers the token and alias without changing visual behavior. CI pending.
+
+2026-12-01 — PR #31 head CI passed (46637812318, 46637801478); notification and Unseen candidate builds on its token fix. New CI pending.
