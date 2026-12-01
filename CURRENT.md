@@ -1,5 +1,98 @@
 # CURRENT — Universal Monitoring Design System Kit
 
+**Checkpoint:** 2026-12-01  
+**Release:** v1.1 RC — Analytical Edition; Glass Edition approved for testing, not implemented.  
+**Baseline:** main `71843ad80ad617f2ec9d7adddbcc7af4c6fc8950` (before this documentation checkpoint).
+
+## 1. Repository and validation status
+
+- PR #31 — runtime rail-label-width token and legacy alias: merged.
+- PR #32 — module activity, Notification Center and initial Unseen specimens: merged.
+- PR #31 head CI runs 46637812318 / 46637801478 passed; PR #32 head CI runs 46638663565 / 46638653220 passed.
+- Main CI [46644049983](https://github.com/eznzz/UMDS-kit/actions/runs/46644049983): in_progress at checkpoint. Jobs: static: success; browser: in_progress.
+- Main Pages deployment [46644048307](https://github.com/eznzz/UMDS-kit/actions/runs/46644048307): success.
+- No stable release, production migration or consumer synchronization approved.
+- Next implementation PR is not yet created; this document records acceptance, not completed implementation.
+
+## 2. Existing canonical foundations
+
+Framework-free HTML/CSS/JS; UMDS namespace and compatibility aliases. Compact Shell is canonical; Classic compatibility only. One Data Grid family. Inter / Arial / generic sans-serif; Font Awesome Free 6.5.2 for icons only. Strict reference conformity applies to all components and products. Graphite & Midnight Blue, Light/Dark, Solid Primary active navigation. Light subtle surface #EFF0F3, Dark #242831. Existing weights and spacing preserved. No decorative borders/shadows in Solid shell.
+
+Desktop ≥768px: expanded rail minimum 112px, measure actual active label font and padding, round to 4px, cap min(240px,40vw), wrap rather than shrink. Collapsed 56px; 16px glyphs; 36px internal collapse control below navigation. Mobile ≤767px: 56px header, 44px Burger, drawer up to 264px/85vw, row height ≥48px; desktop preference retained. Disabled modules visible without click, focus, active state or count.
+
+## 3. Activity and Notification Center — approved final contract
+
+Merged PR #32 implements independent module counts, separated desktop notification area above profile, mobile header bell, filters and initial linked Unseen specimens. Its individual viewed buttons and earlier notification layout are **superseded by the following approved requirements**, pending implementation.
+
+- Per-module count = unseen authorized events; attention count = outstanding actionable alerts, not total unseen. Primary/on-primary module badges, inverted for active navigation; destructive/on-destructive attention badge. 10/600/14, minimum 14px, 1–9 exact, 9+ for ≥10, hidden at zero, exact accessible count. Close to 16px icons, no clipping.
+- Mobile bell on right of header; Burger has no badge. Desktop separate notification area above profile, after collapse control and spacer. No duplicate destinations with inconsistent state.
+- Notification Center has popup feed and full section, filters by module/status/severity, actionable and ordinary activity. Opening center or module does not clear counts.
+- Sole mass Seen action: “Отметить все просмотренными” inside Notification Center popup overflow menu. Applies to all authorized events existing at command snapshot, including across modules; later arrivals stay Unseen. No bulk/individual Seen buttons in sections, no per-item Context Menu Seen action, no manual reset to Unseen.
+- Activate informational item by click/tap/keyboard; if detail exists, mark Seen only after successful content opening/loading; if no detail, deliberate activation of item itself marks Seen. Hover, focus, scroll, checkbox selection, opening a section or tab alone, failed loads and unrelated nested controls do not mark Seen. Accordion opening after content load; tree expansion alone does not clear descendants. Preserve keyboard access.
+- Seen, Acknowledged, Resolved independent; viewing never acknowledges or resolves. Acknowledgment reduces outstanding attention, not unseen count unless actual viewing independently occurred. Significant new version creates new unseen event; no arbitrary repeated polling events.
+- Host-authoritative account-scoped state: user_id, module_id, entity_id, event_id, event_version, seen_at, acknowledged_at, resolved_at; deduplicate and enforce permissions server-side. Synchronize counts and all linked instances. Browser demo is not a backend.
+
+## 4. Universal Seen / Unseen — approved final visual contract
+
+Canonical semantic tokens to register (and legacy aliases): --umds-color-unseen-bg (#E6E9ED Light / #39404F Dark), --umds-color-unseen-marker (#30476D Light / #A0B7E0 Dark), --umds-unseen-marker-size (6px). Use one canonical attribute contract; reconcile existing data-umds-unseen with proposed data-umds-seen during implementation, without competing sources of truth.
+
+Full-row Unseen: background covers every cell and full width/height of row, margin 0, radius 0, no internal gaps or decorative borders; normal content padding and functional dividers retained. Marker and accessible text distinguish from Selected. Preserve business status, selection and focus independently. Cards use whole existing surface; no isolated inner highlight.
+
+Apply to Data Grid, List, Tree row, File Item, Event Log, Timeline, Notification Item, Card, KPI Card, Accordion header; Tabs and Sidebar use counts/markers; Charts show new data-version marker without changing data colors. Controls are not information items. Provide Seen/Unseen specimens and regression checks for every applicable family.
+
+## 5. Typography — approved, pending implementation
+
+Three scales: Small / Standard / Large. Existing sizes become Large. Standard for new accounts; migrate existing preferences without silently shrinking current Large. Token overrides in rem, no global zoom, transform scale or root font-size lock. Same approved weights; browser zoom remains supported.
+
+| Role | Small size/line | Standard size/line | Large size/line | Weight |
+|---|---|---|---|---|
+| Caption | 10/14 | 11/15 | 12/16 | 400 |
+| Label | 11/16 | 12/17 | 13/18 | 500 |
+| Body | 12/16 | 13/18 | 14/20 | 400 |
+| Body emphasis | 12/16 | 13/18 | 14/20 | 600 |
+| Button | 12/16 | 13/18 | 14/20 | 500 |
+| Input | 12/16 | 13/18 | 14/20 | 400 |
+| Navigation | 12/16 | 13/18 | 14/20 | 500 |
+| Navigation active | 12/16 | 13/18 | 14/20 | 600 |
+| Rail | 10/14 | 11/15 | 12/16 | 500 |
+| Rail active | 10/14 | 11/15 | 12/16 | 600 |
+| Data | 12/16 | 13/18 | 14/20 | 400 |
+| Data compact | 11/14 | 12/16 | 13/18 | 400 |
+| Table header | 10/14 | 11/15 | 12/16 | 500 |
+| Badge | 10/14 | 11/15 | 12/16 | 500 |
+| Section | 13/18 | 14/20 | 15/22 | 500 |
+| Panel | 15/20 | 16/22 | 17/24 | 600 |
+| Heading | 16/22 | 18/25 | 20/28 | 600 |
+| Page title | 20/28 | 22/30 | 24/32 | 600 |
+| Display | 24/32 | 28/36 | 32/40 | 700 |
+| KPI | 24/32 | 28/36 | 32/40 | 600 |
+| Chart label | 10/14 | 11/15 | 12/16 | 400 |
+| Profile name | 12/16 | 13/18 | 14/20 | 600 |
+
+Fixed: branding, avatar text, 32px avatar, icons, 10/600/14 nav counts, 6px Unseen marker, 16/24 mobile Input, 44px touch targets and rail minima. 10px only approved compact auxiliary roles; data body ≥12px. Remeasure rail on scale changes. Update typography Constitution exception and computed-style checks.
+
+## 6. System Theme Settings — approved, pending implementation
+
+New nested “Системная тема” section in profile menu with back navigation; replaces standalone dark-theme switch. Color radio choices Светлая / Тёмная / Автоматически, independent “Режим стекла” switch, font choice Мелкий / Стандартный / Крупный. Immediate application, no Save button. Native accessible controls, visible focus, keyboard navigation, mobile fit and Escape behavior.
+
+Canonical preferences: theme light/dark/auto; appearance solid/glass; typography small/standard/large. Defaults auto, solid, standard for new users; preserve existing explicit theme/size preferences. Auto follows prefers-color-scheme live. Host persists per account; browser cache only local acceleration. Test account changes, storage failures, reload, cross-tab sync and system theme changes. 18 preference combinations, 12 resolved visual combinations.
+
+## 7. Glass Edition — approved, pending implementation
+
+Final approved wallpaper pair: Midnight Depth, second generated pair based on owner-supplied glass reference, with matching composition and light/dark color treatment (not guaranteed pixel-identical). Source renders were 1672×941; prepare exact 1920×1080 WebP, target ≤350 KB each, no text/logos, local assets, load only current Glass theme. Approved source images must be recovered from the conversation and verified; not yet committed. Do not substitute earlier rejected pair.
+
+- --umds-glass-opacity: 0.94; background alpha only, never entire element opacity. Same in both themes.
+- Blur 12px only limited Sidebar, Mobile Header, Notification Center, Dropdown/Popover surfaces. No per-row/per-card/nested blur. Content Card, KPI Card and Modal use 94% surface without blur. Static subtle optical edge highlight only in Glass.
+- Data Grid, Input/Select, Active/Selected/Unseen, text, icons and data colors stay fully opaque. Preserve semantic colors and contrast on actual composited surfaces.
+- No animated background or filter, WebGL/Canvas effects, excessive compositing layers. Use static artwork; fallback opaque Solid when blur unsupported or reduced transparency requested; consider preblurred assets if measurements require.
+- Performance targets, not measured results: 60 FPS where hardware supports, ≤5% FPS regression vs Solid on representative same-device workloads, 16.67ms frame budget at 60Hz. Compare large grid scrolling, live charts, notification popup, resize and mobile drawer; inspect frame timing and contrast. Do not claim target achieved without evidence.
+
+## 8. Next implementation and release gate
+
+Implement the approved final Seen/Unseen contract and personalization package in a new feature PR from current main (number assigned by GitHub; #33 was anticipated before this checkpoint). Update shared tokens/aliases, runtime and catalog, approved artwork, Constitution, foundations/typography/components/compact-shell/integration/QA documentation, CHANGELOG and CURRENT. Preserve legacy compatibility and existing regression tests. Add static and browser tests for state semantics, all scales/themes/styles, device widths, focus, contrast and preference isolation. Run CI; manually inspect rendered Light/Dark Glass screenshots and physical device/AT behavior; benchmark FPS before acceptance. No stable tag and no consumer sync until explicit approval. Consumer eznzz/ui-monitoring-project remains unchanged in this checkpoint.
+
+## 9. Prior checkpoint history
+
 2026-11-30 — v1.1 release candidate, not stable. Scope: shared foundations, dashboard shell, components, patterns and charts. All 17 approved expansion components remain in scope. Existing Core implementation and tests retained. Approved standards: framework-free HTML/CSS/JS, canonical UMDS namespace, Flat UI, Inter 400/500/600/700, Font Awesome Free 6.5.2, shared Light/Dark geometry and one Data Grid family.
 
 Next: Core static/browser CI, manual visual and accessibility review, then explicit release approval. No stable tag or consumer synchronization until review. See docs/DESIGN_SYSTEM_CONSTITUTION.md, docs/ROADMAP.md, docs/qa.md and CHANGELOG.md.
