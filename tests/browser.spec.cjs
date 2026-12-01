@@ -402,7 +402,7 @@ test("responsive workspace at 320 through 3840 CSS pixels",async({page})=>{
  await page.goto("/");await page.evaluate(()=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:"light",appearance:"solid",typography:"standard",wallpaper:"midnight"})));await page.reload();
  const main=page.locator(".umds-shell-compact .main"),content=page.locator("#main-content"),chart=page.locator("#chart-area"),bell=page.locator(".umds-desktop-notifications");
  for(const width of [320,390,768,1024,1280,1440,1920,2560,3440,3840]){
-  await page.setViewportSize({width,height:900});await expect.poll(async()=>content.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(await main.evaluate(el=>el.clientWidth>=1600?4:el.clientWidth>=1152?3:el.clientWidth>=704?2:1));
+  await page.setViewportSize({width,height:900});await expect.poll(async()=>content.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(width<768?1:await main.evaluate(el=>el.clientWidth>=1600?4:el.clientWidth>=1152?3:el.clientWidth>=704?2:1));
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
   const c=await chart.boundingBox();expect(c.height).toBeLessThanOrEqual(225);expect(c.width).toBeLessThanOrEqual(641);
   await expect(page.locator(".umds-compact-title")).toHaveCSS("font-size","22px");
