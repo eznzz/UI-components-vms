@@ -57,7 +57,7 @@ for p in [root / "style.css", *(root / "components").glob("*.css")]:
 charts_css = (root / "components/charts.css").read_text()
 catalog_html = (root / "components/index.html").read_text()
 chart_section = catalog_html.split('<section id="charts"', 1)[1].split('<section id="breadcrumbs"', 1)[0]
-assert ".chart-kpi-grid .chart-kpi{".replace(" ", "") in charts_css.replace(" ", "")
+assert ".chart-kpi-grid .chart-kpi{" in charts_css
 assert "font-family:var(--umds-font-body)" in charts_css
 assert len(re.findall(r'<article class="chart-kpi" data-kpi=', chart_section)) == 4
 for value in ("128", "112", "11", "99,8%"):
