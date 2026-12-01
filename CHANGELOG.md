@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Inactive Module
+- Add a noninteractive, visually subdued navigation placeholder with dedicated theme token, canonical Dashboard specimen, normative behavior and regression tests. Existing enabled/active states and typography unchanged.
+
 ## Unreleased — Typography normalization
 - Restrict text stack to Inter and Arial, generic sans-serif last; retain icon-only Font Awesome. Deprecate mono token as read alias. Normalize component typography, add named profile/rail/brand roles and numeric-cell contract. Add strict reference governance, catalog samples and regression tests. CI/manual review pending.
 

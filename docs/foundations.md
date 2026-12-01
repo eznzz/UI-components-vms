@@ -58,3 +58,5 @@ Owner approved 2026-12-01. Graphite neutral surfaces; Midnight Blue for actions,
 Light surface refinement: surface-subtle is #EFF0F3 across all components, including Compact Sidebar and nested KPI tiles. Dark palette, input-disabled-bg and Solid Active remain unchanged.
 
 Text families: Inter, Arial, sans-serif only; see Typography. All text uses the canonical stack; font-mono is a deprecated compatibility alias. Icon assets are separate.
+
+Inactive Module semantic token: `--umds-color-inactive-module` = `#78818F` (Light), `#798392` (Dark). Only for disabled navigation labels and icons; not for ordinary readable content or enabled navigation. The disabled component contrast target is at least 3:1 against the rail, intentionally below the enabled muted icon contrast. Not a claim of 4.5:1 normal text contrast.

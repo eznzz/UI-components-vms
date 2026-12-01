@@ -166,7 +166,7 @@ a:hover {
     gap: var(--umds-space-1);
 }
 
-.sidebar__nav a {display: flex;
+.sidebar__nav a, .sidebar__nav .umds-nav-inactive-module {display: flex;
     align-items: center;
     gap: var(--umds-space-3);
     padding: 11px 14px;
@@ -695,3 +695,6 @@ body.dark .theme-toggle__switch::after{background:var(--umds-color-on-primary)}
 /* Text emphasis and technical content use the same two-family contract. */
 :where(strong,b){font-weight:var(--umds-weight-semibold)}
 :where(code,pre,kbd,samp){font-family:var(--umds-font-body)}
+
+/* Inactive Module: noninteractive placeholder, never a live destination. */
+.sidebar__nav .umds-nav-inactive-module,.sidebar__nav .umds-nav-inactive-module .icon{color:var(--umds-color-inactive-module);background:transparent;cursor:not-allowed}
