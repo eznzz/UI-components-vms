@@ -2,8 +2,8 @@
 
 **Checkpoint:** 2026-12-01  
 **Release:** v1.1 RC, candidate only (not stable).  
-**Main baseline:** PR #45, 18df1032a24df00f8d8e335a60efd468e9889a08.  
-**Candidate:** [PR #46](https://github.com/eznzz/UMDS-kit/pull/46), feat/responsive-system-rework; Optical Glass material revision.  
+**Main baseline:** PR #46, `10bd684794fc4476f92c8add8348989b94839cc4` (merged; Optical Glass CI 174/180).
+**Candidate:** `fix/chart-density-and-glass-cascade` — data-aware charts and Optical Glass rail cascade fix.
 **Authority:** [Recreated Constitution](docs/DESIGN_SYSTEM_CONSTITUTION.md) · [Responsive audit](docs/RESPONSIVE_AUDIT.md).
 
 ## Verified baseline
@@ -20,13 +20,14 @@
 | 5a — Static Glass and final rail cleanup | Implemented | Removed remaining sidebar notification styles; four checked-in offline-softened raster assets; no runtime filter/backdrop-filter; opaque floating panels. |
 | 5b — Optical Glass material | Implemented; review pending | Owner reported wallpaper-only effect. Reduce shell/card alpha, avoid nested opacity, add gradient and inset highlights, preserve opaque overlays and static artwork. |
 | 6 — CI | 180/180 before Optical Glass; new recheck pending | Run 46687733189: static success; 57/60 in each browser. All nine failures at catalog inventory assertion: 31 expected versus 32 actual (31 ID sections plus Data Grid width/novelty specimen). Corrected inventory assertion; geometry remains tested for every section. |
+| 6a — Chart density and Glass cascade | Implemented; candidate CI pending | Auto compact/full plot layout; fixed-height full-width Area; preserve 76% rail tint by explicit selector. |
 | 7 — Visual acceptance | Pending | Manual component states, long content, typography/zoom, contrast, physical devices, performance and published Pages. |
 
 Every stage has a separate checkpoint commit in Git history. Earlier documents and decisions retained in Git history rather than competing appendices.
 
 ## Current implementation
 - Dashboard/Compact canonical and byte-identical. Grid 1/2/3/4 tracks at available main width 44/72/100rem, mobile 1, workspace ceiling 160rem. Catalog 1/2/3 tracks at 90/126rem viewport; dense sections span all.
-- Charts: plot 14rem height, 40rem max width; sparkline 4rem height; resize redraw with measured coordinates. Fields 28rem cap in specimens. Typography only Small/Standard/Large; no automatic viewport scaling.
+- Charts use the shared renderer and actual measured plot dimensions. Default Auto uses Compact for up to six values/categories and Full for more than six (except intrinsically compact Donut and Sparkline). Compact occupies one grid track, card max 40rem, plot width min(available, 40rem, count × 6rem + 4rem); Donut plot max 20rem. Full spans the available workspace, plot width 100%, with fixed/max height 14rem (224px). Explicit data-chart-width="full" or "compact" on a plot overrides Auto for Cartesian charts; Dashboard and catalog Area demonstrate Full. Sparkline remains max 20rem wide and 4rem high. Do not cap the accompanying Data Grid to the plot width: preserve the full card frame and text equivalent. Resize redraws measured SVG coordinates; thin axis labels where necessary, do not magnify fixed viewBox geometry. These thresholds are candidate decisions subject to visual acceptance at 320–3840 CSS px. Fields 28rem cap in specimens. Typography only Small/Standard/Large.
 - Rail 96–112px tablet, 112–160px desktop, 56px collapsed, primary labels measured, no animated width. No Notification Center trigger, attention badge or destination in Sidebar. Desktop bell fixed at upper right, mobile header bell unchanged. Attention and per-module unseen counters separate.
 - Notification popup adaptive 330–480px, below bell, independent feed scroll, ellipsis «Прочитать всё», close X, whole-row navigation/chevron, dot-only novelty. Full center retains headers and borders; sole mass Seen action independent of Ack.
 - Theme panel uses shared Switch & Radio, 12px padding, 32px desktop/44px touch rows, groups separated, no redundant inner border. Immediate account-scoped preferences and wallpaper switcher retained.
@@ -48,3 +49,7 @@ Every stage has a separate checkpoint commit in Git history. Earlier documents a
 
 ## Optical Glass material checkpoint
 Owner reported that the 94% Static Glass surface looked like Solid with wallpaper. Implemented the new material policy above, without restoring live filters. Added 5 canonical tokens and corresponding compatibility aliases (197 total expected); updated browser assertions for 76/78/32% alpha, gradients, inset rims and reset in Solid. Added matching Solid/Glass reference screenshots and theoretical tint contrast checks. Confirmed run 46703909970 (pre-Optical Glass head 2d919d7e9d52f8b8c7c35bf93cc65c5398992b61): static success; 180/180 browser tests passed (4.5 minutes), including all 32 catalog section geometry assertions. Optical Glass is a separate subsequent change; its CI and visual appearance must be verified. Verified source inventory 197/197 tokens and aliases, no missing Glass token references, byte-identical Dashboard/Compact, no live filters. No merge yet.
+
+
+## Chart density checkpoint
+PR #46 merged; final head e13b27fb71f20816765c97e272686d437828e844 CI [46705813094](https://github.com/eznzz/UMDS-kit/actions/runs/46705813094): static success, 174/180 browser tests. Six failed rail material assertions (expected 0.76, actual 0.78) across all three engines; grouped Glass selector specificity caused the rail tint override to lose. Fixed rail cascade without changing the agreed alpha values; preserve no live filters. Charts use the shared renderer and actual measured plot dimensions. Default Auto uses Compact for up to six values/categories and Full for more than six (except intrinsically compact Donut and Sparkline). Compact occupies one grid track, card max 40rem, plot width min(available, 40rem, count × 6rem + 4rem); Donut plot max 20rem. Full spans the available workspace, plot width 100%, with fixed/max height 14rem (224px). Explicit data-chart-width="full" or "compact" on a plot overrides Auto for Cartesian charts; Dashboard and catalog Area demonstrate Full. Sparkline remains max 20rem wide and 4rem high. Do not cap the accompanying Data Grid to the plot width: preserve the full card frame and text equivalent. Resize redraws measured SVG coordinates; thin axis labels where necessary, do not magnify fixed viewBox geometry. These thresholds are candidate decisions subject to visual acceptance at 320–3840 CSS px. Added cross-browser geometry regressions for both modes at 320/1440/2560/3840. Candidate expected 183 tests; CI and visual acceptance pending. Do not treat earlier 180/180 as evidence for new head.
