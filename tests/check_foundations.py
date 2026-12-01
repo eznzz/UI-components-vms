@@ -131,3 +131,16 @@ for block in re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}", tokens):
 assert "box-shadow:var(--umds-glass-rim)" in glass_css
 assert "background-image:var(--glass-light)" in glass_css
 print("Optical Glass material and theoretical contrast checks passed")
+
+# All native Select specimens must use the shared component, including grid filters.
+for name in ("index.html", "compact.html", "classic.html", "components/index.html"):
+    html = (root / name).read_text()
+    for tag in re.findall(r"<select\b[^>]*>", html):
+        assert re.search(r'class="[^"]*\bumds-select\b[^"]*"', tag), (name,tag)
+    assert "select.css?v=" in html
+dashboard_html = (root / "index.html").read_text()
+assert 'id="chart-sparkline"' not in dashboard_html
+assert len(re.findall(r'class="chart-kpi"', dashboard_html)) == 4
+assert ".umds-compact-footer" in glass_css
+assert ".umds-notification-popup" in glass_css and "background-color:var(--glass-float)" in glass_css
+print("Canonical Select, uniform dashboard KPI and notification Glass checks passed")
