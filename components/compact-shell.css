@@ -138,3 +138,6 @@
 .umds-event-item{border-radius:0;border-bottom:1px solid var(--umds-color-border)}
 .umds-event-item [data-umds-seen]{cursor:pointer}
 @media(max-width:767px){.umds-notification-popup{max-height:calc(100dvh - var(--umds-rail-mobile-header) - 1rem)}}
+
+.umds-event-activate{font:inherit;font-weight:var(--umds-weight-semibold);text-align:start;color:inherit;background:transparent;border:0;padding:0;min-height:var(--umds-touch-target);cursor:pointer}
+.umds-event-activate:hover{text-decoration:underline}
