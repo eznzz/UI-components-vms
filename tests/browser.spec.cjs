@@ -259,7 +259,8 @@ for(const dark of [false,true])test("Glass preview surfaces, persistence and Sol
  const kpi=page.locator(".umds-compact-kpis>div").first();await expect.poll(()=>alpha(kpi)).toBeCloseTo(supported ? .32 : 1,2);
  for(const surface of [rail,card]){if(supported){await expect(surface).toHaveCSS("background-image",/linear-gradient/);await expect(surface).toHaveCSS("box-shadow",/inset/);}else{await expect(surface).toHaveCSS("background-image","none");}await expect(surface).toHaveCSS("opacity","1");}
 
- expect(await alpha(page.locator(".umds-data-grid").first())).toBeCloseTo(supported ? .32 : 1,2);
+ expect(await alpha(page.getByRole("table",{name:"Динамика активности",exact:true}))).toBeCloseTo(supported ? .32 : 1,2);
+ expect(await alpha(page.locator("#umdsNotificationPopup .umds-notification-grid"))).toBeCloseTo(supported ? 0 : 1,2);
  expect(await alpha(page.locator('#objects .umds-data-grid'))).toBeCloseTo(supported ? .32 : 1,2);expect(await alpha(page.locator('#umdsObjectStatus'))).toBeCloseTo(supported ? .65 : 1,2);expect(await alpha(page.locator('.umds-compact-footer'))).toBeCloseTo(supported ? .78 : 1,2);expect(await alpha(page.locator('.umds-desktop-notifications'))).toBeCloseTo(supported ? .78 : 1,2);expect(await page.locator('#objects tr[data-umds-unseen=true] td').first().evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(await page.locator('#objects tbody tr').first().locator('td').first().evaluate(el=>getComputedStyle(el).backgroundColor));
  expect(await alpha(page.locator(".sidebar__nav a.active"))).toBe(1);
  await expect(rail).toHaveCSS("opacity","1");
@@ -285,7 +286,8 @@ for(const dark of [false,true])test("shared Glass contract in component catalog 
  expect((await read(header)).blur).toBe("none");
  expect((await read(panel)).alpha).toBeCloseTo(supported ? .78 : 1,2);expect((await read(panel)).blur).toBe("none");expect((await read(panel)).opacity).toBe("1");if(supported){await expect(panel).toHaveCSS("background-image",/linear-gradient/);await expect(panel).toHaveCSS("box-shadow",/inset/);await expect(header).toHaveCSS("box-shadow",/inset/);}
  expect((await read(grid)).alpha).toBeCloseTo(supported ? .32 : 1,2);expect((await read(grid)).blur).toBe("none");
- for(const selector of [".umds-menu-list",".umds-picker-list",".umds-context-list",".umds-notification-panel"]){const overlay=page.locator(selector).first();expect((await read(overlay)).blur).toBe("none");expect((await read(overlay)).alpha).toBeCloseTo(supported ? .90 : 1,2);}
+ for(const selector of [".umds-menu-list",".umds-picker-list",".umds-context-list",".umds-notification-panel"]){const overlay=page.locator(selector).first();expect((await read(overlay)).blur).toBe("none");expect((await read(overlay)).alpha,selector+" material alpha").toBeCloseTo(supported ? .90 : 1,2);}
+ expect((await read(page.locator(".umds-notification-center-popup .umds-notification-grid"))).alpha).toBeCloseTo(supported ? 0 : 1,2);
  for(const selector of [".umds-dialog",".umds-confirm"]){const modal=page.locator(selector).first();expect((await read(modal)).blur).toBe("none");expect((await read(modal)).alpha).toBeCloseTo(supported ? .90 : 1,2);}
  await page.goto("/classic.html");await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","glass");
  await page.goto("/");await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","glass");
