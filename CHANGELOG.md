@@ -90,3 +90,7 @@
 - Shared Glass surface policy across dashboard and component catalog, opt-in demo appearance persistence, reduced-transparency fallback and nested blur prevention.
 - Scoped notification Data Grid regression assertions and shared Seen state verification.
 - Final artwork and performance acceptance pending.
+
+
+### Data Grid default for structured records
+All enumerated section datasets (notifications, files, locations, people, objects, reports, logs and other records) use the existing canonical Data Grid by default. Use native table semantics, semantic headers, density tokens, managed scroll, and shared Seen/Unseen state. Compact popups may use a single composite column; do not introduce a second table family or card-mode default. Navigation, form choices, KPI summaries and non-tabular explanatory content retain their canonical components. Charts retain a Data Grid text equivalent. Dashboard records are fictional; host owns real data and permissions.
