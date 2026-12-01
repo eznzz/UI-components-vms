@@ -23,10 +23,13 @@ Core static/browser gates and visual review before consumer adoption. Full-kit r
 ## Canonical App Shell
 [Compact Shell](compact-shell.md) — layout accepted 2026-12-01; implementation QA pending, not a new component family or release. Compact is the default reference; Classic is compatibility-only. Decorative shell borders removed; revised CI pending.
 
-Owner-approved refinement: single 98px Compact rail at every viewport width and in both themes; previous width variants removed. Revised QA pending.
+Historical refinement: the former fixed 98px rail has been superseded by responsive desktop rail and mobile Burger. Revised QA pending.
 
 ## Minimal Enterprise visual refinement
 Owner approved 2026-12-01: neutral Light/Dark palette, accessible functional control borders, reduced secondary weights, restrained Primary usage. Implemented candidate; automated and manual visual acceptance pending. No separate release tag.
 
 ## Analytical Edition — Graphite & Midnight Blue
 Owner-approved canonical palette and Solid Active Compact navigation, monochrome identity, neutral KPIs. Retain geometry/type scale. Analytical data provenance (actual/calculated/plan/forecast), objective-relative status and uncertainty visualization are design principles; dedicated analytical specimens and validation are follow-up work, not new implemented calculation features. Candidate CI/manual QA pending.
+
+## Current responsive rail refinement
+Desktop expanded rail has a 112px minimum with measured label-based growth up to min(240px,40vw); collapsed remains 56px. The muted, transparent 36px-high toggle is permanently visible inside the rail after navigation and before the profile. Mobile Burger and notification badge are unchanged. See docs/compact-shell.md for the canonical contract.

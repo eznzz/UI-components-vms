@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Desktop navigation refinement
+- Expand rail to 112px minimum, measure label widths for localization, replace external hover toggle with permanent internal muted control after navigation. Restore all-glyph regression check and address mobile fragment focus and hover-dependent test failures. CI pending.
+
 ## Unreleased — Responsive navigation
 - Desktop 98/56px rail, hover/focus edge toggle, 16px icons, account-scoped cached preference; mobile Burger drawer; notification badge 10px with 9+ cap and exact accessible count. Update normative docs and regression tests.
 

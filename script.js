@@ -89,9 +89,27 @@
     const key = () => 'umds-sidebar-mode:' + encodeURIComponent(root.dataset.umdsAccount || 'demo');
     let mode = 'expanded', opened = false;
     const load = () => { try { mode = localStorage.getItem(key()) === 'collapsed' ? 'collapsed' : 'expanded'; } catch (_) { mode = 'expanded'; } };
+    function measureLabels() {
+      const labels = [...nav.querySelectorAll('.umds-nav-label')];
+      const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+      if (!ctx || !labels.length || mq.matches || mode === 'collapsed') return;
+      let width = 0;
+      for (const label of labels) {
+        const style = getComputedStyle(label);
+        ctx.font = '600 ' + style.fontSize + ' ' + style.fontFamily;
+        width = Math.max(width,ctx.measureText(label.textContent.trim()).width);
+      }
+      const first = nav.querySelector('a[href]'), horizontal = el => {
+        const s = getComputedStyle(el);
+        return parseFloat(s.paddingLeft) + parseFloat(s.paddingRight);
+      };
+      const required = Math.ceil((width + horizontal(rail) + horizontal(nav) + (first ? horizontal(first) : 0) + 4) / 4) * 4;
+      root.style.setProperty('--umds-rail-label-width', required + 'px');
+    }
     function setMode(value, persist = true) {
       mode = value === 'collapsed' ? 'collapsed' : 'expanded';
       root.dataset.railMode = mode;
+      measureLabels();
       toggle.setAttribute('aria-expanded', String(mode === 'expanded'));
       toggle.setAttribute('aria-label', mode === 'expanded' ? 'Свернуть меню' : 'Развернуть меню');
       toggle.querySelector('i').className = 'fa-solid fa-chevron-' + (mode === 'expanded' ? 'left' : 'right');
@@ -129,7 +147,20 @@
     toggle.addEventListener('click',()=>setMode(mode==='collapsed'?'expanded':'collapsed'));
     burger.addEventListener('click',()=>drawer(!opened,opened));
     overlay.addEventListener('click',()=>drawer(false,true));
-    rail.addEventListener('click',e=>{if(opened && e.target.closest('a[href]'))drawer(false,true);});
+    rail.addEventListener('click',e=>{
+      if(!opened) return;
+      const link=e.target.closest('a[href]');
+      if(!link || e.defaultPrevented || e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      // Native fragment navigation can move focus after click. Complete the same-document
+      // navigation before closing, so the Burger receives and retains focus.
+      if(link.hash && link.origin===location.origin && link.pathname===location.pathname && link.search===location.search && !link.target){
+        e.preventDefault();
+        const hash=link.hash;
+        if(location.hash!==hash) location.hash=hash;
+        drawer(false,true);
+        requestAnimationFrame(()=>{if(mq.matches&&!opened)burger.focus({preventScroll:true});});
+      }else drawer(false,true);
+    });
     root.addEventListener('keydown',e=>{
       if (!opened) return;
       if(e.key==='Escape'){if(root.querySelector('#userMenu.open'))return; e.preventDefault();drawer(false,true);}
@@ -140,7 +171,11 @@
         else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
       }
     });
-    mq.addEventListener('change',()=>drawer(false));
+    mq.addEventListener('change',()=>{drawer(false);measureLabels();});
+    window.addEventListener('resize',measureLabels);
+    document.fonts?.ready.then(measureLabels);
+    document.fonts?.addEventListener('loadingdone',measureLabels);
+    new MutationObserver(measureLabels).observe(nav,{childList:true,subtree:true,characterData:true});
     window.addEventListener('storage',e=>{if(e.key===key()){load();setMode(mode,false);}});
     new MutationObserver(records=>{
       if(records.some(r=>r.attributeName==='data-umds-account')){load();setMode(mode,false);drawer(false);}
