@@ -17,7 +17,7 @@
     const stored = getStoredTheme();
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     applyTheme(stored === 'dark' || (stored !== 'light' && prefersDark));
-    setStoredTheme(document.body.classList.contains('dark') ? 'dark' : 'light');
+    if (!document.querySelector('.umds-shell-compact') && !stored) setStoredTheme(document.body.classList.contains('dark') ? 'dark' : 'light');
     const toggle = document.getElementById('themeToggle');
     if (toggle) toggle.addEventListener('click', () => {
       const dark = !document.body.classList.contains('dark');
@@ -73,7 +73,7 @@
       trigger.setAttribute('aria-expanded', String(open));
     });
     document.addEventListener('click', e => { if (!menu.contains(e.target)) close(false); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(true); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) close(true); });
   }
 
   // Canonical reusable shell controller; account data is supplied by the host.
@@ -179,6 +179,7 @@
     });
     mq.addEventListener('change',()=>{drawer(false);measureLabels();});
     window.addEventListener('resize',measureLabels);
+    root.addEventListener('umds:preferences-change',measureLabels);
     document.fonts?.ready.then(measureLabels);
     document.fonts?.addEventListener('loadingdone',measureLabels);
     new MutationObserver(measureLabels).observe(nav,{childList:true,subtree:true,characterData:true});
@@ -192,5 +193,5 @@
 
   function init() { initTheme(); initSidebar(); initUserMenu(); initCompactShell(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  window.addEventListener('storage', e => { if (e.key === STORAGE_KEY || e.key === 'vms-theme') applyTheme(e.newValue === 'dark'); });
+  window.addEventListener('storage', e => { if (!document.querySelector('.umds-shell-compact') && (e.key === STORAGE_KEY || e.key === 'vms-theme')) applyTheme(e.newValue === 'dark'); });
 })();
