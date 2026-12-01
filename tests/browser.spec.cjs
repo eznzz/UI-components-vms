@@ -180,7 +180,8 @@ for(const dark of [false,true])test("module activity and unseen state "+(dark?"d
  const object=page.locator('a[href="#objects"][aria-label]').first(),count=object.locator('[data-umds-count]'),attention=page.locator('.umds-notification-area [data-umds-count]');
  await expect(count).toHaveText("2");await expect(attention).toHaveText("2");
  await page.locator('tr[data-umds-event="object-horizon"] [data-umds-seen]').click();await expect(count).toHaveText("1");await expect(attention).toHaveText("2");await expect(page.locator('tr[data-umds-event="object-horizon"]')).toHaveAttribute("data-umds-unseen","false");
- await page.locator('#umdsAttentionEvents [data-umds-ack="object-horizon"]').click();await expect(attention).toHaveText("1");await expect(count).toHaveText("1");
+ await page.locator('#umdsAttentionEvents [data-umds-open-event="object-horizon"]').click();await expect(page).toHaveURL(/#objects$/);await expect(attention).toHaveText("2");await expect(count).toHaveText("1");
+ await expect(page.locator('#umdsAttentionEvents [data-umds-ack]')).toHaveCount(0);
  await page.locator('#umdsEventModule').selectOption("objects");await expect(page.locator('#umdsActivityEvents [data-umds-event="file-new"]')).toHaveCount(0);
  await page.setViewportSize({width:320,height:844});await expect(page.locator('.umds-mobile-notifications')).toBeVisible();await expect(page.locator('#umdsMobileBurger [data-umds-count]')).toHaveCount(0);
 });
@@ -210,4 +211,18 @@ for(const width of [320,390,1280])test("notification popup and independent Seen 
  await expect(page.locator('.sidebar__nav [data-count-kind=activity]:not([hidden])')).toHaveCount(0);
  await page.keyboard.press("Escape");await expect(popup).toBeHidden();await expect(bell).toBeFocused();
  await bell.click();await page.locator("#umdsAllNotifications").click();await expect(popup).toBeHidden();await expect(page).toHaveURL(/#notifications$/);
+});
+
+for(const width of [320,1280])test("notification item opens module and marks only that event Seen "+width,async({page})=>{
+ await page.setViewportSize({width,height:844});await page.goto("/");
+ const bell=page.locator(width<768?".umds-mobile-notifications":".umds-notification-area a"),popup=page.locator("#umdsNotificationPopup"),item=popup.locator('[data-umds-open-event="object-horizon"]');
+ await bell.click();await expect(item).toBeVisible();await expect(popup.locator(".umds-event-item button")).toHaveCount(0);
+ await expect(popup.getByText("К разделу",{exact:true})).toHaveCount(0);
+ await item.focus();await page.keyboard.press("Enter");
+ await expect(popup).toBeHidden();await expect(page).toHaveURL(/#objects$/);await expect(page.locator("#objects h2")).toBeFocused();
+ await expect(page.locator('tr[data-umds-event="object-horizon"]')).toHaveAttribute("data-umds-unseen","false");
+ await expect(page.locator('tr[data-umds-event="object-orion"]')).toHaveAttribute("data-umds-unseen","true");
+ await expect(bell.locator("[data-umds-count]")).toHaveText("2");
+ await page.locator('#umdsActivityEvents [data-umds-open-event="report-2"]').click();
+ await expect(page).toHaveURL(/#reports$/);await expect(page.locator('#umdsActivityEvents [data-umds-event="report-2"]')).toHaveAttribute("data-umds-unseen","false");
 });
