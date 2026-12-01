@@ -24,3 +24,6 @@ Core static/browser gates and visual review before consumer adoption. Full-kit r
 [Compact Shell](compact-shell.md) — layout accepted 2026-12-01; implementation QA pending, not a new component family or release. Compact is the default reference; Classic is compatibility-only. Decorative shell borders removed; revised CI pending.
 
 Owner-approved refinement: single 98px Compact rail at every viewport width and in both themes; previous width variants removed. Revised QA pending.
+
+## Minimal Enterprise visual refinement
+Owner approved 2026-12-01: neutral Light/Dark palette, accessible functional control borders, reduced secondary weights, restrained Primary usage. Implemented candidate; automated and manual visual acceptance pending. No separate release tag.

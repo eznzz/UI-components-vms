@@ -14,3 +14,5 @@ All canonical CSS/JS/HTML must be upgraded together. Public unprefixed selectors
 Consumers can remain on their previous pinned version until the coordinated migration is approved. Never bulk-rename maritime domain identifiers, routes, business storage keys or product names. Monitoring Project and WordPress integrations must be separately reviewed and tested. No claim of drop-in compatibility for old markup. The optional token aliases, global export aliases and theme bridge are the only supported transition mechanisms.
 
 Check the namespace tests and browser tests before merging. Keep legacy references only in compatibility code, migration documentation, and genuinely historical records.
+
+The new canonical --umds-color-control-border token has the corresponding read-only --vms-color-control-border alias. Existing separator token is unchanged; consumers must migrate functional control references explicitly.

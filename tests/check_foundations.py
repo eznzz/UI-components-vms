@@ -18,6 +18,14 @@ for block in re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}",tokens):
     for a,b in [("primary","on-primary"),("destructive","on-destructive"),("info","info-bg"),("warning","warning-bg"),("success","success-bg"),("error","error-bg")]:
         x,y=sorted([luminance(colors[a]),luminance(colors[b])])
         assert (y+.05)/(x+.05)>=4.5,(a,b)
+    for surface in ("canvas","surface","surface-subtle","input-bg"):
+        for fg in ("text","muted","primary","focus"):
+            x,y=sorted([luminance(colors[fg]),luminance(colors[surface])])
+            assert (y+.05)/(x+.05)>=4.5,(fg,surface)
+        x,y=sorted([luminance(colors["control-border"]),luminance(colors[surface])])
+        assert (y+.05)/(x+.05)>=3,("control-border",surface)
+    x,y=sorted([luminance(colors["primary"]),luminance(colors["selected-bg"])])
+    assert (y+.05)/(x+.05)>=4.5,("primary","selected-bg")
 print("Foundation static checks passed")
 
 legacy = (root / "tokens/legacy-vms.css").read_text()

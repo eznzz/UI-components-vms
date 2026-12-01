@@ -1,10 +1,11 @@
 # Universal Monitoring Design System Kit Constitution — v1.1 release candidate
 
 ## Scope and authority
-The canonical UI source is eznzz/UMDS-kit. The system is framework-free HTML/CSS/JS and independent of WordPress, PHP, databases and application business logic. Monitoring Project and VMS Custom are consumers/reference implementations, not competing standards. Preserve the current palette, Inter, Dashboard shell, existing public classes and demo URLs. Domain rules, permissions, licenses, sector-specific formats and calculation logic are out of scope; present application-provided data through Data Table. 
+The canonical UI source is eznzz/UMDS-kit. The system is framework-free HTML/CSS/JS and independent of WordPress, PHP, databases and application business logic. Monitoring Project and VMS Custom are consumers/reference implementations, not competing standards. Preserve the approved Minimal Enterprise palette, Inter, Dashboard shell, existing public classes and demo URLs. Domain rules, permissions, licenses, sector-specific formats and calculation logic are out of scope; present application-provided data through Data Table. 
 
 ## Foundations
 - The canonical values live in [tokens.css](../tokens/tokens.css). Follow [Foundations](foundations.md) and [Typography](typography.md). No competing token files or unreviewed hard-coded colors, sizes and type roles. Exceptions (icons, optical adjustments, third-party adapters) require an explicit rationale.
+- Minimal Enterprise is normative: Primary is reserved for actions, selection, focus and meaningful visualizations. Neutral text for ordinary KPIs and inactive navigation; functional control-border is distinct from decorative separators. Follow the approved palette and typography roles in Foundations and Typography.
 - Light and Dark share typography, spacing and geometry. Use semantic foreground/background pairs, especially primary/on-primary. Resolve theme-dependent aliases at the consuming scope or body.
 - Use a 4px spacing scale (4, 8, 12, 16, 20, 24, 32, 40, 48, 64 at 16px reference root), control sizes 32/40/48 and radius 6 for controls, 8 for panels, 12 for cards/modals, 999 for pills. Component-specific exceptions must be documented.
 - Semantic warning/info/destructive colors, Flat UI, icon sizing, density and breakpoint policies are defined in Foundations. Apply tokens incrementally; browser verification and remaining migration are required.

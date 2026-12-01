@@ -15,3 +15,5 @@ Manual matrix: both themes, 320/360/375/390/428/600/768/1024/1280/1440/1920 widt
 Canonical Dashboard at index.html: verify Compact rail geometry, no Topbar, bottom profile, footer, absence of decorative borders/shadows, bounded disclosure and persisted theme across Compact/Classic. Retain Classic regressions at classic.html. Component catalog remains its dedicated documentation shell.
 
 Compact rail must measure 98 CSS px at every tested viewport width in Light/Dark; no demo width override. Check narrow content, disclosure containment and functional control boundaries.
+
+Minimal Enterprise: verify token contrast (normal text >=4.5:1, functional borders >=3:1 across primary surfaces), computed control borders and typography weights, inactive/active rail icons, neutral KPIs, both themes. Existing regression suite retained; visual review of exact candidate required.

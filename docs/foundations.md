@@ -9,8 +9,13 @@ The canonical design tokens live in [`tokens/tokens.css`](../tokens/tokens.css).
 | `--umds-color-primary` | `#24518F` | `#81B4F1` |
 | `--umds-color-primary-hover` | `#1B4074` | `#A4CAFA` |
 | `--umds-color-on-primary` | `#FFFFFF` | `#111827` |
-| `--umds-color-canvas` | `#EEF2F6` | `#111827` |
-| `--umds-color-surface` | `#FFFFFF` | `#1F2937` |
+| `--umds-color-canvas` | `#F1F4F8` | `#111827` |
+| `--umds-color-surface` | `#FFFFFF` | `#1C2533` |
+| `--umds-color-surface-subtle` | `#E8EDF4` | `#222E3E` |
+| `--umds-color-selected-bg` | `#DCE9FA` | `#2A4060` |
+| `--umds-color-text` | `#243041` | `#E5EAF1` |
+| `--umds-color-muted` | `#566477` | `#AAB5C4` |
+| `--umds-color-control-border` | `#748295` | `#68798F` |
 | `--umds-color-border` | `#CBD5E1` | `#4B5563` |
 | `--umds-color-focus` | `#24518F` | `#81B4F1` |
 | `--umds-color-error` | `#B42330` | `#FFA8AE` |
@@ -20,7 +25,7 @@ The canonical design tokens live in [`tokens/tokens.css`](../tokens/tokens.css).
 See [Typography](typography.md) for semantic roles. Shared spacing, control sizes and radius tokens are defined in the canonical CSS; geometry migration is incremental. The constitution defines scope and review requirements.
 
 ## Input
-Outlined; height `--umds-input-height: 40px`, radius `--umds-input-radius: 6px`, font size `--umds-input-font-size` (14px at a 16px root), horizontal padding `12px`. Keep a visible label above each field. Support focus, error, read-only and disabled with accessible explanations.
+Outlined; use the functional control-border token rather than the subtle divider token. Height `--umds-input-height: 40px`, radius `--umds-input-radius: 6px`, font size `--umds-input-font-size` (14px at a 16px root), horizontal padding `12px`. Keep a visible label above each field. Support focus, error, read-only and disabled with accessible explanations.
 
 ## Usage
 ```html
@@ -41,7 +46,10 @@ Smoke-test both pages: switch Light → Dark → Light, reload, follow Dashboard
 
 ## Extended semantic and geometry tokens
 
-Use `--umds-color-{info,warning,success,error}` with matching `-bg` tokens; destructive actions use `--umds-color-destructive` and `--umds-color-on-destructive`. Existing primary and legacy status colors are unchanged. Selected/disabled/overlay tokens are separate from status. Permanent surfaces are flat; optional popover/dialog shadows are theme-aware. Icon sizes 16/20/24px and touch target 44px at reference root. Table density compact/default/comfortable uses minimum intended row sizes 32/40/48px; content may grow. Use `data-density` on `.data-table`; no mobile card conversion. Classic compatibility shell breakpoint 900px and catalog 760px are retained; canonical Compact rail is fixed at 98 CSS px at every viewport width (owner-approved shell-specific exception); narrow catalog safeguards at 480px. CSS media queries cannot reference custom properties directly. Native dialogs use the browser top layer, not a z-index competition. Token tiers: sticky 10, tooltip 50, dropdown 100, toast 200, overlay 999, sidebar 1000. Layer ordering within stacking contexts must still be tested. Remaining local dimensions and icon glyph sizes are documented migration debt; browser validation pending.
+Use `--umds-color-{info,warning,success,error}` with matching `-bg` tokens; destructive actions use `--umds-color-destructive` and `--umds-color-on-destructive`. Primary and semantic status colors are unchanged. Legacy status hues are for dots/chart marks; use readable neutral text for status names. Selected/disabled/overlay tokens are separate from status. Permanent surfaces are flat; optional popover/dialog shadows are theme-aware. Icon sizes 16/20/24px and touch target 44px at reference root. Table density compact/default/comfortable uses minimum intended row sizes 32/40/48px; content may grow. Use `data-density` on `.data-table`; no mobile card conversion. Classic compatibility shell breakpoint 900px and catalog 760px are retained; canonical Compact rail is fixed at 98 CSS px at every viewport width (owner-approved shell-specific exception); narrow catalog safeguards at 480px. CSS media queries cannot reference custom properties directly. Native dialogs use the browser top layer, not a z-index competition. Token tiers: sticky 10, tooltip 50, dropdown 100, toast 200, overlay 999, sidebar 1000. Layer ordering within stacking contexts must still be tested. Remaining local dimensions and icon glyph sizes are documented migration debt; browser validation pending.
 
 ## Spacing and radius specimens
 Spacing and radius demonstrate geometry independently, without decorative shadow. Ordinary catalog fields and components retain functional boundaries. Canonical Compact shell surfaces use semantic contrast and spacing without decorative borders; do not infer an elevation requirement from radius. The panel shadow token resolves to none in both themes for compatibility. Popover/dialog shadows are reserved for temporary overlays. Focus rings are accessibility indicators, not decorative elevation.
+
+## Minimal Enterprise — approved 2026-12-01
+Reserve Primary for actions, selection, focus and meaningful chart accents. Inactive rail icons and footer links use muted text; ordinary KPI values use text. Functional control borders use control-border, not border (the latter remains a subtle separator). Light control-border was adjusted from the initial #8492A5 proposal to #748295 to reach 3:1 on all three common surfaces. Keep decorative shell surfaces borderless. Normal text targets at least 4.5:1; necessary control boundaries at least 3:1 against adjacent colors. Semantic pairs remain unchanged. These are measured token-pair targets, not a WCAG certification.

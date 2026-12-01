@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Minimal Enterprise
+- Apply owner-approved neutral palette, reduced secondary typography weights, neutral KPIs and inactive navigation icons. Add functional control-border token and alias; preserve Primary, semantic colors, geometry and 98px rail. Add contrast and computed style regression checks. Manual visual review pending.
+
 ## Unreleased — Compact Shell
 - Standardize Compact Sidebar at 98 CSS px in both themes and all viewport widths. Remove width selector and alternate widths; extend responsive assertions. Classic remains compatibility-only.
 - Add canonical compact dashboard specimen with compact left rail, bottom profile, no topbar and wrapping text footer. Reuse shared shell styles and runtime; retain Classic at classic.html for compatibility and compact.html for the prior specimen URL. Remove decorative shell and dashboard borders; preserve functional control/table boundaries. Layout accepted 2026-12-01; screenshot and device review pending. Correct Compact theme persistence test setup so reload does not overwrite the preference; verify stored value and Classic Shell persistence as well.

@@ -20,8 +20,8 @@ body {/* Fonts */
     --font-mono: var(--umds-font-mono);
 
     /* Sidebar */
-    --sidebar-bg:          #F0F4F8;
-    --sidebar-text:        #1F2937;
+    --sidebar-bg:          var(--umds-color-surface-subtle);
+    --sidebar-text:        var(--umds-color-text);
     --sidebar-hover:       rgba(0, 0, 0, .06);
     --sidebar-active-bg:   var(--umds-color-primary);
     --sidebar-active-text: var(--umds-color-on-primary);
@@ -39,8 +39,8 @@ body {/* Fonts */
     --blue-hover: var(--umds-color-primary-hover);
 
     /* Inputs */
-    --gray-light:  #fbfbfb;
-    --gray-border: #dddddd;
+    --gray-light:  var(--umds-color-input-bg);
+    --gray-border: var(--umds-color-border);
 
     /* Geometry */
     --shadow: var(--umds-shadow-panel);
@@ -53,8 +53,8 @@ body {/* Fonts */
 
 /* ===== DARK THEME ===== */
 body.dark {
-    --sidebar-bg:          #1F2937;
-    --sidebar-text:        #e5e7eb;
+    --sidebar-bg:          var(--umds-color-surface-subtle);
+    --sidebar-text:        var(--umds-color-text);
     --sidebar-hover:       rgba(255, 255, 255, .08);
     --sidebar-active-bg:   var(--umds-color-primary);
     --sidebar-active-text: var(--umds-color-on-primary);
@@ -66,8 +66,8 @@ body.dark {
     --text:       var(--umds-color-text);
     --text-muted: var(--umds-color-muted);
 
-    --gray-light:  #111827;
-    --gray-border: #374151;
+    --gray-light:  var(--umds-color-input-bg);
+    --gray-border: var(--umds-color-border);
     --shadow: var(--umds-shadow-panel);
 }
 
@@ -412,8 +412,8 @@ a:hover {
     margin: var(--umds-space-2) 0;
 }
 
-.user-menu__list .danger { color: #dc2626; }
-.user-menu__list .danger .icon { color: #dc2626; }
+.user-menu__list .danger { color: var(--umds-color-destructive); }
+.user-menu__list .danger .icon { color: var(--umds-color-destructive); }
 
 /* ===== THEME TOGGLE ===== */
 .theme-toggle {
@@ -445,7 +445,7 @@ a:hover {
     left: 2px;
     width: 16px;
     height: 16px;
-    background: #fff;
+    background: var(--umds-color-surface);
     border-radius: 50%;
     
     transition: transform .2s;
@@ -635,7 +635,7 @@ body.dark .theme-toggle__switch::after {
 body {--blue-active: var(--umds-color-primary-active);
   --input-bg: var(--umds-color-input-bg);
   --input-text: var(--umds-color-text);
-  --input-border: var(--umds-color-border);
+  --input-border: var(--umds-color-control-border);
   --input-placeholder: var(--umds-color-muted);
   --input-radius: var(--umds-input-radius);
   --input-height: var(--umds-input-height);
@@ -684,7 +684,7 @@ body {--blue-active: var(--umds-color-primary-active);
 body{color-scheme:light;font-size:var(--umds-type-body-size);font-weight:var(--umds-type-body-weight);line-height:var(--umds-type-body-line);}
 body.dark{color-scheme:dark}
 .sidebar__nav a.active:hover,.sidebar__nav a.active:focus-visible{background:var(--sidebar-active-bg);color:var(--sidebar-active-text)}
-.theme-toggle__switch{background:var(--umds-color-border)}
+.theme-toggle__switch{background:var(--umds-color-control-border)}
 body.dark .theme-toggle__switch{background:var(--umds-color-primary)}
 
 /* Touch input typography: avoid iOS focus zoom without disabling page zoom. */
@@ -693,3 +693,5 @@ body.dark .theme-toggle__switch{background:var(--umds-color-primary)}
 }
 
 @media(pointer:coarse){.btn,.burger,.user-menu__trigger,.user-menu__list :is(a,button){min-height:var(--umds-touch-target)}}
+
+body.dark .theme-toggle__switch::after{background:var(--umds-color-on-primary)}

@@ -117,6 +117,7 @@
   --vms-color-surface: var(--umds-color-surface);
   --vms-color-surface-subtle: var(--umds-color-surface-subtle);
   --vms-color-border: var(--umds-color-border);
+  --vms-color-control-border: var(--umds-color-control-border);
   --vms-color-focus: var(--umds-color-focus);
   --vms-color-focus-ring: var(--umds-color-focus-ring);
   --vms-color-error: var(--umds-color-error);

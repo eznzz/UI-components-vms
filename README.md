@@ -26,7 +26,7 @@ When GitHub Pages is enabled, visit `/components/` on the published site.
 | Primary | `#24518F` | `#81B4F1` |
 | Primary hover | `#1B4074` | `#A4CAFA` |
 | Input background | `#FFFFFF` | `#111827` |
-| Input border | `#CBD5E1` | `#4B5563` |
+| Input border | `#748295` | `#68798F` |
 | Input focus | `#24518F` | `#81B4F1` |
 
 Outlined input: 40px minimum height, 6px radius, 14px text. See the component standards for implemented states.
@@ -84,3 +84,6 @@ The namespace migration is described in [Namespace migration](docs/namespace-mig
 
 ## Canonical App Shell
 [Compact Shell Dashboard](index.html) — fixed 98px icon navigation at all viewport widths, bottom account menu, page-local title and text footer. Same Light/Dark tokens; Classic is retained at [classic.html](classic.html) for compatibility only. Decorative shell borders are removed. [Specification](docs/compact-shell.md). Layout accepted; revised implementation QA and screenshot review pending.
+
+## Minimal Enterprise
+Approved neutral Light/Dark palette and Inter roles; Primary unchanged, functional control-border distinct from decorative separators. See [Foundations](docs/foundations.md) and [Typography](docs/typography.md). Review in Dashboard and component catalog. Candidate QA pending.

@@ -60,3 +60,20 @@ for(const dark of [false,true])test("compact shell "+(dark?"dark":"light"),async
  }
  await page.goto("/compact.html");await page.locator("#userTrigger").click();await page.locator("#themeToggle").click();expect(await page.evaluate(()=>localStorage.getItem("umds-theme"))).toBe(dark?"light":"dark");await page.reload();expect(await page.evaluate(()=>document.body.classList.contains("dark"))).toBe(!dark);await page.goto("/classic.html");expect(await page.evaluate(()=>document.body.classList.contains("dark"))).toBe(!dark);await page.goto("/");await expect(page.locator(".umds-shell-compact")).toHaveCount(1);expect(await page.evaluate(()=>document.body.classList.contains("dark"))).toBe(!dark);
 });
+
+for(const dark of [false,true])test("Minimal Enterprise computed styles "+(dark?"dark":"light"),async({page})=>{
+ await page.addInitScript(d=>localStorage.setItem("umds-theme",d?"dark":"light"),dark);
+ await page.goto("/");
+ const color=dark?"rgb(229, 234, 241)":"rgb(36, 48, 65)",muted=dark?"rgb(170, 181, 196)":"rgb(86, 100, 119)",primary=dark?"rgb(129, 180, 241)":"rgb(36, 81, 143)",border=dark?"rgb(104, 121, 143)":"rgb(116, 130, 149)";
+ await expect(page.locator(".sidebar__nav a.active .icon")).toHaveCSS("color",primary);
+ await expect(page.locator(".sidebar__nav a:not(.active) .icon").first()).toHaveCSS("color",muted);
+ await expect(page.locator(".umds-compact-kpis strong").first()).toHaveCSS("color",color);
+ await expect(page.locator(".umds-compact-kpis strong").first()).toHaveCSS("font-weight","600");
+ await page.goto("/components/");
+ await expect(page.locator(".field input").first()).toHaveCSS("border-top-color",border);
+ await expect(page.locator(".field label").first()).toHaveCSS("font-weight","500");
+ await expect(page.locator(".button.primary").first()).toHaveCSS("font-weight","500");
+ await expect(page.locator("#adv-combo-input")).toHaveCSS("border-top-color",border);
+ await expect(page.locator(".umds-textarea").first()).toHaveCSS("border-top-color",border);
+ await expect(page.locator(".data-table th").first()).toHaveCSS("font-weight","500");
+});
