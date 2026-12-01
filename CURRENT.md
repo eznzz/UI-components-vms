@@ -12,13 +12,13 @@
 ## Global checkpoints
 | Stage | Status | Change |
 |---|---|---|
-| 1 — Audit | Source review complete; visual audit open | Reviewed major CSS/JS families, existing CI logs and 31 catalog sections; identified unbounded chart geometry, stretched cards, limited catalog composition and inconsistent floating panels. |
+| 1 — Audit | Source review complete; visual audit open | Reviewed major CSS/JS families, existing CI logs and 32 catalog sections (31 named IDs and one Data Grid specimen); identified unbounded chart geometry, stretched cards, limited catalog composition and inconsistent floating panels. |
 | 2 — Foundations/grid | Implemented | Shared responsive tokens; available-width Dashboard tracks, bounded plots, catalog specimen widths. |
 | 3 — Shell/overlays | Implemented | Bounded rail without width animation, desktop upper-right bell, mobile header bell, 330–480px notification popup, theme spacing, real wallpaper layer. |
-| 4 — Catalog/test matrix | Implemented | 31 section geometry checks, wide catalog tracks, shared overlay bounds, three typography scales and six appearance screenshots. |
+| 4 — Catalog/test matrix | Implemented | 32 section geometry checks, wide catalog tracks, shared overlay bounds, three typography scales and six appearance screenshots. |
 | 5 — Documentation | Candidate recreated | Single constitution; responsive audit inventory; supporting docs defer to current contract. |
 | 5a — Static Glass and final rail cleanup | Implemented | Removed remaining sidebar notification styles; four checked-in offline-softened raster assets; no runtime filter/backdrop-filter; opaque floating panels. |
-| 6 — CI | Pending | New suite expected 180 cases across Chromium/Firefox/WebKit. Do not equate authored tests with passed tests. |
+| 6 — CI | 171/180; recheck pending | Run 46687733189: static success; 57/60 in each browser. All nine failures at catalog inventory assertion: 31 expected versus 32 actual (31 ID sections plus Data Grid width/novelty specimen). Corrected inventory assertion; geometry remains tested for every section. |
 | 7 — Visual acceptance | Pending | Manual component states, long content, typography/zoom, contrast, physical devices, performance and published Pages. |
 
 Every stage has a separate checkpoint commit in Git history. Earlier documents and decisions retained in Git history rather than competing appendices.
@@ -39,3 +39,7 @@ Every stage has a separate checkpoint commit in Git history. Earlier documents a
 4. Update this checkpoint and manifest with verified results. Merge only after acceptance gate; verify exact Pages publication. No stable release or consumer synchronization yet.
 
 **Known scope:** Classic remains compatibility. Date Picker, Pagination and File Preview are catalog specimens, not integrated dashboard workflows. This revision improves source composition and geometry but does not yet prove every interactive state is adaptive.
+
+
+## CI checkpoint — Static Glass revision
+[Run 46687733189](https://github.com/eznzz/UMDS-kit/actions/runs/46687733189), head `f0339f1cc09968e8691038c7ff18c4e0c9f40263`: all static checks passed; 171 browser tests passed, nine failed in 4.8 minutes. Previous rail and WebKit Glass failures no longer reproduce. All nine failures are the same incorrect catalog inventory expectation at 320/1440/3840 in Chromium/Firefox/WebKit. Actual catalog contains 31 sections with IDs and an additional section with aria-label `Data Grid width and novelty specimens`. Fixed test to assert all 32, including both inventory subsets, and report aria-label for anonymous geometry offenders. No CSS/HTML change or skipped tests. Subsequent all-section geometry assertions remain unverified until rerun. Do not merge yet; visual/performance acceptance remains pending.
