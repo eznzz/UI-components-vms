@@ -151,3 +151,6 @@ All dashboard data tables use the shared `umds-data-scroll` frame and `umds-data
 
 
 2026-12-01 — Unseen background softened to #F5F6F8 (Light) / #262C36 (Dark). The existing Новое badge is the primary indicator; selected colors and marker remain unchanged. Applies to all canonical unseen surfaces, Solid and Glass. No decorative glow, animation or opacity changes.
+
+
+All record grids supporting Unseen use a dedicated visible column Новое immediately after the record name/title. Use the canonical text badge with 6px dot, not a dot alone; seen cells remain empty and retain column width. Applies equally to Compact notifications. CI and visual acceptance pending.
