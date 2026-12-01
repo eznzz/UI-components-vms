@@ -25,7 +25,6 @@
  body[data-umds-appearance=glass] .umds-compact-kpis>div{background-color:var(--glass-subtle)}
  body[data-umds-appearance=glass] .sidebar__footer{background:transparent}
  body[data-umds-appearance=glass] :is(.umds-data-grid,.data-table,.umds-badge,[data-umds-glass-surface=solid]){background-color:var(--umds-color-surface);-webkit-backdrop-filter:none;backdrop-filter:none}
- body[data-umds-appearance=glass] :is([data-umds-unseen=true],tr[data-umds-unseen=true]>td){background-color:var(--umds-color-unseen-bg)}
  body[data-umds-appearance=glass] :is(.data-table,.umds-data-grid) tbody tr[aria-selected=true]>td{background-color:var(--umds-color-selected-bg)}
  body[data-umds-appearance=glass] :is(.sidebar,.content__card,.panel){transition-property:width,color}
 }

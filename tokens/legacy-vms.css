@@ -176,5 +176,7 @@
   --vms-color-unseen-bg: var(--umds-color-unseen-bg);
   --vms-color-unseen-marker: var(--umds-color-unseen-marker);
   --vms-unseen-marker-size: var(--umds-unseen-marker-size);
+  --vms-data-width-narrow: var(--umds-data-width-narrow);
+  --vms-data-width-default: var(--umds-data-width-default);
   --vms-glass-opacity: var(--umds-glass-opacity);
 }

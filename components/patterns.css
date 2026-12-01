@@ -30,6 +30,16 @@
 .umds-data-grid [data-numeric]{font-variant-numeric:tabular-nums;text-align:end}
 
 /* Stable narrow column after record name for novelty, independent of business status. */
-.umds-data-grid :is(th,td).umds-data-new{width:calc(6 * var(--umds-space-4));min-width:calc(6 * var(--umds-space-4));text-align:center;vertical-align:middle;white-space:nowrap;padding-inline:var(--umds-space-1)}
-.umds-data-grid .umds-data-new .umds-dot{display:inline-block;vertical-align:middle}
 .umds-data-grid tr[data-umds-unseen=false] .umds-unseen-marker{display:none}
+
+/* Width policy: readable measure by default, deliberate full-width opt-in for dense data. */
+:is(.umds-data-scroll,.table-scroll){box-sizing:border-box;width:100%;max-width:min(100%,var(--umds-data-width-default));min-width:0;margin-inline-end:auto}
+:is(.umds-data-scroll,.table-scroll)[data-width=narrow]{max-width:min(100%,var(--umds-data-width-narrow))}
+:is(.umds-data-scroll,.table-scroll)[data-width=full]{max-width:100%}
+:is(.umds-data-scroll,.table-scroll)[data-border="0"]{border:0;border-radius:0}
+:is(.umds-data-grid,.data-table)[data-border="0"]{border:0}
+:is(.umds-data-grid,.data-table)[data-border="0"] :is(th,td){border:0}
+:is(.umds-data-grid,.data-table) .umds-data-name{position:relative;padding-inline-start:calc(var(--umds-space-3) + var(--umds-space-4))}
+:is(.umds-data-grid,.data-table) .umds-data-name>.umds-unseen-marker{position:absolute;inset-inline-start:var(--umds-space-3);top:50%;transform:translateY(-50%)}
+.umds-data-grid :is(th,td){vertical-align:middle}
+[data-umds-unseen=false] .umds-unseen-marker{display:none}
