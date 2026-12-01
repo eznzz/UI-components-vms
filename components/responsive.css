@@ -56,3 +56,9 @@ body:has(.layout>.page) .page{padding:var(--umds-space-6) var(--umds-space-6) va
 .page .umds-menu-wrap{max-inline-size:min(100%,var(--umds-form-field-max))}
 .page .umds-notification-panel .umds-data-scroll{min-block-size:0;overscroll-behavior:contain}
 .page :is(.umds-file-preview-body,.umds-error-description,.umds-tree-row,.umds-chip,.umds-stepper li){overflow-wrap:anywhere}
+
+/* Full-width analytical trends span the workspace; sparse charts occupy one track.
+   Width is the available content area, never the entire physical screen. */
+.umds-shell-compact .content .content__card[data-chart-layout=full]{grid-column:1/-1}
+.umds-shell-compact .content .content__card[data-chart-layout=compact]{grid-column:auto}
+.page .chart-grid>.panel[data-chart-layout=full]{grid-column:1/-1}
