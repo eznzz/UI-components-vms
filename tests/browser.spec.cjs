@@ -251,7 +251,7 @@ for(const dark of [false,true])test("Glass preview surfaces, persistence and Sol
  const blur=el=>el.evaluate(node=>{const css=getComputedStyle(node);return [css.getPropertyValue("backdrop-filter"),css.getPropertyValue("-webkit-backdrop-filter")].find(v=>v&&v!=="none")||"none";});
  const supported=await page.evaluate(()=> (CSS.supports("backdrop-filter","blur(12px)")||CSS.supports("-webkit-backdrop-filter","blur(12px)"))&&CSS.supports("background-color","color-mix(in srgb, white 94%, transparent)")&&!matchMedia("(prefers-reduced-transparency: reduce)").matches);
  await expect(body).toHaveAttribute("data-umds-appearance","solid");expect(await alpha(rail)).toBe(1);
- await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();await glass.check();
+ await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();await glass.locator('..').click();
  await expect(body).toHaveAttribute("data-umds-appearance","glass");await expect(body).toHaveAttribute("data-umds-typography","standard");
  await expect.poll(()=>alpha(rail)).toBeCloseTo(supported ? .94 : 1,2);await expect.poll(()=>alpha(card)).toBeCloseTo(supported ? .94 : 1,2);
  expect(await blur(rail)).toBe(supported?"blur(12px)":"none");expect(await blur(card)).toBe("none");
@@ -265,7 +265,7 @@ for(const dark of [false,true])test("Glass preview surfaces, persistence and Sol
  await page.keyboard.press("Escape");await page.setViewportSize({width:390,height:844});
  expect(await blur(page.locator(".umds-mobile-header"))).toBe(supported?"blur(12px)":"none");
  await info.attach("glass-mobile",{body:await page.screenshot({animations:"disabled"}),contentType:"image/png"});
- await page.locator("#umdsMobileBurger").click();await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();await glass.uncheck();
+ await page.locator("#umdsMobileBurger").click();await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();await glass.locator('..').click();
  await expect(body).toHaveAttribute("data-umds-appearance","solid");expect(await alpha(rail)).toBe(1);expect(await blur(rail)).toBe("none");
 });
 
@@ -349,12 +349,12 @@ for(const width of [390,1280])test("Glass wallpaper collections follow resolved 
  const supported=await page.evaluate(()=>CSS.supports("background-color","color-mix(in srgb,white 94%,transparent)")&&(CSS.supports("backdrop-filter","blur(12px)")||CSS.supports("-webkit-backdrop-filter","blur(12px)")));
  const assertWallpaper=async(name)=>{if(supported){await expect.poll(background).toContain(name+".webp");expect(await body.evaluate(el=>getComputedStyle(el,"::before").filter)).toBe("blur(16px)");expect(await body.evaluate(el=>getComputedStyle(el).filter)).toBe("none");expect(await page.locator(".content__card").first().evaluate(el=>getComputedStyle(el).filter)).toBe("none");const url=await body.evaluate(el=>getComputedStyle(el,"::before").backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1]);const size=await page.evaluate(async url=>{const img=new Image();img.src=url;await img.decode();return [img.naturalWidth,img.naturalHeight]},url);expect(size).toEqual([1920,1080]);}};
  await open();await expect(picker).toBeHidden();expect(await background()).toBe("none");
- await glass.check();await expect(picker).toBeVisible();await expect(page.locator("#umdsWallpaperName")).toHaveText("Midnight Depth");await assertWallpaper("midnight-depth-light");
+ await glass.locator('..').click();await expect(picker).toBeVisible();await expect(page.locator("#umdsWallpaperName")).toHaveText("Midnight Depth");await assertWallpaper("midnight-depth-light");
  await page.locator("#umdsWallpaperNext").click();await expect(page.locator("#umdsWallpaperName")).toHaveText("Prism Glass");await assertWallpaper("prism-glass-light");
  await page.emulateMedia({colorScheme:"dark"});await expect(body).toHaveClass(/dark/);await assertWallpaper("prism-glass-dark");
  await page.locator("#umdsWallpaperPrev").click();await assertWallpaper("midnight-depth-dark");
- await page.locator("#umdsWallpaperNext").click();await glass.uncheck();await expect(picker).toBeHidden();expect(await background()).toBe("none");expect(await body.evaluate(el=>getComputedStyle(el,"::before").filter)).toBe("none");
- await glass.check();await expect(picker).toBeVisible();await assertWallpaper("prism-glass-dark");await page.reload();
+ await page.locator("#umdsWallpaperNext").click();await glass.locator('..').click();await expect(picker).toBeHidden();expect(await background()).toBe("none");expect(await body.evaluate(el=>getComputedStyle(el,"::before").filter)).toBe("none");
+ await glass.locator('..').click();await expect(picker).toBeVisible();await assertWallpaper("prism-glass-dark");await page.reload();
  await expect(body).toHaveAttribute("data-umds-wallpaper","prism");await assertWallpaper("prism-glass-dark");await open();
  await page.locator("input[name=umds-theme-choice][value=light]").check();await assertWallpaper("prism-glass-light");
  await page.locator(".umds-shell-compact").evaluate(el=>el.dataset.umdsAccount="wallpaper-test-other");
@@ -363,4 +363,25 @@ for(const width of [390,1280])test("Glass wallpaper collections follow resolved 
  await expect(body).toHaveAttribute("data-umds-wallpaper","prism");await expect(body).toHaveAttribute("data-umds-appearance","glass");
  await page.goto("/components/");await expect(body).toHaveAttribute("data-umds-wallpaper","prism");
  await page.goto("/classic.html");await expect(body).toHaveAttribute("data-umds-wallpaper","prism");
+});
+
+test("dashboard uses shared analytical components and functional object filters",async({page})=>{
+ await page.setViewportSize({width:1280,height:900});const errors=[];page.on("pageerror",e=>errors.push(e.message));await page.goto("/");
+ for(const id of ["chart-area","chart-bar","chart-donut","chart-sparkline"])await expect(page.locator("#"+id+" svg")).toHaveCount(1);
+ await expect(page.locator("#chart-donut .umds-chart-total")).toHaveText("128");
+ await expect(page.locator("#tasks progress")).toHaveCount(3);await expect(page.locator("#umdsKpiNewEvents")).toHaveText("11");
+ await page.locator("#umdsObjectSearch").fill("Horizon");await expect(page.locator("#objects tbody tr:visible")).toHaveCount(1);await expect(page.locator("#umdsObjectResults")).toHaveText("1 / 3 записей");
+ await page.locator("#umdsObjectStatus").selectOption("Активен");await expect(page.locator("#objects tbody tr:visible")).toHaveCount(0);await page.locator("#umdsObjectSearch").fill("");await expect(page.locator("#objects tbody tr:visible")).toHaveCount(2);
+ await page.locator("#umdsObjectStatus").selectOption("");await page.locator('#objects [data-umds-seen="object-horizon"]').click();await expect(page.locator("#umdsKpiNewEvents")).toHaveText("10");expect(errors).toEqual([]);
+});
+test("shared notification center in catalog has dot-only rows, context and close",async({page})=>{
+ await page.goto("/components/");const root=page.locator("#notification-demo"),trigger=root.locator(".umds-notification-trigger"),panel=root.locator(".umds-notification-panel"),more=root.locator("[data-notification-more]"),menu=root.locator(".umds-notification-context");
+ await trigger.click();await expect(panel).toBeVisible();await expect(panel.locator("thead")).toHaveCount(0);await expect(panel.locator(".umds-notification-chevron")).toHaveCount(2);await expect(panel.locator(".umds-unseen-marker")).toHaveCount(2);await expect(menu).toBeHidden();
+ await more.click();await expect(menu).toBeVisible();await expect(menu.getByRole("menuitem")).toHaveText("Прочитать всё");await page.keyboard.press("Escape");await expect(menu).toBeHidden();await expect(panel).toBeVisible();
+ await panel.locator(".umds-notification-item-link").first().click();await expect(panel).toBeHidden();await expect(trigger.locator(".umds-notification-count")).toHaveText("1");await trigger.click();await more.click();await menu.getByRole("menuitem").click();await expect(panel.locator(".umds-unseen-marker")).toHaveCount(0);await expect(panel).toBeVisible();await panel.locator("[data-notification-close]").click();await expect(panel).toBeHidden();await expect(trigger).toBeFocused();
+});
+test("system preferences reuse Switch and Radio within a single container",async({page})=>{
+ await page.setViewportSize({width:1280,height:900});await page.goto("/");await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();
+ const container=page.locator("#umdsThemePanel .umds-theme-controls");await expect(container.locator(".umds-radio-group")).toHaveCount(2);await expect(container.getByRole("radio")).toHaveCount(6);await expect(container.getByRole("switch")).toHaveCount(1);
+ await container.locator(".umds-switch").click();await expect(container.getByRole("switch")).toBeChecked();await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","glass");await expect(container.locator("#umdsWallpaperPicker")).toBeVisible();
 });
