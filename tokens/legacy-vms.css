@@ -179,4 +179,5 @@
   --vms-data-width-narrow: var(--umds-data-width-narrow);
   --vms-data-width-default: var(--umds-data-width-default);
   --vms-glass-opacity: var(--umds-glass-opacity);
+  --vms-glass-wallpaper-blur: var(--umds-glass-wallpaper-blur);
 }
