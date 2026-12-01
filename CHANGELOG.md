@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Runtime rail token registration
+- Register rail-label-width with expanded-width default and legacy alias; retain static validation and existing visual behavior.
+
 ## Unreleased — Desktop navigation refinement
 - Expand rail to 112px minimum, measure label widths for localization, replace external hover toggle with permanent internal muted control after navigation. Restore all-glyph regression check and address mobile fragment focus and hover-dependent test failures. CI pending.
 

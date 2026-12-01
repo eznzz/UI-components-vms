@@ -96,6 +96,8 @@
   --umds-type-nav-count-weight: var(--umds-weight-semibold);
   --umds-type-nav-count-line: .875rem;
   --umds-rail-expanded: 112px;
+  /* Runtime label measurement; shell overrides on its root. */
+  --umds-rail-label-width: var(--umds-rail-expanded);
   --umds-rail-collapsed: 56px;
   --umds-rail-drawer: 264px;
   --umds-rail-mobile-header: 56px;
