@@ -153,6 +153,7 @@
   --umds-data-width-narrow: 32rem;
   --umds-data-width-default: 64rem;
   --umds-glass-opacity: 0.94;
+  --umds-glass-wallpaper-blur: 16px;
   --umds-color-disabled-text: #626B79;
   --umds-color-inactive-module: #78818F;
   --umds-color-overlay: rgba(18,20,24,.65);
