@@ -90,7 +90,7 @@
     let mode = 'expanded', opened = false;
     const load = () => { try { mode = localStorage.getItem(key()) === 'collapsed' ? 'collapsed' : 'expanded'; } catch (_) { mode = 'expanded'; } };
     function measureLabels() {
-      const labels = [...rail.querySelectorAll('.umds-nav-label')];
+      const labels = [...nav.querySelectorAll('.umds-nav-label')];
       const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
       if (!ctx || !labels.length || mq.matches || mode === 'collapsed') return;
       let width = 0;
@@ -234,9 +234,11 @@
     }
     function position(){
       if(popup.hidden||!anchor)return;
-      const rect=anchor.getBoundingClientRect(), mobile=matchMedia('(max-width: 767px)').matches;
-      popup.style.left=Math.max(8,Math.min(mobile?innerWidth-popup.offsetWidth-8:rect.right+8,innerWidth-popup.offsetWidth-8))+'px';
-      popup.style.top=Math.max(8,mobile?rect.bottom+8:Math.min(rect.bottom-popup.offsetHeight,innerHeight-popup.offsetHeight-8))+'px';
+      const rect=anchor.getBoundingClientRect();
+      const top=Math.max(8,rect.bottom+8);
+      popup.style.maxHeight=Math.max(0,innerHeight-top-8)+'px';
+      popup.style.left=Math.max(8,Math.min(rect.right-popup.offsetWidth,innerWidth-popup.offsetWidth-8))+'px';
+      popup.style.top=top+'px';
     }
     if(typeof ResizeObserver!=='undefined')new ResizeObserver(position).observe(popup);
     bells.forEach(b=>b.addEventListener('click',e=>{
