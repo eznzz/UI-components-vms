@@ -3,8 +3,8 @@
 **Checkpoint:** 2026-12-01  
 **Release:** v1.1 RC — Analytical Edition, Graphite & Midnight Blue; Glass preview.  
 **Owner decision:** Data Table full-width frames, leading-half sparse columns, dot-only Unseen, borderless/headerless Compact notification popup; full center with standard header/borders.  
-**Main baseline:** `2bdcded1d3e1b30ff3b5cfac552b7de954419604` (PR #41).  
-**Candidate:** `feat/glass-wallpaper-switcher`. Wallpaper switcher code committed; four prepared binary assets must be uploaded; CI, merge and Pages pending.
+**Main baseline:** `16267cb2e43b5d179e6fd4c2925d5cc86ca3cda6` (PR #42).  
+**Candidate:** `feat/glass-wallpaper-softening`. Wallpaper switcher merged in PR #42; four binary assets verified present. Static wallpaper softening candidate; CI and Pages pending.
 
 ## 1. Current validation and repository state
 
@@ -90,7 +90,7 @@ Nested profile panel Системная тема with bottom Back, Light/Dark/Au
 
 ## 7. Glass Edition — wallpaper integration candidate
 
-Four owner-supplied WebP originals received: Midnight Depth Light/Dark and Prism Glass Light/Dark. Prepared at 1920×1080 from 1672×941, all under 350 KB each. Binary assets still need to be uploaded to the candidate branch. No new generated substitutes.
+Four owner-supplied WebP originals received: Midnight Depth Light/Dark and Prism Glass Light/Dark. Prepared at 1920×1080 from 1672×941, all under 350 KB each. All four binary assets are present in main. No new generated substitutes.
 
 - --umds-glass-opacity: 0.94; background alpha only, never entire element opacity. Same in both themes.
 - Blur 12px only limited Sidebar, Mobile Header, Notification Center, Dropdown/Popover surfaces. No per-row/per-card/nested blur. Content Card, KPI Card and Modal use 94% surface without blur. Static subtle optical edge highlight only in Glass.
@@ -105,7 +105,7 @@ Shared CSS `components/glass.css` is loaded after component styles. The palette 
 1. Check exact latest candidate head static and browser CI; investigate and fix failures before merge. Expected suite size 147 after wallpaper regressions (not yet verified).
 2. Merge only a passing candidate; verify main CI and Pages deployment against the resulting merge commit.
 3. Inspect Light/Dark, Solid/Glass, all typography scales, 320/390/1280/1920 widths, long labels, keyboard/touch and zoom; verify sparse grid measure, dot geometry, borderless notifications and nested action popup.
-4. Upload the four prepared owner-supplied WebP assets, verify decoded dimensions/theme switching, then measure contrast and performance.
+4. Verify decoded dimensions/theme switching and the static wallpaper blur; measure contrast and performance.
 5. Complete universal dot-only specimens, physical-device and assistive-technology QA. Stable release and consumer synchronization require separate approval.
 
 Sources of truth: [Constitution](docs/DESIGN_SYSTEM_CONSTITUTION.md), [Compact Shell](docs/compact-shell.md), [Foundations](docs/foundations.md), [QA](docs/qa.md), [Roadmap](docs/ROADMAP.md), [CHANGELOG](CHANGELOG.md).
@@ -151,4 +151,8 @@ Do not cap table/frame width to 32rem or 64rem. Keep full row surfaces, headers 
 
 
 ### Glass wallpaper collections — approved integration contract
-Only Glass mode loads a wallpaper. The nested System Theme panel reveals a left/right cyclic selector only when Glass is enabled. Midnight Depth (`midnight`) is the migration/default collection; Prism Glass (`prism`) is the alternative. Persist `wallpaper` independently in the existing account-scoped preferences; retain it in Solid, across reloads and synchronized storage updates. Use the resolved body Light/Dark state, including live Auto changes, to select the matching member of the chosen pair. Classic and catalog share the demo collection preference. Only the current resolved wallpaper is requested; the preview reuses the same CSS URL. Preserve 94% surface opacity, 12px blur on shell and transient overlays only, opaque controls and grids, no background animation. Reduced transparency and unsupported CSS fall back to Solid. The full Notification Center is a content card (no backdrop blur), not a temporary overlay. The four owner-supplied images are prepared as 1920×1080 WebP files in `assets/glass/` (`midnight-depth-light.webp`, `midnight-depth-dark.webp`, `prism-glass-light.webp`, `prism-glass-dark.webp`). Code and tests committed; binary upload, CI, Pages and visual/performance review pending. Static checks deliberately fail if a required file is absent. No release/consumer synchronization.
+Only Glass mode loads a wallpaper. The nested System Theme panel reveals a left/right cyclic selector only when Glass is enabled. Midnight Depth (`midnight`) is the migration/default collection; Prism Glass (`prism`) is the alternative. Persist `wallpaper` independently in the existing account-scoped preferences; retain it in Solid, across reloads and synchronized storage updates. Use the resolved body Light/Dark state, including live Auto changes, to select the matching member of the chosen pair. Classic and catalog share the demo collection preference. Only the current resolved wallpaper is requested; the preview reuses the same CSS URL. Preserve 94% surface opacity, 12px blur on shell and transient overlays only, opaque controls and grids, no background animation. Reduced transparency and unsupported CSS fall back to Solid. The full Notification Center is a content card (no backdrop blur), not a temporary overlay. The four owner-supplied images are prepared as 1920×1080 WebP files in `assets/glass/` (`midnight-depth-light.webp`, `midnight-depth-dark.webp`, `prism-glass-light.webp`, `prism-glass-dark.webp`). Code and four binary assets merged in #42; final CI, Pages and visual/performance review not verified. Static checks deliberately fail if a required file is absent. No release/consumer synchronization.
+
+
+### Glass wallpaper softening — current revision
+Use `--umds-glass-wallpaper-blur: 16px` (with legacy alias) as the default for all four wallpapers. A single fixed, isolated background pseudo-element uses CSS filter blur, overscanned by three blur radii to prevent translucent edges. Body/content/text and original wallpaper files remain unchanged by the filter; selector thumbnails remain sharp for identification. No animated filter, no per-component wallpaper blur. Existing surface alpha 0.94 and overlay backdrop blur 12px are independent and unchanged. Solid and reduced-transparency fallback remove the wallpaper layer. Performance and visual acceptance pending; tune the token after review. All four uploaded WebP assets verified present on main.
