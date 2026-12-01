@@ -27,3 +27,6 @@ body:has(.layout>.page) .page{padding:var(--umds-space-6) var(--umds-space-6) va
 @container (min-width:104rem){.page #essentials{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:767px){body:has(.layout>.page) .layout{display:block}body:has(.layout>.page) .page{padding:var(--umds-space-4)}}
 @media(max-width:480px){.umds-shell-compact .content{gap:var(--umds-space-3)}.page .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@container (min-width:44rem) and (max-width:71.999rem){.umds-shell-compact .content>#tasks{grid-column:span 2}}
+@container (min-width:100rem){.umds-shell-compact .content>#tasks{grid-column:span 2}}
