@@ -290,7 +290,7 @@ for(const width of [320,1280])test("dashboard structured records use canonical D
  await page.setViewportSize({width,height:844});await page.goto("/");
  for(const name of ["Динамика активности","Файлы","Требуют внимания","Активность системы"]){
   const grid=page.getByRole("table",{name,exact:true});await expect(grid).toHaveClass(/umds-data-grid/);
-  await expect(grid.locator("..")).toHaveClass(/umds-data-scroll/);if(["Требуют внимания","Активность системы"].includes(name)){await expect(grid.locator("thead")).toHaveCount(0);await expect(grid).toHaveAttribute("data-density","compact");await expect(grid.locator("tbody td").first()).toHaveCSS("padding-top","4px");await expect(grid.locator("tbody td").first()).toHaveCSS("font-size","12px");}else{await expect(grid.locator("thead th").first()).toHaveAttribute("scope","col");}
+  await expect(grid.locator("..")).toHaveClass(/umds-data-scroll/);if(["Требуют внимания","Активность системы"].includes(name)){await expect(grid.locator("thead th")).toHaveText("Событие");await expect(grid.locator("..")).toHaveCSS("border-top-width","1px");await expect(grid).toHaveAttribute("data-density","compact");await expect(grid.locator("tbody td").first()).toHaveCSS("padding-top","4px");await expect(grid.locator("tbody td").first()).toHaveCSS("font-size","12px");}else{await expect(grid.locator("thead th").first()).toHaveAttribute("scope","col");}
  }
  await expect(page.locator("#objects table.umds-data-grid tbody tr")).toHaveCount(3);
  await expect(page.locator("#reports table tbody tr")).toHaveCount(6);
@@ -318,12 +318,25 @@ for(const dark of [false,true])test("dot-only novelty, borderless notifications 
    const grid=grids.nth(i);await expect(grid.locator(".umds-data-new,.umds-badge.umds-unseen-marker")).toHaveCount(0);
    const row=grid.locator("tbody tr[data-umds-unseen=true]").first(),cell=row.locator("td").first();
    await expect(cell).toHaveClass(/umds-data-name/);await expect(cell.locator(".umds-dot.umds-unseen-marker")).toHaveAttribute("aria-label","Новое");
-   if(selector.includes("notification")||selector.includes("Notification")){await expect(grid).toHaveAttribute("data-border","0");await expect(cell).toHaveCSS("border-bottom-width","0px");}
+   if(selector.includes("Notification")){await expect(grid).toHaveAttribute("data-border","0");await expect(cell).toHaveCSS("border-bottom-width","0px");}else if(selector.includes("notification")){await expect(grid.locator("thead th")).toHaveText("Событие");await expect(cell).toHaveCSS("border-bottom-width","1px");}
   }
  }
  const row=page.locator('#objects tr[data-umds-event="object-horizon"]'),cell=row.locator("td").first(),normal=page.locator("#objects tbody tr").first().locator("td").first();
  expect(await color(cell)).toBe(await color(normal));expect(await color(row)).toBe(await color(page.locator("#objects tbody tr").first()));
  const button=row.locator("[data-umds-seen]"),x=(await button.boundingBox()).x;await button.click();await expect(cell.locator(".umds-unseen-marker")).toBeHidden();expect((await button.boundingBox()).x).toBe(x);
- for(const selector of ["#reports","#objects","#files","#notifications"]){for(const el of await page.locator(selector+" .umds-data-scroll").all())expect((await el.boundingBox()).width).toBeLessThanOrEqual(512);}
+ for(const selector of ["#reports","#objects","#files","#notifications"]){for(const el of await page.locator(selector+" .umds-data-scroll").all())expect(await el.evaluate(node=>Math.abs(node.getBoundingClientRect().width-(node.parentElement.clientWidth-parseFloat(getComputedStyle(node.parentElement).paddingLeft)-parseFloat(getComputedStyle(node.parentElement).paddingRight))))).toBeLessThanOrEqual(2);}
  await page.setViewportSize({width:320,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+});
+
+test("sparse data uses leading half of full-width frame; popup intrinsic measure",async({page})=>{
+ await page.setViewportSize({width:1920,height:1080});await page.goto("/");
+ const grid=page.locator("#reports table"),value=grid.locator("tbody tr").first().locator("td").last();
+ const measure=await value.evaluate(el=>{const t=el.closest("table").getBoundingClientRect(),r=el.getBoundingClientRect();return {width:t.width,end:r.right-parseFloat(getComputedStyle(el).paddingRight)-t.left};});
+ expect(measure.width).toBeGreaterThan(768);expect(measure.end).toBeLessThanOrEqual(measure.width/2+2);
+ const popup=page.locator("#umdsNotificationPopup");await page.locator("[data-umds-center]:visible").click();await expect(popup).toBeVisible();
+ const before=(await popup.boundingBox()).width;expect(before).toBeGreaterThanOrEqual(330);
+ await popup.locator("tbody strong").first().evaluate(el=>el.textContent="Длинное уведомление о состоянии объекта и обновлении аналитических данных за отчётный период");
+ await expect.poll(async()=>(await popup.boundingBox()).width).toBeGreaterThan(before);
+ const bounds=await popup.boundingBox();expect(bounds.x+bounds.width).toBeLessThanOrEqual(1913);
+ await page.setViewportSize({width:320,height:844});await page.locator("[data-umds-center]:visible").click();await expect(popup).toBeVisible();expect((await popup.boundingBox()).width).toBeLessThanOrEqual(304);
 });

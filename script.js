@@ -235,6 +235,7 @@
       popup.style.left=Math.max(8,Math.min(mobile?innerWidth-popup.offsetWidth-8:rect.right+8,innerWidth-popup.offsetWidth-8))+'px';
       popup.style.top=Math.max(8,mobile?rect.bottom+8:Math.min(rect.bottom-popup.offsetHeight,innerHeight-popup.offsetHeight-8))+'px';
     }
+    if(typeof ResizeObserver!=='undefined')new ResizeObserver(position).observe(popup);
     bells.forEach(b=>b.addEventListener('click',e=>{
       e.preventDefault();
       if(!popup.hidden&&anchor===b){closePopup(true);return;}

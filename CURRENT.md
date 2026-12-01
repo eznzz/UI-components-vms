@@ -2,9 +2,9 @@
 
 **Checkpoint:** 2026-12-01  
 **Release:** v1.1 RC — Analytical Edition, Graphite & Midnight Blue; Glass preview.  
-**Owner decision:** Data Table responsive measure, dot-only Unseen, borderless/headerless Compact notifications accepted.  
-**Main baseline:** `8838b07fc23d41799ce3325f0d26e4f18e1bc804` (PR #39).  
-**Candidate:** [PR #40](https://github.com/eznzz/UMDS-kit/pull/40), `fix/data-grid-indicators-and-width`. Implementation committed; final CI, merge and Pages deployment not yet confirmed.
+**Owner decision:** Data Table full-width frames, leading-half sparse columns, dot-only Unseen, borderless/headerless Compact notification popup; full center with standard header/borders.  
+**Main baseline:** `75702929d695ec3eb8eecaea9c2ec74b102dda5b` (PR #40).  
+**Candidate:** `fix/full-width-grid-and-adaptive-notifications`. Implementation committed; CI, merge and Pages not yet confirmed.
 
 ## 1. Current validation and repository state
 
@@ -16,7 +16,7 @@
 | #37 | Merged; 132/132 browser tests passed, CI 46656838322 | Shared Glass preview and dashboard data grids |
 | #38 | Merged | Compact density and nested action menu |
 | #39 | Merged; 135/135 browser tests passed, CI 46662851135 | Prior Unseen badge/soft fill (superseded by #40) |
-| #40 | Owner-approved design; candidate open; new CI required | Dot-only novelty, responsive table width, borderless/headerless notifications |
+| #40 | Merged; prior browser 138/138, final alias fix static passed; final browser/Pages not verified at checkpoint | Dot-only novelty, previous bounded-width rule superseded by current revision |
 
 Previous test results are not evidence for the new candidate. No stable release, consumer migration or server implementation authorized. Pages publication of the new candidate remains unverified.
 
@@ -37,7 +37,7 @@ Desktop ≥768px: expanded rail minimum 112px, measure actual active label font 
 - Seen, Acknowledged, Resolved independent; viewing never acknowledges or resolves. Acknowledgment reduces outstanding attention, not unseen count unless actual viewing independently occurred. Significant new version creates new unseen event; no arbitrary repeated polling events.
 - Host-authoritative account-scoped state: user_id, module_id, entity_id, event_id, event_version, seen_at, acknowledged_at, resolved_at; deduplicate and enforce permissions server-side. Synchronize counts and all linked instances. Browser demo is not a backend.
 
-The popup and full center use the same Compact Data Table, `data-border="0"` on frame and table. No column header row for these single-column notification tables; retain accessible table names and section headings. The overflow command is an absolutely positioned nested action menu, not a feed row. First Escape closes the nested menu, second closes the main popup; restore corresponding trigger focus. Opening a menu alone does not change counts.
+The popup and full center use Compact Data Table. Only the popup uses `data-border="0"` and omits its column header. Full center has standard borders and a Событие header. The overflow command is an absolutely positioned nested action menu, not a feed row. First Escape closes the nested menu, second closes the main popup; restore corresponding trigger focus. Opening a menu alone does not change counts.
 
 ## 4. Data Table and Unseen — current owner-approved contract
 
@@ -45,8 +45,8 @@ One canonical structured-data family, Data Grid / Data Table. Use native semanti
 
 | Width variant | Max width | Use |
 |---|---|---|
-| Narrow | 32rem (512px at 16px root) | One to three short columns |
-| Default | 64rem (1024px at 16px root) | Ordinary registers |
+| Narrow | Full frame, leading half for data at ≥48rem | Two or three short columns |
+| Default | Available container | Ordinary registers |
 | Full | Available container | Dense analytical datasets or constrained popup |
 
 Use `umds-data-scroll` (legacy `table-scroll`), `data-width="narrow|full"` with Default implicit. Align to inline start; keep numeric values inline-end; wrap long text; manage horizontal scrolling without page overflow. Width and density are independent. Compact/Default/Comfortable row minima 32/40/48px, Compact vertical padding 4px; content and accessible touch targets may expand rows. Ordinary tables retain semantic headers and functional borders.
@@ -102,7 +102,7 @@ Shared CSS `components/glass.css` is loaded after component styles. Existing pal
 
 ## 8. Next steps and release gates
 
-1. Check exact latest PR #40 head static and browser CI; investigate and fix any failures before merge. Expected suite size 138 (not yet verified).
+1. Check exact latest candidate head static and browser CI; investigate and fix failures before merge. Expected suite size 141 (not yet verified).
 2. Merge only a passing candidate; verify main CI and Pages deployment against the resulting merge commit.
 3. Inspect Light/Dark, Solid/Glass, all typography scales, 320/390/1280/1920 widths, long labels, keyboard/touch and zoom; verify sparse grid measure, dot geometry, borderless notifications and nested action popup.
 4. Recover and verify the owner-approved Midnight Depth artwork, prepare local WebP assets and measure contrast and performance.
@@ -144,3 +144,7 @@ Next: Core static/browser CI, manual visual and accessibility review, then expli
 2026-12-01 — Integrated PR #37 initial CI 46651566797: static passed, browser 116/120 passed; four Glass alpha failures in Firefox/WebKit. Candidate simplifies color mix and reduced-transparency media handling, checks computed CSS alpha directly, and uses canonical compact single-column Data Grid in the recent notification popup with whole-cell native link and shared Новое badge. Combined CI, visual inspection and Pages publication pending. Midnight Depth artwork and performance acceptance remain outstanding.
 
 2026-12-01 — CI 46653138264: static passed, browser 108/120; prior Glass errors resolved, twelve failures from ambiguous row selectors after popup Data Grid introduction. Scoped selectors and cross-view synchronization assertions added. Centralized Glass policy in components/glass.css across Compact, Classic and component catalog; added shared appearance bridge and family regressions. New CI pending. No release/consumer synchronization.
+
+
+### Full-width Data Table and adaptive notification popup — current revision
+Do not cap table/frame width to 32rem or 64rem. Keep full row surfaces, headers and dividers. On wide containers (48rem or wider), sparse two/three-column Narrow grids group content into the leading half; normal cell spacing and numeric alignment remain. At smaller widths use the full available data area; long data wraps or scrolls without clipping. Dense grids use normal column distribution. A two-column split of the record list is not the default; it would require an explicit layout decision preserving reading order. Only the notification popup is Compact / Border 0 / no header. The full Notification Center retains Compact with normal borders and header. Popup width follows widest title or metadata line, minimum 330px when viewport permits, maximum viewport minus 16px; long messages wrap at the limit. Reposition on size changes. Dot-only Unseen unchanged. New candidate CI and Pages pending.

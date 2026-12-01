@@ -32,9 +32,18 @@
 /* Stable narrow column after record name for novelty, independent of business status. */
 .umds-data-grid tr[data-umds-unseen=false] .umds-unseen-marker{display:none}
 
-/* Width policy: readable measure by default, deliberate full-width opt-in for dense data. */
-:is(.umds-data-scroll,.table-scroll){box-sizing:border-box;width:100%;max-width:min(100%,var(--umds-data-width-default));min-width:0;margin-inline-end:auto}
-:is(.umds-data-scroll,.table-scroll)[data-width=narrow]{max-width:min(100%,var(--umds-data-width-narrow))}
+/* Full-width frames; sparse column content is grouped into the leading half on wide containers. */
+:is(.umds-data-scroll,.table-scroll){box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin-inline-end:auto}
+:is(.umds-data-scroll,.table-scroll)[data-width=narrow]{container-type:inline-size}
+/* The frame and row separators span the full available width. Sparse data occupies the leading half on wide containers; the last data cell extends visually, not its content. */
+@container (min-width: 48rem){
+ :is(.umds-data-scroll,.table-scroll)[data-width=narrow] :is(.umds-data-grid,.data-table){table-layout:fixed}
+ :is(.umds-data-scroll,.table-scroll)[data-width=narrow] :is(.umds-data-grid,.data-table) thead th:first-child:nth-last-child(2){width:25%}
+ :is(.umds-data-scroll,.table-scroll)[data-width=narrow] :is(.umds-data-grid,.data-table) thead th:first-child:nth-last-child(3),
+ :is(.umds-data-scroll,.table-scroll)[data-width=narrow] :is(.umds-data-grid,.data-table) thead th:nth-child(2):nth-last-child(2){width:16.6667%}
+ :is(.umds-data-scroll,.table-scroll)[data-width=narrow] :is(.umds-data-grid,.data-table) :is(th,td):last-child:not(:only-child){padding-inline-end:calc(50cqi + var(--umds-space-3))}
+}
+
 :is(.umds-data-scroll,.table-scroll)[data-width=full]{max-width:100%}
 :is(.umds-data-scroll,.table-scroll)[data-border="0"]{border:0;border-radius:0}
 :is(.umds-data-grid,.data-table)[data-border="0"]{border:0}
