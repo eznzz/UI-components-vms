@@ -1,5 +1,11 @@
 # Changelog
 
+### Unreleased — Responsive Analytical Edition
+- Bounded workspace and 1–4 Dashboard tracks; catalog specimens reflow across 1–3 tracks; chart plot geometry no longer grows proportionally with monitor width.
+- Desktop Notification Center moved from rail to fixed upper-right title level, popup and preferences standardized with shared floating dimensions; bounded tablet/desktop rail.
+- Replace Glass pseudo-element with real isolated wallpaper layer to address two WebKit filter failures. Keep all original artwork and 16px filter.
+- Expanded responsive test matrix through 3840 CSS px, all 31 catalog section containers, three typography sizes and six visual modes. Recreated constitution and audit documentation; candidate CI and manual acceptance pending.
+
 ## Unreleased — Activity and Notification Center
 - Independent module activity and actionable attention counters, separate desktop/mobile access, filters, and universal Unseen specimen in grid and file card.
 
