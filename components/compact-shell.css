@@ -160,10 +160,9 @@
 .umds-notification-grid tr[data-umds-unseen=false] td{background:var(--umds-color-surface)}
 
 /* Align badge beside event text without splitting the clickable grid cell. */
-.umds-notification-grid .umds-notification-item-link{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.umds-notification-grid .umds-notification-item-link{grid-template-columns:minmax(0,1fr);align-items:center}
 .umds-notification-grid .umds-notification-item-link strong{grid-column:1;grid-row:1}
 .umds-notification-grid .umds-notification-item-link .umds-event-meta{grid-column:1;grid-row:2}
-.umds-notification-grid .umds-notification-item-link .umds-badge{grid-column:2;grid-row:1 / span 2;align-self:center}
 
 /* Dashboard uses the same grid frame and density rules as the component kit. */
 .umds-shell-compact .content__card{border-radius:var(--umds-radius-card);min-width:0;overflow-wrap:anywhere}
@@ -172,7 +171,6 @@
 .umds-shell-compact .umds-data-scroll{min-width:0}
 .umds-shell-compact .umds-data-grid .umds-event-activate{min-height:0;font:inherit;text-decoration:underline;text-underline-offset:2px}
 .umds-shell-compact .umds-data-grid .umds-event-activate:focus-visible{outline-offset:2px}
-.umds-notification-grid .umds-notification-item-link::after{content:"";position:absolute;inset:calc(-1 * var(--umds-space-1)) calc(-1 * var(--umds-space-3))}
 .umds-notification-grid .umds-notification-item-link:focus-visible{outline-offset:2px}
 @media(pointer:coarse){
  .umds-notification-grid .umds-notification-item-link,.umds-shell-compact .umds-data-grid .umds-event-activate{min-height:var(--umds-touch-target)}
@@ -180,3 +178,5 @@
 /* Nested action popover is anchored to the header, not inserted in the feed. */
 #umdsPopupActions.umds-menu-list{position:absolute;inset:auto var(--umds-space-3) auto auto;top:calc(var(--umds-space-3) + var(--umds-touch-target));width:max-content;max-width:calc(100% - 2 * var(--umds-space-3));z-index:2;padding:var(--umds-space-1);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-panel);background:var(--umds-color-surface);box-shadow:var(--umds-shadow-popover)}
 #umdsPopupActions #umdsSeenAll{display:block;width:100%;text-align:start;white-space:normal;overflow-wrap:anywhere;font-size:var(--umds-type-button-size);font-weight:var(--umds-type-button-weight);line-height:var(--umds-type-button-line)}
+
+.umds-notification-grid tbody tr[data-umds-event]{cursor:pointer}
