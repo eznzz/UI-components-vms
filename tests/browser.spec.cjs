@@ -69,7 +69,7 @@ for(const dark of [false,true])test("Analytical Edition computed styles "+(dark?
  await page.addInitScript(d=>localStorage.setItem("umds-theme",d?"dark":"light"),dark);
  await page.goto("/");
  const color=dark?"rgb(228, 231, 237)":"rgb(35, 40, 51)",muted=dark?"rgb(164, 173, 187)":"rgb(89, 99, 115)",primary=dark?"rgb(160, 183, 224)":"rgb(48, 71, 109)",border=dark?"rgb(116, 129, 150)":"rgb(117, 128, 145)",on=dark?"rgb(18, 20, 24)":"rgb(255, 255, 255)",hover=dark?"rgb(177, 196, 230)":"rgb(41, 61, 94)";
- const nav=page.locator(".sidebar__nav a");
+ const nav=page.locator("#umdsPrimaryNav a");
  const subtle=dark?"rgb(36, 40, 49)":"rgb(239, 240, 243)";
  await expect(page.locator("#sidebar")).toHaveCSS("background-color",subtle);
  for(const tile of await page.locator(".umds-compact-kpis>div").all())await expect(tile).toHaveCSS("background-color",subtle);
@@ -91,6 +91,10 @@ for(const dark of [false,true])test("Analytical Edition computed styles "+(dark?
  }
  await page.keyboard.press("Tab");await page.keyboard.press("Shift+Tab");
  await expect(page.locator(".sidebar__nav a.active")).toHaveCSS("outline-color",on);
+ const bell=page.locator(".umds-notification-area a"),popup=page.locator("#umdsNotificationPopup");
+ const current=page.url();await bell.click();await expect(bell).toHaveAttribute("aria-expanded","true");await expect(bell).not.toHaveAttribute("aria-current","page");await expect(popup).toBeVisible();await expect(page).toHaveURL(current);await expect(page.locator("#umdsPrimaryNav a.active")).toHaveCount(1);
+ await expect(bell).toHaveCSS("color",color);await expect(bell.locator(".icon")).toHaveCSS("color",muted);await expect(popup).toHaveCSS("color",color);
+ await page.keyboard.press("Escape");await expect(popup).toBeHidden();await expect(bell).toBeFocused();
  await expect(page.locator(".sidebar__nav a:not(.active) .icon").first()).toHaveCSS("color",muted);
  await expect(page.locator(".umds-compact-kpis strong").first()).toHaveCSS("color",color);
  await expect(page.locator(".umds-compact-kpis strong").first()).toHaveCSS("font-weight","600");
