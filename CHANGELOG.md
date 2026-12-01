@@ -6,6 +6,11 @@
 - Replace Glass runtime filters altogether with offline-softened raster assets and static alpha surfaces; floating interaction surfaces are opaque; preserve original art and native badge states. Remove remaining sidebar notification styles.
 - Expanded responsive test matrix through 3840 CSS px, all 31 catalog section containers, three typography sizes and six visual modes. Recreated constitution and audit documentation; candidate CI and manual acceptance pending.
 
+## Unreleased — Inherited Glass, canonical Select and uniform KPI
+
+- Optical Glass material applies to Sidebar, shell headers, footer, informational cards, notification triggers and floating Notification Center, profile, menus and dialogs. Top-level rail uses 76% tint, information cards/footer/desktop bell 78%, floating overlays 90% with rim and temporary overlay shadow. Nested neutral surfaces inherit 32% surface tint, inputs 65%, disabled inputs 80%; chart wrappers and notification feed backgrounds are transparent to avoid redundant stacking. Preserve text opacity, semantic primary/status/selection/error/focus colors and explicit Solid islands. Native Select option lists remain opaque for platform legibility; no live filters. Reduced-transparency fallback remains opaque. Optical parameters are provisional until rendered contrast and visual acceptance.
+- Use `select.umds-select` and shared `components/select.css` for every native Select, including form and Data Grid filters, density, error and disabled specimens. Shared 40px Desktop / 44px mobile/coarse minimum height, 12px start and 40px end padding, 16px theme-aware chevron, visible focus/error/disabled and forced-colors native fallback. Native value/change events and platform option list retained. Dashboard short filter fields capped at 16rem and wrap; mobile can fill available width. Dashboard KPI group is uniform text-only (four cards, equal row heights); Sparkline is a separate catalog specimen, not selectively added to Dashboard KPIs.
+
 ## Unreleased — Data-aware charts and Optical Glass cascade
 
 - Compact plots for up to six categories, full-width trends with fixed 224px plot height, and explicit width selection. Preserve Data Grid width and accessibility.
