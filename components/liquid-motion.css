@@ -111,3 +111,25 @@ body[data-umds-appearance=liquid][data-liquid-capable=true]>.umds-wallpaper-laye
 /* Catalog controls remain available on narrow screens. */
 .site-header .header-actions>.umds-switch{display:flex;align-items:center;gap:var(--umds-space-2);min-height:var(--umds-touch-target)}
 @media(max-width:767px){.site-header{height:auto;min-height:68px;flex-wrap:wrap;padding-block:var(--umds-space-2)}.site-header .header-actions{flex-wrap:wrap}}
+
+/* Detached Liquid Glass tiles use one consistent radius on every corner. */
+body[data-umds-appearance=liquid][data-liquid-capable=true] :is(
+ .umds-shell-compact .sidebar,
+ .umds-shell-compact .content,
+ .umds-shell-compact .umds-compact-footer,
+ .layout>.toc,
+ .layout>.page,
+ .content__card,
+ .panel,
+ .chart-kpi,
+ .umds-compact-kpis>div,
+ [data-umds-glass-surface=card],
+ .umds-notification-popup,
+ .umds-notification-panel,
+ .user-menu__dropdown,
+ .umds-picker-list,
+ .umds-menu-list,
+ .umds-context-list,
+ .umds-dialog,
+ .umds-confirm
+){border-radius:var(--umds-radius-liquid-tile)}
