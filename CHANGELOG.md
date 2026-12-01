@@ -161,3 +161,5 @@ The canonical dashboard (`index.html`, byte-identical `compact.html`) composes t
 - Owner-approved Unified Liquid Glass: nested cards, KPI, chart cards and Data Grid/Table use canonical 32% tint with directional highlights/inset rims on cards; preserve a single backdrop sheet, transparent plot-only wrappers/popup feeds, Solid islands and semantic states. Strengthen existing Liquid regression scenario; CI pending.
 
 - Fix CI #658 nested material transition race: scope color-only transitions to permanent Unified surfaces, add computed-color and test-only pixel alpha diagnostics, require immediate and settled 32% and no background transition in all engines. Manifest and canonical values unchanged; CI pending.
+
+- Owner-approved Unified Liquid Glass Edition: remove alternate appearance selectors, Optical stylesheet and softened wallpapers, default all routes to Unified, migrate stored appearance, preserve Light/Dark/Auto, technical opaque fallback and canonical material values. Replace retired appearance regressions with migration and fallback coverage. CI pending.

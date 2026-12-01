@@ -83,7 +83,7 @@ The repository is `eznzz/UMDS-kit`. Universal Monitoring Design System Kit is th
 The namespace migration is described in [Namespace migration](docs/namespace-migration.md).
 
 ## Canonical App Shell
-[Compact Shell Dashboard](index.html) — 112/56px desktop rail and mobile Burger drawer, bottom account menu, page-local title and text footer. Same Light/Dark tokens; Classic is retained at [classic.html](classic.html) for compatibility only. Decorative shell borders are removed. [Specification](docs/compact-shell.md). Layout accepted; revised implementation QA and screenshot review pending.
+[Compact Shell Dashboard](index.html) — 112/56px desktop rail and mobile Burger drawer, bottom account menu, page-local title and text footer. Same Light/Dark tokens; [classic.html](classic.html) redirects to the canonical Dashboard. Decorative shell borders are removed. [Specification](docs/compact-shell.md). Layout accepted; revised implementation QA and screenshot review pending.
 
 ## Minimal Enterprise
 Approved neutral Light/Dark palette and Inter roles; Primary unchanged, functional control-border distinct from decorative separators. See [Foundations](docs/foundations.md) and [Typography](docs/typography.md). Review in Dashboard and component catalog. Candidate QA pending.
@@ -97,4 +97,4 @@ Inter (open font) + Arial (installed fallback), generic sans-serif last. Font Aw
 ### v1.2 RC preview
 - [Unified Liquid workspace](workspace.html) — same Dashboard with one content sheet.
 - [Unified component catalog](components/index.html?layout=unified) — same interactive specimens in one content sheet.
-- Liquid Glass is an independent preview; existing Optical Glass and Solid remain. See the constitution amendment and QA gates.
+- Unified Liquid Glass Edition is the sole reference; old appearance/layout choices migrate automatically. Opaque fallback is technical only. See the Constitution and QA gates.
