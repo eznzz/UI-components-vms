@@ -164,7 +164,12 @@
   --umds-unseen-marker-size: 6px;
   --umds-data-width-narrow: 32rem;
   --umds-data-width-default: 64rem;
-  --umds-glass-opacity: 0.94;
+  --umds-glass-opacity: 0.78;
+  --umds-glass-rail-opacity: 0.76;
+  --umds-glass-kpi-opacity: 0.32;
+  --umds-glass-wallpaper-wash: 25%;
+  --umds-glass-muted-ratio: 65%;
+  --umds-glass-rim: inset 0 1px 0 rgba(255,255,255,.92), inset 1px 0 0 rgba(255,255,255,.65), inset -1px -1px 0 rgba(48,71,109,.24);
   --umds-glass-wallpaper-blur: 16px;
   --umds-color-disabled-text: #626B79;
   --umds-color-inactive-module: #78818F;
@@ -211,6 +216,7 @@ body.dark {
   --umds-color-inactive-module: #798392;
   --umds-color-overlay: rgba(0,0,0,.65);
   --umds-shadow-panel: none;
+  --umds-glass-rim: inset 0 1px 0 rgba(255,255,255,.36), inset 1px 0 0 rgba(255,255,255,.20), inset -1px -1px 0 rgba(0,0,0,.48);
   --umds-shadow-popover: 0 8px 30px rgba(0,0,0,.45);
   --umds-shadow-dialog: 0 20px 60px rgba(0,0,0,.5);
   --umds-color-primary: #A0B7E0;
