@@ -63,7 +63,7 @@ for(const dark of [false,true])test("responsive compact shell "+(dark?"dark":"li
   if(mobile)await expect(rail).toBeHidden();else await expect(rail).toHaveCSS("width","112px");
   await page.evaluate(()=>window.scrollTo(0,0));await info.attach("compact-"+width,{body:await page.screenshot({animations:"disabled",fullPage:true}),contentType:"image/png"});
  }
- await page.setViewportSize({width:1280,height:900});await page.goto("/compact.html");await page.locator("#userTrigger").click();await page.locator("#themeToggle").click();expect(await page.evaluate(()=>localStorage.getItem("umds-theme"))).toBe(dark?"light":"dark");await page.reload();expect(await page.evaluate(()=>document.body.classList.contains("dark"))).toBe(!dark);await page.goto("/classic.html");expect(await page.evaluate(()=>document.body.classList.contains("dark"))).toBe(!dark);
+ await page.setViewportSize({width:1280,height:900});await page.goto("/compact.html");await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();await page.locator(`input[name=umds-theme-choice][value=${dark?"light":"dark"}]`).check();expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("umds-preferences:demo")).theme)).toBe(dark?"light":"dark");await page.reload();expect(await page.evaluate(()=>document.body.classList.contains("dark"))).toBe(!dark);await page.goto("/classic.html");expect(await page.evaluate(()=>document.body.classList.contains("dark"))).toBe(dark);
 });
 for(const dark of [false,true])test("Analytical Edition computed styles "+(dark?"dark":"light"),async({page})=>{
  await page.addInitScript(d=>localStorage.setItem("umds-theme",d?"dark":"light"),dark);
@@ -155,7 +155,7 @@ for(const dark of [false,true])test("rail preference and notification badge "+(d
  for(const label of await page.locator(".sidebar__nav .umds-nav-label").all()){
   const rects=await label.evaluate(el=>{const range=document.createRange();range.selectNodeContents(el);return Array.from(range.getClientRects()).map(r=>r.y);});expect(new Set(rects).size).toBe(1);
  }
- await link.click();await expect(link).toHaveAttribute("aria-current","page");await expect(link.locator(".umds-nav-label")).toHaveCSS("line-height","16px");
+ await link.click();await expect(link).toHaveAttribute("aria-expanded","true");await expect(page.locator("#umdsNotificationPopup")).toBeVisible();await page.keyboard.press("Escape");await expect(link).toBeFocused();await expect(link.locator(".umds-nav-label")).toHaveCSS("line-height","16px");
  expect(await link.locator(".umds-nav-label").evaluate(el=>{const range=document.createRange();range.selectNodeContents(el);return new Set(Array.from(range.getClientRects()).map(r=>r.y)).size})).toBe(1);
  await toggle.click();await expect(rail).toHaveCSS("width","56px");await expect(link.locator(".umds-nav-label")).toBeHidden();await expect(link).toHaveAccessibleName(/2/);
  await expect(badge).toHaveCSS("font-size","10px");await expect(badge).toHaveText("2");
@@ -179,4 +179,31 @@ for(const dark of [false,true])test("module activity and unseen state "+(dark?"d
  await page.locator('#umdsAttentionEvents [data-umds-ack="object-horizon"]').click();await expect(attention).toHaveText("1");await expect(count).toHaveText("1");
  await page.locator('#umdsEventModule').selectOption("objects");await expect(page.locator('#umdsActivityEvents [data-umds-event="file-new"]')).toHaveCount(0);
  await page.setViewportSize({width:320,height:844});await expect(page.locator('.umds-mobile-notifications')).toBeVisible();await expect(page.locator('#umdsMobileBurger [data-umds-count]')).toHaveCount(0);
+});
+
+test("personalization auto and account isolation",async({page})=>{
+ await page.setViewportSize({width:1280,height:900});await page.emulateMedia({colorScheme:"light"});await page.goto("/");
+ const root=page.locator(".umds-shell-compact"),body=page.locator("body");
+ await expect(body).toHaveAttribute("data-umds-typography","standard");
+ await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();
+ await expect(page.locator("input[name=umds-theme-choice][value=auto]")).toBeChecked();
+ await page.emulateMedia({colorScheme:"dark"});await expect(body).toHaveClass(/dark/);
+ await page.locator("input[name=umds-type-choice][value=small]").check();
+ await expect(body).toHaveAttribute("data-umds-typography","small");
+ await page.locator("input[name=umds-theme-choice][value=light]").check();await expect(body).not.toHaveClass(/dark/);
+ await page.reload();await expect(body).toHaveAttribute("data-umds-typography","small");await expect(body).not.toHaveClass(/dark/);
+ await root.evaluate(el=>el.dataset.umdsAccount="other");await expect(body).toHaveAttribute("data-umds-typography","standard");await expect(body).toHaveClass(/dark/);
+ await root.evaluate(el=>el.dataset.umdsAccount="demo");await expect(body).toHaveAttribute("data-umds-typography","small");
+});
+for(const width of [320,390,1280])test("notification popup and independent Seen "+width,async({page})=>{
+ await page.setViewportSize({width,height:844});await page.goto("/");
+ const bell=page.locator(width<768?".umds-mobile-notifications":".umds-notification-area a"),popup=page.locator("#umdsNotificationPopup");
+ await bell.click();await expect(popup).toBeVisible();await expect(bell).toHaveAttribute("aria-expanded","true");
+ await expect(bell.locator("[data-umds-count]")).toHaveText("2");
+ const box=await popup.boundingBox();expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(width+1);expect(box.y+box.height).toBeLessThanOrEqual(845);
+ await page.locator("#umdsPopupMore").click();await page.locator("#umdsSeenAll").click();
+ await expect(bell.locator("[data-umds-count]")).toHaveText("2");
+ await expect(page.locator('.sidebar__nav [data-count-kind=activity]:not([hidden])')).toHaveCount(0);
+ await page.keyboard.press("Escape");await expect(popup).toBeHidden();await expect(bell).toBeFocused();
+ await bell.click();await page.locator("#umdsAllNotifications").click();await expect(popup).toBeHidden();await expect(page).toHaveURL(/#notifications$/);
 });
