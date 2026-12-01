@@ -77,3 +77,57 @@ for name in ("midnight-depth-light", "midnight-depth-dark", "prism-glass-light",
     assert 0 < len(data) <= 350000, (wallpaper, len(data))
     assert data[:4] == b"RIFF" and data[8:12] == b"WEBP", wallpaper
 print("Glass wallpaper asset checks passed")
+
+# Static Glass has no live blur or filter, and all four exact soft raster assets exist.
+import hashlib
+soft_hashes = {
+    "midnight-depth-light": "a666383669039b7f27519b72c5548372c3a5b9ea",
+    "midnight-depth-dark": "74a9532c6b778bcdb25e1ac246e541e107d1bb00",
+    "prism-glass-light": "3b73a08a07a7e2a9db2bf997632a7e716637547b",
+    "prism-glass-dark": "c08986e26d027b50abeb5376cef2367228c60928",
+}
+glass_css = (root / "components/glass.css").read_text()
+assert not re.search(r"(?<![-\w])(?:-webkit-)?(?:backdrop-)?filter\s*:", glass_css)
+for name, sha in soft_hashes.items():
+    data = (root / "assets/glass" / (name + "-soft.webp")).read_bytes()
+    assert 0 < len(data) <= 350000
+    assert data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+    assert hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == sha
+    assert name + "-soft.webp" in glass_css
+    assert name + ".webp" in glass_css
+for filename in ("index.html", "compact.html"):
+    html = (root / filename).read_text()
+    sidebar = html.split('<aside class="sidebar"', 1)[1].split("</aside>", 1)[0]
+    assert 'data-umds-center' not in sidebar
+    assert 'href="#notifications"' not in sidebar
+    assert 'data-count-kind="attention"' not in sidebar
+    assert html.count('class="umds-desktop-notifications"') == 1
+    assert html.count('class="umds-mobile-notifications"') == 1
+print("Static Glass and notification placement checks passed")
+
+# Optical material: verify theoretical foreground contrast over extreme wallpaper pixels.
+# This is a conservative tint/alpha calculation, not physical-device visual acceptance.
+def glass_value(name):
+    return float(re.search(r"--umds-glass-" + name + r":\s*([\d.]+)", tokens).group(1))
+def mix_rgb(a, b, weight):
+    return tuple(x * weight + y * (1 - weight) for x, y in zip(a, b))
+def rgb(hex_color):
+    return tuple(int(hex_color[i:i+2], 16) for i in (1, 3, 5))
+def rgb_lum(value):
+    v = [x/255 for x in value]
+    return sum((x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4)*w for x,w in zip(v,(.2126,.7152,.0722)))
+for block in re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}", tokens):
+    colors = {k:rgb(v) for k,v in re.findall(r"--umds-color-([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;",block)}
+    muted = mix_rgb(colors["muted"],colors["text"],glass_value("muted-ratio")/100)
+    for extreme in ((0,0,0),(255,255,255)):
+        wallpaper = mix_rgb(colors["canvas"],extreme,glass_value("wallpaper-wash")/100)
+        rail = mix_rgb(colors["surface-subtle"],wallpaper,glass_value("rail-opacity"))
+        card = mix_rgb(colors["surface"],wallpaper,glass_value("opacity"))
+        kpi = mix_rgb(colors["surface-subtle"],card,glass_value("kpi-opacity"))
+        for surface in (rail,card,kpi):
+            for fg in (colors["text"],muted):
+                a,b = sorted((rgb_lum(fg),rgb_lum(surface)))
+                assert (b+.05)/(a+.05)>=4.5, (surface,fg)
+assert "box-shadow:var(--umds-glass-rim)" in glass_css
+assert "background-image:var(--glass-light)" in glass_css
+print("Optical Glass material and theoretical contrast checks passed")

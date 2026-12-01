@@ -1,5 +1,15 @@
 # Changelog
 
+### Unreleased — Responsive Analytical Edition
+- Bounded workspace and 1–4 Dashboard tracks; catalog specimens reflow across 1–3 tracks; chart plot geometry no longer grows proportionally with monitor width.
+- Desktop Notification Center moved from rail to fixed upper-right title level, popup and preferences standardized with shared floating dimensions; bounded tablet/desktop rail.
+- Replace Glass runtime filters altogether with offline-softened raster assets and static alpha surfaces; floating interaction surfaces are opaque; preserve original art and native badge states. Remove remaining sidebar notification styles.
+- Expanded responsive test matrix through 3840 CSS px, all 31 catalog section containers, three typography sizes and six visual modes. Recreated constitution and audit documentation; candidate CI and manual acceptance pending.
+
+## Unreleased — Optical Glass material
+
+- Replace near-opaque 94% shell and card surfaces with 76%/78% optical tint, 32% nested KPI tint, directional gradient and inset rim. No live filters or actual refraction; preserve static artwork, opaque menus and data surfaces. Visual acceptance pending.
+
 ## Unreleased — Activity and Notification Center
 - Independent module activity and actionable attention counters, separate desktop/mobile access, filters, and universal Unseen specimen in grid and file card.
 

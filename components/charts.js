@@ -7,7 +7,7 @@ const dashboard=!!document.querySelector('.umds-shell-compact');
 const vals={line:[42,51,47,63,59,72],area:dashboard?[42,51,47,63,59,72]:[28,33,30,45,49,56]};
 function drawLine(id,data,fill=false,spark=false){
 const parent=$(id);if(!parent)return;parent.replaceChildren();
-const W=480,H=spark?110:230,L=spark?8:38,R=12,T=12,B=spark?12:36,min=0,max=80;
+const W=Math.max(1,parent.clientWidth),H=parent.clientHeight||224,L=spark?8:34,R=spark?8:24,T=spark?8:12,B=spark?8:32,min=0,max=80;
 const theme=getComputedStyle(document.body),primary=theme.getPropertyValue('--umds-color-primary').trim()||'#30476D',muted=theme.getPropertyValue('--umds-color-muted').trim()||'#596373',line=theme.getPropertyValue('--umds-color-border').trim()||'#D1D5DC';
 const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,'aria-hidden':'true'});
 const x=i=>L+i*(W-L-R)/(data.length-1),y=v=>T+(max-v)*(H-T-B)/max;
@@ -20,15 +20,16 @@ parent.append(svg);
 }
 function bar(){
 const p=$('chart-bar');if(!p)return;p.replaceChildren();const theme=getComputedStyle(document.body),primary=theme.getPropertyValue('--umds-color-primary').trim()||'#30476D',muted=theme.getPropertyValue('--umds-color-muted').trim()||'#596373',border=theme.getPropertyValue('--umds-color-border').trim()||'#D1D5DC',data=[24,38,19],labels=['Площадка A','Площадка B','Площадка C'];
-const svg=el('svg',{viewBox:'0 0 480 230','aria-hidden':'true'});
-[0,10,20,30,40].forEach(v=>{const y=190-v*4;svg.append(el('line',{x1:30,x2:465,y1:y,y2:y,stroke:border}));svg.append(el('text',{x:4,y:y+4,fill:muted},String(v)));});
-data.forEach((v,i)=>{const x=72+i*130,y=190-v*4;const r=el('rect',{x,y,width:74,height:v*4,rx:4,fill:primary});r.append(el('title',{},labels[i]+': '+v));svg.append(r);svg.append(el('text',{x:x+37,y:211,'text-anchor':'middle',fill:muted},labels[i]));svg.append(el('text',{x:x+37,y:y-7,'text-anchor':'middle',fill:primary},String(v)));});p.append(svg);}
+const W=Math.max(1,p.clientWidth),H=p.clientHeight||224,base=H-40,unit=(base-16)/40,slot=(W-42)/3,bw=Math.min(64,slot*.62);const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,'aria-hidden':'true'});
+[0,10,20,30,40].forEach(v=>{const y=base-v*unit;svg.append(el('line',{x1:30,x2:W-12,y1:y,y2:y,stroke:border}));svg.append(el('text',{x:4,y:y+4,fill:muted},String(v)));});
+data.forEach((v,i)=>{const cx=30+slot*(i+.5),x=cx-bw/2,y=base-v*unit;const r=el('rect',{x,y,width:bw,height:v*unit,rx:4,fill:primary});r.append(el('title',{},labels[i]+': '+v));svg.append(r);svg.append(el('text',{x:cx,y:H-16,'text-anchor':'middle',fill:muted},W<360?labels[i].replace('Площадка ',''):labels[i]));svg.append(el('text',{x:cx,y:y-7,'text-anchor':'middle',fill:primary},String(v)));});p.append(svg);}
 function donut(){
-const p=$('chart-donut');if(!p)return;p.replaceChildren();const theme=getComputedStyle(document.body);const colors=['--umds-status-in-transit','--umds-status-in-port','--umds-status-maintenance'].map(v=>theme.getPropertyValue(v).trim());const data=dashboard?[112,10,6]:[52,28,20],total=data.reduce((a,b)=>a+b,0),names=['Активен','Ожидание','Обслуживание'],svg=el('svg',{viewBox:'0 0 480 230','aria-hidden':'true'});let offset=0;
-data.forEach((v,i)=>{const c=el('circle',{cx:240,cy:112,r:75,fill:'none',stroke:colors[i],'stroke-width':32,'stroke-dasharray':`${v/total*471.239} ${471.239-v/total*471.239}`,'stroke-dashoffset':-offset/total*471.239,transform:'rotate(-90 240 112)'});c.append(el('title',{},names[i]+': '+v));svg.append(c);offset+=v;});
-svg.append(el('text',{x:240,y:108,'text-anchor':'middle',class:'umds-chart-total',fill:theme.getPropertyValue('--umds-color-text').trim()},String(total)));
-svg.append(el('text',{x:240,y:130,'text-anchor':'middle',fill:theme.getPropertyValue('--umds-color-muted').trim()},'всего'));p.append(svg);}
+const p=$('chart-donut');if(!p)return;p.replaceChildren();const theme=getComputedStyle(document.body);const colors=['--umds-status-in-transit','--umds-status-in-port','--umds-status-maintenance'].map(v=>theme.getPropertyValue(v).trim());const data=dashboard?[112,10,6]:[52,28,20],total=data.reduce((a,b)=>a+b,0),names=['Активен','Ожидание','Обслуживание'],W=Math.max(1,p.clientWidth),H=p.clientHeight||224,cx=W/2,cy=H/2,radius=Math.min(75,(W-40)/2,(H-40)/2),circ=2*Math.PI*radius,svg=el('svg',{viewBox:`0 0 ${W} ${H}`,'aria-hidden':'true'});let offset=0;
+data.forEach((v,i)=>{const c=el('circle',{cx,cy,r:radius,fill:'none',stroke:colors[i],'stroke-width':32,'stroke-dasharray':`${v/total*circ} ${circ-v/total*circ}`,'stroke-dashoffset':-offset/total*circ,transform:`rotate(-90 ${cx} ${cy})`});c.append(el('title',{},names[i]+': '+v));svg.append(c);offset+=v;});
+svg.append(el('text',{x:cx,y:cy-4,'text-anchor':'middle',class:'umds-chart-total',fill:theme.getPropertyValue('--umds-color-text').trim()},String(total)));
+svg.append(el('text',{x:cx,y:cy+18,'text-anchor':'middle',fill:theme.getPropertyValue('--umds-color-muted').trim()},'всего'));p.append(svg);}
 function render(){drawLine('chart-line',vals.line);drawLine('chart-area',vals.area,true);drawLine('chart-sparkline',vals.line,false,true);bar();donut();}
 render();
+if(typeof ResizeObserver==='function'){const sizes=new WeakMap();const observer=new ResizeObserver(entries=>{let changed=false;for(const e of entries){const size=e.target.clientWidth+'x'+e.target.clientHeight;if(sizes.get(e.target)!==size){sizes.set(e.target,size);changed=true;}}if(changed)render();});document.querySelectorAll('.umds-chart').forEach(el=>observer.observe(el));}
 new MutationObserver(m=>{if(m.some(x=>x.attributeName==='class'))render();}).observe(document.body,{attributes:true,attributeFilter:['class']});
 })();

@@ -1,5 +1,7 @@
 # v1.1 release candidate QA
 
+> Responsive candidate: the current normative geometry, desktop Notification Center placement, floating surface rules and acceptance matrix are defined in [Design System Constitution](DESIGN_SYSTEM_CONSTITUTION.md) and [Responsive audit](RESPONSIVE_AUDIT.md). Historical geometry below is superseded where it conflicts; CI and visual acceptance remain pending.
+
 The static and browser CI jobs remain strict. Manual visual and accessibility approval is required before stable release.
 
 Core: python3 tests/check_foundations.py; node tests/basic.test.cjs; node tests/advanced.test.cjs; node tests/files.test.cjs; syntax check Core JS.

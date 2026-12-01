@@ -180,4 +180,21 @@
   --vms-data-width-default: var(--umds-data-width-default);
   --vms-glass-opacity: var(--umds-glass-opacity);
   --vms-glass-wallpaper-blur: var(--umds-glass-wallpaper-blur);
+  --vms-layout-gap: var(--umds-layout-gap);
+  --vms-layout-column-min: var(--umds-layout-column-min);
+  --vms-layout-workspace-max: var(--umds-layout-workspace-max);
+  --vms-chart-block-size: var(--umds-chart-block-size);
+  --vms-chart-spark-block-size: var(--umds-chart-spark-block-size);
+  --vms-chart-max-inline: var(--umds-chart-max-inline);
+  --vms-form-field-max: var(--umds-form-field-max);
+  --vms-floating-min: var(--umds-floating-min);
+  --vms-floating-max: var(--umds-floating-max);
+  --vms-floating-padding: var(--umds-floating-padding);
+  --vms-floating-gap: var(--umds-floating-gap);
+  --vms-rail-wide-max: var(--umds-rail-wide-max);
+  --vms-glass-rail-opacity: var(--umds-glass-rail-opacity);
+  --vms-glass-kpi-opacity: var(--umds-glass-kpi-opacity);
+  --vms-glass-wallpaper-wash: var(--umds-glass-wallpaper-wash);
+  --vms-glass-muted-ratio: var(--umds-glass-muted-ratio);
+  --vms-glass-rim: var(--umds-glass-rim);
 }
