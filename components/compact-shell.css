@@ -1,6 +1,6 @@
-/* Opt-in Compact Shell candidate; extends the existing Dashboard shell. */
+/* Canonical Compact Shell; extends the existing Dashboard shell. */
 .umds-shell-compact{--sidebar-w:5rem;display:flex;min-height:100vh;min-height:100dvh}
-.umds-shell-compact .sidebar{position:sticky;inset:auto;top:0;transform:none;width:var(--sidebar-w);max-width:none;height:100vh;height:100dvh;flex-shrink:0;padding:var(--umds-space-2) var(--umds-space-1);background:var(--umds-color-surface-subtle);color:var(--umds-color-text);border-right:1px solid var(--umds-color-border);box-shadow:none;overflow:visible;z-index:var(--umds-z-sidebar)}
+.umds-shell-compact .sidebar{position:sticky;inset:auto;top:0;transform:none;width:var(--sidebar-w);max-width:none;height:100vh;height:100dvh;flex-shrink:0;padding:var(--umds-space-2) var(--umds-space-1);background:var(--umds-color-surface-subtle);color:var(--umds-color-text);border:0;box-shadow:none;overflow:visible;z-index:var(--umds-z-sidebar)}
 .umds-shell-compact .sidebar__logo{justify-content:center;flex-direction:column;gap:var(--umds-space-1);padding:var(--umds-space-2) 0;margin:0 0 var(--umds-space-2);border:0}
 .umds-shell-compact .sidebar__logo-mark{width:var(--umds-control-sm);height:var(--umds-control-sm);border-radius:var(--umds-radius-control);font-size:var(--umds-icon-md)}
 .umds-shell-compact .sidebar__logo-text{font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line);letter-spacing:0}
@@ -9,25 +9,25 @@
 .umds-shell-compact .sidebar__nav a .icon{width:auto;font-size:var(--umds-icon-md);color:var(--umds-color-primary)}
 .umds-shell-compact .sidebar__nav a.active,.umds-shell-compact .sidebar__nav a.active:hover,.umds-shell-compact .sidebar__nav a.active:focus-visible{background:var(--umds-color-selected-bg);color:var(--umds-color-primary);font-weight:var(--umds-weight-semibold)}
 .umds-shell-compact .sidebar__nav a:focus-visible{outline-offset:-2px}
-.umds-shell-compact .sidebar__footer{display:block;padding:var(--umds-space-2) 0 0;margin-top:auto;border-color:var(--umds-color-border);flex-shrink:0}
+.umds-shell-compact .sidebar__footer{display:block;padding:var(--umds-space-2) 0 0;margin-top:auto;border:0;flex-shrink:0}
 .umds-shell-compact .user-menu__trigger{width:100%;min-height:var(--umds-touch-target);padding:var(--umds-space-1);flex-direction:column;gap:var(--umds-space-1)}
 .umds-shell-compact .user-menu__trigger .name{display:block;font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line);overflow-wrap:anywhere}
-.umds-shell-compact .user-menu__dropdown{top:auto;right:auto;bottom:0;left:calc(100% + var(--umds-space-2));width:min(17.5rem,calc(100vw - var(--sidebar-w) - 1rem));max-height:calc(100dvh - 1rem);overflow:auto;border-color:var(--umds-color-border);overflow-wrap:anywhere}
+.umds-shell-compact .user-menu__dropdown{top:auto;right:auto;bottom:0;left:calc(100% + var(--umds-space-2));width:min(17.5rem,calc(100vw - var(--sidebar-w) - 1rem));max-height:calc(100dvh - 1rem);overflow:auto;border:0;overflow-wrap:anywhere}
 .umds-shell-compact .user-menu__header{flex-wrap:wrap}
 .umds-shell-compact .user-menu__list button:disabled{opacity:.65;cursor:not-allowed}
 .umds-shell-compact .content{min-width:0;padding:var(--umds-space-6)}
 .umds-shell-compact .umds-compact-title{font-size:var(--umds-type-page-title-size);font-weight:var(--umds-type-page-title-weight);line-height:var(--umds-type-page-title-line);overflow-wrap:anywhere}
 .umds-shell-compact .umds-compact-description{margin:var(--umds-space-1) 0 var(--umds-space-6);color:var(--umds-color-muted)}
-.umds-shell-compact .content__card{padding:var(--umds-space-4);animation:none;box-shadow:none;border-color:var(--umds-color-border);scroll-margin-top:var(--umds-space-4)}
+.umds-shell-compact .content__card{padding:var(--umds-space-4);animation:none;box-shadow:none;border:0;scroll-margin-top:var(--umds-space-4)}
 .umds-compact-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:var(--umds-space-3)}
-.umds-compact-kpis>div{display:grid;gap:var(--umds-space-2);padding:var(--umds-space-3);background:var(--umds-color-surface-subtle);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-panel)}
+.umds-compact-kpis>div{display:grid;gap:var(--umds-space-2);padding:var(--umds-space-3);background:var(--umds-color-surface-subtle);border:0;border-radius:var(--umds-radius-panel)}
 .umds-compact-kpis strong{font-size:var(--umds-type-kpi-size);font-weight:var(--umds-type-kpi-weight);line-height:var(--umds-type-kpi-line);color:var(--umds-color-primary);font-variant-numeric:tabular-nums}
 .umds-shell-compact .umds-compact-note{margin-top:var(--umds-space-3)}
 .umds-compact-chart{display:block;width:100%;height:auto;max-height:12rem;margin-bottom:var(--umds-space-3);overflow:visible}
 .umds-compact-gridline{stroke:var(--umds-color-border);fill:none;vector-effect:non-scaling-stroke}
 .umds-compact-trend{stroke:var(--umds-color-primary);stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
 .umds-compact-scroll{overflow:auto;max-width:100%}
-.umds-shell-compact .umds-compact-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--umds-space-3);padding:var(--umds-space-3) var(--umds-space-6);background:var(--umds-color-surface);border-top:1px solid var(--umds-color-border);color:var(--umds-color-muted);font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line)}
+.umds-shell-compact .umds-compact-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--umds-space-3);padding:var(--umds-space-3) var(--umds-space-6);background:var(--umds-color-surface);border:0;color:var(--umds-color-muted);font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line)}
 .umds-compact-footer nav{display:flex;flex-wrap:wrap;gap:var(--umds-space-2) var(--umds-space-4)}
 .umds-compact-footer a{display:inline-flex;align-items:center;min-height:var(--umds-touch-target);overflow-wrap:anywhere}
 .umds-compact-footer a:focus-visible,.umds-compact-scroll:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}

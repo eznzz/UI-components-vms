@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased — Compact Shell
-- Add opt-in alternative dashboard specimen with compact left rail, bottom profile, no topbar and wrapping text footer. Reuse shared shell styles and runtime; preserve default classic layout. Layout accepted 2026-12-01; screenshot and device review pending. Correct Compact theme persistence test setup so reload does not overwrite the preference; verify stored value and Classic Shell persistence as well.
+- Add canonical compact dashboard specimen with compact left rail, bottom profile, no topbar and wrapping text footer. Reuse shared shell styles and runtime; retain Classic at classic.html for compatibility and compact.html for the prior specimen URL. Remove decorative shell and dashboard borders; preserve functional control/table boundaries. Layout accepted 2026-12-01; screenshot and device review pending. Correct Compact theme persistence test setup so reload does not overwrite the preference; verify stored value and Classic Shell persistence as well.
 
 ## Unreleased — Scope reduction
 - Remove the entire Map Visualization family, its manifest, catalog, assets, dependencies, tests and active documentation at the owner's request. Core behavior and assertions retained. Prior history remains available in Git.

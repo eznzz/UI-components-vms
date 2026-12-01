@@ -14,7 +14,7 @@ When GitHub Pages is enabled, visit `/components/` on the published site.
 
 ## Included
 
-- Responsive sidebar and topbar
+- Canonical compact left navigation, bottom profile and text footer
 - Profile dropdown and persisted light/dark theme
 - Primary action button and outlined text input
 - Foundations and component documentation
@@ -82,5 +82,5 @@ The repository is `eznzz/UMDS-kit`. Universal Monitoring Design System Kit is th
 
 The namespace migration is described in [Namespace migration](docs/namespace-migration.md).
 
-## Alternative shell
-[Compact Shell specimen](compact.html) — narrow icon navigation, bottom account menu, page-local title and text footer. Same Light/Dark tokens; classic layout remains default. [Specification](docs/compact-shell.md). Layout accepted; implementation QA and screenshot review pending.
+## Canonical App Shell
+[Compact Shell Dashboard](index.html) — narrow icon navigation, bottom account menu, page-local title and text footer. Same Light/Dark tokens; Classic is retained at [classic.html](classic.html) for compatibility only. Decorative shell borders are removed. [Specification](docs/compact-shell.md). Layout accepted; revised implementation QA and screenshot review pending.
