@@ -268,3 +268,20 @@ for(const dark of [false,true])test("Glass preview surfaces, persistence and Sol
  await page.locator("#umdsMobileBurger").click();await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();await glass.uncheck();
  await expect(body).toHaveAttribute("data-umds-appearance","solid");expect(await alpha(rail)).toBe(1);expect(await blur(rail)).toBe("none");
 });
+
+for(const dark of [false,true])test("shared Glass contract in component catalog and Classic "+(dark?"dark":"light"),async({page})=>{
+ await page.emulateMedia({colorScheme:dark?"dark":"light"});await page.setViewportSize({width:1280,height:900});await page.goto("/components/");
+ const supported=await page.evaluate(()=> (CSS.supports("backdrop-filter","blur(12px)")||CSS.supports("-webkit-backdrop-filter","blur(12px)"))&&CSS.supports("background-color","color-mix(in srgb, white 94%, transparent)")&&!matchMedia("(prefers-reduced-transparency: reduce)").matches);
+ const read=el=>el.evaluate(node=>{const c=getComputedStyle(node),v=c.backgroundColor;const slash=v.match(/\/\s*([\d.]+)(%)?\s*\)$/),rgba=v.match(/^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/);return {alpha:slash?Number(slash[1])/(slash[2]?100:1):rgba?Number(rgba[1]):v==="transparent"?0:1,blur:c.backdropFilter||c.webkitBackdropFilter||"none",opacity:c.opacity};});
+ const header=page.locator(".site-header"),panel=page.locator(".panel").first(),grid=page.locator(".data-table").first();
+ await page.locator("#glass-toggle").click();await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","glass");
+ await expect.poll(async()=>(await read(header)).alpha).toBeCloseTo(supported ? .94 : 1,2);
+ expect((await read(header)).blur).toBe(supported?"blur(12px)":"none");
+ expect((await read(panel)).alpha).toBeCloseTo(supported ? .94 : 1,2);expect((await read(panel)).blur).toBe("none");expect((await read(panel)).opacity).toBe("1");
+ if(supported)expect((await read(grid)).alpha).toBe(1);expect((await read(grid)).blur).toBe("none");
+ for(const selector of [".umds-menu-list",".umds-picker-list",".umds-context-list",".umds-notification-panel"]){const overlay=page.locator(selector).first();expect((await read(overlay)).blur).toBe(supported?"blur(12px)":"none");}
+ for(const selector of [".umds-dialog",".umds-confirm"]){const modal=page.locator(selector).first();expect((await read(modal)).blur).toBe("none");expect((await read(modal)).alpha).toBeCloseTo(supported ? .94 : 1,2);}
+ await page.goto("/classic.html");await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","glass");
+ await page.goto("/");await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","glass");
+ await page.goto("/components/");await expect(page.locator("#glass-toggle")).toHaveAttribute("aria-pressed","true");await page.locator("#glass-toggle").click();await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","solid");expect((await read(header)).alpha).toBe(1);
+});
