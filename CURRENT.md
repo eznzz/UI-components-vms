@@ -73,3 +73,6 @@ Final source check: 201 canonical tokens and 201 aliases, no missing aliases; al
 
 ## v1.2 RC — Liquid & Motion composition candidate
 PR #47 merged at 85b7ef35afab4abeab5416313268821556a5cee5; preceding CI #640 passed 186/186 plus static checks. Owner approved Liquid/Motion and requested composition, catalog rail, Select conformity and unified content. New candidate implements scoped third appearance, motion, measured composition without dense reordering, canonical filter labels and shared unified view. Existing Optical Glass unchanged. New CI, physical devices, contrast, performance and manual visual acceptance pending.
+
+## CI #644 correction checkpoint
+CI #644: 184/195, 11 failures. Fixed anchored popup geometry (fade only, stable measurement), exact Reduced Motion duration, capability-gated Liquid blur including unprefixed/prefixed computed styles, and source-monotonic measured skyline placement. Added geometry regression for overlaps/order/avoidable gaps across Dashboard and catalog widths. All prior scenarios retained; constitution/tokens unchanged. New CI and visual acceptance pending.
