@@ -104,8 +104,6 @@
 .umds-seen-action{cursor:pointer}
 .umds-seen-action:focus-visible,.umds-mobile-notifications:focus-visible,.umds-event-filters select:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:-2px}
 [data-umds-unseen=true],tr[data-umds-unseen=true]>td{background:var(--umds-color-unseen-bg)}
-.umds-unseen-marker{display:inline-flex;align-items:center;gap:var(--umds-space-1);color:var(--umds-color-unseen-marker);font-size:var(--umds-type-caption-size);font-weight:var(--umds-type-label-weight);line-height:var(--umds-type-caption-line)}
-.umds-unseen-marker::before{content:"";width:var(--umds-unseen-marker-size);height:var(--umds-unseen-marker-size);border-radius:50%;background:currentColor;flex-shrink:0}
 [data-umds-unseen=false]>.umds-unseen-marker,[data-umds-unseen=false] .umds-unseen-marker{display:none}
 @media(max-width:767px){
  .umds-shell-compact .umds-notification-area{display:none}
@@ -141,3 +139,10 @@
 
 .umds-event-activate{font:inherit;font-weight:var(--umds-weight-semibold);text-align:start;color:inherit;background:transparent;border:0;padding:0;min-height:var(--umds-touch-target);cursor:pointer}
 .umds-event-activate:hover{text-decoration:underline}
+
+/* Notification rows are a single accessible navigation target. */
+.umds-event-list .umds-event-item:has(>.umds-notification-item-link){padding:0;gap:0}
+.umds-notification-item-link{display:grid;gap:var(--umds-space-1);padding:var(--umds-space-3);min-height:var(--umds-touch-target);color:var(--umds-color-text);text-decoration:none;overflow-wrap:anywhere;font-size:var(--umds-type-body-size);line-height:var(--umds-type-body-line);font-weight:var(--umds-type-body-weight)}
+.umds-notification-item-link strong{font-weight:var(--umds-type-body-emphasis-weight)}
+.umds-notification-item-link:hover strong{text-decoration:underline}
+.umds-notification-item-link:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:-2px}
