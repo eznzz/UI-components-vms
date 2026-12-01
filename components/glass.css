@@ -5,14 +5,13 @@
  body[data-umds-appearance=glass]{
   --glass-surface:color-mix(in srgb,var(--umds-color-surface) 94%,transparent);
   --glass-subtle:color-mix(in srgb,var(--umds-color-surface-subtle) 94%,transparent);
-  --glass-filter:blur(12px);
   background:linear-gradient(135deg,var(--umds-color-canvas),var(--umds-color-surface-subtle));
  }
  body[data-umds-appearance=glass] .app{background:transparent}
  body[data-umds-appearance=glass] :is(.umds-chart,.chart-panel details table){background-color:var(--umds-color-surface)}
  body[data-umds-appearance=glass] :is(.sidebar,.toc,.umds-mobile-header,.topbar,.site-header,.umds-notification-popup,.umds-notification-center,.umds-notification-panel,.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,[data-umds-glass-surface=overlay]){
   background-color:var(--glass-surface);
-  -webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
  }
  body[data-umds-appearance=glass] :is(.sidebar,.toc){background-color:var(--glass-subtle)}
  /* Nested overlays get alpha, not a second filter. */
@@ -34,7 +33,7 @@
  body[data-umds-appearance=glass]{
   --glass-surface:var(--umds-color-surface);
   --glass-subtle:var(--umds-color-surface-subtle);
-  --glass-filter:none;
   background:var(--umds-color-canvas);
  }
+ body[data-umds-appearance=glass] :is(.sidebar,.toc,.umds-mobile-header,.topbar,.site-header,.umds-notification-popup,.umds-notification-center,.umds-notification-panel,.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,[data-umds-glass-surface=overlay]){-webkit-backdrop-filter:none;backdrop-filter:none}
 }
