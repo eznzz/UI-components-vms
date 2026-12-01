@@ -23,7 +23,7 @@ Reference sources: original VMS catalog; Monitoring Project constitution, mobile
 Core static/browser gates and visual review before consumer adoption. Full-kit release remains RC.
 
 ## Canonical App Shell
-[Compact Shell](compact-shell.md) — layout accepted 2026-12-01; implementation QA pending, not a new component family or release. Compact is the default reference; Classic is compatibility-only. Decorative shell borders removed; revised CI pending.
+[Compact Shell](compact-shell.md) — layout accepted 2026-12-01; implementation QA pending, not a new component family or release. Compact is the default reference; Classic URL redirects to the canonical Dashboard. Decorative shell borders removed; revised CI pending.
 
 Historical refinement: the former fixed 98px rail has been superseded by responsive desktop rail and mobile Burger. Revised QA pending.
 
@@ -35,3 +35,5 @@ Owner-approved canonical palette and Solid Active Compact navigation, monochrome
 
 ## Current responsive rail refinement
 Desktop expanded rail has a 112px minimum with measured label-based growth up to min(240px,40vw); collapsed remains 56px. The muted, transparent 36px-high toggle is permanently visible inside the rail after navigation and before the profile. Mobile Burger and notification badge are unchanged. See docs/compact-shell.md for the canonical contract.
+
+Unified Liquid Glass Edition is the sole appearance and layout. Preserve technical opaque fallback, Light/Dark/Auto, accessibility and old URLs. No consumer sync before manual acceptance.

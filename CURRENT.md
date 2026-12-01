@@ -91,3 +91,9 @@ Baseline main e472804d: CI #655 198/198, 60/60 geometry, 5/5 static; Pages #42 d
 
 ## CI #658 attempt 2 corrective checkpoint
 195/198, static 5/5, geometry 60/60. All three engines failed the immediate #overview nested alpha assertion (Chromium .371241, Firefox .975, WebKit 1); legacy background transition is the likely cause. Candidate restricts permanent Unified nested material transitions to color, including Solid/fallback, and logs immediate/final computed color, independent decoded alpha, active transitions, tokens and both filter aliases. Exact 32% check retained, both catalog themes explicit; no changes to manifesto, tokens, filter roles or geometry. CI pending.
+
+## Unified Liquid Glass Edition — owner-approved candidate
+Main aa625abb, PR #50 CI #660: 198/198, 60/60 geometry. Sole Unified appearance/layout, migrated preferences, legacy URL redirects, original wallpapers, technical opaque fallback. Retired Optical CSS and four derivatives removed; historical token names retained for compatibility. CI/manual acceptance pending; no consumer sync.
+
+## PR #51 owner-approved material correction
+Unified-only layout, default Flat UI (Solid), one Glass switch enables Liquid. Restore conditional wallpaper selection and account-scoped preferences; retain legacy glass migration, original wallpapers, no Optical renderer. CI pending.

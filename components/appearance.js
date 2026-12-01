@@ -1,13 +1,13 @@
-/* Catalog/Classic bridge for the canonical demo appearance preference.
-   Compact Shell owns its account-scoped settings and is not overridden. */
+/* Canonical catalog preferences; legacy Glass migrates to Liquid, Solid remains the default. */
 (()=>{'use strict';
  if(document.querySelector('.umds-shell-compact'))return;
- const key='umds-preferences:demo',toggle=document.getElementById('glass-toggle'),liquid=document.getElementById('liquid-toggle');
- let appearance='solid',wallpaper='midnight';
- function read(){try{const value=JSON.parse(localStorage.getItem(key));appearance=['glass','liquid'].includes(value?.appearance)?value.appearance:'solid';wallpaper=value?.wallpaper==='prism'?'prism':'midnight';}catch(_){appearance='solid';wallpaper='midnight';}}
- function apply(){document.body.dataset.umdsAppearance=appearance;document.body.dataset.umdsWallpaper=wallpaper;toggle?.setAttribute('aria-pressed',String(appearance!=='solid'));liquid?.setAttribute('aria-pressed',String(appearance==='liquid'));}
- read();if(new URLSearchParams(location.search).get('layout')==='unified')appearance='liquid';apply();
- toggle?.addEventListener('click',()=>{appearance=appearance==='solid'?'glass':'solid';try{let value;try{value=JSON.parse(localStorage.getItem(key));}catch(_){};localStorage.setItem(key,JSON.stringify({...value,appearance}));}catch(_){}apply();});
- liquid?.addEventListener('click',()=>{appearance=appearance==='liquid'?'glass':'liquid';try{let value=JSON.parse(localStorage.getItem(key)||'{}');localStorage.setItem(key,JSON.stringify({...value,appearance}));}catch(_){}apply();});
- window.addEventListener('storage',e=>{if(e.key===key||e.key===null){read();apply();}});
+ const key='umds-preferences:demo',mq=matchMedia('(prefers-color-scheme: dark)'),toggle=document.getElementById('theme-toggle'),label=document.getElementById('theme-label');
+ let prefs;
+ function read(){let stored={},legacy=null;try{stored=JSON.parse(localStorage.getItem(key)||'{}')||{};legacy=localStorage.getItem('umds-theme')||localStorage.getItem('vms-theme');}catch(_){}
+ prefs={...stored,theme:['light','dark','auto'].includes(stored.theme)?stored.theme:['light','dark'].includes(legacy)?legacy:'auto',appearance:['glass','liquid'].includes(stored.appearance)?'liquid':'solid',wallpaper:stored.wallpaper==='prism'?'prism':'midnight',typography:['small','standard','large'].includes(stored.typography)?stored.typography:'standard'};
+ }
+ function apply(){const dark=prefs.theme==='dark'||(prefs.theme==='auto'&&mq.matches);document.body.classList.toggle('dark',dark);document.body.dataset.umdsAppearance=prefs.appearance;document.body.dataset.umdsLayout='unified';document.body.dataset.umdsWallpaper=prefs.wallpaper;document.body.dataset.umdsTypography=prefs.typography;toggle?.setAttribute('aria-pressed',String(dark));if(label)label.textContent=dark?'Светлая тема':'Тёмная тема';const select=document.getElementById('umdsCatalogTheme');if(select)select.value=prefs.theme;const glass=document.getElementById('glass-toggle');if(glass)glass.checked=prefs.appearance==='liquid';try{localStorage.setItem('umds-theme',dark?'dark':'light');localStorage.setItem('vms-theme',dark?'dark':'light');}catch(_){}}
+ function save(){try{localStorage.setItem(key,JSON.stringify(prefs));}catch(_){}apply();}
+ read();save();document.getElementById('glass-toggle')?.addEventListener('change',e=>{prefs.appearance=e.target.checked?'liquid':'solid';save();});toggle?.addEventListener('click',()=>{prefs.theme=document.body.classList.contains('dark')?'light':'dark';save();});document.getElementById('umdsCatalogTheme')?.addEventListener('change',e=>{prefs.theme=e.target.value;save();});
+ mq.addEventListener('change',()=>{if(prefs.theme==='auto')apply();});window.addEventListener('storage',e=>{if(e.key===key||e.key===null){read();apply();}});
 })();

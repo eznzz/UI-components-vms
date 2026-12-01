@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Manifest typography and KPI catalog specimens
+- Bind chart KPI cards explicitly to the canonical `--umds-font-body` stack and the label/KPI/caption role tokens. Add the four Dashboard KPI data cards to Components and verify data parity and computed typography in browser/static checks.
+
 ## Unreleased — v1.2 RC Liquid & Motion composition
 - Add independent Liquid Glass preference and bounded live backdrop material with Solid fallback; retain Optical and Solid.
 - Animate mobile drawer and temporary surfaces with reduced-motion fallback.
@@ -161,3 +164,7 @@ The canonical dashboard (`index.html`, byte-identical `compact.html`) composes t
 - Owner-approved Unified Liquid Glass: nested cards, KPI, chart cards and Data Grid/Table use canonical 32% tint with directional highlights/inset rims on cards; preserve a single backdrop sheet, transparent plot-only wrappers/popup feeds, Solid islands and semantic states. Strengthen existing Liquid regression scenario; CI pending.
 
 - Fix CI #658 nested material transition race: scope color-only transitions to permanent Unified surfaces, add computed-color and test-only pixel alpha diagnostics, require immediate and settled 32% and no background transition in all engines. Manifest and canonical values unchanged; CI pending.
+
+- Owner-approved Unified Liquid Glass Edition: remove alternate appearance selectors, Optical stylesheet and softened wallpapers, default all routes to Unified, migrate stored appearance, preserve Light/Dark/Auto, technical opaque fallback and canonical material values. Replace retired appearance regressions with migration and fallback coverage. CI pending.
+
+- Owner correction: restore single Glass switch, default Solid Light/Dark/Auto with Unified layout, optional Liquid material only; preserve legacy preferences and conditional wallpaper selection. CI pending.

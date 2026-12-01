@@ -35,7 +35,7 @@ Inter (SIL Open Font License) is the only downloaded text family. Arial is the o
 
 Use all three role properties (size, weight, line) together. Headings follow document semantics, independent of visual style. Use tabular numerals for comparable numerical data when appropriate. Meaningful UI text defaults to at least 12px; decorative icon glyphs are not text and may use other sizes. Use 16px input text on coarse-pointer devices. SVG chart text scales with the viewBox; verify readability and retain the accessible data summary. Body and control sizes are the same in Light and Dark. Use localized labels; avoid clipping long text. CDN loading is retained for compatibility; local Inter distribution and actual font-loading verification remain future work.
 
-The catalog shows the role samples. This is the approved unified scale; implementation acceptance is via visual review and browser QA, not a claim of existing WCAG compliance.
+The catalog shows the role samples. Dashboard KPI cards are repeated in the Components catalog with the same four data points and `chart-kpi` structure; their family is explicitly bound to `--umds-font-body`, while label, value and supporting text use the canonical label, KPI and caption role triples. This is the approved unified scale; implementation acceptance is via visual review and browser QA, not a claim of existing WCAG compliance.
 
 Analytical Edition (retaining the approved Minimal Enterprise type scale): 400 regular body/data, 500 medium controls/labels/secondary headings, 600 hierarchy/active rail/KPI, 700 reserved for display/brand. Compact rail captions 12/500/16; active 12/600/16. Footer 12/400/16. Same sizes and weights in both themes.
 

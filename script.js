@@ -197,24 +197,23 @@
     const $=id=>document.getElementById(id), menu=$('userMenu'), trigger=$('userTrigger'), list=menu.querySelector('.user-menu__list');
     const popup=$('umdsNotificationPopup'), bells=[...root.querySelectorAll('[data-umds-center]')], mq=matchMedia('(prefers-color-scheme: dark)');
     const key=()=> 'umds-preferences:'+encodeURIComponent(root.dataset.umdsAccount||'demo');
-    let prefs, anchor=null, nested=null, initialAppearance=true;
+    let prefs, anchor=null, nested=null;
     const valid=(v,values,fallback)=>values.includes(v)?v:fallback;
     function load(){
       let stored=null;try{stored=JSON.parse(localStorage.getItem(key()));}catch(_){}
       const legacy=(root.dataset.umdsAccount||'demo')==='demo'?getStoredTheme():null;
-      prefs={theme:valid(stored?.theme,['light','dark','auto'],valid(legacy,['light','dark'],'auto')),appearance:valid(stored?.appearance,['solid','glass','liquid'],'solid'),typography:valid(stored?.typography,['small','standard','large'],legacy?'large':'standard'),wallpaper:valid(stored?.wallpaper,['midnight','prism'],'midnight')};
+      prefs={theme:valid(stored?.theme,['light','dark','auto'],valid(legacy,['light','dark'],'auto')),appearance:['glass','liquid'].includes(stored?.appearance)?'liquid':'solid',typography:valid(stored?.typography,['small','standard','large'],legacy?'large':'standard'),wallpaper:valid(stored?.wallpaper,['midnight','prism'],'midnight')};
+      if(stored && stored.appearance!==prefs.appearance)try{localStorage.setItem(key(),JSON.stringify({...stored,...prefs}));}catch(_){}
     }
     function apply(){
-      if(initialAppearance){initialAppearance=false;if(new URLSearchParams(location.search).get('layout')==='unified')prefs.appearance='liquid';}
       applyTheme(prefs.theme==='dark'||(prefs.theme==='auto'&&mq.matches));
       document.body.dataset.umdsAppearance=prefs.appearance;
       document.body.dataset.umdsWallpaper=prefs.wallpaper;
       document.body.dataset.umdsTypography=prefs.typography;
       root.querySelectorAll('input[name=umds-theme-choice]').forEach(el=>el.checked=el.value===prefs.theme);
       root.querySelectorAll('input[name=umds-type-choice]').forEach(el=>el.checked=el.value===prefs.typography);
-      $('umdsGlass').checked=prefs.appearance!=='solid';
-      $('umdsLiquid')?.setAttribute('aria-pressed',String(prefs.appearance==='liquid'));
-      $('umdsWallpaperPicker').hidden=prefs.appearance==='solid';
+      $('umdsGlass').checked=prefs.appearance==='liquid';
+      $('umdsWallpaperPicker').hidden=prefs.appearance!=='liquid';
       $('umdsWallpaperName').textContent=prefs.wallpaper==='prism'?'Prism Glass':'Midnight Depth';
       root.dispatchEvent(new CustomEvent('umds:preferences-change',{detail:{...prefs},bubbles:true}));
     }
@@ -267,14 +266,13 @@
       if(!popup.hidden){e.preventDefault();e.stopPropagation();if(!$('umdsPopupActions').hidden)closeActions(true);else closePopup(true);}
       else if(menu.classList.contains('open')&&nested){e.preventDefault();e.stopPropagation();const previous=nested;panel(null,false);$(previous==='umdsProfilePanel'?'umdsProfileOpen':'umdsThemeOpen').focus();}
     },true);
-    function cycleWallpaper(){if(prefs.appearance==='solid')return;prefs.wallpaper=prefs.wallpaper==='midnight'?'prism':'midnight';save();}
-    $('umdsLiquid')?.addEventListener('click',()=>{prefs.appearance=prefs.appearance==='liquid'?'glass':'liquid';save();});
+    function cycleWallpaper(){if(prefs.appearance!=='liquid')return;prefs.wallpaper=prefs.wallpaper==='midnight'?'prism':'midnight';save();}
     $('umdsWallpaperPrev').addEventListener('click',cycleWallpaper);
     $('umdsWallpaperNext').addEventListener('click',cycleWallpaper);
     root.addEventListener('change',e=>{
       if(e.target.name==='umds-theme-choice')prefs.theme=e.target.value;
       else if(e.target.name==='umds-type-choice')prefs.typography=e.target.value;
-      else if(e.target===$('umdsGlass'))prefs.appearance=e.target.checked?'glass':'solid';
+      else if(e.target===$('umdsGlass'))prefs.appearance=e.target.checked?'liquid':'solid';
       else return;save();
     });
     mq.addEventListener('change',()=>{if(prefs.theme==='auto')apply();});

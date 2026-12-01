@@ -12,6 +12,12 @@
 .chart-legend .dot{display:inline-block;width:9px;height:9px;border-radius:50%}
 .dot.transit{background:var(--umds-status-in-transit)}.dot.port{background:var(--umds-status-in-port)}.dot.maintenance{background:var(--umds-status-maintenance)}
 .chart-kpi .kpi-value{letter-spacing:var(--umds-type-kpi-tracking);margin:var(--umds-space-3) 0;font-size:var(--umds-type-kpi-size);font-weight:var(--umds-type-kpi-weight);line-height:var(--umds-type-kpi-line);}
+/* Dashboard KPI card specimen: use the canonical manifest font and KPI role. */
+.chart-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:var(--umds-space-3);margin-block:var(--umds-space-4)}
+.chart-kpi-grid .chart-kpi{display:grid;align-content:start;gap:var(--umds-space-2);min-width:0;padding:var(--umds-space-3);border:0;border-radius:var(--umds-radius-panel);background:var(--umds-color-surface-subtle);color:var(--umds-color-text);font-family:var(--umds-font-body);font-size:var(--umds-type-body-size);font-weight:var(--umds-type-body-weight);line-height:var(--umds-type-body-line)}
+.chart-kpi-grid .chart-kpi-label{font-size:var(--umds-type-label-size);font-weight:var(--umds-type-label-weight);line-height:var(--umds-type-label-line)}
+.chart-kpi-grid .chart-kpi .kpi-value{display:block;margin:0;font-size:var(--umds-type-kpi-size);font-weight:var(--umds-type-kpi-weight);line-height:var(--umds-type-kpi-line);letter-spacing:var(--umds-type-kpi-tracking);font-variant-numeric:tabular-nums}
+.chart-kpi-grid .chart-kpi small{color:var(--umds-color-muted);font-size:var(--umds-type-caption-size);font-weight:var(--umds-type-caption-weight);line-height:var(--umds-type-caption-line)}
 .kpi-change{color:var(--umds-color-success);letter-spacing:0;font-size:var(--umds-type-button-size);font-weight:var(--umds-type-button-weight);line-height:var(--umds-type-button-line);}
 .umds-chart.sparkline{min-height:0;block-size:var(--umds-chart-spark-block-size);max-inline-size:20rem;margin-inline:0}
 @media(max-width:850px){.chart-grid{grid-template-columns:1fr}}

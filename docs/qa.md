@@ -14,7 +14,7 @@ Review actual screenshots from the exact candidate commit, both themes, desktop 
 
 Manual matrix: both themes, 320/360/375/390/428/600/768/1024/1280/1440/1920 widths, 200% zoom, keyboard-only, reduced motion, localized long strings, popup clipping, native dates, file preview fallback, focus restoration, actual iOS Safari and Android Chrome, screen reader. No approved screenshot baseline yet. WCAG 2.2 AA is a target, not certification. Consumers may synchronize only a reviewed pinned snapshot after visual approval.
 
-Canonical Dashboard at index.html: verify responsive Compact rail geometry, no desktop Topbar, bottom profile, footer, absence of decorative borders/shadows, bounded disclosure and persisted theme across Compact/Classic. Retain Classic regressions at classic.html. Component catalog remains its dedicated documentation shell.
+Canonical Dashboard at index.html: verify responsive Compact rail geometry, no desktop Topbar, bottom profile, footer, absence of decorative borders/shadows, bounded disclosure and persisted theme across Compact/Classic. Verify classic.html and workspace.html redirect, preserving query/hash. Component catalog remains its dedicated documentation shell.
 
 Compact rail measures 112/56 CSS px on desktop; mobile drawer uses Burger. Check both themes. Check narrow content, disclosure containment and functional control boundaries.
 
@@ -33,4 +33,6 @@ Regression: verify all navigation glyphs 16px across the viewport/theme matrix; 
 Check independent module and attention counts, badge bounds in both desktop widths and mobile drawer, header bell, no Burger badge, filters, explicit seen vs acknowledgment, visible New marker and state in grid and cards, no selection/status loss. Device and AT review pending.
 
 ## Liquid & Motion candidate QA
-Preserve all previous browser scenarios; additionally verify third appearance persistence, opaque fallback, motion/reduced-motion, packed multi-track geometry, catalog sidebar navigation, unified workspace and Select computed style. Verify iOS Safari/Android Chrome on physical devices, rendered contrast and GPU/scroll performance before acceptance. No WCAG certification.
+Replace retired appearance scenarios with migration, single Unified layout and original wallpaper checks; verify Liquid persistence, opaque fallback, motion/reduced-motion, packed multi-track geometry, catalog sidebar navigation, unified workspace and Select computed style. Verify iOS Safari/Android Chrome on physical devices, rendered contrast and GPU/scroll performance before acceptance. No WCAG certification.
+
+Owner-approved material correction: Unified is the only layout; default Auto/Solid/Standard. The canonical Glass switch enables only Liquid, preserving Light/Dark/Auto, wallpaper and typography. Legacy glass migrates to liquid; solid and liquid are preserved. No Optical renderer. Wallpaper selector is conditional; unsupported live material retains opaque fallback.

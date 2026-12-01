@@ -1,9 +1,8 @@
-/* v1.2 RC: scoped Liquid material, motion and composition. Optical remains in glass.css. */
+/* Unified Flat UI with optional Liquid Glass: canonical material, motion and composition. */
 @media(min-width:768px){
  .umds-shell-compact .content[data-umds-packed=true],.page[data-umds-packed=true]{grid-auto-rows:var(--umds-space-1);row-gap:0;align-items:start;grid-auto-flow:row}
 }
 @media(min-width:90rem){.page[data-umds-packed=true]>footer{grid-column:1/-1}}
-body:not([data-umds-appearance=glass]):not([data-umds-appearance=liquid]):has(.layout>.page) .toc{background-color:var(--umds-color-surface-subtle)}
 body:has(.layout>.page) .toc{padding:var(--umds-space-3);gap:var(--umds-space-1);border:0;border-radius:var(--umds-radius-card)}
 .toc .umds-catalog-nav{display:flex;flex-direction:column;gap:var(--umds-space-1);min-inline-size:0}
 .toc .umds-catalog-nav a{display:flex;align-items:center;gap:var(--umds-space-2);min-height:var(--umds-control-lg);padding:var(--umds-space-2);color:var(--umds-color-text);border-radius:var(--umds-radius-control);font-size:var(--umds-type-navigation-size);font-weight:var(--umds-type-navigation-weight);line-height:var(--umds-type-navigation-line);white-space:normal;overflow-wrap:anywhere}
@@ -35,10 +34,7 @@ body:has(.layout>.page) .toc{padding:var(--umds-space-3);gap:var(--umds-space-1)
  .umds-shell-compact .sidebar,.umds-shell-compact[data-rail-mode=collapsed] .sidebar,.umds-shell-compact[data-drawer-open=true] .sidebar,.umds-shell-compact[data-rail-mode=collapsed][data-drawer-open=true] .sidebar{transition:none}
  .umds-shell-compact[data-drawer-open=true] .umds-mobile-overlay:not([hidden]),.umds-notification-popup:not([hidden]),.umds-notification-panel:not([hidden]),.user-menu.open .user-menu__dropdown,.umds-menu-list:not([hidden]),.umds-picker-list:not([hidden]),.umds-dialog[open],.umds-confirm[open],.umds-shell-compact #umdsThemePanel:not([hidden]){animation:none}
 }
-.umds-liquid-toggle{min-height:var(--umds-touch-target);border:1px solid var(--umds-color-control-border);border-radius:var(--umds-radius-control);background:var(--umds-color-surface);color:var(--umds-color-text);padding:var(--umds-space-2);font:inherit;cursor:pointer}
-.umds-liquid-toggle[aria-pressed=true]{background:var(--umds-color-primary);color:var(--umds-color-on-primary)}
-.umds-liquid-toggle:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}
-body[data-umds-appearance=liquid] .toc{background-color:var(--umds-color-surface-subtle)}
+body[data-umds-layout=unified] .toc{background-color:var(--umds-color-surface-subtle)}
 .umds-liquid-sheet{display:none;pointer-events:none}
 /* Capability and concrete filter declarations are resolved by composition.js from canonical tokens.
    Role markers preserve the original rule order, selectors and specificity. */
@@ -82,10 +78,10 @@ body[data-umds-appearance=liquid] .toc{background-color:var(--umds-color-surface
   }
   /* Material changes are atomic, including Solid islands and capability fallback.
      Override the legacy card background transition without touching interactive controls
-     or temporary overlay motion. Use the same color-only policy as Optical Glass. */
-  body[data-umds-appearance=liquid][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.content__card,.panel,.chart-kpi,.umds-compact-kpis>div,[data-umds-glass-surface=card],.umds-data-grid,.data-table,.umds-data-grid thead,.data-table thead,.umds-data-group):not(.umds-dialog,.umds-confirm,.umds-notification-panel,.umds-notification-popup,.umds-menu-list,.umds-picker-list,.umds-context-list,.user-menu__dropdown,[data-umds-glass-surface=overlay],.umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *, .umds-menu-list *, .umds-picker-list *, .umds-context-list *, .user-menu__dropdown *, [data-umds-glass-surface=overlay] *){transition-property:color}
+     or temporary overlay motion. Keep permanent material changes atomic. */
+  body[data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.content__card,.panel,.chart-kpi,.umds-compact-kpis>div,[data-umds-glass-surface=card],.umds-data-grid,.data-table,.umds-data-grid thead,.data-table thead,.umds-data-group):not(.umds-dialog,.umds-confirm,.umds-notification-panel,.umds-notification-popup,.umds-menu-list,.umds-picker-list,.umds-context-list,.user-menu__dropdown,[data-umds-glass-surface=overlay],.umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *, .umds-menu-list *, .umds-picker-list *, .umds-context-list *, .user-menu__dropdown *, [data-umds-glass-surface=overlay] *){transition-property:color}
   /* Owner-approved nested optical material: one live backdrop sheet only.
-     Reuse the canonical Optical 32% tint and inset rim, never add a filter.
+     Reuse the canonical nested 32% tint and inset rim, never add a filter.
      Keep plots, chart-only wrappers and popup feeds transparent. */
   body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page){
    --liquid-child:color-mix(in srgb,var(--umds-color-surface) calc(var(--umds-glass-kpi-opacity) * 100%),transparent);
@@ -103,3 +99,37 @@ body[data-umds-appearance=liquid] .toc{background-color:var(--umds-color-surface
 
 @media (prefers-reduced-transparency:reduce){body[data-umds-appearance=liquid]>.umds-wallpaper-layer{display:none;background-image:none}}
 
+
+/* Opaque technical fallback: no wallpaper, filter, highlight or rim. */
+body>.umds-wallpaper-layer{display:none;background-image:none}
+body[data-umds-appearance=liquid][data-liquid-capable=true]>.umds-wallpaper-layer{display:block}
+@media(prefers-reduced-transparency:reduce){body[data-umds-appearance=liquid][data-liquid-capable=true]>.umds-wallpaper-layer{display:none;background-image:none}}
+
+.site-header .header-actions>label{display:flex;align-items:center;gap:var(--umds-space-1)}
+@media(max-width:767px){.site-header .header-actions>label>span{display:none}.site-header .header-actions{gap:var(--umds-space-1)}.site-header .header-actions>#theme-toggle{display:none}}
+
+/* Catalog controls remain available on narrow screens. */
+.site-header .header-actions>.umds-switch{display:flex;align-items:center;gap:var(--umds-space-2);min-height:var(--umds-touch-target)}
+@media(max-width:767px){.site-header{height:auto;min-height:68px;flex-wrap:wrap;padding-block:var(--umds-space-2)}.site-header .header-actions{flex-wrap:wrap}}
+
+/* Detached Liquid Glass tiles use one consistent radius on every corner. */
+body[data-umds-appearance=liquid][data-liquid-capable=true] :is(
+ .umds-shell-compact .sidebar,
+ .umds-shell-compact .content,
+ .umds-shell-compact .umds-compact-footer,
+ .layout>.toc,
+ .layout>.page,
+ .content__card,
+ .panel,
+ .chart-kpi,
+ .umds-compact-kpis>div,
+ [data-umds-glass-surface=card],
+ .umds-notification-popup,
+ .umds-notification-panel,
+ .user-menu__dropdown,
+ .umds-picker-list,
+ .umds-menu-list,
+ .umds-context-list,
+ .umds-dialog,
+ .umds-confirm
+){border-radius:var(--umds-radius-liquid-tile)}
