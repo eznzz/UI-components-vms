@@ -10,13 +10,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tokens/tokens.css?v=46">
+  <link rel="stylesheet" href="tokens/tokens.css?v=47">
   <link rel="stylesheet" href="style.css?v=1.1-rc4">
-  <link rel="stylesheet" href="components/patterns.css?v=46">
+  <link rel="stylesheet" href="components/patterns.css?v=47">
   <link rel="stylesheet" href="components/charts.css">
   <link rel="stylesheet" href="components/badge.css?v=1">
-  <link rel="stylesheet" href="components/compact-shell.css?v=46">
-<link rel="stylesheet" href="components/glass.css?v=3">
+  <link rel="stylesheet" href="components/compact-shell.css?v=47">
+<link rel="stylesheet" href="components/glass.css?v=4">
 </head>
 <body>
 <div class="app umds-shell-compact" data-umds-account="demo" data-umds-unread="2" data-umds-activity='{"overview":0,"reports":3,"objects":2,"settings":1,"files":5}'> 
@@ -50,7 +50,7 @@
           <div id="umdsProfilePanel" hidden><button type="button" data-umds-back>← Назад</button><h3>Мой профиль</h3><p>Администратор · demo@example.com</p><p>Персональные данные (демо)</p></div>
           <div id="umdsThemePanel" hidden><h3 tabindex="-1">Системная тема</h3>
             <fieldset><legend>Цветовая тема</legend><label><input type="radio" name="umds-theme-choice" value="light"> Светлая</label><label><input type="radio" name="umds-theme-choice" value="dark"> Тёмная</label><label><input type="radio" name="umds-theme-choice" value="auto" aria-describedby="umdsAutoThemeNote"> Автоматически</label><small id="umdsAutoThemeNote">По системной теме устройства</small></fieldset>
-            <label><input type="checkbox" id="umdsGlass" aria-describedby="umdsGlassNote"> Режим стекла</label><small id="umdsGlassNote">Предварительный режим: фон Midnight Depth ещё не добавлен.</small><fieldset><legend>Размер шрифта</legend><label><input type="radio" name="umds-type-choice" value="small"> Мелкий</label><label><input type="radio" name="umds-type-choice" value="standard"> Стандартный</label><label><input type="radio" name="umds-type-choice" value="large"> Крупный</label></fieldset>
+            <label><input type="checkbox" id="umdsGlass"> Режим стекла</label><fieldset id="umdsWallpaperPicker" hidden><legend>Фон</legend><div class="umds-wallpaper-switcher"><button type="button" id="umdsWallpaperPrev" aria-label="Предыдущий фон"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><div class="umds-wallpaper-specimen"><div class="umds-wallpaper-preview" aria-hidden="true"></div><span id="umdsWallpaperName" role="status" aria-live="polite">Midnight Depth</span><div class="umds-wallpaper-indicators" aria-hidden="true"><span data-wallpaper-indicator="midnight"></span><span data-wallpaper-indicator="prism"></span></div></div><button type="button" id="umdsWallpaperNext" aria-label="Следующий фон"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div></fieldset><fieldset><legend>Размер шрифта</legend><label><input type="radio" name="umds-type-choice" value="small"> Мелкий</label><label><input type="radio" name="umds-type-choice" value="standard"> Стандартный</label><label><input type="radio" name="umds-type-choice" value="large"> Крупный</label></fieldset>
             <button type="button" data-umds-back><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Назад</button>
           </div>
         </div>
@@ -83,8 +83,8 @@
     <footer class="umds-compact-footer"><nav aria-label="Дополнительная навигация"><a href="classic.html">Классический вид</a><a href="components/index.html">Компоненты</a><a href="docs/DESIGN_SYSTEM_CONSTITUTION.md">Документация</a><a href="https://github.com/eznzz/UMDS-kit/issues">Поддержка</a></nav><span>© 2026 UMDS · v1.1 RC</span></footer>
   </div>
 </div>
-<script src="script.js?v=46"></script>
-<script src="components/compact-shell-demo.js?v=46"></script>
+<script src="script.js?v=47"></script>
+<script src="components/compact-shell-demo.js?v=47"></script>
 
 </body>
 </html>

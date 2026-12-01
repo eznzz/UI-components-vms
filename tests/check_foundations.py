@@ -68,3 +68,12 @@ assert '--umds-rail-collapsed: 56px;' in tokens
 
 assert '--umds-rail-label-width: var(--umds-rail-expanded);' in tokens
 assert aliases.get('--vms-rail-label-width') == '--umds-rail-label-width'
+
+# Glass wallpaper assets must exist and remain optimized; never accept a broken image URL.
+for name in ("midnight-depth-light", "midnight-depth-dark", "prism-glass-light", "prism-glass-dark"):
+    wallpaper = root / "assets/glass" / (name + ".webp")
+    assert wallpaper.is_file(), f"Missing required wallpaper: {wallpaper}"
+    data = wallpaper.read_bytes()
+    assert 0 < len(data) <= 350000, (wallpaper, len(data))
+    assert data[:4] == b"RIFF" and data[8:12] == b"WEBP", wallpaper
+print("Glass wallpaper asset checks passed")

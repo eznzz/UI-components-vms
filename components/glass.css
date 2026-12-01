@@ -1,24 +1,35 @@
 /* UMDS global appearance contract. Solid is the default. Load after component CSS.
    No opacity on elements, no recursive filters, no change to business-state colors.
-   The gradient is a preview of the semantic palette, not final wallpaper artwork. */
+   Two owner-supplied wallpaper families; gradient fallback if an asset fails. */
 @supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))) and (background-color:color-mix(in srgb,white 94%,transparent)){
  body[data-umds-appearance=glass]{
   --glass-surface:color-mix(in srgb,var(--umds-color-surface) 94%,transparent);
   --glass-subtle:color-mix(in srgb,var(--umds-color-surface-subtle) 94%,transparent);
-  background:linear-gradient(135deg,var(--umds-color-canvas),var(--umds-color-surface-subtle));
+  --glass-wallpaper:url("../assets/glass/midnight-depth-light.webp");
+  background-color:var(--umds-color-canvas);
+  background-image:var(--glass-wallpaper),linear-gradient(135deg,var(--umds-color-canvas),var(--umds-color-surface-subtle));
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  transition-property:color;
  }
+ body.dark[data-umds-appearance=glass]{--glass-wallpaper:url("../assets/glass/midnight-depth-dark.webp")}
+ body[data-umds-appearance=glass][data-umds-wallpaper=prism]{--glass-wallpaper:url("../assets/glass/prism-glass-light.webp")}
+ body.dark[data-umds-appearance=glass][data-umds-wallpaper=prism]{--glass-wallpaper:url("../assets/glass/prism-glass-dark.webp")}
+ body[data-umds-appearance=glass] .umds-wallpaper-preview{background-image:var(--glass-wallpaper),linear-gradient(135deg,var(--umds-color-canvas),var(--umds-color-surface-subtle));background-size:cover;background-position:center}
  body[data-umds-appearance=glass] .app{background:transparent}
  body[data-umds-appearance=glass] :is(.umds-chart,.chart-panel details table){background-color:var(--umds-color-surface)}
- body[data-umds-appearance=glass] :is(.sidebar,.toc,.umds-mobile-header,.topbar,.site-header,.umds-notification-popup,.umds-notification-center,.umds-notification-panel,.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,[data-umds-glass-surface=overlay]){
+ body[data-umds-appearance=glass] :is(.sidebar,.toc,.umds-mobile-header,.topbar,.site-header,.umds-notification-popup,.umds-notification-panel,.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,[data-umds-glass-surface=overlay]){
   background-color:var(--glass-surface);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
  }
  body[data-umds-appearance=glass] :is(.sidebar,.toc){background-color:var(--glass-subtle)}
  /* Nested overlays get alpha, not a second filter. */
- body[data-umds-appearance=glass] :is(.sidebar,.toc,.umds-mobile-header,.topbar,.site-header,.umds-notification-popup,.umds-notification-center,.umds-notification-panel,.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,[data-umds-glass-surface=overlay]) :is(.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,.umds-notification-panel,[data-umds-glass-surface=overlay]){
+ body[data-umds-appearance=glass] :is(.sidebar,.toc,.umds-mobile-header,.topbar,.site-header,.umds-notification-popup,.umds-notification-panel,.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,[data-umds-glass-surface=overlay]) :is(.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,.umds-notification-panel,[data-umds-glass-surface=overlay]){
   -webkit-backdrop-filter:none;backdrop-filter:none;
  }
- body[data-umds-appearance=glass] :is(.content__card:not(.umds-notification-center),.panel,.chart-panel,.chart-kpi,.umds-compact-kpis>div,.umds-dialog,.umds-confirm,.umds-error-page,[data-umds-glass-surface=card]){
+ body[data-umds-appearance=glass] :is(.content__card,.panel,.chart-panel,.chart-kpi,.umds-compact-kpis>div,.umds-dialog,.umds-confirm,.umds-error-page,[data-umds-glass-surface=card]){
   background-color:var(--glass-surface);
   -webkit-backdrop-filter:none;backdrop-filter:none;
  }
@@ -33,6 +44,7 @@
   --glass-surface:var(--umds-color-surface);
   --glass-subtle:var(--umds-color-surface-subtle);
   background:var(--umds-color-canvas);
+  --glass-wallpaper:none!important;
  }
- body[data-umds-appearance=glass] :is(.sidebar,.toc,.umds-mobile-header,.topbar,.site-header,.umds-notification-popup,.umds-notification-center,.umds-notification-panel,.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,[data-umds-glass-surface=overlay]){-webkit-backdrop-filter:none;backdrop-filter:none}
+ body[data-umds-appearance=glass] :is(.sidebar,.toc,.umds-mobile-header,.topbar,.site-header,.umds-notification-popup,.umds-notification-panel,.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,[data-umds-glass-surface=overlay]){-webkit-backdrop-filter:none;backdrop-filter:none}
 }

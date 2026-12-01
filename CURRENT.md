@@ -3,8 +3,8 @@
 **Checkpoint:** 2026-12-01  
 **Release:** v1.1 RC — Analytical Edition, Graphite & Midnight Blue; Glass preview.  
 **Owner decision:** Data Table full-width frames, leading-half sparse columns, dot-only Unseen, borderless/headerless Compact notification popup; full center with standard header/borders.  
-**Main baseline:** `75702929d695ec3eb8eecaea9c2ec74b102dda5b` (PR #40).  
-**Candidate:** `fix/full-width-grid-and-adaptive-notifications`. Implementation committed; CI, merge and Pages not yet confirmed.
+**Main baseline:** `2bdcded1d3e1b30ff3b5cfac552b7de954419604` (PR #41).  
+**Candidate:** `feat/glass-wallpaper-switcher`. Wallpaper switcher code committed; four prepared binary assets must be uploaded; CI, merge and Pages pending.
 
 ## 1. Current validation and repository state
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | #34 | Merged; 102 browser tests passed | Personalization and notification popup |
 | #35 | Merged; CI 46649624862 passed | System theme layout |
-| #36 | Open, superseded by #37; do not merge separately | Notification item activation |
+| #36 | Closed without merge, superseded by #37 | Notification item activation |
 | #37 | Merged; 132/132 browser tests passed, CI 46656838322 | Shared Glass preview and dashboard data grids |
 | #38 | Merged | Compact density and nested action menu |
 | #39 | Merged; 135/135 browser tests passed, CI 46662851135 | Prior Unseen badge/soft fill (superseded by #40) |
@@ -88,9 +88,9 @@ Fixed branding, avatar/icon geometry, 6px marker, 10/600/14 nav counts, mobile i
 
 Nested profile panel Системная тема with bottom Back, Light/Dark/Auto, independent Solid/Glass switch and three typography scales. Immediate apply; no Save. Auto follows live OS prefers-color-scheme, not an independent time schedule. Defaults auto/solid/standard; per-account localStorage key `umds-preferences:<encoded account>`. Cross-tab and account changes handled; local browser data is not a server or cross-device store. Production host must persist per-account preferences and authoritative notification states. Demo event records remain fictional and in memory.
 
-## 7. Glass Edition — preview implemented, final artwork pending
+## 7. Glass Edition — wallpaper integration candidate
 
-Final approved wallpaper pair: Midnight Depth, second generated pair based on owner-supplied glass reference, with matching composition and light/dark color treatment (not guaranteed pixel-identical). Source renders were 1672×941; prepare exact 1920×1080 WebP, target ≤350 KB each, no text/logos, local assets, load only current Glass theme. Approved source images must be recovered from the conversation and verified; not yet committed. Do not substitute earlier rejected pair.
+Four owner-supplied WebP originals received: Midnight Depth Light/Dark and Prism Glass Light/Dark. Prepared at 1920×1080 from 1672×941, all under 350 KB each. Binary assets still need to be uploaded to the candidate branch. No new generated substitutes.
 
 - --umds-glass-opacity: 0.94; background alpha only, never entire element opacity. Same in both themes.
 - Blur 12px only limited Sidebar, Mobile Header, Notification Center, Dropdown/Popover surfaces. No per-row/per-card/nested blur. Content Card, KPI Card and Modal use 94% surface without blur. Static subtle optical edge highlight only in Glass.
@@ -98,14 +98,14 @@ Final approved wallpaper pair: Midnight Depth, second generated pair based on ow
 - No animated background or filter, WebGL/Canvas effects, excessive compositing layers. Use static artwork; fallback opaque Solid when blur unsupported or reduced transparency requested; consider preblurred assets if measurements require.
 - Performance targets, not measured results: 60 FPS where hardware supports, ≤5% FPS regression vs Solid on representative same-device workloads, 16.67ms frame budget at 60Hz. Compare large grid scrolling, live charts, notification popup, resize and mobile drawer; inspect frame timing and contrast. Do not claim target achieved without evidence.
 
-Shared CSS `components/glass.css` is loaded after component styles. Existing palette gradient is only a preview. Catalog and Classic share demo appearance. No claim of final contrast, measured FPS or physical-device acceptance.
+Shared CSS `components/glass.css` is loaded after component styles. The palette gradient remains a fallback if wallpaper fails. Catalog and Classic share demo appearance. No claim of final contrast, measured FPS or physical-device acceptance.
 
 ## 8. Next steps and release gates
 
-1. Check exact latest candidate head static and browser CI; investigate and fix failures before merge. Expected suite size 141 (not yet verified).
+1. Check exact latest candidate head static and browser CI; investigate and fix failures before merge. Expected suite size 147 after wallpaper regressions (not yet verified).
 2. Merge only a passing candidate; verify main CI and Pages deployment against the resulting merge commit.
 3. Inspect Light/Dark, Solid/Glass, all typography scales, 320/390/1280/1920 widths, long labels, keyboard/touch and zoom; verify sparse grid measure, dot geometry, borderless notifications and nested action popup.
-4. Recover and verify the owner-approved Midnight Depth artwork, prepare local WebP assets and measure contrast and performance.
+4. Upload the four prepared owner-supplied WebP assets, verify decoded dimensions/theme switching, then measure contrast and performance.
 5. Complete universal dot-only specimens, physical-device and assistive-technology QA. Stable release and consumer synchronization require separate approval.
 
 Sources of truth: [Constitution](docs/DESIGN_SYSTEM_CONSTITUTION.md), [Compact Shell](docs/compact-shell.md), [Foundations](docs/foundations.md), [QA](docs/qa.md), [Roadmap](docs/ROADMAP.md), [CHANGELOG](CHANGELOG.md).
@@ -148,3 +148,7 @@ Next: Core static/browser CI, manual visual and accessibility review, then expli
 
 ### Full-width Data Table and adaptive notification popup — current revision
 Do not cap table/frame width to 32rem or 64rem. Keep full row surfaces, headers and dividers. On wide containers (48rem or wider), sparse two/three-column Narrow grids group content into the leading half; normal cell spacing and numeric alignment remain. At smaller widths use the full available data area; long data wraps or scrolls without clipping. Dense grids use normal column distribution. A two-column split of the record list is not the default; it would require an explicit layout decision preserving reading order. Only the notification popup is Compact / Border 0 / no header. The full Notification Center retains Compact with normal borders and header. Popup width follows widest title or metadata line, minimum 330px when viewport permits, maximum viewport minus 16px; long messages wrap at the limit. Reposition on size changes. Dot-only Unseen unchanged. New candidate CI and Pages pending.
+
+
+### Glass wallpaper collections — approved integration contract
+Only Glass mode loads a wallpaper. The nested System Theme panel reveals a left/right cyclic selector only when Glass is enabled. Midnight Depth (`midnight`) is the migration/default collection; Prism Glass (`prism`) is the alternative. Persist `wallpaper` independently in the existing account-scoped preferences; retain it in Solid, across reloads and synchronized storage updates. Use the resolved body Light/Dark state, including live Auto changes, to select the matching member of the chosen pair. Classic and catalog share the demo collection preference. Only the current resolved wallpaper is requested; the preview reuses the same CSS URL. Preserve 94% surface opacity, 12px blur on shell and transient overlays only, opaque controls and grids, no background animation. Reduced transparency and unsupported CSS fall back to Solid. The full Notification Center is a content card (no backdrop blur), not a temporary overlay. The four owner-supplied images are prepared as 1920×1080 WebP files in `assets/glass/` (`midnight-depth-light.webp`, `midnight-depth-dark.webp`, `prism-glass-light.webp`, `prism-glass-dark.webp`). Code and tests committed; binary upload, CI, Pages and visual/performance review pending. Static checks deliberately fail if a required file is absent. No release/consumer synchronization.

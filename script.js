@@ -202,15 +202,18 @@
     function load(){
       let stored=null;try{stored=JSON.parse(localStorage.getItem(key()));}catch(_){}
       const legacy=(root.dataset.umdsAccount||'demo')==='demo'?getStoredTheme():null;
-      prefs={theme:valid(stored?.theme,['light','dark','auto'],valid(legacy,['light','dark'],'auto')),appearance:valid(stored?.appearance,['solid','glass'],'solid'),typography:valid(stored?.typography,['small','standard','large'],legacy?'large':'standard')};
+      prefs={theme:valid(stored?.theme,['light','dark','auto'],valid(legacy,['light','dark'],'auto')),appearance:valid(stored?.appearance,['solid','glass'],'solid'),typography:valid(stored?.typography,['small','standard','large'],legacy?'large':'standard'),wallpaper:valid(stored?.wallpaper,['midnight','prism'],'midnight')};
     }
     function apply(){
       applyTheme(prefs.theme==='dark'||(prefs.theme==='auto'&&mq.matches));
       document.body.dataset.umdsAppearance=prefs.appearance;
+      document.body.dataset.umdsWallpaper=prefs.wallpaper;
       document.body.dataset.umdsTypography=prefs.typography;
       root.querySelectorAll('input[name=umds-theme-choice]').forEach(el=>el.checked=el.value===prefs.theme);
       root.querySelectorAll('input[name=umds-type-choice]').forEach(el=>el.checked=el.value===prefs.typography);
       $('umdsGlass').checked=prefs.appearance==='glass';
+      $('umdsWallpaperPicker').hidden=prefs.appearance!=='glass';
+      $('umdsWallpaperName').textContent=prefs.wallpaper==='prism'?'Prism Glass':'Midnight Depth';
       root.dispatchEvent(new CustomEvent('umds:preferences-change',{detail:{...prefs},bubbles:true}));
     }
     function save(){try{localStorage.setItem(key(),JSON.stringify(prefs));}catch(_){} apply();}
@@ -256,6 +259,9 @@
       if(!popup.hidden){e.preventDefault();e.stopPropagation();if(!$('umdsPopupActions').hidden)closeActions(true);else closePopup(true);}
       else if(menu.classList.contains('open')&&nested){e.preventDefault();e.stopPropagation();const previous=nested;panel(null,false);$(previous==='umdsProfilePanel'?'umdsProfileOpen':'umdsThemeOpen').focus();}
     },true);
+    function cycleWallpaper(){if(prefs.appearance!=='glass')return;prefs.wallpaper=prefs.wallpaper==='midnight'?'prism':'midnight';save();}
+    $('umdsWallpaperPrev').addEventListener('click',cycleWallpaper);
+    $('umdsWallpaperNext').addEventListener('click',cycleWallpaper);
     root.addEventListener('change',e=>{
       if(e.target.name==='umds-theme-choice')prefs.theme=e.target.value;
       else if(e.target.name==='umds-type-choice')prefs.typography=e.target.value;
