@@ -81,3 +81,6 @@ All 17 approved new components and shared consolidation patterns are in this can
 The repository is `eznzz/UMDS-kit`. Universal Monitoring Design System Kit is the full documentation name. The kit is sector-neutral; examples use fictional monitored objects. Canonical identifiers are `--umds-*`, `umds-*`, `UMDS*` JavaScript exports and `umds-theme`. Consumers vendor the approved snapshot locally, pin the commit and test their own integrations. See [Namespace migration](docs/namespace-migration.md) for compatibility and migration requirements.
 
 The namespace migration is described in [Namespace migration](docs/namespace-migration.md).
+
+## Alternative shell proposal
+[Compact Shell specimen](compact.html) — narrow icon navigation, bottom account menu, page-local title and text footer. Same Light/Dark tokens; classic layout remains default. [Specification](docs/compact-shell.md). Pending visual approval.

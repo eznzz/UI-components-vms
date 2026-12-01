@@ -1,5 +1,8 @@
 # Changelog
 
+## Proposed — Compact Shell
+- Add opt-in alternative dashboard specimen with compact left rail, bottom profile, no topbar and wrapping text footer. Reuse shared shell styles and runtime; preserve default classic layout. Manual review pending.
+
 ## Unreleased — Scope reduction
 - Remove the entire Map Visualization family, its manifest, catalog, assets, dependencies, tests and active documentation at the owner's request. Core behavior and assertions retained. Prior history remains available in Git.
 

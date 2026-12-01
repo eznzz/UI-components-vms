@@ -6,7 +6,7 @@ defined = set(re.findall(r"(--umds-[\w-]+)\s*:", tokens))
 for p in root.rglob("*.css"):
     refs = set(re.findall(r"var\((--umds-[\w-]+)", p.read_text()))
     assert not refs - defined, (p, refs - defined)
-for p in [root / "index.html", root / "components/index.html"]:
+for p in [root / "index.html", root / "components/index.html", root / "compact.html"]:
     ids = re.findall(r'\bid="([^"]+)"', p.read_text())
     assert len(ids) == len(set(ids)), p
 def luminance(h):
@@ -24,6 +24,6 @@ legacy = (root / "tokens/legacy-vms.css").read_text()
 aliases = dict(re.findall(r"(--vms-[\w-]+):\s*var\((--umds-[\w-]+)\)", legacy))
 assert set(aliases.values()) == defined
 assert all(old.replace("--vms-", "--umds-") == new for old,new in aliases.items())
-for p in [root / "style.css", root / "tokens/tokens.css", * (root / "components").glob("*.css"), root / "index.html", root / "components/index.html"]:
+for p in [root / "style.css", root / "tokens/tokens.css", * (root / "components").glob("*.css"), root / "index.html", root / "components/index.html", root / "compact.html"]:
     assert not re.search(r"\bvms-|\bVMS\b", p.read_text()), p
 print("Namespace and token alias checks passed")

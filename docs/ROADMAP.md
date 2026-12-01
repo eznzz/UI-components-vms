@@ -19,3 +19,6 @@ Reference sources: original VMS catalog; Monitoring Project constitution, mobile
 
 ## v1.1 RC — Core acceptance
 Core static/browser gates and visual review before consumer adoption. Full-kit release remains RC.
+
+## Proposed alternative App Shell
+[Compact Shell](compact-shell.md) — visual candidate only; not a new component family or release. Classic remains default pending explicit review.
