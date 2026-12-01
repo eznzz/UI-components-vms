@@ -251,18 +251,21 @@ for(const dark of [false,true])test("Glass preview surfaces, persistence and Sol
  const blur=el=>el.evaluate(node=>{const css=getComputedStyle(node);return [css.getPropertyValue("backdrop-filter"),css.getPropertyValue("-webkit-backdrop-filter")].find(v=>v&&v!=="none")||"none";});
  const supported=await page.evaluate(()=> CSS.supports("background-color","color-mix(in srgb, white 78%, transparent)")&&!matchMedia("(prefers-reduced-transparency: reduce)").matches);
  await expect(body).toHaveAttribute("data-umds-appearance","solid");expect(await alpha(rail)).toBe(1);
+ await info.attach("solid-material-reference",{body:await page.screenshot({animations:"disabled"}),contentType:"image/png"});
  await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();await glass.locator('..').click();
  await expect(body).toHaveAttribute("data-umds-appearance","glass");await expect(body).toHaveAttribute("data-umds-typography","standard");
  await expect.poll(()=>alpha(rail)).toBeCloseTo(supported ? .76 : 1,2);await expect.poll(()=>alpha(card)).toBeCloseTo(supported ? .78 : 1,2);
  expect(await blur(rail)).toBe("none");expect(await blur(card)).toBe("none");
  const kpi=page.locator(".umds-compact-kpis>div").first();await expect.poll(()=>alpha(kpi)).toBeCloseTo(supported ? .32 : 1,2);
  for(const surface of [rail,card]){if(supported){await expect(surface).toHaveCSS("background-image",/linear-gradient/);await expect(surface).toHaveCSS("box-shadow",/inset/);}else{await expect(surface).toHaveCSS("background-image","none");}await expect(surface).toHaveCSS("opacity","1");}
- await info.attach("glass-rail-material",{body:await rail.screenshot({animations:"disabled"}),contentType:"image/png"});await info.attach("glass-information-material",{body:await card.screenshot({animations:"disabled"}),contentType:"image/png"});
+
  if(supported)expect(await alpha(page.locator(".umds-data-grid").first())).toBe(1);
  expect(await alpha(page.locator('#objects .umds-data-grid'))).toBe(1);expect(await page.locator('#objects tr[data-umds-unseen=true] td').first().evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(await page.locator('#objects tbody tr').first().locator('td').first().evaluate(el=>getComputedStyle(el).backgroundColor));
  expect(await alpha(page.locator(".sidebar__nav a.active"))).toBe(1);
  await expect(rail).toHaveCSS("opacity","1");
  await page.reload();await expect(body).toHaveAttribute("data-umds-appearance","glass");
+ await info.attach("optical-glass-material-reference",{body:await page.screenshot({animations:"disabled"}),contentType:"image/png"});
+ await info.attach("glass-rail-material",{body:await rail.screenshot({animations:"disabled"}),contentType:"image/png"});await info.attach("glass-information-material",{body:await card.screenshot({animations:"disabled"}),contentType:"image/png"});
  await page.locator(".umds-desktop-notifications").click();const popup=page.locator("#umdsNotificationPopup");await expect(popup).toBeVisible();expect(await blur(popup)).toBe("none");expect(await alpha(popup)).toBe(1);
  await info.attach("glass-desktop",{body:await page.screenshot({animations:"disabled"}),contentType:"image/png"});
  await page.keyboard.press("Escape");await page.setViewportSize({width:390,height:844});
