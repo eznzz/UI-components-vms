@@ -239,7 +239,11 @@
       const rect=anchor.getBoundingClientRect();
       const top=Math.max(8,rect.bottom+8);
       popup.style.maxHeight=Math.max(0,innerHeight-top-8)+'px';
-      popup.style.left=Math.max(8,Math.min(rect.right-popup.offsetWidth,innerWidth-popup.offsetWidth-8))+'px';
+      // Anchor the right edge, not the measured left edge: max-content growth must
+      // remain inside the viewport even before a ResizeObserver delivery.
+      const viewport=document.documentElement.clientWidth;
+      popup.style.left='auto';
+      popup.style.right=Math.max(8,viewport-rect.right)+'px';
       popup.style.top=top+'px';
     }
     if(typeof ResizeObserver!=='undefined')new ResizeObserver(position).observe(popup);

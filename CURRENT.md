@@ -82,3 +82,6 @@ CI #646: 197/198; Notification Popup, Reduced Motion and all three packed geomet
 
 ## CI #648 attempt 2 correction checkpoint
 195/198; all geometry passed; Chromium/Firefox regression was double-escaped regex; WebKit real sheet still computed none. Candidate resolves filter function lists from canonical root tokens, probes both CSS property spellings and writes concrete declarations in original CSS rules, with diagnostic logs. Geometry now includes standard and unified Dashboard/catalog (60 combinations across engines) within existing 198 scenarios. Manifest and tokens unchanged; CI and visual acceptance pending.
+
+## CI #651 corrective checkpoint
+Main 7516e7a: 196/198, all 60 geometry combinations passed. WebKit computed prefixed Liquid filter correctly; parent assertion assumed standard property exists. Chromium intrinsic notification growth exceeded viewport before re-positioning. Candidate anchors popup right edge in CSS layout and checks immediate bounds, verifies inactive supported filter aliases and catalog saturation. 198 scenarios preserved; CI and manual acceptance pending.
