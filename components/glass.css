@@ -35,8 +35,8 @@ body > .umds-wallpaper-layer{display:none;background-image:none}
   --text-muted:var(--glass-muted);
   --muted:var(--glass-muted);
  }
- body[data-umds-appearance=glass] :is(.sidebar,.toc){background-color:var(--glass-subtle)}
- body[data-umds-appearance=glass] .sidebar{border-start-end-radius:var(--umds-radius-card);border-end-end-radius:var(--umds-radius-card)}
+ body[data-umds-appearance=glass] .sidebar.sidebar,body[data-umds-appearance=glass] .toc.toc{background-color:var(--glass-subtle)}
+ body[data-umds-appearance=glass] .sidebar.sidebar{border-start-end-radius:var(--umds-radius-card);border-end-end-radius:var(--umds-radius-card)}
  /* Avoid near-opaque stacking: an internal chart wrapper is not a second glass sheet. */
  body[data-umds-appearance=glass] :is(.content__card,.panel) .chart-panel:not(.content__card):not(.panel){background:transparent;box-shadow:none}
  body[data-umds-appearance=glass] :is(.content__card,.panel) :is(.chart-kpi,.umds-compact-kpis>div){background-color:var(--glass-kpi);background-image:none;box-shadow:var(--umds-glass-rim)}
@@ -62,4 +62,5 @@ body > .umds-wallpaper-layer{display:none;background-image:none}
   isolation:auto;
  }
  body[data-umds-appearance=glass] .umds-wallpaper-preview{background-image:none}
+ body[data-umds-appearance=glass] .sidebar.sidebar{border-start-end-radius:0;border-end-end-radius:0}
 }
