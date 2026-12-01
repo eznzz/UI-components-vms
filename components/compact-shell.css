@@ -90,7 +90,7 @@
 /* Activity and independent attention counters; use shared geometry. */
 .umds-shell-compact .umds-nav-count[data-count-kind=activity]{background:var(--umds-color-primary);color:var(--umds-color-on-primary)}
 .umds-shell-compact a.active .umds-nav-count[data-count-kind=activity]{background:var(--umds-color-on-primary);color:var(--umds-color-primary)}
-.umds-shell-compact .umds-notification-area{border-top:1px solid var(--umds-color-border);padding-top:var(--umds-space-2);overflow:visible}
+
 .umds-shell-compact .umds-mobile-notifications{display:none}
 .umds-event-filters{display:flex;flex-wrap:wrap;gap:var(--umds-space-3);margin-block:var(--umds-space-4)}
 .umds-event-filters label{display:grid;gap:var(--umds-space-1);min-width:0;flex:1 1 9rem;font-size:var(--umds-type-label-size);font-weight:var(--umds-type-label-weight);line-height:var(--umds-type-label-line)}
@@ -101,7 +101,7 @@
 .umds-seen-action:focus-visible,.umds-mobile-notifications:focus-visible,.umds-event-filters select:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:-2px}
 [data-umds-unseen=false]>.umds-unseen-marker,[data-umds-unseen=false] .umds-unseen-marker{display:none}
 @media(max-width:767px){
- .umds-shell-compact .umds-notification-area{display:none}
+
  .umds-shell-compact .umds-mobile-notifications{display:grid;place-items:center;margin-left:auto;min-width:var(--umds-touch-target);min-height:var(--umds-touch-target);border-radius:var(--umds-radius-control);color:var(--umds-color-muted)}
  .umds-shell-compact .umds-mobile-notifications .icon{font-size:var(--umds-icon-sm)}
  .umds-shell-compact .umds-mobile-notifications.active{background:var(--umds-color-primary);color:var(--umds-color-on-primary)}
