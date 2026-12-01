@@ -33,8 +33,14 @@
 .umds-data-grid tr[data-umds-unseen=false] .umds-unseen-marker{display:none}
 
 /* Width policy: readable measure by default, deliberate full-width opt-in for dense data. */
-:is(.umds-data-scroll,.table-scroll){box-sizing:border-box;width:100%;max-width:min(100%,var(--umds-data-width-default));min-width:0;margin-inline-end:auto}
-:is(.umds-data-scroll,.table-scroll)[data-width=narrow]{max-width:min(100%,var(--umds-data-width-narrow))}
+:is(.umds-data-scroll,.table-scroll){box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin-inline-end:auto}
+:is(.umds-data-scroll,.table-scroll)[data-width=narrow]{container-type:inline-size}
+/* The frame and row separators span the full available width. Sparse data occupies the leading half on wide containers; the last data cell extends visually, not its content. */
+@container (min-width: 64rem){
+ :is(.umds-data-scroll,.table-scroll)[data-width=narrow] :is(.umds-data-grid,.data-table){table-layout:fixed}
+ :is(.umds-data-scroll,.table-scroll)[data-width=narrow] :is(.umds-data-grid,.data-table) :is(th,td):last-child:not(:only-child){padding-inline-end:calc(50cqi + var(--umds-space-3))}
+}
+
 :is(.umds-data-scroll,.table-scroll)[data-width=full]{max-width:100%}
 :is(.umds-data-scroll,.table-scroll)[data-border="0"]{border:0;border-radius:0}
 :is(.umds-data-grid,.data-table)[data-border="0"]{border:0}
