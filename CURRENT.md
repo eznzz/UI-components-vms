@@ -3,7 +3,7 @@
 **Checkpoint:** 2026-12-01  
 **Release:** v1.1 RC, candidate only (not stable).  
 **Main baseline:** PR #45, 18df1032a24df00f8d8e335a60efd468e9889a08.  
-**Candidate:** feat/responsive-system-rework.  
+**Candidate:** [PR #46](https://github.com/eznzz/UMDS-kit/pull/46), feat/responsive-system-rework; Static Glass revision.  
 **Authority:** [Recreated Constitution](docs/DESIGN_SYSTEM_CONSTITUTION.md) · [Responsive audit](docs/RESPONSIVE_AUDIT.md).
 
 ## Verified baseline
@@ -17,6 +17,7 @@
 | 3 — Shell/overlays | Implemented | Bounded rail without width animation, desktop upper-right bell, mobile header bell, 330–480px notification popup, theme spacing, real wallpaper layer. |
 | 4 — Catalog/test matrix | Implemented | 31 section geometry checks, wide catalog tracks, shared overlay bounds, three typography scales and six appearance screenshots. |
 | 5 — Documentation | Candidate recreated | Single constitution; responsive audit inventory; supporting docs defer to current contract. |
+| 5a — Static Glass and final rail cleanup | Implemented | Removed remaining sidebar notification styles; four checked-in offline-softened raster assets; no runtime filter/backdrop-filter; opaque floating panels. |
 | 6 — CI | Pending | New suite expected 180 cases across Chromium/Firefox/WebKit. Do not equate authored tests with passed tests. |
 | 7 — Visual acceptance | Pending | Manual component states, long content, typography/zoom, contrast, physical devices, performance and published Pages. |
 
@@ -25,10 +26,10 @@ Every stage has a separate checkpoint commit in Git history. Earlier documents a
 ## Current implementation
 - Dashboard/Compact canonical and byte-identical. Grid 1/2/3/4 tracks at available main width 44/72/100rem, mobile 1, workspace ceiling 160rem. Catalog 1/2/3 tracks at 90/126rem viewport; dense sections span all.
 - Charts: plot 14rem height, 40rem max width; sparkline 4rem height; resize redraw with measured coordinates. Fields 28rem cap in specimens. Typography only Small/Standard/Large; no automatic viewport scaling.
-- Rail 96–112px tablet, 112–160px desktop, 56px collapsed, primary labels measured, no animated width. Desktop bell fixed at upper right, mobile header bell unchanged. Attention and per-module unseen counters separate.
+- Rail 96–112px tablet, 112–160px desktop, 56px collapsed, primary labels measured, no animated width. No Notification Center trigger, attention badge or destination in Sidebar. Desktop bell fixed at upper right, mobile header bell unchanged. Attention and per-module unseen counters separate.
 - Notification popup adaptive 330–480px, below bell, independent feed scroll, ellipsis «Прочитать всё», close X, whole-row navigation/chevron, dot-only novelty. Full center retains headers and borders; sole mass Seen action independent of Ack.
 - Theme panel uses shared Switch & Radio, 12px padding, 32px desktop/44px touch rows, groups separated, no redundant inner border. Immediate account-scoped preferences and wallpaper switcher retained.
-- Real isolated wallpaper layer in all demos; 16px image blur, 12px backdrop blur and 94% surface alpha independent. Original art unchanged; Solid/reduced transparency fallback. WebKit fix requires CI confirmation.
+- Static Glass uses a single fixed aria-hidden raster layer without live CSS filter, backdrop sampling, Canvas, element opacity or animation. Four original owner-supplied 1920×1080 WebP files remain unchanged; four offline derivatives (`*-soft.webp`, 640×360) are Gaussian-softened at radius 16 on the original 1920×1080 raster, then Lanczos-resized and encoded as WebP quality 70. This compact derivative resolution is a candidate choice for intentionally soft wallpapers, subject to ultrawide visual acceptance. Use `scripts/prepare_glass_wallpapers.py` to regenerate offline with Pillow. Keep sharp originals for selector preview only. Shell and content card/KPI surfaces use 94% semantic background alpha, while interactive floating panels/dialogs, controls, tables, chart plots, selected and active surfaces are opaque. Preserve native status badge styles. No live backdrop blur; prior 12px backdrop policy and runtime 16px filter are superseded. Reduced transparency and unsupported color-mix fall back to Solid; a semantic gradient covers missing artwork. CI checks actual asset hashes, decoded image dimensions, no live filters, alpha, account isolation and theme switching. Performance and visual acceptance remain pending.
 - 192 canonical tokens and corresponding aliases verified by source comparison, no duplicate HTML IDs, index/compact identical at inspected checkpoint. Full CI is still the authoritative validation.
 
 ## Acceptance and release gates
