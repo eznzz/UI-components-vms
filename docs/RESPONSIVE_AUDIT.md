@@ -24,8 +24,12 @@ All 31 section containers included in geometry tests. Source review is not manua
 - Dashboard and catalog: CSS widths 320, 390, 768, 1024, 1280 (Dashboard), 1440, 1920, 2560, 3440, 3840.
 - Three typography preferences and Light/Dark at 320, 1440, 3840; all catalog sections checked for viewport overflow.
 - Six Solid/Glass appearances at 390, 1440, 3440 screenshots, dashboard and popup; wide screenshots use viewport capture rather than giant full-page raster.
-- Existing native semantics, event states, account isolation, keyboard interaction, dot-only novelty, Data Grid, wallpaper decoding, surface alpha and blur tests preserved.
-- Check responsive rail bounds, collapsed width, sticky top-right bell, popup viewport bounds, measured chart geometry, and actual DOM wallpaper filter.
+- Existing native semantics, event states, account isolation, keyboard interaction, dot-only novelty, Data Grid, wallpaper decoding, surface alpha and Static Glass no-live-filter tests preserved.
+- Check responsive rail bounds, collapsed width, sticky top-right bell, popup viewport bounds, measured chart geometry, and actual softened raster decoding, absence of live filters and opaque floating surfaces.
 
 ## Outstanding acceptance
 CI must actually execute successfully. Inspect every component's individual variants, open states, long RU/EN text, browser zoom/reflow, coarse pointer, iOS Safari/Android Chrome on devices, screenshot artifacts, contrast and rendering performance. Verify Glass at ultrawide dimensions and tune workspace ceiling/track spans as needed. Classic remains compatibility, not a redesigned product. No stable release or consumer synchronization.
+
+
+### Static Glass revision
+Static Glass uses a single fixed aria-hidden raster layer without live CSS filter, backdrop sampling, Canvas, element opacity or animation. Four original owner-supplied 1920×1080 WebP files remain unchanged; four offline derivatives (`*-soft.webp`, 640×360) are Gaussian-softened at radius 16 on the original 1920×1080 raster, then Lanczos-resized and encoded as WebP quality 70. This compact derivative resolution is a candidate choice for intentionally soft wallpapers, subject to ultrawide visual acceptance. Use `scripts/prepare_glass_wallpapers.py` to regenerate offline with Pillow. Keep sharp originals for selector preview only. Shell and content card/KPI surfaces use 94% semantic background alpha, while interactive floating panels/dialogs, controls, tables, chart plots, selected and active surfaces are opaque. Preserve native status badge styles. No live backdrop blur; prior 12px backdrop policy and runtime 16px filter are superseded. Reduced transparency and unsupported color-mix fall back to Solid; a semantic gradient covers missing artwork. CI checks actual asset hashes, decoded image dimensions, no live filters, alpha, account isolation and theme switching. Performance and visual acceptance remain pending.
