@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Responsive navigation
+- Desktop 98/56px rail, hover/focus edge toggle, 16px icons, account-scoped cached preference; mobile Burger drawer; notification badge 10px with 9+ cap and exact accessible count. Update normative docs and regression tests.
+
 ## Unreleased — Inactive Module
 - Add a noninteractive, visually subdued navigation placeholder with dedicated theme token, canonical Dashboard specimen, normative behavior and regression tests. Existing enabled/active states and typography unchanged.
 

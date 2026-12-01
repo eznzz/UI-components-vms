@@ -10,26 +10,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tokens/tokens.css?v=1.1-rc4">
+  <link rel="stylesheet" href="tokens/tokens.css?v=28">
   <link rel="stylesheet" href="style.css?v=1.1-rc4">
   <link rel="stylesheet" href="components/patterns.css">
   <link rel="stylesheet" href="components/charts.css">
-  <link rel="stylesheet" href="components/compact-shell.css">
+  <link rel="stylesheet" href="components/compact-shell.css?v=28">
 </head>
 <body>
-<div class="app umds-shell-compact">
+<div class="app umds-shell-compact" data-umds-account="demo" data-umds-unread="12"> 
+  <header class="umds-mobile-header"><button type="button" class="burger umds-mobile-burger" id="umdsMobileBurger" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i><span class="umds-nav-count" data-umds-count aria-hidden="true">9+</span></button><span class="umds-mobile-brand">UMDS</span></header>
+  <div class="umds-mobile-overlay" hidden></div>
   <aside class="sidebar" id="sidebar">
     <div class="sidebar__logo"><div class="sidebar__logo-mark"><i class="fa-solid fa-chart-line"></i></div><span class="sidebar__logo-text">UMDS</span></div>
-    <nav class="sidebar__nav" aria-label="Основная навигация">
+    <nav id="umdsPrimaryNav" class="sidebar__nav" aria-label="Основная навигация">
       <ul>
-        <li><a href="#overview" class="active" aria-current="page"><i class="fa-solid fa-house icon" aria-hidden="true"></i><span>Главная</span></a></li>
-        <li><a href="#reports"><i class="fa-solid fa-chart-line icon" aria-hidden="true"></i><span>Отчёты</span></a></li>
-        <li><a href="#objects"><i class="fa-solid fa-users icon" aria-hidden="true"></i><span>Объекты</span></a></li>
-        <li><span class="umds-nav-inactive-module" role="link" aria-disabled="true"><i class="fa-solid fa-calculator icon" aria-hidden="true"></i><span>Расчёты</span></span></li>
-        <li><a href="#settings"><i class="fa-solid fa-gear icon" aria-hidden="true"></i><span>Настройки</span></a></li>
-        <li><a href="#files"><i class="fa-solid fa-folder-open icon" aria-hidden="true"></i><span>Файлы</span></a></li>
+        <li><a href="#overview" class="active" aria-current="page" aria-label="Главная"><i class="fa-solid fa-house icon" aria-hidden="true"></i><span class="umds-nav-label">Главная</span></a></li>
+        <li><a href="#reports" aria-label="Отчёты"><i class="fa-solid fa-chart-line icon" aria-hidden="true"></i><span class="umds-nav-label">Отчёты</span></a></li>
+        <li><a href="#objects" aria-label="Объекты"><i class="fa-solid fa-users icon" aria-hidden="true"></i><span class="umds-nav-label">Объекты</span></a></li>
+        <li><span class="umds-nav-inactive-module" role="link" aria-disabled="true" aria-label="Расчёты"><i class="fa-solid fa-calculator icon" aria-hidden="true"></i><span class="umds-nav-label">Расчёты</span></span></li>
+        <li><a href="#notifications" aria-label="Уведомления, непрочитанных: 12"><span class="umds-nav-glyph has-count"><i class="fa-solid fa-bell icon" aria-hidden="true"></i><span class="umds-nav-count" data-umds-count aria-hidden="true">9+</span></span><span class="umds-nav-label">Уведомления</span></a></li>
+        <li><a href="#settings" aria-label="Настройки"><i class="fa-solid fa-gear icon" aria-hidden="true"></i><span class="umds-nav-label">Настройки</span></a></li>
+        <li><a href="#files" aria-label="Файлы"><i class="fa-solid fa-folder-open icon" aria-hidden="true"></i><span class="umds-nav-label">Файлы</span></a></li>
       </ul>
     </nav>
+    <button type="button" class="umds-rail-toggle" aria-label="Свернуть меню" aria-controls="umdsPrimaryNav" aria-expanded="true"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
     <div class="sidebar__footer"><div class="user-menu" id="userMenu">
         <button class="user-menu__trigger" id="userTrigger" aria-label="Личный кабинет" aria-controls="userDropdown" aria-expanded="false" type="button">
           <span class="avatar" aria-hidden="true">А</span><span class="name">Профиль</span>
@@ -39,7 +43,7 @@
           <ul class="user-menu__list">
             <li><a href="#settings"><i class="fa-solid fa-user icon" aria-hidden="true"></i> Мой профиль</a></li>
             <li><a href="#settings"><i class="fa-solid fa-sliders icon" aria-hidden="true"></i> Настройки аккаунта</a></li>
-            <li><a href="#overview"><i class="fa-solid fa-bell icon" aria-hidden="true"></i> Уведомления</a></li>
+            <li><a href="#notifications"><i class="fa-solid fa-bell icon" aria-hidden="true"></i> Уведомления</a></li>
             <li class="divider" aria-hidden="true"></li>
             <li><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"><span><i class="fa-solid fa-moon icon" id="themeIcon"></i><span id="themeLabel">Тёмная тема</span></span><span class="theme-toggle__switch" aria-hidden="true"></span></button></li>
             <li class="divider" aria-hidden="true"></li>
@@ -63,14 +67,15 @@
       </section>
       <section id="reports" class="content__card"><h2>Активность</h2><svg class="umds-compact-chart" viewBox="0 0 600 120" role="img" aria-label="Демонстрационная динамика: 42, 51, 47, 63, 59, 72"><path d="M0 30H600 M0 60H600 M0 90H600" class="umds-compact-gridline"/><path d="M0 100 L120 72 L240 84 L360 36 L480 48 L600 9" class="umds-compact-trend"/></svg><p>Май — 42, июнь — 51, июль — 47, август — 63, сентябрь — 59, октябрь — 72.</p></section>
       <section id="objects" class="content__card"><h2>Объекты</h2><div class="umds-compact-scroll" tabindex="0" role="region" aria-label="Реестр объектов"><table class="umds-data-grid"><thead><tr><th scope="col">Объект</th><th scope="col">ID</th><th scope="col">Статус</th></tr></thead><tbody><tr><td>Aurora</td><td>OBJ-001</td><td>Активен</td></tr><tr><td>Horizon</td><td>OBJ-002</td><td>Ожидание</td></tr><tr><td>Orion</td><td>OBJ-003</td><td>Активен</td></tr></tbody></table></div></section>
-      <section id="settings" class="content__card"><h2>Настройки</h2><p>Цветовая тема доступна в личном кабинете. Ширина меню — 98 px на всех экранах.</p></section>
+      <section id="notifications" class="content__card"><h2>Уведомления</h2><p>Непрочитанные: <strong data-umds-unread-total>12</strong></p><div class="form-row"><label for="umdsDemoUnread">Демонстрационное количество</label><input id="umdsDemoUnread" type="number" min="0" max="9999" step="1" value="12"></div></section>
+      <section id="settings" class="content__card"><h2>Настройки</h2><p>Цветовая тема доступна в личном кабинете. На компьютере меню можно свернуть; на мобильном устройстве доступно через Burger.</p></section>
       <section id="files" class="content__card"><h2>Файлы</h2><p>Демонстрационный раздел. <a href="components/index.html#file-upload">Компоненты работы с файлами</a>.</p></section>
     </main>
     <footer class="umds-compact-footer"><nav aria-label="Дополнительная навигация"><a href="classic.html">Классический вид</a><a href="components/index.html">Компоненты</a><a href="docs/DESIGN_SYSTEM_CONSTITUTION.md">Документация</a><a href="https://github.com/eznzz/UMDS-kit/issues">Поддержка</a></nav><span>© 2026 UMDS · v1.1 RC</span></footer>
   </div>
 </div>
-<script src="script.js?v=1.0.0-rc"></script>
-<script src="components/compact-shell-demo.js"></script>
+<script src="script.js?v=28"></script>
+<script src="components/compact-shell-demo.js?v=28"></script>
 
 </body>
 </html>

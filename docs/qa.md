@@ -12,14 +12,16 @@ Review actual screenshots from the exact candidate commit, both themes, desktop 
 
 Manual matrix: both themes, 320/360/375/390/428/600/768/1024/1280/1440/1920 widths, 200% zoom, keyboard-only, reduced motion, localized long strings, popup clipping, native dates, file preview fallback, focus restoration, actual iOS Safari and Android Chrome, screen reader. No approved screenshot baseline yet. WCAG 2.2 AA is a target, not certification. Consumers may synchronize only a reviewed pinned snapshot after visual approval.
 
-Canonical Dashboard at index.html: verify Compact rail geometry, no Topbar, bottom profile, footer, absence of decorative borders/shadows, bounded disclosure and persisted theme across Compact/Classic. Retain Classic regressions at classic.html. Component catalog remains its dedicated documentation shell.
+Canonical Dashboard at index.html: verify responsive Compact rail geometry, no desktop Topbar, bottom profile, footer, absence of decorative borders/shadows, bounded disclosure and persisted theme across Compact/Classic. Retain Classic regressions at classic.html. Component catalog remains its dedicated documentation shell.
 
-Compact rail must measure 98 CSS px at every tested viewport width in Light/Dark; no demo width override. Check narrow content, disclosure containment and functional control boundaries.
+Compact rail measures 98/56 CSS px on desktop; mobile drawer uses Burger. Check both themes. Check narrow content, disclosure containment and functional control boundaries.
 
 Minimal Enterprise: verify token contrast (normal text >=4.5:1, functional borders >=3:1 across primary surfaces), computed control borders and typography weights, inactive/active rail icons, neutral KPIs, both themes. Existing regression suite retained; visual review of exact candidate required.
 
-Analytical Edition: verify every Compact navigation item's default, active, hover, pressed and keyboard focus states, exactly one aria-current=page, on-primary icon/text, neutral inactive icons, monochrome logo/avatar, theme persistence, and 98px geometry. Verify actual/plan/forecast distinctions in future analytical specimens. Full visual/device/AT acceptance remains required.
+Analytical Edition: verify every Compact navigation item's default, active, hover, pressed and keyboard focus states, exactly one aria-current=page, on-primary icon/text, neutral inactive icons, monochrome logo/avatar, theme persistence, and responsive rail/drawer geometry. Verify actual/plan/forecast distinctions in future analytical specimens. Full visual/device/AT acceptance remains required.
 
 Typography reference gate: static checks reject raw font-size/weight declarations and unapproved explicit families in canonical component CSS; browser tests compare catalog role specimens and selected runtime component computed styles in both themes. This does not prove every possible consumer variant or actual downloaded font rendering; manual font-loading/fallback/device review remains required.
 
 Inactive Module: verify exact colors, unchanged geometry, no href/tab stop/aria-current, no navigation on click, no hover or active fill, both themes, and one available current item. Host access enforcement is separate.
+
+Responsive navigation gate: desktop hover/focus toggle bounds, both widths, per-account preference persistence and isolation, mobile closed drawer/inert content and focus restoration, count 0/1/9/10/99, clipping at 320/360/375/390/428/767 widths, both themes. Manual touch/AT/device visual QA required.

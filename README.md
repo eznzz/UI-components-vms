@@ -83,13 +83,13 @@ The repository is `eznzz/UMDS-kit`. Universal Monitoring Design System Kit is th
 The namespace migration is described in [Namespace migration](docs/namespace-migration.md).
 
 ## Canonical App Shell
-[Compact Shell Dashboard](index.html) — fixed 98px icon navigation at all viewport widths, bottom account menu, page-local title and text footer. Same Light/Dark tokens; Classic is retained at [classic.html](classic.html) for compatibility only. Decorative shell borders are removed. [Specification](docs/compact-shell.md). Layout accepted; revised implementation QA and screenshot review pending.
+[Compact Shell Dashboard](index.html) — 98/56px desktop rail and mobile Burger drawer, bottom account menu, page-local title and text footer. Same Light/Dark tokens; Classic is retained at [classic.html](classic.html) for compatibility only. Decorative shell borders are removed. [Specification](docs/compact-shell.md). Layout accepted; revised implementation QA and screenshot review pending.
 
 ## Minimal Enterprise
 Approved neutral Light/Dark palette and Inter roles; Primary unchanged, functional control-border distinct from decorative separators. See [Foundations](docs/foundations.md) and [Typography](docs/typography.md). Review in Dashboard and component catalog. Candidate QA pending.
 
 ## Canonical Analytical Edition
-Graphite & Midnight Blue · Solid Active. Industry-neutral monitoring and decision intelligence presentation for data-driven company optimization. See [Foundations](docs/foundations.md), [Compact Shell](docs/compact-shell.md) and [Constitution](docs/DESIGN_SYSTEM_CONSTITUTION.md). Supersedes the prior Minimal Enterprise palette; retains typography and geometry. No calculation engine or stable release implied.
+Graphite & Midnight Blue · Solid Active. Industry-neutral monitoring and decision intelligence presentation for data-driven company optimization. See [Foundations](docs/foundations.md), [Compact Shell](docs/compact-shell.md) and [Constitution](docs/DESIGN_SYSTEM_CONSTITUTION.md). Supersedes the prior Minimal Enterprise palette; retains typography; responsive navigation supersedes the earlier fixed rail. No calculation engine or stable release implied.
 
 ## Typography reference contract
 Inter (open font) + Arial (installed fallback), generic sans-serif last. Font Awesome is icon-only. Use the exact canonical role/variant/state from [Typography](docs/typography.md) and [Component standards](docs/components.md); no independent consumer typography overrides.
