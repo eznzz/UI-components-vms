@@ -1,7 +1,7 @@
 # CURRENT — Universal Monitoring Design System Kit
 
 **Checkpoint:** 2026-12-01  
-**Release:** v1.1 RC — Analytical Edition; Glass Edition approved for testing, not implemented.  
+**Release:** v1.1 RC — Analytical Edition; Glass preview candidate for Pages testing, final wallpaper pending.  
 **Baseline:** main `71843ad80ad617f2ec9d7adddbcc7af4c6fc8950` (before this documentation checkpoint).
 
 ## 1. Repository and validation status
@@ -27,6 +27,7 @@ Merged PR #32 implements independent module counts, separated desktop notificati
 - Per-module count = unseen authorized events; attention count = outstanding actionable alerts, not total unseen. Primary/on-primary module badges, inverted for active navigation; destructive/on-destructive attention badge. 10/600/14, minimum 14px, 1–9 exact, 9+ for ≥10, hidden at zero, exact accessible count. Close to 16px icons, no clipping.
 - Mobile bell on right of header; Burger has no badge. Desktop separate notification area above profile, after collapse control and spacer. No duplicate destinations with inconsistent state.
 - Notification Center has popup feed and full section, filters by module/status/severity, actionable and ordinary activity. Opening center or module does not clear counts.
+- Notification rows in both views are a single accessible navigation target. No separate Acknowledge or Go to section buttons in the feed. Activating a row opens its destination and marks only that event Seen after successful opening; acknowledgment/resolution remain independent business actions outside the feed. The demo routes to existing module sections; real hosts must wait for successful entity/detail loading when available.
 - Sole mass Seen action: “Отметить все просмотренными” inside Notification Center popup overflow menu. Applies to all authorized events existing at command snapshot, including across modules; later arrivals stay Unseen. No bulk/individual Seen buttons in sections, no per-item Context Menu Seen action, no manual reset to Unseen.
 - Activate informational item by click/tap/keyboard; if detail exists, mark Seen only after successful content opening/loading; if no detail, deliberate activation of item itself marks Seen. Hover, focus, scroll, checkbox selection, opening a section or tab alone, failed loads and unrelated nested controls do not mark Seen. Accordion opening after content load; tree expansion alone does not clear descendants. Preserve keyboard access.
 - Seen, Acknowledged, Resolved independent; viewing never acknowledges or resolves. Acknowledgment reduces outstanding attention, not unseen count unless actual viewing independently occurred. Significant new version creates new unseen event; no arbitrary repeated polling events.
@@ -96,7 +97,7 @@ Implement the approved final Seen/Unseen contract and personalization package in
 - Profile duplicates removed; nested personal data (demo) and system theme panels.
 - Account-scoped browser preferences and live OS auto mode; Small/Standard/Large tokens; rail remeasurement.
 - Desktop/mobile notification popup with independent attention and Seen counts, full-center link, overflow mass Seen command and item activation. Existing demo records remain illustrative and in-memory; host persistence, permissions and full universal specimen coverage are pending.
-- Glass control deliberately disabled until approved Midnight Depth artwork is recovered; no substitute artwork or performance claims.
+- Glass preview control enabled; approved Midnight Depth artwork is still missing. Temporary preview uses existing semantic palette only; no substitute wallpaper or performance claims.
 - Canonical and compatibility dashboard HTML synchronized; token aliases registered; browser regressions updated for the new contract. CI and visual acceptance pending; no release or consumer synchronization.
 
 ## 10. Prior checkpoint history
@@ -126,3 +127,20 @@ Next: Core static/browser CI, manual visual and accessibility review, then expli
 2026-12-01 — PR #30 merged at 7826785; Pages passed (46636556271), all 84 browser tests passed, static validator failed on unregistered runtime rail-label-width (46636558986). Candidate registers the token and alias without changing visual behavior. CI pending.
 
 2026-12-01 — PR #31 head CI passed (46637812318, 46637801478); notification and Unseen candidate builds on its token fix. New CI pending.
+
+
+2026-12-01 — PR #34 merged (102/102 browser tests); PR #35 merged (CI 46649624862 passed); PR #36 CI 46650345505 passed before merge conflict. Reconciled notification and theme changes in a new combined Glass preview branch; new CI and visual review pending.
+
+2026-12-01 — Integrated PR #37 initial CI 46651566797: static passed, browser 116/120 passed; four Glass alpha failures in Firefox/WebKit. Candidate simplifies color mix and reduced-transparency media handling, checks computed CSS alpha directly, and uses canonical compact single-column Data Grid in the recent notification popup with whole-cell native link and shared Новое badge. Combined CI, visual inspection and Pages publication pending. Midnight Depth artwork and performance acceptance remain outstanding.
+
+2026-12-01 — CI 46653138264: static passed, browser 108/120; prior Glass errors resolved, twelve failures from ambiguous row selectors after popup Data Grid introduction. Scoped selectors and cross-view synchronization assertions added. Centralized Glass policy in components/glass.css across Compact, Classic and component catalog; added shared appearance bridge and family regressions. New CI pending. No release/consumer synchronization.
+
+
+### Shared Glass appearance contract — preview
+`components/glass.css` is the single appearance policy, loaded after component styles. Solid is the default; `body[data-umds-appearance=glass]` opts in. Surface families: shell and temporary dropdown/popover/notification/context overlays 94% alpha and 12px backdrop blur; cards/KPIs/chart panels/dialogs 94% alpha without blur; controls, grids, plot surfaces, business statuses, selected/active/unseen and badges stay opaque or retain their native semantic styling. No nested blur, element opacity or animated filters. New components use the appropriate existing family or `data-umds-glass-surface="overlay|card|solid"`. Reduced transparency and unsupported CSS fall back to Solid. Preview uses only the semantic palette gradient; approved Midnight Depth artwork and performance/contrast acceptance are still pending. Catalog/Classic share demo appearance; production persistence belongs to the host.
+
+
+### Data Grid default for structured records
+All enumerated section datasets (notifications, files, locations, people, objects, reports, logs and other records) use the existing canonical Data Grid by default. Use native table semantics, semantic headers, density tokens, managed scroll, and shared Seen/Unseen state. Compact popups may use a single composite column; do not introduce a second table family or card-mode default. Navigation, form choices, KPI summaries and non-tabular explanatory content retain their canonical components. Charts retain a Data Grid text equivalent. Dashboard records are fictional; host owns real data and permissions.
+
+2026-12-01 — CI 46654879709: static passed; 122/126 browser tests passed, four WebKit Glass blur failures. Candidate restores direct prefixed/unprefixed blur and checks both computed properties. Dashboard now uses Data Grid for full notification center, files and chart equivalent; five file records share existing event state. New regressions added. CI and Pages visual acceptance pending; no stable release or consumer sync.
