@@ -208,3 +208,9 @@
 #umdsRecentGridScroll .umds-notification-item-link{padding:var(--umds-space-2) var(--umds-space-3);font-size:var(--umds-type-data-size);line-height:var(--umds-type-data-line)}
 #umdsRecentGridScroll .umds-data-grid tr[data-umds-unseen=true] td{background:var(--umds-color-unseen-bg)}
 #umdsRecentGridScroll .umds-data-grid tr[data-umds-unseen=false] td{background:var(--umds-color-surface)}
+
+/* Align badge beside event text without splitting the clickable grid cell. */
+#umdsRecentGridScroll .umds-notification-item-link{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#umdsRecentGridScroll .umds-notification-item-link strong{grid-column:1;grid-row:1}
+#umdsRecentGridScroll .umds-notification-item-link .umds-event-meta{grid-column:1;grid-row:2}
+#umdsRecentGridScroll .umds-notification-item-link .umds-badge{grid-column:2;grid-row:1 / span 2;align-self:center}
