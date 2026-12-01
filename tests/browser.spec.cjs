@@ -108,8 +108,8 @@ for(const dark of [false,true])test("Analytical Edition computed styles "+(dark?
 });
 
 for(const dark of [false,true])test("Typography reference roles "+(dark?"dark":"light"),async({page})=>{
- await page.addInitScript(d=>localStorage.setItem("umds-theme",d?"dark":"light"),dark);
- await page.goto("/components/");
+ await page.addInitScript(d=>{localStorage.setItem("umds-theme",d?"dark":"light");localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:d?"dark":"light",appearance:"solid",typography:"large",wallpaper:"midnight"}));},dark);
+ await page.goto("/components/");await expect(page.locator("body")).toHaveAttribute("data-umds-typography","large");
  const roles=[["caption",12,400,16],["label",13,500,18],["body",14,400,20],["button",14,500,20],["input",14,400,20],["navigation",14,500,20],["data",14,400,20],["data-compact",13,400,18],["table-header",12,500,16],["badge",12,500,16],["section",15,500,22],["panel",17,600,24],["heading",20,600,28],["page-title",24,600,32],["display",32,700,40],["kpi",32,600,40],["chart-label",12,400,16],["mobile-input",16,400,24],["brand",14,700,20],["brand-compact",12,700,16],["brand-mark",20,600,24],["avatar",13,600,18],["avatar-large",16,600,24],["profile-name",14,600,20],["rail",12,500,16],["rail-active",12,600,16],["body-emphasis",14,600,20],["navigation-active",14,600,20],["nav-count",10,600,14]];
  const check=async(el,s,w,l)=>{
   await expect(el).toHaveCSS("font-size",s+"px");await expect(el).toHaveCSS("font-weight",String(w));await expect(el).toHaveCSS("line-height",l+"px");
@@ -126,6 +126,13 @@ for(const dark of [false,true])test("Typography reference roles "+(dark?"dark":"
  await check(page.locator(".sidebar__nav a:not(.active)").first(),12,500,16);
  await check(page.locator("#userTrigger .avatar"),13,600,18);
  await check(page.locator(".umds-compact-kpis strong").first(),32,600,40);
+});
+for(const [mode,caption,body] of [["small",10,12],["standard",11,13],["large",12,14]])test("Typography preference scale "+mode,async({page})=>{
+ await page.addInitScript(mode=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:"light",appearance:"solid",typography:mode,wallpaper:"midnight"})),mode);
+ await page.goto("/components/");
+ const root=page.locator("body");await expect(root).toHaveAttribute("data-umds-typography",mode);
+ await expect(page.locator(".type-caption").first()).toHaveCSS("font-size",caption+"px");
+ await expect(page.locator(".type-body").first()).toHaveCSS("font-size",body+"px");
 });
 
 for(const dark of [false,true])test("Inactive Module "+(dark?"dark":"light"),async({page})=>{
