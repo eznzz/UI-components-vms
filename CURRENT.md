@@ -12,7 +12,7 @@
 - Main CI [46644049983](https://github.com/eznzz/UMDS-kit/actions/runs/46644049983): in_progress at checkpoint. Jobs: static: success; browser: in_progress.
 - Main Pages deployment [46644048307](https://github.com/eznzz/UMDS-kit/actions/runs/46644048307): success.
 - No stable release, production migration or consumer synchronization approved.
-- Next implementation PR is not yet created; this document records acceptance, not completed implementation.
+- Implementation candidate in `fix/compact-personalization-popovers`; review and CI required. Main baseline CI 46644049983 completed successfully (static and browser).
 
 ## 2. Existing canonical foundations
 
@@ -91,7 +91,15 @@ Final approved wallpaper pair: Midnight Depth, second generated pair based on ow
 
 Implement the approved final Seen/Unseen contract and personalization package in a new feature PR from current main (number assigned by GitHub; #33 was anticipated before this checkpoint). Update shared tokens/aliases, runtime and catalog, approved artwork, Constitution, foundations/typography/components/compact-shell/integration/QA documentation, CHANGELOG and CURRENT. Preserve legacy compatibility and existing regression tests. Add static and browser tests for state semantics, all scales/themes/styles, device widths, focus, contrast and preference isolation. Run CI; manually inspect rendered Light/Dark Glass screenshots and physical device/AT behavior; benchmark FPS before acceptance. No stable tag and no consumer sync until explicit approval. Consumer eznzz/ui-monitoring-project remains unchanged in this checkpoint.
 
-## 9. Prior checkpoint history
+## 9. Personalization candidate — QA pending
+
+- Profile duplicates removed; nested personal data (demo) and system theme panels.
+- Account-scoped browser preferences and live OS auto mode; Small/Standard/Large tokens; rail remeasurement.
+- Desktop/mobile notification popup with independent attention and Seen counts, full-center link, overflow mass Seen command and item activation. Existing demo records remain illustrative and in-memory; host persistence, permissions and full universal specimen coverage are pending.
+- Glass control deliberately disabled until approved Midnight Depth artwork is recovered; no substitute artwork or performance claims.
+- Canonical and compatibility dashboard HTML synchronized; token aliases registered; browser regressions updated for the new contract. CI and visual acceptance pending; no release or consumer synchronization.
+
+## 10. Prior checkpoint history
 
 2026-11-30 — v1.1 release candidate, not stable. Scope: shared foundations, dashboard shell, components, patterns and charts. All 17 approved expansion components remain in scope. Existing Core implementation and tests retained. Approved standards: framework-free HTML/CSS/JS, canonical UMDS namespace, Flat UI, Inter 400/500/600/700, Font Awesome Free 6.5.2, shared Light/Dark geometry and one Data Grid family.
 
