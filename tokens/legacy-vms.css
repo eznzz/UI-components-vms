@@ -134,6 +134,7 @@
   --vms-radius-control: var(--umds-radius-control);
   --vms-radius-panel: var(--umds-radius-panel);
   --vms-radius-card: var(--umds-radius-card);
+  --vms-radius-liquid-tile: var(--umds-radius-liquid-tile);
   --vms-radius-pill: var(--umds-radius-pill);
   --vms-icon-sm: var(--umds-icon-sm);
   --vms-icon-md: var(--umds-icon-md);
