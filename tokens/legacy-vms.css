@@ -135,6 +135,7 @@
   --vms-color-success-bg: var(--umds-color-success-bg);
   --vms-color-error-bg: var(--umds-color-error-bg);
   --vms-color-selected-bg: var(--umds-color-selected-bg);
+  --vms-color-inactive-module: var(--umds-color-inactive-module);
   --vms-color-disabled-text: var(--umds-color-disabled-text);
   --vms-color-overlay: var(--umds-color-overlay);
   --vms-color-primary: var(--umds-color-primary);

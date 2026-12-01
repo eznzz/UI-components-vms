@@ -119,3 +119,22 @@ for(const dark of [false,true])test("Typography reference roles "+(dark?"dark":"
  await check(page.locator("#userTrigger .avatar"),13,600,18);
  await check(page.locator(".umds-compact-kpis strong").first(),32,600,40);
 });
+
+for(const dark of [false,true])test("Inactive Module "+(dark?"dark":"light"),async({page})=>{
+ await page.addInitScript(d=>localStorage.setItem("umds-theme",d?"dark":"light"),dark);
+ for(const width of [320,1280]){
+  await page.setViewportSize({width,height:900});
+  await page.goto("/");
+  const item=page.locator(".sidebar__nav .umds-nav-inactive-module");
+  const color=dark?"rgb(121, 131, 146)":"rgb(120, 129, 143)";
+  await expect(item).toBeVisible();await expect(item).toHaveAttribute("role","link");await expect(item).toHaveAttribute("aria-disabled","true");
+  expect(await item.getAttribute("href")).toBeNull();expect(await item.getAttribute("tabindex")).toBeNull();expect(await item.getAttribute("aria-current")).toBeNull();
+  await expect(item).toHaveCSS("color",color);await expect(item.locator(".icon")).toHaveCSS("color",color);
+  await expect(item).toHaveCSS("font-size","12px");await expect(item).toHaveCSS("font-weight","500");await expect(item).toHaveCSS("line-height","16px");await expect(item.locator(".icon")).toHaveCSS("font-size","20px");
+  await expect(item).toHaveCSS("min-height","64px");await expect(item).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+  await item.hover();await expect(item).toHaveCSS("background-color","rgba(0, 0, 0, 0)");await expect(item).toHaveCSS("color",color);
+  const url=page.url();await item.click({force:true});expect(page.url()).toBe(url);
+  await expect(page.locator(".sidebar__nav [aria-current=page]")).toHaveCount(1);
+  await page.locator('.sidebar__nav a[href="#objects"]').focus();await page.keyboard.press("Tab");await expect(page.locator('.sidebar__nav a[href="#settings"]')).toBeFocused();
+ }
+});

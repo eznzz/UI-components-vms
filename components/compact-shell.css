@@ -5,8 +5,8 @@
 .umds-shell-compact .sidebar__logo-mark{width:var(--umds-control-sm);height:var(--umds-control-sm);border-radius:var(--umds-radius-control);font-size:var(--umds-type-brand-mark-size);font-weight:var(--umds-type-brand-mark-weight);line-height:var(--umds-type-brand-mark-line);}
 .umds-shell-compact .sidebar__logo-text{letter-spacing:0;font-size:var(--umds-type-brand-compact-size);font-weight:var(--umds-type-brand-compact-weight);line-height:var(--umds-type-brand-compact-line);}
 .umds-shell-compact .sidebar__nav{min-height:0;overflow-y:auto;overflow-x:hidden;padding:var(--umds-space-1)}
-.umds-shell-compact .sidebar__nav a{flex-direction:column;justify-content:center;text-align:center;gap:var(--umds-space-1);min-height:var(--umds-space-16);padding:var(--umds-space-2) var(--umds-space-1);overflow-wrap:anywhere;color:var(--umds-color-text);font-size:var(--umds-type-rail-size);font-weight:var(--umds-type-rail-weight);line-height:var(--umds-type-rail-line);}
-.umds-shell-compact .sidebar__nav a .icon{width:auto;font-size:var(--umds-icon-md);color:var(--umds-color-muted)}
+.umds-shell-compact .sidebar__nav a,.umds-shell-compact .sidebar__nav .umds-nav-inactive-module{flex-direction:column;justify-content:center;text-align:center;gap:var(--umds-space-1);min-height:var(--umds-space-16);padding:var(--umds-space-2) var(--umds-space-1);overflow-wrap:anywhere;color:var(--umds-color-text);font-size:var(--umds-type-rail-size);font-weight:var(--umds-type-rail-weight);line-height:var(--umds-type-rail-line);}
+.umds-shell-compact .sidebar__nav a .icon,.umds-shell-compact .sidebar__nav .umds-nav-inactive-module .icon{width:auto;font-size:var(--umds-icon-md);color:var(--umds-color-muted)}
 .umds-shell-compact .sidebar__nav a.active .icon{color:var(--umds-color-on-primary)}
 .umds-shell-compact .sidebar__nav a.active,.umds-shell-compact .sidebar__nav a.active:hover,.umds-shell-compact .sidebar__nav a.active:focus-visible{background:var(--umds-color-primary);color:var(--umds-color-on-primary);font-size:var(--umds-type-rail-active-size);font-weight:var(--umds-type-rail-active-weight);line-height:var(--umds-type-rail-active-line);}
 .umds-shell-compact .sidebar__nav a.active:hover{background:var(--umds-color-primary-hover)}
@@ -42,3 +42,5 @@
 
 .umds-compact-footer a{color:var(--umds-color-muted)}
 .umds-compact-footer a:hover,.umds-compact-footer a:focus-visible{color:var(--umds-color-primary)}
+
+.umds-shell-compact .sidebar__nav .umds-nav-inactive-module,.umds-shell-compact .sidebar__nav .umds-nav-inactive-module .icon{color:var(--umds-color-inactive-module);background:transparent;cursor:not-allowed}

@@ -52,3 +52,12 @@ for p in [root / "style.css", *(root / "components").glob("*.css")]:
     for value in re.findall(r"(?<![-\w])font\s*:\s*([^;}]+)", css):
         assert value.strip() == "inherit", (p,value)
 print("Typography reference static checks passed")
+
+# Disabled module remains distinguishable without relying on opacity.
+for block in re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}",tokens):
+    colors = dict(re.findall(r"--umds-color-([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;",block))
+    bg = luminance(colors['surface-subtle'])
+    def ratio(c):
+        a,b=sorted([luminance(colors[c]),bg])
+        return (b+.05)/(a+.05)
+    assert 3 <= ratio('inactive-module') < ratio('muted')

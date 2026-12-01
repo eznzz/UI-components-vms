@@ -15,3 +15,5 @@ Next: Core static/browser CI, manual visual and accessibility review, then expli
 2026-12-01 — PR #24 merged; main static/browser CI and Pages deployment passed (46628004476 / 46628002883). Owner approved lighter Light surface-subtle #EFF0F3 globally. Candidate QA pending.
 
 2026-12-01 — PR #25 merged; main CI and Pages passed (46629285343 / 46629284369). Owner requested two named text fonts and strict reference conformity; normalization candidate and regression checks added. CI/manual review pending.
+
+2026-12-01 — PR #26 merged; CI and Pages passed (46630595227 / 46630593452). Owner approved Inactive Module reference state; candidate tests pending.
