@@ -216,12 +216,12 @@ for(const width of [320,390,1280])test("notification popup and independent Seen 
 for(const width of [320,1280])test("notification item opens module and marks only that event Seen "+width,async({page})=>{
  await page.setViewportSize({width,height:844});await page.goto("/");
  const bell=page.locator(width<768?".umds-mobile-notifications":".umds-notification-area a"),popup=page.locator("#umdsNotificationPopup"),item=popup.locator('[data-umds-open-event="object-horizon"]');
- await bell.click();await expect(item).toBeVisible();const grid=popup.getByRole("table",{name:"Последние уведомления"});await expect(grid).toHaveClass(/umds-data-grid/);await expect(grid).toHaveAttribute("data-density","compact");await expect(grid.locator("thead th").first()).toHaveCSS("height","32px");await expect(grid.locator("tbody td").first()).toHaveCSS("padding-top","4px");await expect(grid.locator("tbody tr")).toHaveCount(5);await expect(item.locator("..")).toHaveJSProperty("tagName","TD");const marker=item.locator("../..").locator("td.umds-data-new .umds-badge.umds-unseen-marker");await expect(marker).toHaveText("Новое");await expect(marker.locator(".umds-dot")).toHaveCSS("width","6px");await expect(popup.locator("tbody button")).toHaveCount(0);const bounds=await grid.boundingBox();const panelBounds=await popup.boundingBox();expect(bounds.x+bounds.width).toBeLessThanOrEqual(panelBounds.x+panelBounds.width+1);
+ await bell.click();await expect(item).toBeVisible();const grid=popup.getByRole("table",{name:"Последние уведомления"});await expect(grid).toHaveClass(/umds-data-grid/);await expect(grid).toHaveAttribute("data-density","compact");await expect(grid.locator("thead th").first()).toHaveCSS("height","32px");await expect(grid.locator("tbody td").first()).toHaveCSS("padding-top","4px");await expect(grid.locator("tbody tr")).toHaveCount(5);await expect(item.locator("..")).toHaveJSProperty("tagName","TD");const marker=item.locator("..").locator(".umds-dot.umds-unseen-marker");await expect(marker).toHaveAttribute("aria-label","Новое");await expect(marker).toHaveCSS("width","6px");await expect(grid).toHaveAttribute("data-border","0");await expect(grid.locator("..")).toHaveCSS("border-top-width","0px");await expect(grid.locator("tbody td").first()).toHaveCSS("border-bottom-width","0px");await expect(popup.locator("tbody button")).toHaveCount(0);const bounds=await grid.boundingBox();const panelBounds=await popup.boundingBox();expect(bounds.x+bounds.width).toBeLessThanOrEqual(panelBounds.x+panelBounds.width+1);
  await expect(popup.getByText("К разделу",{exact:true})).toHaveCount(0);
  await item.focus();await page.keyboard.press("Enter");
  await expect(popup).toBeHidden();await expect(page).toHaveURL(/#objects$/);await expect(page.locator("#objects h2")).toBeFocused();
  await expect(page.locator('#objects tr[data-umds-event="object-horizon"]')).toHaveAttribute("data-umds-unseen","false");
- await expect(page.locator('#objects tr[data-umds-event="object-horizon"] .umds-badge')).toBeHidden();
+ await expect(page.locator('#objects tr[data-umds-event="object-horizon"] .umds-unseen-marker')).toBeHidden();
  await expect(page.locator('#objects tr[data-umds-event="object-orion"]')).toHaveAttribute("data-umds-unseen","true");await expect(page.locator('#umdsRecentEvents tr[data-umds-event="object-orion"]')).toHaveAttribute("data-umds-unseen","true");
  await expect(bell.locator("[data-umds-count]")).toHaveText("2");
  await page.locator('#umdsActivityEvents [data-umds-open-event="report-2"]').click();
@@ -256,7 +256,7 @@ for(const dark of [false,true])test("Glass preview surfaces, persistence and Sol
  await expect.poll(()=>alpha(rail)).toBeCloseTo(supported ? .94 : 1,2);await expect.poll(()=>alpha(card)).toBeCloseTo(supported ? .94 : 1,2);
  expect(await blur(rail)).toBe(supported?"blur(12px)":"none");expect(await blur(card)).toBe("none");
  if(supported)expect(await alpha(page.locator(".umds-data-grid").first())).toBe(1);
- expect(await alpha(page.locator('#objects tr[data-umds-unseen=true] td').first())).toBe(1);
+ expect(await alpha(page.locator('#objects .umds-data-grid'))).toBe(1);expect(await page.locator('#objects tr[data-umds-unseen=true] td').first().evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(await page.locator('#objects tbody tr').first().locator('td').first().evaluate(el=>getComputedStyle(el).backgroundColor));
  expect(await alpha(page.locator(".sidebar__nav a.active"))).toBe(1);
  await expect(rail).toHaveCSS("opacity","1");
  await page.reload();await expect(body).toHaveAttribute("data-umds-appearance","glass");
@@ -309,15 +309,21 @@ for(const width of [320,1280])test("dashboard structured records use canonical D
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
 });
 
-test("new badge occupies the second column across dashboard grids",async({page})=>{
- await page.setViewportSize({width:1280,height:900});await page.goto("/");
+
+for(const dark of [false,true])test("dot-only novelty, borderless notifications and bounded table width "+(dark?"dark":"light"),async({page})=>{
+ await page.setViewportSize({width:1920,height:1080});await page.emulateMedia({colorScheme:dark?"dark":"light"});await page.goto("/");
+ const color=el=>el.evaluate(node=>getComputedStyle(node).backgroundColor);
  for(const selector of ["#objects table","#files table","#notifications table","#umdsNotificationPopup table"]){
   const grids=page.locator(selector);for(let i=0;i<await grids.count();i++){
-   const grid=grids.nth(i);await expect(grid.locator("thead th").nth(1)).toHaveText("Новое");
-   const row=grid.locator("tbody tr[data-umds-unseen=true]").first();
-   await expect(row.locator("td").nth(1).locator(".umds-badge.umds-unseen-marker")).toHaveText("Новое");
+   const grid=grids.nth(i);await expect(grid.locator(".umds-data-new,.umds-badge.umds-unseen-marker")).toHaveCount(0);
+   const row=grid.locator("tbody tr[data-umds-unseen=true]").first(),cell=row.locator("td").first();
+   await expect(cell).toHaveClass(/umds-data-name/);await expect(cell.locator(".umds-dot.umds-unseen-marker")).toHaveAttribute("aria-label","Новое");
+   if(selector.includes("notification")||selector.includes("Notification")){await expect(grid).toHaveAttribute("data-border","0");await expect(cell).toHaveCSS("border-bottom-width","0px");}
   }
  }
- const row=page.locator('#objects tr[data-umds-event="object-horizon"]'),cell=row.locator("td").nth(1);
- const width=(await cell.boundingBox()).width;await row.locator("[data-umds-seen]").click();await expect(cell.locator(".umds-unseen-marker")).toBeHidden();expect((await cell.boundingBox()).width).toBe(width);
+ const row=page.locator('#objects tr[data-umds-event="object-horizon"]'),cell=row.locator("td").first(),normal=page.locator("#objects tbody tr").first().locator("td").first();
+ expect(await color(cell)).toBe(await color(normal));expect(await color(row)).toBe(await color(page.locator("#objects tbody tr").first()));
+ const button=row.locator("[data-umds-seen]"),x=(await button.boundingBox()).x;await button.click();await expect(cell.locator(".umds-unseen-marker")).toBeHidden();expect((await button.boundingBox()).x).toBe(x);
+ for(const selector of ["#reports","#objects","#files","#notifications"]){for(const el of await page.locator(selector+" .umds-data-scroll").all())expect((await el.boundingBox()).width).toBeLessThanOrEqual(512);}
+ await page.setViewportSize({width:320,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
 });
