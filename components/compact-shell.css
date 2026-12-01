@@ -163,22 +163,23 @@
 @supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) and (background-color: color-mix(in srgb, white 94%, transparent)){
  @media not (prefers-reduced-transparency: reduce){
   body[data-umds-appearance=glass] .umds-shell-compact{
-   --umds-preview-glass-surface:color-mix(in srgb,var(--umds-color-surface) calc(var(--umds-glass-opacity) * 100%),transparent);
-   --umds-preview-glass-subtle:color-mix(in srgb,var(--umds-color-surface-subtle) calc(var(--umds-glass-opacity) * 100%),transparent);
+   --preview-glass-surface:color-mix(in srgb,var(--umds-color-surface) calc(var(--umds-glass-opacity) * 100%),transparent);
+   --preview-glass-subtle:color-mix(in srgb,var(--umds-color-surface-subtle) calc(var(--umds-glass-opacity) * 100%),transparent);
    background:linear-gradient(135deg,var(--umds-color-canvas),var(--umds-color-surface-subtle));
   }
   body[data-umds-appearance=glass] .umds-shell-compact :is(.sidebar,.umds-mobile-header,.umds-notification-popup,.umds-notification-center,.user-menu__dropdown){
-   background-color:var(--umds-preview-glass-surface);
+   background-color:var(--preview-glass-surface);
    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   }
-  body[data-umds-appearance=glass] .umds-shell-compact .sidebar{background-color:var(--umds-preview-glass-subtle)}
+  body[data-umds-appearance=glass] .umds-shell-compact .sidebar{background-color:var(--preview-glass-subtle)}
   /* Profile overlay is within the already blurred sidebar; avoid nested blur. */
   body[data-umds-appearance=glass] .umds-shell-compact .sidebar .user-menu__dropdown{-webkit-backdrop-filter:none;backdrop-filter:none}
+  body[data-umds-appearance=glass] .umds-shell-compact .sidebar__footer{background:transparent}
   body[data-umds-appearance=glass] .umds-shell-compact :is(.content__card:not(.umds-notification-center),.umds-compact-kpis>div){
-   background-color:var(--umds-preview-glass-surface);
+   background-color:var(--preview-glass-surface);
    -webkit-backdrop-filter:none;backdrop-filter:none;
   }
-  body[data-umds-appearance=glass] .umds-shell-compact .umds-compact-kpis>div{background-color:var(--umds-preview-glass-subtle)}
+  body[data-umds-appearance=glass] .umds-shell-compact .umds-compact-kpis>div{background-color:var(--preview-glass-subtle)}
   body[data-umds-appearance=glass] .umds-shell-compact .umds-data-grid{background-color:var(--umds-color-surface)}
   body[data-umds-appearance=glass] .umds-shell-compact .umds-badge{background-color:var(--umds-color-surface)}
   body[data-umds-appearance=glass] .umds-shell-compact [data-umds-unseen=true],
