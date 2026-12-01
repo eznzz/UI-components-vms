@@ -20,3 +20,14 @@
 .chart-panel svg text.umds-chart-total { ;font-size:var(--umds-type-page-title-size);font-weight:var(--umds-type-page-title-weight);line-height:var(--umds-type-page-title-line);}
 
 @media(max-width:480px){.chart-grid{grid-template-columns:minmax(0,1fr)}.chart-panel,.umds-chart,.chart-panel details{min-width:0;max-width:100%}.chart-panel details{overflow-x:auto}}
+
+/* Data-aware chart layout. Plot height is independent of page width. */
+.umds-chart[data-chart-layout=compact]{
+ max-inline-size:min(100%,var(--umds-chart-max-inline),calc(var(--chart-category-count,6) * var(--umds-chart-category-inline) + var(--umds-chart-axis-inline)));
+ margin-inline:0;
+}
+.umds-chart[data-chart-kind=donut]{max-inline-size:min(100%,var(--umds-chart-donut-inline));margin-inline:auto}
+.umds-chart[data-chart-layout=full]{max-inline-size:none;inline-size:100%;margin-inline:0}
+.umds-chart:not(.sparkline){max-block-size:var(--umds-chart-block-size)}
+.chart-grid>.panel[data-chart-layout=compact],.umds-shell-compact .content__card[data-chart-layout=compact]{inline-size:100%;max-inline-size:var(--umds-chart-max-inline);justify-self:start}
+.chart-grid>.panel[data-chart-layout=full]{grid-column:1/-1}
