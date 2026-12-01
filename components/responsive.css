@@ -6,9 +6,9 @@
 .umds-shell-compact .content>.umds-compact-title,.umds-shell-compact .content>.umds-compact-description,.umds-shell-compact .content>#overview,.umds-shell-compact .content>.umds-page-heading{grid-column:1 / -1}
 .umds-shell-compact .content>.umds-compact-description{margin-block-start:calc(-1 * var(--umds-space-2))}
 .umds-shell-compact .umds-dashboard-chart-grid{display:contents}
-.umds-shell-compact .umds-compact-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));max-inline-size:96rem;align-items:start}
-.umds-shell-compact .umds-compact-kpis>div{align-content:start;min-block-size:7rem}
-.umds-shell-compact .umds-dashboard-filters :is(input,select),.umds-shell-compact .umds-event-filters select{max-inline-size:min(100%,var(--umds-form-field-max))}
+.umds-shell-compact .umds-compact-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));max-inline-size:96rem;align-items:stretch}
+.umds-shell-compact .umds-compact-kpis>div{align-content:start;min-block-size:0}
+.umds-shell-compact .umds-dashboard-filters :is(input,select){max-inline-size:min(100%,var(--umds-form-field-max))}
 @container (min-width:44rem){.umds-shell-compact .content{grid-template-columns:repeat(2,minmax(0,1fr))}.umds-shell-compact .content>#reports:not([data-chart-layout]),.umds-shell-compact .content>#objects,.umds-shell-compact .content>#notifications{grid-column:span 2}}
 @container (min-width:72rem){.umds-shell-compact .content{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container (min-width:100rem){.umds-shell-compact .content{grid-template-columns:repeat(4,minmax(0,1fr))}}
