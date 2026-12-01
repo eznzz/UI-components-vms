@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Activity and Notification Center
+- Independent module activity and actionable attention counters, separate desktop/mobile access, filters, and universal Unseen specimen in grid and file card.
+
 ## Unreleased — Runtime rail token registration
 - Register rail-label-width with expanded-width default and legacy alias; retain static validation and existing visual behavior.
 
