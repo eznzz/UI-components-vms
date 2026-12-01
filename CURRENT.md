@@ -4,7 +4,7 @@
 **Release:** v1.1 RC — Analytical Edition, Graphite & Midnight Blue; Glass preview.  
 **Owner decision:** Data Table full-width frames, leading-half sparse columns, dot-only Unseen, borderless/headerless Compact notification popup; full center with standard header/borders.  
 **Main baseline:** `18df1032a24df00f8d8e335a60efd468e9889a08` (PR #45).
-**Candidate:** `feat/responsive-system-rework` — Stage 1 audit; no visual acceptance yet.
+**Candidate:** `feat/responsive-system-rework` — Stages 1–2 implemented in branch; no visual acceptance yet.
 
 ## 1. Current validation and repository state
 
@@ -166,3 +166,6 @@ The canonical dashboard (`index.html`, byte-identical `compact.html`) composes t
 
 ## Responsive rework — Stage 1 audit (2026-12-01)
 Inspected shell, base, catalog, charts, basics, advanced, structural, files, system, interaction, patterns, essentials, dashboard, tokens, browser logs. Root causes: unbounded SVG height proportional to width; Dashboard full-width stacked cards and auto-fit KPIs stretch into giant panels; catalog constrained to 1400px and fixed 2-column forms; sparse Data Grid leading-half rule alone does not allocate page space; sidebar measures footer labels as if primary links; floating panels use inconsistent padding and anchoring; wallpaper pseudo-element computed filter unresolved on WebKit. Current forms/pickers/progress/file previews use full-width children and need bounded parent composition, not arbitrary shrinkage. Component inventory audit is source-based; no all-component render acceptance yet. Keep typography preference independent of viewport, native controls, full grid frames, semantic states, wallpaper files. Next: responsive foundations and page composition; then rail, notification, preference panels, regression/manifest. Update this checkpoint at every global stage. No merge or release until CI verified.
+
+## Responsive rework — Stage 2 foundations and workspace grid
+Added 12 canonical responsive layout/floating tokens and compatibility aliases. Dashboard uses container-query 1/2/3/4 tracks at available main width 44/72/100rem, workspace ceiling 160rem; overview spans all tracks, reports/objects/notifications span two when possible. Charts no longer scale with viewport: measured plot coordinates, 14rem block size, 4rem sparkline, 40rem plot width ceiling, observer redraw on measured dimension changes. Catalog workspace widens to 160rem, component sample panels reflow, fields max 28rem and long text 80ch. Native data grids retain full local frame, no changed typography scale. Classic compatibility not redesigned; shared chart changes apply where mounted. Code committed; actual browser/visual validation pending. Stage 3 will move notification trigger and standardize navigation/overlays; do not merge yet.
