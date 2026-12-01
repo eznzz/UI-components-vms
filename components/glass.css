@@ -9,6 +9,8 @@ body > .umds-wallpaper-layer{display:none;background-image:none}
   --glass-base-subtle:var(--umds-color-surface-subtle);
   --glass-base-input:var(--umds-color-input-bg);
   --glass-base-disabled:var(--umds-color-input-disabled-bg);
+  --glass-float:color-mix(in srgb,var(--umds-color-surface) 90%,transparent);
+  --glass-floating-shadow:var(--umds-glass-rim),var(--umds-shadow-popover);
   --glass-child-surface:color-mix(in srgb,var(--umds-color-surface) calc(var(--umds-glass-kpi-opacity) * 100%),transparent);
   --glass-child-input:color-mix(in srgb,var(--umds-color-input-bg) 65%,transparent);
   --glass-child-disabled:color-mix(in srgb,var(--umds-color-input-disabled-bg) 80%,transparent);
@@ -35,7 +37,7 @@ body > .umds-wallpaper-layer{display:none;background-image:none}
  body.dark[data-umds-appearance=glass][data-umds-wallpaper=prism]{--glass-wallpaper:url("../assets/glass/prism-glass-dark-soft.webp");--glass-preview:url("../assets/glass/prism-glass-dark.webp")}
  body[data-umds-appearance=glass] .umds-wallpaper-preview{background-image:var(--glass-preview);background-size:cover;background-position:center}
  body[data-umds-appearance=glass] .app{background:transparent}
- body[data-umds-appearance=glass] :is(.sidebar,.toc,.umds-mobile-header,.topbar,.site-header,.umds-compact-footer,.content__card,.panel,.chart-panel,.chart-kpi,.umds-compact-kpis>div,.umds-error-page,[data-umds-glass-surface=card]){
+ body[data-umds-appearance=glass] :is(.sidebar,.toc,.umds-mobile-header,.topbar,.site-header,.umds-compact-footer,.umds-desktop-notifications,.umds-mobile-notifications,.umds-notification-popup,.umds-notification-panel,.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,.umds-dialog,.umds-confirm,[data-umds-glass-surface=overlay],.content__card,.panel,.chart-panel,.chart-kpi,.umds-compact-kpis>div,.umds-error-page,[data-umds-glass-surface=card]){
   background-color:var(--glass-surface);
   background-image:var(--glass-light);
   box-shadow:var(--umds-glass-rim);
@@ -62,9 +64,21 @@ body > .umds-wallpaper-layer{display:none;background-image:none}
  body[data-umds-appearance=glass] :is(.content__card,.panel) .chart-panel:not(.content__card):not(.panel){background:transparent;box-shadow:none}
  body[data-umds-appearance=glass] :is(.content__card,.panel) :is(.chart-kpi,.umds-compact-kpis>div){background-color:var(--glass-kpi);background-image:none;box-shadow:var(--umds-glass-rim)}
  body[data-umds-appearance=glass] .sidebar__footer{background:transparent}
- /* Independent floating surfaces remain opaque for legibility; their tokens
-    are reset at the overlay boundary, not by painting opaque rectangles in cards. */
- body[data-umds-appearance=glass] :is(.umds-desktop-notifications,.umds-notification-popup,.umds-notification-panel,.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,.umds-dialog,.umds-confirm,[data-umds-glass-surface=overlay],[data-umds-glass-surface=solid]){
+ /* Floating material is more tinted for legibility above live page content.
+    Inherit the same neutral child material; no opaque notification rectangles. */
+ body[data-umds-appearance=glass] :is(.umds-notification-popup,.umds-notification-panel,.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,.umds-dialog,.umds-confirm,[data-umds-glass-surface=overlay]){
+  background-color:var(--glass-float);
+  background-image:var(--glass-light);
+  box-shadow:var(--glass-floating-shadow,var(--umds-shadow-popover));
+ }
+ body[data-umds-appearance=glass] .umds-notification-center-popup .umds-notification-grid{background-color:transparent}
+ body[data-umds-appearance=glass] .umds-notification-center-popup .umds-notification-context{background-color:var(--glass-float)}
+ body[data-umds-appearance=glass] :is(.umds-desktop-notifications,.umds-mobile-notifications)[aria-expanded=true]{background-color:var(--glass-surface)}
+ body[data-umds-appearance=glass] .umds-mobile-header .umds-mobile-notifications{background-color:var(--glass-kpi);background-image:none}
+ /* Native select options remain opaque for platform legibility. Explicit
+    Solid islands are the only opt-out from the inherited neutral material. */
+ body[data-umds-appearance=glass] select.umds-select :is(option,optgroup){background:var(--glass-base-surface)}
+ body[data-umds-appearance=glass] [data-umds-glass-surface=solid]{
   --umds-color-surface:var(--glass-base-surface);
   --umds-color-surface-subtle:var(--glass-base-subtle);
   --umds-color-input-bg:var(--glass-base-input);
@@ -73,8 +87,7 @@ body > .umds-wallpaper-layer{display:none;background-image:none}
   --card-bg:var(--glass-base-surface);--input-bg:var(--glass-base-input);
   --gray-light:var(--glass-base-input);--disabled:var(--glass-base-disabled);
   --input-disabled-bg:var(--glass-base-disabled);
-  background-color:var(--glass-base-surface);
-  background-image:none;
+  background-color:var(--glass-base-surface);background-image:none;
  }
  body[data-umds-appearance=glass] :is(.content__card,.panel) :is(.umds-chart,.chart-panel details table,.umds-data-grid,.data-table){background-color:var(--umds-color-surface)}
  body[data-umds-appearance=glass] :is(.content__card,.panel) :is(.umds-chart,.chart-panel details table){background-color:transparent}
@@ -88,6 +101,8 @@ body > .umds-wallpaper-layer{display:none;background-image:none}
   --glass-child-surface:var(--glass-base-surface);
   --glass-child-input:var(--glass-base-input);
   --glass-child-disabled:var(--glass-base-disabled);
+  --glass-float:var(--glass-base-surface);
+  --glass-floating-shadow:var(--umds-shadow-popover);
   --glass-surface:var(--glass-base-surface);
   --glass-subtle:var(--glass-base-subtle);
   --glass-kpi:var(--glass-base-subtle);
