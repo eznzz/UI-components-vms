@@ -216,11 +216,12 @@ for(const width of [320,390,1280])test("notification popup and independent Seen 
 for(const width of [320,1280])test("notification item opens module and marks only that event Seen "+width,async({page})=>{
  await page.setViewportSize({width,height:844});await page.goto("/");
  const bell=page.locator(width<768?".umds-mobile-notifications":".umds-notification-area a"),popup=page.locator("#umdsNotificationPopup"),item=popup.locator('[data-umds-open-event="object-horizon"]');
- await bell.click();await expect(item).toBeVisible();await expect(popup.locator(".umds-event-item button")).toHaveCount(0);
+ await bell.click();await expect(item).toBeVisible();const marker=item.locator(".umds-badge.umds-unseen-marker");await expect(marker).toHaveText("Новое");await expect(marker.locator(".umds-dot")).toHaveCSS("width","6px");await expect(popup.locator(".umds-event-item button")).toHaveCount(0);
  await expect(popup.getByText("К разделу",{exact:true})).toHaveCount(0);
  await item.focus();await page.keyboard.press("Enter");
  await expect(popup).toBeHidden();await expect(page).toHaveURL(/#objects$/);await expect(page.locator("#objects h2")).toBeFocused();
  await expect(page.locator('tr[data-umds-event="object-horizon"]')).toHaveAttribute("data-umds-unseen","false");
+ await expect(page.locator('tr[data-umds-event="object-horizon"] .umds-badge')).toBeHidden();
  await expect(page.locator('tr[data-umds-event="object-orion"]')).toHaveAttribute("data-umds-unseen","true");
  await expect(bell.locator("[data-umds-count]")).toHaveText("2");
  await page.locator('#umdsActivityEvents [data-umds-open-event="report-2"]').click();
