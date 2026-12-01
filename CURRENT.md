@@ -35,9 +35,9 @@ Merged PR #32 implements independent module counts, separated desktop notificati
 
 ## 4. Universal Seen / Unseen — approved final visual contract
 
-Canonical semantic tokens to register (and legacy aliases): --umds-color-unseen-bg (#F5F6F8 Light / #262C36 Dark), --umds-color-unseen-marker (#30476D Light / #A0B7E0 Dark), --umds-unseen-marker-size (6px). Use one canonical attribute contract; reconcile existing data-umds-unseen with proposed data-umds-seen during implementation, without competing sources of truth.
+Canonical semantic tokens: --umds-color-unseen-marker (#30476D Light / #A0B7E0 Dark), --umds-unseen-marker-size (6px). The old --umds-color-unseen-bg remains a deprecated surface alias and is not applied. Use one canonical attribute contract; reconcile existing data-umds-unseen with proposed data-umds-seen during implementation, without competing sources of truth.
 
-Full-row Unseen: background covers every cell and full width/height of row, margin 0, radius 0, no internal gaps or decorative borders; normal content padding and functional dividers retained. Marker and accessible text distinguish from Selected. Preserve business status, selection and focus independently. Cards use whole existing surface; no isolated inner highlight.
+Dot-only Unseen: reserve a 16px leading slot inside the name cell, after normal cell padding. Seen and Unseen share identical surface and geometry. Use accessible name Новое on the dot. For lists, cards and other titled information items use the same leading marker without fill. Preserve business status, selection and focus independently.
 
 Apply to Data Grid, List, Tree row, File Item, Event Log, Timeline, Notification Item, Card, KPI Card, Accordion header; Tabs and Sidebar use counts/markers; Charts show new data-version marker without changing data colors. Controls are not information items. Provide Seen/Unseen specimens and regression checks for every applicable family.
 
@@ -84,7 +84,7 @@ Final approved wallpaper pair: Midnight Depth, second generated pair based on ow
 
 - --umds-glass-opacity: 0.94; background alpha only, never entire element opacity. Same in both themes.
 - Blur 12px only limited Sidebar, Mobile Header, Notification Center, Dropdown/Popover surfaces. No per-row/per-card/nested blur. Content Card, KPI Card and Modal use 94% surface without blur. Static subtle optical edge highlight only in Glass.
-- Data Grid, Input/Select, Active/Selected/Unseen, text, icons and data colors stay fully opaque. Preserve semantic colors and contrast on actual composited surfaces.
+- Data Grid, Input/Select, Active/Selected, text, icons and data colors stay fully opaque. Preserve semantic colors and contrast on actual composited surfaces.
 - No animated background or filter, WebGL/Canvas effects, excessive compositing layers. Use static artwork; fallback opaque Solid when blur unsupported or reduced transparency requested; consider preblurred assets if measurements require.
 - Performance targets, not measured results: 60 FPS where hardware supports, ≤5% FPS regression vs Solid on representative same-device workloads, 16.67ms frame budget at 60Hz. Compare large grid scrolling, live charts, notification popup, resize and mobile drawer; inspect frame timing and contrast. Do not claim target achieved without evidence.
 
@@ -137,7 +137,7 @@ Next: Core static/browser CI, manual visual and accessibility review, then expli
 
 
 ### Shared Glass appearance contract — preview
-`components/glass.css` is the single appearance policy, loaded after component styles. Solid is the default; `body[data-umds-appearance=glass]` opts in. Surface families: shell and temporary dropdown/popover/notification/context overlays 94% alpha and 12px backdrop blur; cards/KPIs/chart panels/dialogs 94% alpha without blur; controls, grids, plot surfaces, business statuses, selected/active/unseen and badges stay opaque or retain their native semantic styling. No nested blur, element opacity or animated filters. New components use the appropriate existing family or `data-umds-glass-surface="overlay|card|solid"`. Reduced transparency and unsupported CSS fall back to Solid. Preview uses only the semantic palette gradient; approved Midnight Depth artwork and performance/contrast acceptance are still pending. Catalog/Classic share demo appearance; production persistence belongs to the host.
+`components/glass.css` is the single appearance policy, loaded after component styles. Solid is the default; `body[data-umds-appearance=glass]` opts in. Surface families: shell and temporary dropdown/popover/notification/context overlays 94% alpha and 12px backdrop blur; cards/KPIs/chart panels/dialogs 94% alpha without blur; controls, grids, plot surfaces, business statuses, selected/active and badges stay opaque or retain their native semantic styling. No nested blur, element opacity or animated filters. New components use the appropriate existing family or `data-umds-glass-surface="overlay|card|solid"`. Reduced transparency and unsupported CSS fall back to Solid. Preview uses only the semantic palette gradient; approved Midnight Depth artwork and performance/contrast acceptance are still pending. Catalog/Classic share demo appearance; production persistence belongs to the host.
 
 
 ### Data Grid default for structured records
@@ -150,7 +150,11 @@ All enumerated section datasets (notifications, files, locations, people, object
 All dashboard data tables use the shared `umds-data-scroll` frame and `umds-data-grid` geometry. Notification popup and full center use `data-density="compact"` (32px minimum rows, 4px vertical padding, compact data type); multiline content and touch targets may expand rows. The overflow action is a nested floating menu within the notification popup, not a row in the feed. Escape first closes the nested menu, then the notification popup; focus returns to the corresponding trigger. Mass Seen remains independent of outstanding attention. Candidate requires CI and visual review.
 
 
-2026-12-01 — Unseen background softened to #F5F6F8 (Light) / #262C36 (Dark). The existing Новое badge is the primary indicator; selected colors and marker remain unchanged. Applies to all canonical unseen surfaces, Solid and Glass. No decorative glow, animation or opacity changes.
+2026-12-01 — Prior softened Unseen backgrounds and visible badges are superseded by dot-only novelty.
 
 
-All record grids supporting Unseen use a dedicated visible column Новое immediately after the record name/title. Use the canonical text badge with 6px dot, not a dot alone; seen cells remain empty and retain column width. Applies equally to Compact notifications. CI and visual acceptance pending.
+Superseded: the separate Новое column is removed; use the dot-only contract below.
+
+
+### Data Table: responsive measure, borders and novelty (owner revision)
+Canonical Data Grid / Data Table keeps semantic table markup and density independent from layout. Use a shared scroll frame (`umds-data-scroll`; legacy `table-scroll`). Narrow (`data-width="narrow"`, max 32rem) for one to three short columns; Default (max 64rem) for ordinary registers; Full (`data-width="full"`) only when justified by dense analytical data, or constrained popup width. Width never exceeds the available container; align to inline start, keep numeric values aligned at inline end, allow long text to wrap and use managed horizontal overflow when needed. Do not stretch sparse records across a large screen. Notification popup and full center use Compact and `data-border="0"` on frame and table: no outer frame or cell borders. Other grids preserve functional borders. For any unseen record, use a 6px semantic dot before the name inside `.umds-data-name` (16px reserved slot in addition to standard padding), accessible label Новое; hide on Seen without shifting the text. No separate novelty column, visible novelty badge, row/card fill, shadow or glow. Business status badges, hover, focus, active and selected styles are independent. Retain legacy tokens/classes only for compatibility, not for novelty rendering. Candidate CI and visual review pending.
