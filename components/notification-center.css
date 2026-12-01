@@ -1,0 +1,18 @@
+/* Shared notification row and context-menu presentation. */
+.umds-notification-grid .umds-notification-item-link{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--umds-space-2);width:100%;padding:0;min-height:var(--umds-row-compact);background:transparent;border:0;color:var(--umds-color-text);text-align:start;text-decoration:none;cursor:pointer;font:inherit;overflow-wrap:anywhere}
+.umds-notification-grid .umds-notification-item-link strong{grid-column:1;grid-row:1;font-weight:var(--umds-type-body-emphasis-weight)}
+.umds-notification-grid .umds-notification-item-link .umds-event-meta{grid-column:1;grid-row:2;color:var(--umds-color-muted);font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line)}
+.umds-notification-grid .umds-notification-item-link .umds-notification-chevron{grid-column:2;grid-row:1 / span 2;color:var(--umds-color-muted);font-size:var(--umds-icon-sm);justify-self:end}
+.umds-notification-grid .umds-notification-item-link:hover strong{text-decoration:underline}
+.umds-notification-grid .umds-notification-item-link:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:-2px}
+.umds-notification-context[hidden]{display:none!important}
+.umds-notification-panel.umds-notification-center-popup{position:fixed;inset:auto;width:max-content;min-width:min(330px,calc(100vw - 16px));max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:hidden;display:flex;flex-direction:column;gap:var(--umds-space-2)}
+.umds-notification-panel.umds-notification-center-popup[hidden]{display:none}
+.umds-notification-panel .umds-data-scroll{flex:1 1 auto;overflow:auto;width:auto;min-width:0}
+.umds-notification-panel .umds-notification-grid{table-layout:auto;width:100%}
+.umds-notification-panel .umds-notification-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--umds-space-1)}
+.umds-notification-panel .umds-notification-actions strong{flex:1}
+.umds-notification-panel .umds-notification-actions button{border:0;background:transparent;border-radius:var(--umds-radius-control);color:var(--umds-color-text);min-width:var(--umds-touch-target);min-height:var(--umds-touch-target);padding:var(--umds-space-2);cursor:pointer;font:inherit}
+.umds-notification-panel .umds-notification-actions button:hover{background:var(--umds-color-surface-subtle)}
+.umds-notification-panel .umds-notification-context{position:absolute;inset:auto var(--umds-space-3) auto auto;top:calc(var(--umds-space-3) + var(--umds-touch-target));z-index:2;width:max-content;max-width:calc(100% - 2 * var(--umds-space-3))}
+@media(pointer:coarse){.umds-notification-grid .umds-notification-item-link{min-height:var(--umds-touch-target)}}

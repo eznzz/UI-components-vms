@@ -126,7 +126,7 @@
         const urgent=b.dataset.countKind==='attention', id=b.dataset.umdsCount;
         const n=urgent?attention:safe(Object.hasOwn(activity,id)?activity[id]:0);
         b.hidden=n===0;b.textContent=n>9?'9+':String(n);b.closest('.umds-nav-glyph')?.classList.toggle('has-count',n>0);
-        const link=b.closest('a');if(link){const label=link.querySelector('.umds-nav-label')?.textContent.trim()||'Уведомления';link.setAttribute('aria-label',label+(urgent?', требуют внимания: ':', новые события: ')+n);}
+        const link=b.closest('a');if(link){const label=link.querySelector('.umds-nav-label')?.textContent.trim()||'Центр уведомлений';link.setAttribute('aria-label',label+(urgent?', требуют внимания: ':', новые события: ')+n);}
       });
       root.querySelectorAll('[data-umds-unread-total]').forEach(el=>el.textContent=String(attention));
       burger.setAttribute('aria-label',opened?'Закрыть меню':'Открыть меню');
