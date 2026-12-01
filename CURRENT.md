@@ -4,7 +4,7 @@
 **Release:** v1.1 RC — Analytical Edition, Graphite & Midnight Blue; Glass preview.  
 **Owner decision:** Data Table full-width frames, leading-half sparse columns, dot-only Unseen, borderless/headerless Compact notification popup; full center with standard header/borders.  
 **Main baseline:** `18df1032a24df00f8d8e335a60efd468e9889a08` (PR #45).
-**Candidate:** `feat/responsive-system-rework` — Stages 1–3 implemented in branch; no visual acceptance yet.
+**Candidate:** `feat/responsive-system-rework` — Stages 1–4 implemented in branch; no visual acceptance yet.
 
 ## 1. Current validation and repository state
 
@@ -172,3 +172,6 @@ Added 12 canonical responsive layout/floating tokens and compatibility aliases. 
 
 ## Responsive rework — Stage 3 rail, floating surfaces and wallpaper layer
 Desktop bell removed from Sidebar, fixed in top-right at page title level, mobile header bell retained. Only visible trigger is used; attention semantics unchanged. Rail width measures primary navigation only, tablet 96–112px, desktop 112–160px, collapsed 56px, no width transition. Notification popup anchors below active bell, 330–480px when space permits, clamps to viewport and scrolls the feed independently. Profile/theme panel uses 330px desktop preferred width, mobile drawer width, shared 12px padding and compact 32px radio/switch rows on desktop, 44px on mobile/coarse pointers; redundant inner frame removed, groups/dividers retained. Glass wallpaper uses a real isolated aria-hidden element in all demos instead of the pseudo-element; original 16px filter and fallback remain. These changes address observed failures but CI has not yet run. Next: adapt tests to new contract and verify source integrity, then remaining component-specific visual review and manifest rewrite.
+
+## Responsive rework — Stage 4 catalog composition and regression matrix
+Catalog now uses one column on small viewports, two specimen tracks from 90rem viewport, three from 126rem; dense foundation/typography/data/chart/pattern sections span all tracks. Controls, structural components, file preview and empty/error surfaces have bounded readable measures; large tables keep local scroll. Shared notification popup tokens applied in catalog, positioned below or above trigger as space permits. Geometry checks target all 31 catalog section containers at 320–3840 CSS px, three font sizes at 320/1440/3840 in both themes, dashboard track counts, fixed-height charts, bell on scroll, plus six appearance screenshot variants at 390/1440/3440. These are authored tests, not passing results. Static source spot-check 192/192 tokens/aliases, no duplicate IDs, dashboard/compact identical; full CI and manual per-component visual review still required. Next: consolidate manifest candidate and open CI PR.
