@@ -9,7 +9,7 @@
 .umds-shell-compact .umds-compact-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));max-inline-size:96rem;align-items:start}
 .umds-shell-compact .umds-compact-kpis>div{align-content:start;min-block-size:7rem}
 .umds-shell-compact .umds-dashboard-filters :is(input,select),.umds-shell-compact .umds-event-filters select{max-inline-size:min(100%,var(--umds-form-field-max))}
-@container (min-width:44rem){.umds-shell-compact .content{grid-template-columns:repeat(2,minmax(0,1fr))}.umds-shell-compact .content>#reports,.umds-shell-compact .content>#objects,.umds-shell-compact .content>#notifications{grid-column:span 2}}
+@container (min-width:44rem){.umds-shell-compact .content{grid-template-columns:repeat(2,minmax(0,1fr))}.umds-shell-compact .content>#reports:not([data-chart-layout]),.umds-shell-compact .content>#objects,.umds-shell-compact .content>#notifications{grid-column:span 2}}
 @container (min-width:72rem){.umds-shell-compact .content{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container (min-width:100rem){.umds-shell-compact .content{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* Catalog remains a readable specimen workspace; large monitors gain additional panels. */
@@ -59,6 +59,6 @@ body:has(.layout>.page) .page{padding:var(--umds-space-6) var(--umds-space-6) va
 
 /* Full-width analytical trends span the workspace; sparse charts occupy one track.
    Width is the available content area, never the entire physical screen. */
-.umds-shell-compact .content .content__card[data-chart-layout=full]{grid-column:1/-1}
-.umds-shell-compact .content .content__card[data-chart-layout=compact]{grid-column:auto}
+.umds-shell-compact .content .content__card[data-chart-layout=full],.umds-shell-compact .content>#reports[data-chart-layout=full]{grid-column:1/-1}
+.umds-shell-compact .content .content__card[data-chart-layout=compact],.umds-shell-compact .content>#reports[data-chart-layout=compact]{grid-column:auto}
 .page .chart-grid>.panel[data-chart-layout=full]{grid-column:1/-1}
