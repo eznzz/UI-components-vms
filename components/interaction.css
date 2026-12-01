@@ -1,6 +1,6 @@
 /* Notification center and context menu. */
 .umds-notifications,.umds-context{font-family:var(--umds-font-body);color:var(--umds-color-text);position:relative;min-width:0;font-size:var(--umds-type-body-size);font-weight:var(--umds-type-body-weight);line-height:var(--umds-type-body-line);}
-.umds-notification-trigger,.umds-context-trigger,.umds-notification-actions button,.umds-notification-list button{font:inherit;color:var(--umds-color-text);background:var(--umds-color-surface);border:1px solid var(--umds-color-control-border);border-radius:var(--umds-radius-control);padding:var(--umds-space-2) var(--umds-space-3);min-height:var(--umds-control-md);cursor:pointer}
+.umds-notification-trigger,.umds-context-trigger,.umds-notification-actions button{font:inherit;color:var(--umds-color-text);background:var(--umds-color-surface);border:1px solid var(--umds-color-control-border);border-radius:var(--umds-radius-control);padding:var(--umds-space-2) var(--umds-space-3);min-height:var(--umds-control-md);cursor:pointer}
 .umds-notification-panel{position:absolute;inset-inline-end:0;top:100%;z-index:var(--umds-z-dropdown);width:min(24rem,calc(100vw - 2rem));max-height:min(30rem,70vh);overflow:auto;box-sizing:border-box;padding:var(--umds-space-3);background:var(--umds-color-surface);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-panel);box-shadow:var(--umds-shadow-popover)}
 .umds-notification-panel[hidden],.umds-context-list[hidden]{display:none}
 .umds-notification-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--umds-space-2)}
@@ -14,4 +14,4 @@
 .umds-notification-count{font-size:var(--umds-type-badge-size);font-weight:var(--umds-type-badge-weight);line-height:var(--umds-type-badge-line);background:var(--umds-color-primary);color:var(--umds-color-on-primary);border-radius:var(--umds-radius-pill);padding:0 var(--umds-space-2)}
 @media(pointer:coarse){.umds-notification-trigger,.umds-context-trigger{min-width:var(--umds-touch-target);font-size:var(--umds-type-button-size);font-weight:var(--umds-type-button-weight);line-height:var(--umds-type-button-line);}}
 
-.umds-notification-actions button,.umds-notification-list button{;font-size:var(--umds-type-button-size);font-weight:var(--umds-type-button-weight);line-height:var(--umds-type-button-line);}
+.umds-notification-actions button{;font-size:var(--umds-type-button-size);font-weight:var(--umds-type-button-weight);line-height:var(--umds-type-button-line);}
