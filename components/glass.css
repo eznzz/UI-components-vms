@@ -7,12 +7,16 @@
   --glass-subtle:color-mix(in srgb,var(--umds-color-surface-subtle) 94%,transparent);
   --glass-wallpaper:url("../assets/glass/midnight-depth-light.webp");
   background-color:var(--umds-color-canvas);
-  background-image:var(--glass-wallpaper),linear-gradient(135deg,var(--umds-color-canvas),var(--umds-color-surface-subtle));
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-  background-attachment:fixed;
+  background-image:none;
+  isolation:isolate;
   transition-property:color;
+ }
+ /* Single stationary background layer. Overscan prevents transparent blur edges. */
+ body[data-umds-appearance=glass]::before{
+  content:"";position:fixed;inset:calc(-3 * var(--umds-glass-wallpaper-blur));z-index:-1;pointer-events:none;
+  background-image:var(--glass-wallpaper),linear-gradient(135deg,var(--umds-color-canvas),var(--umds-color-surface-subtle));
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  filter:blur(var(--umds-glass-wallpaper-blur));
  }
  body.dark[data-umds-appearance=glass]{--glass-wallpaper:url("../assets/glass/midnight-depth-dark.webp")}
  body[data-umds-appearance=glass][data-umds-wallpaper=prism]{--glass-wallpaper:url("../assets/glass/prism-glass-light.webp")}
@@ -40,11 +44,13 @@
  body[data-umds-appearance=glass] :is(.sidebar,.content__card,.panel){transition-property:width,color}
 }
 @media (prefers-reduced-transparency:reduce){
+ body[data-umds-appearance=glass]::before{content:none;filter:none;background-image:none}
  body[data-umds-appearance=glass]{
   --glass-surface:var(--umds-color-surface);
   --glass-subtle:var(--umds-color-surface-subtle);
   background:var(--umds-color-canvas);
   --glass-wallpaper:none!important;
+  isolation:auto;
  }
  body[data-umds-appearance=glass] :is(.sidebar,.toc,.umds-mobile-header,.topbar,.site-header,.umds-notification-popup,.umds-notification-panel,.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,[data-umds-glass-surface=overlay]){-webkit-backdrop-filter:none;backdrop-filter:none}
 }
