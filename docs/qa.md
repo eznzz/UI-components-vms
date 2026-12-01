@@ -22,7 +22,7 @@ Minimal Enterprise: verify token contrast (normal text >=4.5:1, functional borde
 
 Analytical Edition: verify every Compact navigation item's default, active, hover, pressed and keyboard focus states, exactly one aria-current=page, on-primary icon/text, neutral inactive icons, monochrome logo/avatar, theme persistence, and responsive rail/drawer geometry. Verify actual/plan/forecast distinctions in future analytical specimens. Full visual/device/AT acceptance remains required.
 
-Typography reference gate: static checks reject raw font-size/weight declarations and unapproved explicit families in canonical component CSS; browser tests compare catalog role specimens and selected runtime component computed styles in both themes. This does not prove every possible consumer variant or actual downloaded font rendering; manual font-loading/fallback/device review remains required.
+Typography reference gate: static checks reject raw font-size/weight declarations and unapproved explicit families in canonical component CSS; browser tests explicitly set the Large preference before comparing the canonical role table in both themes, then separately verify Small, Standard and Large caption/body scales. This does not prove every possible consumer variant or actual downloaded font rendering; manual font-loading/fallback/device review remains required.
 
 Inactive Module: verify exact colors, unchanged geometry, no href/tab stop/aria-current, no navigation on click, no hover or active fill, both themes, and one available current item. Host access enforcement is separate.
 

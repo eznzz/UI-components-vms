@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Browser regression fixes
+- Make Liquid detached-tile radius rules win over the Unified content-sheet radius declaration.
+- Set an explicit Large typography fixture for the canonical role-reference test and cover Small, Standard and Large preference scales independently.
+
 ## Unreleased — Manifest typography and KPI catalog specimens
 - Bind chart KPI cards explicitly to the canonical `--umds-font-body` stack and the label/KPI/caption role tokens. Add the four Dashboard KPI data cards to Components and verify data parity and computed typography in browser/static checks.
 

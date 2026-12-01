@@ -113,7 +113,7 @@ body[data-umds-appearance=liquid][data-liquid-capable=true]>.umds-wallpaper-laye
 @media(max-width:767px){.site-header{height:auto;min-height:68px;flex-wrap:wrap;padding-block:var(--umds-space-2)}.site-header .header-actions{flex-wrap:wrap}}
 
 /* Detached Liquid Glass tiles use one consistent radius on every corner. */
-body[data-umds-appearance=liquid][data-liquid-capable=true] :is(
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(
  .umds-shell-compact .sidebar,
  .umds-shell-compact .content,
  .umds-shell-compact .umds-compact-footer,
