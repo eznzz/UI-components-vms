@@ -123,7 +123,8 @@ assert "location.replace" in (root/"workspace.html").read_text()
 for p in ("index.html","compact.html","components/index.html"):
     html=(root/p).read_text()
     assert "glass.css?v=" not in html and "liquid-motion.css?v=" in html
-    assert not re.search(r'id="(?:glass-toggle|liquid-toggle|umdsGlass|umdsLiquid)"', html)
+    assert not re.search(r'id="(?:liquid-toggle|umdsLiquid)"', html)
+    assert len(re.findall(r'id="(?:glass-toggle|umdsGlass)"',html)) == 1
 print("Liquid and Motion source checks passed")
 
 # Runtime resolves the exact canonical material values, never hardcodes an alternative tint.
@@ -143,3 +144,6 @@ print("Unified nested Glass material source checks passed")
 # Nested material must not inherit the legacy background transition.
 assert "[data-umds-layout=unified]" in liquid_css and "{transition-property:color}" in liquid_css
 print("Unified nested material transition contract passed")
+
+assert "body.dataset.umdsLayout='unified'" in (root/'components/composition.js').read_text()
+assert "appearance:['glass','liquid'].includes(stored?.appearance)?'liquid':'solid'" in (root/'script.js').read_text()

@@ -1,6 +1,6 @@
 /* Source-ordered, measured row packing; no DOM rearrangement or dense placement. */
 (()=>{'use strict';
- const body=document.body;body.dataset.umdsLayout='unified';body.dataset.umdsAppearance='liquid';
+ const body=document.body;body.dataset.umdsLayout='unified';if(!body.dataset.umdsAppearance)body.dataset.umdsAppearance='solid';
  const reducedTransparency=matchMedia('(prefers-reduced-transparency: reduce)');
  // Resolve the canonical tokens before applying a concrete filter function list.
  // WebKit can accept blur() in CSS.supports yet reject a var()-based compound filter.

@@ -97,4 +97,6 @@ Inter (open font) + Arial (installed fallback), generic sans-serif last. Font Aw
 ### v1.2 RC preview
 - [Unified Liquid workspace](workspace.html) — same Dashboard with one content sheet.
 - [Unified component catalog](components/index.html?layout=unified) — same interactive specimens in one content sheet.
-- Unified Liquid Glass Edition is the sole reference; old appearance/layout choices migrate automatically. Opaque fallback is technical only. See the Constitution and QA gates.
+- Unified Flat UI is the default; optional Liquid Glass is the only glass effect; old appearance/layout choices migrate automatically. Opaque fallback is technical only. See the Constitution and QA gates.
+
+Owner-approved material correction: Unified is the only layout; default Auto/Solid/Standard. The canonical Glass switch enables only Liquid, preserving Light/Dark/Auto, wallpaper and typography. Legacy glass migrates to liquid; solid and liquid are preserved. No Optical renderer. Wallpaper selector is conditional; unsupported live material retains opaque fallback.

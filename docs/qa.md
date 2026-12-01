@@ -34,3 +34,5 @@ Check independent module and attention counts, badge bounds in both desktop widt
 
 ## Liquid & Motion candidate QA
 Replace retired appearance scenarios with migration, single Unified layout and original wallpaper checks; verify Liquid persistence, opaque fallback, motion/reduced-motion, packed multi-track geometry, catalog sidebar navigation, unified workspace and Select computed style. Verify iOS Safari/Android Chrome on physical devices, rendered contrast and GPU/scroll performance before acceptance. No WCAG certification.
+
+Owner-approved material correction: Unified is the only layout; default Auto/Solid/Standard. The canonical Glass switch enables only Liquid, preserving Light/Dark/Auto, wallpaper and typography. Legacy glass migrates to liquid; solid and liquid are preserved. No Optical renderer. Wallpaper selector is conditional; unsupported live material retains opaque fallback.

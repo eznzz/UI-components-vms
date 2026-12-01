@@ -1,4 +1,4 @@
-/* Unified Liquid Glass Edition: canonical material, motion and composition. */
+/* Unified Flat UI with optional Liquid Glass: canonical material, motion and composition. */
 @media(min-width:768px){
  .umds-shell-compact .content[data-umds-packed=true],.page[data-umds-packed=true]{grid-auto-rows:var(--umds-space-1);row-gap:0;align-items:start;grid-auto-flow:row}
 }
@@ -34,7 +34,7 @@ body:has(.layout>.page) .toc{padding:var(--umds-space-3);gap:var(--umds-space-1)
  .umds-shell-compact .sidebar,.umds-shell-compact[data-rail-mode=collapsed] .sidebar,.umds-shell-compact[data-drawer-open=true] .sidebar,.umds-shell-compact[data-rail-mode=collapsed][data-drawer-open=true] .sidebar{transition:none}
  .umds-shell-compact[data-drawer-open=true] .umds-mobile-overlay:not([hidden]),.umds-notification-popup:not([hidden]),.umds-notification-panel:not([hidden]),.user-menu.open .user-menu__dropdown,.umds-menu-list:not([hidden]),.umds-picker-list:not([hidden]),.umds-dialog[open],.umds-confirm[open],.umds-shell-compact #umdsThemePanel:not([hidden]){animation:none}
 }
-body[data-umds-appearance=liquid] .toc{background-color:var(--umds-color-surface-subtle)}
+body[data-umds-layout=unified] .toc{background-color:var(--umds-color-surface-subtle)}
 .umds-liquid-sheet{display:none;pointer-events:none}
 /* Capability and concrete filter declarations are resolved by composition.js from canonical tokens.
    Role markers preserve the original rule order, selectors and specificity. */
@@ -79,7 +79,7 @@ body[data-umds-appearance=liquid] .toc{background-color:var(--umds-color-surface
   /* Material changes are atomic, including Solid islands and capability fallback.
      Override the legacy card background transition without touching interactive controls
      or temporary overlay motion. Keep permanent material changes atomic. */
-  body[data-umds-appearance=liquid][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.content__card,.panel,.chart-kpi,.umds-compact-kpis>div,[data-umds-glass-surface=card],.umds-data-grid,.data-table,.umds-data-grid thead,.data-table thead,.umds-data-group):not(.umds-dialog,.umds-confirm,.umds-notification-panel,.umds-notification-popup,.umds-menu-list,.umds-picker-list,.umds-context-list,.user-menu__dropdown,[data-umds-glass-surface=overlay],.umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *, .umds-menu-list *, .umds-picker-list *, .umds-context-list *, .user-menu__dropdown *, [data-umds-glass-surface=overlay] *){transition-property:color}
+  body[data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.content__card,.panel,.chart-kpi,.umds-compact-kpis>div,[data-umds-glass-surface=card],.umds-data-grid,.data-table,.umds-data-grid thead,.data-table thead,.umds-data-group):not(.umds-dialog,.umds-confirm,.umds-notification-panel,.umds-notification-popup,.umds-menu-list,.umds-picker-list,.umds-context-list,.user-menu__dropdown,[data-umds-glass-surface=overlay],.umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *, .umds-menu-list *, .umds-picker-list *, .umds-context-list *, .user-menu__dropdown *, [data-umds-glass-surface=overlay] *){transition-property:color}
   /* Owner-approved nested optical material: one live backdrop sheet only.
      Reuse the canonical nested 32% tint and inset rim, never add a filter.
      Keep plots, chart-only wrappers and popup feeds transparent. */
@@ -107,3 +107,7 @@ body[data-umds-appearance=liquid][data-liquid-capable=true]>.umds-wallpaper-laye
 
 .site-header .header-actions>label{display:flex;align-items:center;gap:var(--umds-space-1)}
 @media(max-width:767px){.site-header .header-actions>label>span{display:none}.site-header .header-actions{gap:var(--umds-space-1)}.site-header .header-actions>#theme-toggle{display:none}}
+
+/* Catalog controls remain available on narrow screens. */
+.site-header .header-actions>.umds-switch{display:flex;align-items:center;gap:var(--umds-space-2);min-height:var(--umds-touch-target)}
+@media(max-width:767px){.site-header{height:auto;min-height:68px;flex-wrap:wrap;padding-block:var(--umds-space-2)}.site-header .header-actions{flex-wrap:wrap}}
