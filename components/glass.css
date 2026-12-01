@@ -75,6 +75,7 @@ body > .umds-wallpaper-layer{display:none;background-image:none}
  body[data-umds-appearance=glass] .umds-notification-center-popup .umds-notification-context{background-color:var(--glass-float)}
  body[data-umds-appearance=glass] :is(.umds-desktop-notifications,.umds-mobile-notifications)[aria-expanded=true]{background-color:var(--glass-surface)}
  body[data-umds-appearance=glass] .umds-mobile-header .umds-mobile-notifications{background-color:var(--glass-kpi);background-image:none}
+ body[data-umds-appearance=glass] .umds-notification-trigger{background-color:var(--glass-kpi);box-shadow:var(--umds-glass-rim)}
  /* Native select options remain opaque for platform legibility. Explicit
     Solid islands are the only opt-out from the inherited neutral material. */
  body[data-umds-appearance=glass] select.umds-select :is(option,optgroup){background:var(--glass-base-surface)}
