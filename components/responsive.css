@@ -14,7 +14,7 @@
 @container (min-width:100rem){.umds-shell-compact .content{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* Catalog remains a readable specimen workspace; large monitors gain additional panels. */
 body:has(.layout>.page) .layout{max-inline-size:var(--umds-layout-workspace-max);grid-template-columns:13.5rem minmax(0,1fr)}
-body:has(.layout>.page) .page{padding:var(--umds-space-6) var(--umds-space-6) var(--umds-space-12);container-type:inline-size}
+body:has(.layout>.page) .page{padding:var(--umds-space-6) var(--umds-space-6) var(--umds-space-12)}
 .page .hero p,.page .hint,.page .guidelines{max-inline-size:80ch}
 .page .grid-form{grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--umds-layout-column-min)),1fr))}
 .page .grid-form .field{max-inline-size:var(--umds-form-field-max)}
@@ -23,10 +23,13 @@ body:has(.layout>.page) .page{padding:var(--umds-space-6) var(--umds-space-6) va
 .page .swatches{grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
 .page .foundation-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
 .page .panel,.page .section,.page .demo-row>*{min-inline-size:0;max-inline-size:100%}
-@container (min-width:72rem){.page :is(#essentials,#inputs,#buttons,#checkboxes,#foundations,#typography){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--umds-layout-gap);align-items:start}.page :is(#essentials,#inputs,#buttons,#checkboxes,#foundations,#typography)>:not(.panel){grid-column:1/-1}.page :is(#essentials,#inputs,#buttons,#checkboxes,#foundations,#typography)>.panel{margin:0}}
-@container (min-width:104rem){.page #essentials{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:94rem){.page :is(#essentials,#inputs,#buttons,#checkboxes,#foundations,#typography){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--umds-layout-gap);align-items:start}.page :is(#essentials,#inputs,#buttons,#checkboxes,#foundations,#typography)>:not(.panel){grid-column:1/-1}.page :is(#essentials,#inputs,#buttons,#checkboxes,#foundations,#typography)>.panel{margin:0}}
+@media(min-width:126rem){.page #essentials{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:767px){body:has(.layout>.page) .layout{display:block}body:has(.layout>.page) .page{padding:var(--umds-space-4)}}
 @media(max-width:480px){.umds-shell-compact .content{gap:var(--umds-space-3)}.page .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 @container (min-width:44rem) and (max-width:71.999rem){.umds-shell-compact .content>#tasks{grid-column:span 2}}
 @container (min-width:100rem){.umds-shell-compact .content>#tasks{grid-column:span 2}}
+
+/* Keep a single reading column on mobile; overlays must remain viewport-relative. */
+@media(max-width:767px){.umds-shell-compact .content{grid-template-columns:minmax(0,1fr)}.umds-shell-compact .content>:is(#reports,#objects,#notifications,#tasks){grid-column:1}}
