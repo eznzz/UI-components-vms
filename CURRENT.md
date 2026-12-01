@@ -17,3 +17,5 @@ Next: Core static/browser CI, manual visual and accessibility review, then expli
 2026-12-01 — PR #25 merged; main CI and Pages passed (46629285343 / 46629284369). Owner requested two named text fonts and strict reference conformity; normalization candidate and regression checks added. CI/manual review pending.
 
 2026-12-01 — PR #26 merged; CI and Pages passed (46630595227 / 46630593452). Owner approved Inactive Module reference state; candidate tests pending.
+
+2026-12-01 — PR #27 merged; Pages deployment passed (46631728868); main CI in progress at review (46631731165). Owner approved smaller Compact navigation icons. Candidate 16px icon refinement pending CI and visual review.

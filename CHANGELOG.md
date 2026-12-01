@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Compact navigation icon refinement
+- Reduce Compact navigation glyphs from 20px to 16px in all states using the existing icon-sm token. Keep typography, geometry, logo/avatar and palette unchanged; update reference docs and regression tests.
+
 ## Unreleased — Inactive Module
 - Add a noninteractive, visually subdued navigation placeholder with dedicated theme token, canonical Dashboard specimen, normative behavior and regression tests. Existing enabled/active states and typography unchanged.
 

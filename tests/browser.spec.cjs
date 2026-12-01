@@ -49,6 +49,7 @@ for(const dark of [false,true])test("compact shell "+(dark?"dark":"light"),async
   await expect(page.locator("#sidebar")).toHaveJSProperty("inert",false);
   await expect(page.locator("#sidebar")).toHaveCSS("box-shadow","none");
   await expect(page.locator("#sidebar")).toHaveCSS("width","98px");
+  for(const glyph of await page.locator(".sidebar__nav .icon").all())await expect(glyph).toHaveCSS("font-size","16px");
   for(const surface of await page.locator(".sidebar,.sidebar__footer,.content__card,.umds-compact-kpis>div,.umds-compact-footer").all()){await expect(surface).toHaveCSS("border-top-width","0px");await expect(surface).toHaveCSS("border-right-width","0px");await expect(surface).toHaveCSS("border-bottom-width","0px");await expect(surface).toHaveCSS("border-left-width","0px");await expect(surface).toHaveCSS("box-shadow","none");}
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   const trigger=page.locator("#userTrigger");await trigger.click();await expect(trigger).toHaveAttribute("aria-expanded","true");
@@ -130,7 +131,7 @@ for(const dark of [false,true])test("Inactive Module "+(dark?"dark":"light"),asy
   await expect(item).toBeVisible();await expect(item).toHaveAttribute("role","link");await expect(item).toHaveAttribute("aria-disabled","true");
   expect(await item.getAttribute("href")).toBeNull();expect(await item.getAttribute("tabindex")).toBeNull();expect(await item.getAttribute("aria-current")).toBeNull();
   await expect(item).toHaveCSS("color",color);await expect(item.locator(".icon")).toHaveCSS("color",color);
-  await expect(item).toHaveCSS("font-size","12px");await expect(item).toHaveCSS("font-weight","500");await expect(item).toHaveCSS("line-height","16px");await expect(item.locator(".icon")).toHaveCSS("font-size","20px");
+  await expect(item).toHaveCSS("font-size","12px");await expect(item).toHaveCSS("font-weight","500");await expect(item).toHaveCSS("line-height","16px");await expect(item.locator(".icon")).toHaveCSS("font-size","16px");
   await expect(item).toHaveCSS("min-height","64px");await expect(item).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
   await item.hover();await expect(item).toHaveCSS("background-color","rgba(0, 0, 0, 0)");await expect(item).toHaveCSS("color",color);
   const url=page.url();await item.click({force:true});expect(page.url()).toBe(url);

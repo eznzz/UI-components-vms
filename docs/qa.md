@@ -23,3 +23,5 @@ Analytical Edition: verify every Compact navigation item's default, active, hove
 Typography reference gate: static checks reject raw font-size/weight declarations and unapproved explicit families in canonical component CSS; browser tests compare catalog role specimens and selected runtime component computed styles in both themes. This does not prove every possible consumer variant or actual downloaded font rendering; manual font-loading/fallback/device review remains required.
 
 Inactive Module: verify exact colors, unchanged geometry, no href/tab stop/aria-current, no navigation on click, no hover or active fill, both themes, and one available current item. Host access enforcement is separate.
+
+Verify all Compact rail navigation icons are 16px in Default, Active and Inactive Module, across the existing viewport/theme matrix; retain the 64px item target and 98px rail.
