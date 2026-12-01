@@ -30,3 +30,7 @@ Universal New/Unseen: data-umds-unseen=true on a row/list/card/item, subtle sele
 
 ### Data Grid default for structured records
 All enumerated section datasets (notifications, files, locations, people, objects, reports, logs and other records) use the existing canonical Data Grid by default. Use native table semantics, semantic headers, density tokens, managed scroll, and shared Seen/Unseen state. Compact popups may use a single composite column; do not introduce a second table family or card-mode default. Navigation, form choices, KPI summaries and non-tabular explanatory content retain their canonical components. Charts retain a Data Grid text equivalent. Dashboard records are fictional; host owns real data and permissions.
+
+
+### Dashboard grid formatting and notification actions
+All dashboard data tables use the shared `umds-data-scroll` frame and `umds-data-grid` geometry. Notification popup and full center use `data-density="compact"` (32px minimum rows, 4px vertical padding, compact data type); multiline content and touch targets may expand rows. The overflow action is a nested floating menu within the notification popup, not a row in the feed. Escape first closes the nested menu, then the notification popup; focus returns to the corresponding trigger. Mass Seen remains independent of outstanding attention. Candidate requires CI and visual review.

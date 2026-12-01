@@ -219,10 +219,14 @@
       for(const name of ['umdsThemePanel','umdsProfilePanel'])$(name).hidden=name!==id;
       if(focus)(id==='umdsThemePanel'?$(id).querySelector('h3'):id?$(id).querySelector('button'):$('umdsThemeOpen')).focus();
     }
+    function closeActions(restore=false){
+      $('umdsPopupActions').hidden=true;$('umdsPopupMore').setAttribute('aria-expanded','false');
+      if(restore)$('umdsPopupMore').focus();
+    }
     function closePopup(restore=false){
       if(popup.hidden)return;
       popup.hidden=true;bells.forEach(b=>b.setAttribute('aria-expanded','false'));
-      $('umdsPopupActions').hidden=true;$('umdsPopupMore').setAttribute('aria-expanded','false');
+      closeActions();
       if(restore)anchor?.focus();anchor=null;
     }
     function position(){
@@ -244,11 +248,11 @@
     $('umdsPopupClose').addEventListener('click',()=>closePopup(true));
     $('umdsAllNotifications').addEventListener('click',()=>closePopup());
     root.addEventListener('umds:notification-opened',()=>closePopup());
-    $('umdsPopupMore').addEventListener('click',()=>{const actions=$('umdsPopupActions');actions.hidden=!actions.hidden;$('umdsPopupMore').setAttribute('aria-expanded',String(!actions.hidden));position();});
-    document.addEventListener('click',e=>{if(!popup.contains(e.target)&&!bells.some(b=>b.contains(e.target)))closePopup();});
+    $('umdsPopupMore').addEventListener('click',()=>{const actions=$('umdsPopupActions');if(!actions.hidden){closeActions(true);return;}actions.hidden=false;$('umdsPopupMore').setAttribute('aria-expanded','true');$('umdsSeenAll').focus();});
+    document.addEventListener('click',e=>{if(!popup.contains(e.target)&&!bells.some(b=>b.contains(e.target)))closePopup();else if(!$('umdsPopupActions').hidden&&!$('umdsPopupActions').contains(e.target)&&!$('umdsPopupMore').contains(e.target))closeActions();});
     document.addEventListener('keydown',e=>{
       if(e.key!=='Escape')return;
-      if(!popup.hidden){e.preventDefault();e.stopPropagation();closePopup(true);}
+      if(!popup.hidden){e.preventDefault();e.stopPropagation();if(!$('umdsPopupActions').hidden)closeActions(true);else closePopup(true);}
       else if(menu.classList.contains('open')&&nested){e.preventDefault();e.stopPropagation();const previous=nested;panel(null,false);$(previous==='umdsProfilePanel'?'umdsProfileOpen':'umdsThemeOpen').focus();}
     },true);
     root.addEventListener('change',e=>{
