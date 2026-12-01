@@ -117,4 +117,4 @@ The original Data Table now uses UMDSBasic.pagination; individual selection does
 Combobox disclosure uses Font Awesome Free `fa-chevron-down` when closed and `fa-chevron-up` when open, synchronized with aria-expanded. Autocomplete uses `fa-magnifying-glass`.
 
 ## Canonical App Shell
-[Compact Shell](compact-shell.md) extends the existing shell as the canonical layout, with narrow navigation and bottom account disclosure. No new theme palette. Classic is compatibility-only. Compact shell has no decorative 1px borders; functional component boundaries remain. Layout accepted, revised implementation QA pending.
+[Compact Shell](compact-shell.md) extends the existing shell as the canonical layout, with fixed 98px navigation and bottom account disclosure. No new theme palette. Classic is compatibility-only. Compact shell has no decorative 1px borders; functional component boundaries remain. Layout accepted, revised implementation QA pending.

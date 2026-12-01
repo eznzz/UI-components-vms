@@ -43,19 +43,19 @@ for(const dark of [false,true])test("flat UI visual review "+(dark?"dark":"light
 
 for(const dark of [false,true])test("compact shell "+(dark?"dark":"light"),async({page},info)=>{
  await page.addInitScript(d=>{if(localStorage.getItem("umds-theme")===null)localStorage.setItem("umds-theme",d?"dark":"light");},dark);
- for(const width of [320,390,768,1280]){
+ for(const width of [320,360,375,390,428,480,600,768,1024,1280,1440,1920]){
   await page.setViewportSize({width,height:680});await page.goto("/");
   await expect(page.locator(".topbar")).toHaveCount(0);
   await expect(page.locator("#sidebar")).toHaveJSProperty("inert",false);
   await expect(page.locator("#sidebar")).toHaveCSS("box-shadow","none");
-  await expect(page.locator("#sidebar")).toHaveCSS("width",width<=480?"64px":"80px");
+  await expect(page.locator("#sidebar")).toHaveCSS("width","98px");
   for(const surface of await page.locator(".sidebar,.sidebar__footer,.content__card,.umds-compact-kpis>div,.umds-compact-footer").all()){await expect(surface).toHaveCSS("border-top-width","0px");await expect(surface).toHaveCSS("border-right-width","0px");await expect(surface).toHaveCSS("border-bottom-width","0px");await expect(surface).toHaveCSS("border-left-width","0px");await expect(surface).toHaveCSS("box-shadow","none");}
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   const trigger=page.locator("#userTrigger");await trigger.click();await expect(trigger).toHaveAttribute("aria-expanded","true");
   const bounds=await page.locator("#userDropdown").boundingBox();expect(bounds.x).toBeGreaterThanOrEqual(0);expect(bounds.x+bounds.width).toBeLessThanOrEqual(width+1);expect(bounds.y).toBeGreaterThanOrEqual(-1);
   await page.keyboard.press("Escape");await expect(trigger).toBeFocused();await expect(trigger).toHaveAttribute("aria-expanded","false");
   await page.locator('.sidebar__nav a[href="#objects"]').click();await expect(page.locator('.sidebar__nav a[href="#objects"]')).toHaveAttribute("aria-current","page");
-  await page.locator('.sidebar__nav a[href="#settings"]').click();await page.locator("#compact-width").selectOption("96");await expect(page.locator("#sidebar")).toHaveCSS("width","96px");
+  await page.locator('.sidebar__nav a[href="#settings"]').click();await expect(page.locator("#compact-width")).toHaveCount(0);await expect(page.locator("#sidebar")).toHaveCSS("width","98px");
   await page.evaluate(()=>window.scrollTo(0,0));await info.attach("compact-"+width,{body:await page.screenshot({animations:"disabled",fullPage:true}),contentType:"image/png"});
  }
  await page.goto("/compact.html");await page.locator("#userTrigger").click();await page.locator("#themeToggle").click();expect(await page.evaluate(()=>localStorage.getItem("umds-theme"))).toBe(dark?"light":"dark");await page.reload();expect(await page.evaluate(()=>document.body.classList.contains("dark"))).toBe(!dark);await page.goto("/classic.html");expect(await page.evaluate(()=>document.body.classList.contains("dark"))).toBe(!dark);await page.goto("/");await expect(page.locator(".umds-shell-compact")).toHaveCount(1);expect(await page.evaluate(()=>document.body.classList.contains("dark"))).toBe(!dark);
