@@ -64,3 +64,7 @@ Inactive Module semantic token: `--umds-color-inactive-module` = `#78818F` (Ligh
 Responsive navigation geometry and nav-count role are canonical tokens; see docs/compact-shell.md. Icon size 16px; notification badge uses existing destructive/on-destructive semantic colors.
 
 Runtime shell geometry token `--umds-rail-label-width` defaults to `--umds-rail-expanded` and is overridden only on the shell root by the canonical label measurement controller. Its legacy alias is retained; do not set it as a theme or consumer-specific override.
+
+
+### Shared Glass appearance contract — preview
+`components/glass.css` is the single appearance policy, loaded after component styles. Solid is the default; `body[data-umds-appearance=glass]` opts in. Surface families: shell and temporary dropdown/popover/notification/context overlays 94% alpha and 12px backdrop blur; cards/KPIs/chart panels/dialogs 94% alpha without blur; controls, grids, plot surfaces, business statuses, selected/active/unseen and badges stay opaque or retain their native semantic styling. No nested blur, element opacity or animated filters. New components use the appropriate existing family or `data-umds-glass-surface="overlay|card|solid"`. Reduced transparency and unsupported CSS fall back to Solid. Preview uses only the semantic palette gradient; approved Midnight Depth artwork and performance/contrast acceptance are still pending. Catalog/Classic share demo appearance; production persistence belongs to the host.
