@@ -1,5 +1,7 @@
 # Compact Shell — canonical layout (v1.1 RC)
 
+> Responsive candidate: the current normative geometry, desktop Notification Center placement, floating surface rules and acceptance matrix are defined in [Design System Constitution](DESIGN_SYSTEM_CONSTITUTION.md) and [Responsive audit](RESPONSIVE_AUDIT.md). Historical geometry below is superseded where it conflicts; CI and visual acceptance remain pending.
+
 Canonical App Shell layout for new work, not a palette or a separate component family. The root Dashboard (index.html) is Compact; compact.html is the compatibility specimen URL. Classic Sidebar/Topbar/Content is retained at classic.html for existing consumers and comparison, not the normative layout. This specimen extends existing Dashboard CSS and script.js; do not copy the catalog-only compact-shell-demo.js into products. No new theme storage key. Both variants use the same semantic tokens, Inter and Font Awesome Free 6.5.2.
 
 ## Accepted geometry and Solid Active
