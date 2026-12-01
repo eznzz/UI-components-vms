@@ -159,7 +159,7 @@ for(const dark of [false,true])test("rail preference and notification badge "+(d
  for(const label of await page.locator(".sidebar__nav .umds-nav-label").all()){
   const rects=await label.evaluate(el=>{const range=document.createRange();range.selectNodeContents(el);return Array.from(range.getClientRects()).map(r=>r.y);});expect(new Set(rects).size).toBe(1);
  }
- await link.click();await expect(link).toHaveAttribute("aria-expanded","true");await expect(page.locator("#umdsNotificationPopup")).toBeVisible();await page.keyboard.press("Escape");await expect(link).toBeFocused();await expect(page.locator("#sidebar [data-umds-center]")).toHaveCount(0);
+ await link.click();await expect(link).toHaveAttribute("aria-expanded","true");await expect(page.locator("#umdsNotificationPopup")).toBeVisible();await page.keyboard.press("Escape");await expect(link).toBeFocused();await expect(page.locator("#sidebar [data-umds-center],#sidebar a[href=\"#notifications\"],#sidebar .umds-notification-area,#sidebar [data-count-kind=attention]")).toHaveCount(0);
  await expect(link).toHaveCSS("position","fixed");
  await toggle.click();await expect(rail).toHaveCSS("width","56px");await expect(link).toBeVisible();await expect(link).toHaveAccessibleName(/2/);
  await expect(badge).toHaveCSS("font-size","10px");await expect(badge).toHaveText("2");
@@ -249,21 +249,21 @@ for(const dark of [false,true])test("Glass preview surfaces, persistence and Sol
  const body=page.locator("body"),rail=page.locator("#sidebar"),card=page.locator(".content__card").first(),glass=page.locator("#umdsGlass");
  const alpha=el=>el.evaluate(node=>{const color=getComputedStyle(node).backgroundColor;const slash=color.match(/\/\s*([\d.]+)(%)?\s*\)$/);if(slash)return Number(slash[1])/(slash[2]?100:1);const rgba=color.match(/^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/);if(rgba)return Number(rgba[1]);if(/^rgb\(|^color\(/.test(color))return 1;if(color==="transparent")return 0;throw new Error("Unexpected computed color: "+color);});
  const blur=el=>el.evaluate(node=>{const css=getComputedStyle(node);return [css.getPropertyValue("backdrop-filter"),css.getPropertyValue("-webkit-backdrop-filter")].find(v=>v&&v!=="none")||"none";});
- const supported=await page.evaluate(()=> (CSS.supports("backdrop-filter","blur(12px)")||CSS.supports("-webkit-backdrop-filter","blur(12px)"))&&CSS.supports("background-color","color-mix(in srgb, white 94%, transparent)")&&!matchMedia("(prefers-reduced-transparency: reduce)").matches);
+ const supported=await page.evaluate(()=> CSS.supports("background-color","color-mix(in srgb, white 94%, transparent)")&&!matchMedia("(prefers-reduced-transparency: reduce)").matches);
  await expect(body).toHaveAttribute("data-umds-appearance","solid");expect(await alpha(rail)).toBe(1);
  await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();await glass.locator('..').click();
  await expect(body).toHaveAttribute("data-umds-appearance","glass");await expect(body).toHaveAttribute("data-umds-typography","standard");
  await expect.poll(()=>alpha(rail)).toBeCloseTo(supported ? .94 : 1,2);await expect.poll(()=>alpha(card)).toBeCloseTo(supported ? .94 : 1,2);
- expect(await blur(rail)).toBe(supported?"blur(12px)":"none");expect(await blur(card)).toBe("none");
+ expect(await blur(rail)).toBe("none");expect(await blur(card)).toBe("none");
  if(supported)expect(await alpha(page.locator(".umds-data-grid").first())).toBe(1);
  expect(await alpha(page.locator('#objects .umds-data-grid'))).toBe(1);expect(await page.locator('#objects tr[data-umds-unseen=true] td').first().evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(await page.locator('#objects tbody tr').first().locator('td').first().evaluate(el=>getComputedStyle(el).backgroundColor));
  expect(await alpha(page.locator(".sidebar__nav a.active"))).toBe(1);
  await expect(rail).toHaveCSS("opacity","1");
  await page.reload();await expect(body).toHaveAttribute("data-umds-appearance","glass");
- await page.locator(".umds-desktop-notifications").click();const popup=page.locator("#umdsNotificationPopup");await expect(popup).toBeVisible();expect(await blur(popup)).toBe(supported?"blur(12px)":"none");
+ await page.locator(".umds-desktop-notifications").click();const popup=page.locator("#umdsNotificationPopup");await expect(popup).toBeVisible();expect(await blur(popup)).toBe("none");expect(await alpha(popup)).toBe(1);
  await info.attach("glass-desktop",{body:await page.screenshot({animations:"disabled"}),contentType:"image/png"});
  await page.keyboard.press("Escape");await page.setViewportSize({width:390,height:844});
- expect(await blur(page.locator(".umds-mobile-header"))).toBe(supported?"blur(12px)":"none");
+ expect(await blur(page.locator(".umds-mobile-header"))).toBe("none");
  await info.attach("glass-mobile",{body:await page.screenshot({animations:"disabled"}),contentType:"image/png"});
  await page.locator("#umdsMobileBurger").click();await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();await glass.locator('..').click();
  await expect(body).toHaveAttribute("data-umds-appearance","solid");expect(await alpha(rail)).toBe(1);expect(await blur(rail)).toBe("none");
@@ -271,16 +271,16 @@ for(const dark of [false,true])test("Glass preview surfaces, persistence and Sol
 
 for(const dark of [false,true])test("shared Glass contract in component catalog and Classic "+(dark?"dark":"light"),async({page})=>{
  await page.emulateMedia({colorScheme:dark?"dark":"light"});await page.setViewportSize({width:1280,height:900});await page.goto("/components/");
- const supported=await page.evaluate(()=> (CSS.supports("backdrop-filter","blur(12px)")||CSS.supports("-webkit-backdrop-filter","blur(12px)"))&&CSS.supports("background-color","color-mix(in srgb, white 94%, transparent)")&&!matchMedia("(prefers-reduced-transparency: reduce)").matches);
+ const supported=await page.evaluate(()=> CSS.supports("background-color","color-mix(in srgb, white 94%, transparent)")&&!matchMedia("(prefers-reduced-transparency: reduce)").matches);
  const read=el=>el.evaluate(node=>{const c=getComputedStyle(node),v=c.backgroundColor;const slash=v.match(/\/\s*([\d.]+)(%)?\s*\)$/),rgba=v.match(/^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/);return {alpha:slash?Number(slash[1])/(slash[2]?100:1):rgba?Number(rgba[1]):v==="transparent"?0:1,blur:[c.getPropertyValue("backdrop-filter"),c.getPropertyValue("-webkit-backdrop-filter")].find(v=>v&&v!=="none")||"none",opacity:c.opacity};});
  const header=page.locator(".site-header"),panel=page.locator(".panel").first(),grid=page.locator(".data-table").first();
  await page.locator("#glass-toggle").click();await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","glass");
  await expect.poll(async()=>(await read(header)).alpha).toBeCloseTo(supported ? .94 : 1,2);
- expect((await read(header)).blur).toBe(supported?"blur(12px)":"none");
+ expect((await read(header)).blur).toBe("none");
  expect((await read(panel)).alpha).toBeCloseTo(supported ? .94 : 1,2);expect((await read(panel)).blur).toBe("none");expect((await read(panel)).opacity).toBe("1");
  if(supported)expect((await read(grid)).alpha).toBe(1);expect((await read(grid)).blur).toBe("none");
- for(const selector of [".umds-menu-list",".umds-picker-list",".umds-context-list",".umds-notification-panel"]){const overlay=page.locator(selector).first();expect((await read(overlay)).blur).toBe(supported?"blur(12px)":"none");}
- for(const selector of [".umds-dialog",".umds-confirm"]){const modal=page.locator(selector).first();expect((await read(modal)).blur).toBe("none");expect((await read(modal)).alpha).toBeCloseTo(supported ? .94 : 1,2);}
+ for(const selector of [".umds-menu-list",".umds-picker-list",".umds-context-list",".umds-notification-panel"]){const overlay=page.locator(selector).first();expect((await read(overlay)).blur).toBe("none");expect((await read(overlay)).alpha).toBe(1);}
+ for(const selector of [".umds-dialog",".umds-confirm"]){const modal=page.locator(selector).first();expect((await read(modal)).blur).toBe("none");expect((await read(modal)).alpha).toBe(1);}
  await page.goto("/classic.html");await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","glass");
  await page.goto("/");await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","glass");
  await page.goto("/components/");await expect(page.locator("#glass-toggle")).toHaveAttribute("aria-pressed","true");await page.locator("#glass-toggle").click();await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","solid");expect((await read(header)).alpha).toBe(1);
@@ -346,14 +346,14 @@ for(const width of [390,1280])test("Glass wallpaper collections follow resolved 
  const body=page.locator("body"),picker=page.locator("#umdsWallpaperPicker"),glass=page.locator("#umdsGlass");
  const open=async()=>{if(width<768)await page.locator("#umdsMobileBurger").click();await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();};
  const layer=page.locator(".umds-wallpaper-layer"),background=()=>layer.evaluate(el=>getComputedStyle(el).backgroundImage);
- const supported=await page.evaluate(()=>CSS.supports("background-color","color-mix(in srgb,white 94%,transparent)")&&(CSS.supports("backdrop-filter","blur(12px)")||CSS.supports("-webkit-backdrop-filter","blur(12px)")));
- const assertWallpaper=async(name)=>{if(supported){await expect.poll(background).toContain(name+".webp");expect(await layer.evaluate(el=>(getComputedStyle(el).filter||getComputedStyle(el).webkitFilter||getComputedStyle(el).getPropertyValue("-webkit-filter")))).toBe("blur(16px)");expect(await body.evaluate(el=>(getComputedStyle(el).filter||getComputedStyle(el).webkitFilter||getComputedStyle(el).getPropertyValue("-webkit-filter")))).toBe("none");expect(await page.locator(".content__card").first().evaluate(el=>(getComputedStyle(el).filter||getComputedStyle(el).webkitFilter||getComputedStyle(el).getPropertyValue("-webkit-filter")))).toBe("none");const url=await layer.evaluate(el=>getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1]);const size=await page.evaluate(async url=>{const img=new Image();img.src=url;await img.decode();return [img.naturalWidth,img.naturalHeight]},url);expect(size).toEqual([1920,1080]);}};
+ const supported=await page.evaluate(()=>CSS.supports("background-color","color-mix(in srgb,white 94%,transparent)")&&!matchMedia("(prefers-reduced-transparency: reduce)").matches);
+ const assertWallpaper=async(name)=>{if(supported){await expect.poll(background).toContain(name+"-soft.webp");expect(await layer.evaluate(el=>(getComputedStyle(el).filter||getComputedStyle(el).webkitFilter||getComputedStyle(el).getPropertyValue("-webkit-filter")||"none"))).toBe("none");expect(await body.evaluate(el=>(getComputedStyle(el).filter||getComputedStyle(el).webkitFilter||getComputedStyle(el).getPropertyValue("-webkit-filter")||"none"))).toBe("none");expect(await page.locator(".content__card").first().evaluate(el=>(getComputedStyle(el).filter||getComputedStyle(el).webkitFilter||getComputedStyle(el).getPropertyValue("-webkit-filter")||"none"))).toBe("none");const url=await layer.evaluate(el=>getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1]);const size=await page.evaluate(async url=>{const img=new Image();img.src=url;await img.decode();return [img.naturalWidth,img.naturalHeight]},url);expect(size).toEqual([640,360]);const original=await page.evaluate(async url=>{const img=new Image();img.src=url.replace("-soft.webp",".webp");await img.decode();return [img.naturalWidth,img.naturalHeight]},url);expect(original).toEqual([1920,1080]);}};
  await open();await expect(picker).toBeHidden();expect(await background()).toBe("none");
  await glass.locator('..').click();await expect(picker).toBeVisible();await expect(page.locator("#umdsWallpaperName")).toHaveText("Midnight Depth");await assertWallpaper("midnight-depth-light");
  await page.locator("#umdsWallpaperNext").click();await expect(page.locator("#umdsWallpaperName")).toHaveText("Prism Glass");await assertWallpaper("prism-glass-light");
  await page.emulateMedia({colorScheme:"dark"});await expect(body).toHaveClass(/dark/);await assertWallpaper("prism-glass-dark");
  await page.locator("#umdsWallpaperPrev").click();await assertWallpaper("midnight-depth-dark");
- await page.locator("#umdsWallpaperNext").click();await glass.locator('..').click();await expect(picker).toBeHidden();expect(await background()).toBe("none");await expect(layer).toBeHidden();expect(await layer.evaluate(el=>getComputedStyle(el).filter||getComputedStyle(el).webkitFilter||getComputedStyle(el).getPropertyValue("-webkit-filter"))).toBe("none");
+ await page.locator("#umdsWallpaperNext").click();await glass.locator('..').click();await expect(picker).toBeHidden();expect(await background()).toBe("none");await expect(layer).toBeHidden();expect(await layer.evaluate(el=>getComputedStyle(el).filter||getComputedStyle(el).webkitFilter||getComputedStyle(el).getPropertyValue("-webkit-filter")||"none")).toBe("none");
  await glass.locator('..').click();await expect(picker).toBeVisible();await assertWallpaper("prism-glass-dark");await page.reload();
  await expect(body).toHaveAttribute("data-umds-wallpaper","prism");await assertWallpaper("prism-glass-dark");await open();
  await page.locator("input[name=umds-theme-choice][value=light]").check();await assertWallpaper("prism-glass-light");
