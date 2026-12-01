@@ -9,6 +9,7 @@
   background:linear-gradient(135deg,var(--umds-color-canvas),var(--umds-color-surface-subtle));
  }
  body[data-umds-appearance=glass] .app{background:transparent}
+ body[data-umds-appearance=glass] :is(.umds-chart,.chart-panel details table){background-color:var(--umds-color-surface)}
  body[data-umds-appearance=glass] :is(.sidebar,.toc,.umds-mobile-header,.topbar,.site-header,.umds-notification-popup,.umds-notification-center,.umds-notification-panel,.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,[data-umds-glass-surface=overlay]){
   background-color:var(--glass-surface);
   -webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
@@ -26,6 +27,7 @@
  body[data-umds-appearance=glass] .sidebar__footer{background:transparent}
  body[data-umds-appearance=glass] :is(.umds-data-grid,.data-table,.umds-badge,[data-umds-glass-surface=solid]){background-color:var(--umds-color-surface);-webkit-backdrop-filter:none;backdrop-filter:none}
  body[data-umds-appearance=glass] :is([data-umds-unseen=true],tr[data-umds-unseen=true]>td){background-color:var(--umds-color-unseen-bg)}
+ body[data-umds-appearance=glass] :is(.data-table,.umds-data-grid) tbody tr[aria-selected=true]>td{background-color:var(--umds-color-selected-bg)}
  body[data-umds-appearance=glass] :is(.sidebar,.content__card,.panel){transition-property:width,color}
 }
 @media (prefers-reduced-transparency:reduce){
