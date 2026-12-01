@@ -44,7 +44,7 @@
   --glass-surface:var(--umds-color-surface);
   --glass-subtle:var(--umds-color-surface-subtle);
   background:var(--umds-color-canvas);
-  --glass-wallpaper:none;
+  --glass-wallpaper:none!important;
  }
  body[data-umds-appearance=glass] :is(.sidebar,.toc,.umds-mobile-header,.topbar,.site-header,.umds-notification-popup,.umds-notification-panel,.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,[data-umds-glass-surface=overlay]){-webkit-backdrop-filter:none;backdrop-filter:none}
 }
