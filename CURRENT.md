@@ -130,3 +130,5 @@ Next: Core static/browser CI, manual visual and accessibility review, then expli
 
 
 2026-12-01 — PR #34 merged (102/102 browser tests); PR #35 merged (CI 46649624862 passed); PR #36 CI 46650345505 passed before merge conflict. Reconciled notification and theme changes in a new combined Glass preview branch; new CI and visual review pending.
+
+2026-12-01 — Integrated PR #37 initial CI 46651566797: static passed, browser 116/120 passed; four Glass alpha failures in Firefox/WebKit. Candidate simplifies color mix and reduced-transparency media handling, checks computed CSS alpha directly, and uses canonical compact single-column Data Grid in the recent notification popup with whole-cell native link and shared Новое badge. Combined CI, visual inspection and Pages publication pending. Midnight Depth artwork and performance acceptance remain outstanding.
