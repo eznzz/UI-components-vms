@@ -4,3 +4,5 @@ Set body.dark for dark theme; preserve host theme preference. Labels and data co
 Monitoring Project adoption: separate PR after canonical approval; preserve its existing constitution's project-specific rules as an appendix or separate document. Record upstream SHA, import updated tokens incrementally, reconcile mp aliases and verify both themes, mobile dates and tables. Do not transfer WordPress or sector-specific business logic. No consumer changes in this PR.
 
 Vendor approved files into consumer repositories; preserve local adapters and record a version manifest with commit and file integrity hashes. Do not load library code from GitHub at runtime. Use canonical UMDS identifiers and follow the migration guide for legacy consumers. Third-party fonts/icons currently use CDNs; offline availability requires a separate asset migration.
+
+For new shell integrations, use [Compact Shell](compact-shell.md) as canonical. Classic remains a compatibility layout; migrate consumers separately after review. Preserve control borders, focus, business behavior and local adapters.

@@ -13,3 +13,5 @@ Read [Namespace migration](docs/namespace-migration.md). Keep canonical code in 
 Flat UI is normative: no decorative shadows on permanent surfaces. Use semantic borders and backgrounds; temporary overlays may use approved popover/dialog elevation. Preserve focus indicators. Require manual visual acceptance before consumer synchronization.
 
 Core static, browser and manual visual QA gates remain mandatory; consumer synchronization requires explicit scope, pinned hashes and manual visual approval.
+
+Compact Shell is canonical for new application layouts; Classic is compatibility-only. Follow docs/compact-shell.md. Do not add decorative 1px borders to Compact rail, content panels, KPI tiles or footer; preserve functional control/table boundaries and focus indicators. Consumer migration is separate.

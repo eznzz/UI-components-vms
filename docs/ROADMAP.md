@@ -19,3 +19,6 @@ Reference sources: original VMS catalog; Monitoring Project constitution, mobile
 
 ## v1.1 RC — Core acceptance
 Core static/browser gates and visual review before consumer adoption. Full-kit release remains RC.
+
+## Canonical App Shell
+[Compact Shell](compact-shell.md) — layout accepted 2026-12-01; implementation QA pending, not a new component family or release. Compact is the default reference; Classic is compatibility-only. Decorative shell borders removed; revised CI pending.
