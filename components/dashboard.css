@@ -1,0 +1,17 @@
+/* Dashboard composition only. Reuse canonical primitives, not a second design system. */
+.umds-shell-compact .umds-dashboard-chart-grid{margin-block:var(--umds-space-4);gap:var(--umds-space-4)}
+.umds-shell-compact .umds-dashboard-chart-grid .content__card{margin:0}
+.umds-shell-compact .chart-panel,.umds-shell-compact .umds-chart{min-width:0}
+.umds-shell-compact .chart-panel details table{color:var(--umds-color-text)}
+.umds-shell-compact .chart-panel details th,.umds-shell-compact .chart-panel details td{border-color:var(--umds-color-border);padding:var(--umds-space-1) var(--umds-space-3)}
+.umds-shell-compact .chart-panel details [data-numeric]{text-align:end}
+.umds-shell-compact .chart-panel details{color:var(--umds-color-muted)}
+.umds-shell-compact .chart-panel summary{margin-block:var(--umds-space-2)}
+.umds-shell-compact .umds-compact-kpis small{color:var(--umds-color-muted);font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line)}
+.umds-shell-compact .umds-compact-kpis .sparkline{min-height:0;max-width:100%}
+.umds-shell-compact .umds-dashboard-filters{display:flex;align-items:center;flex-wrap:wrap;gap:var(--umds-space-2);margin-bottom:var(--umds-space-3)}
+.umds-dashboard-filters :is(input,select){min-width:0;max-width:100%;min-height:var(--umds-control-md);border:1px solid var(--umds-color-control-border);border-radius:var(--umds-radius-control);background:var(--umds-color-input-bg);color:var(--umds-color-text);padding:var(--umds-space-2);font:inherit}
+.umds-dashboard-filters :is(input,select):focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}
+.umds-dashboard-filters [role=status]{color:var(--umds-color-muted);font-size:var(--umds-type-caption-size)}
+.umds-dashboard-tasks{display:grid;gap:var(--umds-space-4)}
+@media(pointer:coarse){.umds-dashboard-filters :is(input,select){min-height:var(--umds-touch-target);font-size:var(--umds-type-mobile-input-size);line-height:var(--umds-type-mobile-input-line)}}
