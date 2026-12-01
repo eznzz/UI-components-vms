@@ -79,3 +79,6 @@ CI #644: 184/195, 11 failures. Fixed anchored popup geometry (fade only, stable 
 
 ## CI #646 correction checkpoint
 CI #646: 197/198; Notification Popup, Reduced Motion and all three packed geometry scenarios passed. Remaining WebKit Unified Liquid returned none despite capability. Candidate removes duplicate CSS capability gate, uses a real absolute aria-hidden sheet instead of a pseudo-element, preserves both property spellings and all material tokens. Existing Liquid test strengthened to check capability, 20px blur/150% saturation, opaque fallback and catalog unified view. 198 scenarios retained; constitution unchanged. New CI and visual acceptance pending.
+
+## CI #648 attempt 2 correction checkpoint
+195/198; all geometry passed; Chromium/Firefox regression was double-escaped regex; WebKit real sheet still computed none. Candidate resolves filter function lists from canonical root tokens, probes both CSS property spellings and writes concrete declarations in original CSS rules, with diagnostic logs. Geometry now includes standard and unified Dashboard/catalog (60 combinations across engines) within existing 198 scenarios. Manifest and tokens unchanged; CI and visual acceptance pending.

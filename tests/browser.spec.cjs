@@ -488,14 +488,16 @@ test("Liquid preference, scoped material and unified view",async({page})=>{
  await page.goto("/workspace.html");await expect(page.locator("body")).toHaveAttribute("data-umds-layout","unified");await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","liquid");
  const support=await page.evaluate(()=> (CSS.supports("backdrop-filter","blur(1px)")||CSS.supports("-webkit-backdrop-filter","blur(1px)"))&&CSS.supports("background-color","color-mix(in srgb,white 70%,transparent)")&&!matchMedia("(prefers-reduced-transparency: reduce)").matches);
  const body=page.locator("body");
+ const diagnostic=await body.evaluate(el=>JSON.parse(el.dataset.liquidFilterDiagnostics||"{}"));console.log("Liquid filter diagnostics",JSON.stringify(diagnostic));
  await expect(body).toHaveAttribute("data-liquid-capable",String(support));
+ if(support){expect(diagnostic.installed).toBe(4);expect(diagnostic.blur).toBe("20px");expect(diagnostic.overlayBlur).toBe("24px");expect(diagnostic.saturation).toBe("150%");}
  const sheet=page.locator("#main-content > .umds-liquid-sheet");
  await expect(sheet).toHaveCount(1);await expect(sheet).toHaveAttribute("aria-hidden","true");
  if(support){
   await expect(sheet).toBeVisible();
-  const material=()=>sheet.evaluate(el=>{const c=getComputedStyle(el);return {standard:c.getPropertyValue("backdrop-filter"),prefixed:c.getPropertyValue("-webkit-backdrop-filter"),blur:c.getPropertyValue("--umds-liquid-blur").trim(),saturation:c.getPropertyValue("--umds-liquid-saturation").trim(),position:c.position,pointer:c.pointerEvents,capable:document.body.dataset.liquidCapable};});
-  await expect.poll(async()=>{const m=await material();return [m.standard,m.prefixed].find(v=>v&&v!=="none")||"none";},{message:"Unified sheet computed backdrop-filter"}).toContain("blur(20px)");
-  const m=await material();expect([m.standard,m.prefixed].some(v=>/blur\\(20px\\).*saturate\\((?:1\\.5|150%)\\)/.test(v))).toBe(true);
+  const material=()=>sheet.evaluate(el=>{const c=getComputedStyle(el);return {standard:c.getPropertyValue("backdrop-filter"),prefixed:c.getPropertyValue("-webkit-backdrop-filter"),blur:c.getPropertyValue("--umds-liquid-blur").trim(),saturation:c.getPropertyValue("--umds-liquid-saturation").trim(),position:c.position,pointer:c.pointerEvents,capable:document.body.dataset.liquidCapable,standardIDL:c.backdropFilter,prefixedIDL:c.webkitBackdropFilter,diagnostic:document.body.dataset.liquidFilterDiagnostics};});
+  await expect.poll(async()=>{const m=await material();return [m.standard,m.prefixed,m.standardIDL,m.prefixedIDL].find(v=>v&&v!=="none")||"none";},{message:"Unified sheet computed backdrop-filter: "+JSON.stringify(diagnostic)}).toContain("blur(20px)");
+  const m=await material();expect([m.standard,m.prefixed,m.standardIDL,m.prefixedIDL].some(v=>/blur\(20px\).*saturate\((?:1\.5|150%)\)/.test(v||"")),JSON.stringify(m)).toBe(true);
   expect(m.blur).toBe("20px");expect(m.saturation).toBe("150%");expect(m.position).toBe("absolute");expect(m.pointer).toBe("none");
   await expect(page.locator("#overview")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
   await expect(page.locator("#main-content")).toHaveCSS("backdrop-filter","none");
@@ -504,7 +506,7 @@ test("Liquid preference, scoped material and unified view",async({page})=>{
  await expect(page.locator("#chart-area svg")).toHaveCount(1);
  await page.goto("/components/?layout=unified");await expect(page.locator("body")).toHaveAttribute("data-umds-layout","unified");
  const catalogSheet=page.locator(".page > .umds-liquid-sheet");await expect(catalogSheet).toHaveCount(1);
- if(support){await expect.poll(()=>catalogSheet.evaluate(el=>{const c=getComputedStyle(el);return [c.getPropertyValue("backdrop-filter"),c.getPropertyValue("-webkit-backdrop-filter")].find(v=>v&&v!=="none")||"none";})).toContain("blur(20px)");}else await expect(catalogSheet).toBeHidden();
+ if(support){await expect.poll(()=>catalogSheet.evaluate(el=>{const c=getComputedStyle(el);return [c.getPropertyValue("backdrop-filter"),c.getPropertyValue("-webkit-backdrop-filter"),c.backdropFilter,c.webkitBackdropFilter].find(v=>v&&v!=="none")||"none";})).toContain("blur(20px)");}else await expect(catalogSheet).toBeHidden();
 });
 test("mobile drawer motion preserves inert, focus and reduced motion",async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto("/");const rail=page.locator("#sidebar"),burger=page.locator("#umdsMobileBurger");
@@ -523,18 +525,25 @@ test("packed composition and catalog sidebar retain canonical order",async({page
 
 
 test("packed geometry: no overlaps, bounded avoidable holes and preserved order",async({page})=>{
- test.setTimeout(120000);
- for(const path of ["/","/components/"])for(const width of [390,1440,1920,2560,3840]){
+ test.setTimeout(240000);
+ for(const path of ["/","/components/","/?layout=unified","/components/?layout=unified"])for(const width of [390,1440,1920,2560,3840]){
   await page.setViewportSize({width,height:900});await page.goto(path);await page.evaluate(()=>document.fonts.ready);
-  const grid=page.locator(path==="/"?"#main-content":".page");if(width>=1440)await expect(grid).toHaveAttribute("data-umds-packed","true");
+  const grid=page.locator(path.startsWith("/components/")?".page":"#main-content");if(width>=1440)await expect(grid).toHaveAttribute("data-umds-packed","true");
+  if(path.includes("layout=unified")){
+   await expect(page.locator("body")).toHaveAttribute("data-umds-layout","unified");
+   const sheet=grid.locator(":scope > .umds-liquid-sheet");await expect(sheet).toHaveCount(1);
+   if(await page.locator("body").getAttribute("data-liquid-capable")==="true"){
+    await expect(sheet).toBeVisible();await expect.poll(()=>grid.evaluate(el=>{const s=el.querySelector(":scope > .umds-liquid-sheet"),a=el.getBoundingClientRect(),b=s.getBoundingClientRect(),c=getComputedStyle(s);return {aligned:[a.left-b.left,a.top-b.top,a.right-b.right,a.bottom-b.bottom].every(v=>Math.abs(v)<=1),absolute:c.position,pointer:c.pointerEvents,hidden:s.getAttribute("aria-hidden")};}),{message:path+" "+width+" sheet bounds"}).toEqual({aligned:true,absolute:"absolute",pointer:"none",hidden:"true"});
+   }else await expect(sheet).toBeHidden();
+  }
   await expect.poll(()=>grid.evaluate(el=>{
-   const items=[...el.children].flatMap(c=>c.classList.contains("umds-dashboard-chart-grid")?[...c.children]:[c]).filter(c=>c.getBoundingClientRect().height>0);
+   const items=[...el.children].filter(c=>!c.classList.contains("umds-liquid-sheet")).flatMap(c=>c.classList.contains("umds-dashboard-chart-grid")?[...c.children]:[c]).filter(c=>c.getBoundingClientRect().height>0);
    const rs=items.map(c=>({id:c.id||c.className,...c.getBoundingClientRect().toJSON()}));const errors=[];
    for(let i=0;i<rs.length;i++)for(let j=i+1;j<rs.length;j++){const a=rs[i],b=rs[j];if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)errors.push("overlap "+a.id+" / "+b.id);if(b.top<a.top-1)errors.push("order "+a.id+" / "+b.id);}
    return errors;
   }),{message:path+" "+width+" geometry"}).toEqual([]);
   if(width>=1440)await expect.poll(()=>grid.evaluate(el=>{
-   const items=[...el.children].flatMap(c=>c.classList.contains("umds-dashboard-chart-grid")?[...c.children]:[c]);const rs=items.map(c=>c.getBoundingClientRect());const holes=[];
+   const items=[...el.children].filter(c=>!c.classList.contains("umds-liquid-sheet")).flatMap(c=>c.classList.contains("umds-dashboard-chart-grid")?[...c.children]:[c]);const rs=items.map(c=>c.getBoundingClientRect());const holes=[];
    const css=getComputedStyle(el),step=parseFloat(css.gridAutoRows),gap=parseFloat(css.columnGap),n=css.gridTemplateColumns.trim().split(/\s+/).length;
    const skyline=Array(n).fill(1);let cursor=1,lastColumn=0;
    for(let i=0;i<items.length;i++){const c=getComputedStyle(items[i]),end=parseInt(c.gridColumnEnd,10),start=parseInt(c.gridColumnStart,10),col=Number.isFinite(start)?start-1:end-2;const span=Number((c.gridColumnEnd.match(/span (\d+)/)||[])[1]||1),row=parseInt(c.gridRowStart,10),height=Number((c.gridRowEnd.match(/span (\d+)/)||[])[1]);

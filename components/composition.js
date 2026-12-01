@@ -2,8 +2,30 @@
 (()=>{'use strict';
  const body=document.body;if(new URLSearchParams(location.search).get('layout')==='unified')body.dataset.umdsLayout='unified';
  const reducedTransparency=matchMedia('(prefers-reduced-transparency: reduce)');
- const capability=()=>{body.dataset.liquidCapable=String((CSS.supports('backdrop-filter','blur(1px)')||CSS.supports('-webkit-backdrop-filter','blur(1px)'))&&CSS.supports('background-color','color-mix(in srgb,white 70%,transparent)')&&!reducedTransparency.matches);};
- capability();if(typeof reducedTransparency.addEventListener==='function')reducedTransparency.addEventListener('change',capability);else reducedTransparency.addListener(capability);
+ // Resolve the canonical tokens before applying a concrete filter function list.
+ // WebKit can accept blur() in CSS.supports yet reject a var()-based compound filter.
+ const root=getComputedStyle(document.documentElement);
+ const blur=root.getPropertyValue('--umds-liquid-blur').trim(),overlayBlur=root.getPropertyValue('--umds-liquid-overlay-blur').trim(),saturation=root.getPropertyValue('--umds-liquid-saturation').trim();
+ const ratio=Number.parseFloat(saturation)/100;
+ const values={navigation:'blur('+blur+') saturate('+ratio+')',overlay:'blur('+overlayBlur+') saturate('+ratio+')'};
+ const properties=['backdrop-filter','-webkit-backdrop-filter'];
+ const valid=/^\d+(?:\.\d+)?px$/.test(blur)&&/^\d+(?:\.\d+)?px$/.test(overlayBlur)&&/^\d+(?:\.\d+)?%$/.test(saturation)&&Number.isFinite(ratio);
+ const candidates=valid?properties.filter(prop=>Object.values(values).every(value=>CSS.supports(prop,value))):[];
+ // Test actual computed values on a real element; select one spelling rather than
+ // setting competing aliases. Prefer the standard property when it computes correctly.
+ const probe=document.createElement('div');probe.setAttribute('aria-hidden','true');probe.style.cssText='position:absolute;width:1px;height:1px;pointer-events:none;left:-10000px;top:0';body.append(probe);
+ const read=el=>{const s=getComputedStyle(el);return [...properties.map(prop=>s.getPropertyValue(prop)),s.backdropFilter||'',s.webkitBackdropFilter||''];};
+ const attempts=candidates.map(prop=>{const results={};for(const [role,value] of Object.entries(values)){for(const p of properties)probe.style.removeProperty(p);probe.style.setProperty(prop,value);results[role]={specified:probe.style.getPropertyValue(prop),computed:read(probe)};}return {property:prop,results};});
+ probe.remove();
+ const usable=attempts.find(a=>Object.entries(a.results).every(([role,result])=>result.computed.some(v=>v.includes('blur('+ (role==='navigation'?blur:overlayBlur)+')')&&/saturate\(/.test(v))));
+ const property=usable?.property||candidates[0];
+ let installed=0;
+ if(property){for(const sheet of document.styleSheets){if(!sheet.href||!new URL(sheet.href).pathname.endsWith('/liquid-motion.css'))continue;for(const rule of sheet.cssRules){const role=rule.style?.getPropertyValue('--liquid-filter-role').trim();if(role&&values[role]){rule.style.setProperty(property,values[role]);installed++;}}}}
+ // Expose diagnostics without UA branching or relaxing supported-browser tests.
+ body.dataset.liquidFilterProperty=property||'none';
+ body.dataset.liquidFilterDiagnostics=JSON.stringify({blur,overlayBlur,saturation,values,attempts,installed});
+ const capability=()=>{body.dataset.liquidCapable=String(Boolean(property&&installed===4)&&CSS.supports('background-color','color-mix(in srgb,white 70%,transparent)')&&!reducedTransparency.matches);};
+ capability();if(typeof reducedTransparency.addEventListener==='function')reducedTransparency.addEventListener('change',capability);else if(typeof reducedTransparency.addListener==='function')reducedTransparency.addListener(capability);
  const grids=[...document.querySelectorAll('.umds-shell-compact .content,.layout>.page')];
  // A real, aria-hidden decorative layer avoids engine-dependent ::before backdrop sampling.
  // Insert only in unified view; never participates in layout, focus or interaction.

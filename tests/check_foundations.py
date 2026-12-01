@@ -156,3 +156,10 @@ for p in ("index.html","compact.html","classic.html","components/index.html"):
     html=(root/p).read_text()
     assert html.index("glass.css?v=")<html.index("liquid-motion.css?v=")
 print("Liquid and Motion source checks passed")
+
+# Runtime resolves the exact canonical material values, never hardcodes an alternative tint.
+assert liquid_css.count("--liquid-filter-role: navigation") == 3
+assert liquid_css.count("--liquid-filter-role: overlay") == 1
+assert "--umds-liquid-blur: 20px;" in tokens and "--umds-liquid-overlay-blur: 24px;" in tokens
+assert "--umds-liquid-saturation: 150%;" in tokens
+print("Liquid concrete filter role and token contract checks passed")

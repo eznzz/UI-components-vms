@@ -153,3 +153,5 @@ The canonical dashboard (`index.html`, byte-identical `compact.html`) composes t
 - CI #644 regression candidate: stable popup geometry, zero-duration Reduced Motion, capability-based Liquid fallback and source-ordered skyline packing; add geometry regression checks. New CI pending.
 
 - CI #646 WebKit candidate: one capability gate, explicit unified optical sheet, computed-material and catalog regression checks; no changes to canonical parameters. CI pending.
+
+- Fix CI #648 saturation assertion escaping; resolve Liquid filter declarations from canonical tokens, probe standard/prefixed computed values and retain original cascade positions; extend geometry to unified sheet bounds and content composition. CI pending.
