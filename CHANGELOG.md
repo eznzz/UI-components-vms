@@ -8,6 +8,8 @@
 
 ## Unreleased — Glass cascade regression fix
 
+- Fix catalog Notification Feed cascade: the transparent popup feed exception follows the equally specific nested Data Grid rule; reduced-transparency fallback remains opaque and full-center tables retain inherited neutral material. Prior CI 180/186; six identical catalog feed failures. All existing tests unchanged; new CI and manual acceptance pending.
+
 - Fix floating overlay material cascade (90% rather than 78%); retain transparent notification feeds and 32% regular nested Data Grid surfaces. Correct ambiguous first-table test locator, retain existing assertions and add explicit feed material checks. Keep Solid/reduced-transparency fallback and canonical tokens unchanged. Prior CI 174/186; candidate CI and manual acceptance pending.
 
 ## Unreleased — Inherited Glass, canonical Select and uniform KPI

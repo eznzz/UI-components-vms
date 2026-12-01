@@ -72,7 +72,6 @@ body > .umds-wallpaper-layer{display:none;background-image:none}
   background-image:var(--glass-light);
   box-shadow:var(--glass-floating-shadow,var(--umds-shadow-popover));
  }
- body[data-umds-appearance=glass] :is(.umds-notification-popup,.umds-notification-center-popup) .umds-notification-grid{background-color:transparent}
  body[data-umds-appearance=glass] .umds-notification-center-popup .umds-notification-context{background-color:var(--glass-float)}
  body[data-umds-appearance=glass] :is(.umds-desktop-notifications,.umds-mobile-notifications)[aria-expanded=true]{background-color:var(--glass-surface)}
  body[data-umds-appearance=glass] .umds-mobile-header .umds-mobile-notifications{background-color:var(--glass-kpi);background-image:none}
@@ -92,6 +91,10 @@ body > .umds-wallpaper-layer{display:none;background-image:none}
   background-color:var(--glass-base-surface);background-image:none;
  }
  body[data-umds-appearance=glass] :is(.content__card,.panel) :is(.umds-data-grid,.data-table){background-color:var(--umds-color-surface)}
+ /* Popup feeds are the transparent exception to nested Data Grid surfaces.
+    Keep this after the general grid rule (equal specificity in the catalog).
+    The reduced-transparency override below must remain last. */
+ body[data-umds-appearance=glass] :is(.umds-notification-popup,.umds-notification-center-popup) .umds-notification-grid{background-color:transparent}
  body[data-umds-appearance=glass] :is(.content__card,.panel) .umds-chart{background-color:transparent}
  body[data-umds-appearance=glass] :is(.content__card,.panel) :is(.content__card,.panel,.umds-error-page){background-color:var(--glass-child-surface);background-image:none}
  body[data-umds-appearance=glass] :is(.data-table,.umds-data-grid) tbody tr[aria-selected=true]>td{background-color:var(--umds-color-selected-bg)}
