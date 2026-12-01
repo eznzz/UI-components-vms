@@ -248,7 +248,7 @@ for(const dark of [false,true])test("Glass preview surfaces, persistence and Sol
  await page.setViewportSize({width:1280,height:900});await page.emulateMedia({colorScheme:dark?"dark":"light"});await page.goto("/");
  const body=page.locator("body"),rail=page.locator("#sidebar"),card=page.locator(".content__card").first(),glass=page.locator("#umdsGlass");
  const alpha=el=>el.evaluate(node=>{const color=getComputedStyle(node).backgroundColor;const slash=color.match(/\/\s*([\d.]+)(%)?\s*\)$/);if(slash)return Number(slash[1])/(slash[2]?100:1);const rgba=color.match(/^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/);if(rgba)return Number(rgba[1]);if(/^rgb\(|^color\(/.test(color))return 1;if(color==="transparent")return 0;throw new Error("Unexpected computed color: "+color);});
- const blur=el=>el.evaluate(node=>{const css=getComputedStyle(node);return css.backdropFilter||css.webkitBackdropFilter||"none";});
+ const blur=el=>el.evaluate(node=>{const css=getComputedStyle(node);return [css.getPropertyValue("backdrop-filter"),css.getPropertyValue("-webkit-backdrop-filter")].find(v=>v&&v!=="none")||"none";});
  const supported=await page.evaluate(()=> (CSS.supports("backdrop-filter","blur(12px)")||CSS.supports("-webkit-backdrop-filter","blur(12px)"))&&CSS.supports("background-color","color-mix(in srgb, white 94%, transparent)")&&!matchMedia("(prefers-reduced-transparency: reduce)").matches);
  await expect(body).toHaveAttribute("data-umds-appearance","solid");expect(await alpha(rail)).toBe(1);
  await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();await glass.check();
@@ -272,7 +272,7 @@ for(const dark of [false,true])test("Glass preview surfaces, persistence and Sol
 for(const dark of [false,true])test("shared Glass contract in component catalog and Classic "+(dark?"dark":"light"),async({page})=>{
  await page.emulateMedia({colorScheme:dark?"dark":"light"});await page.setViewportSize({width:1280,height:900});await page.goto("/components/");
  const supported=await page.evaluate(()=> (CSS.supports("backdrop-filter","blur(12px)")||CSS.supports("-webkit-backdrop-filter","blur(12px)"))&&CSS.supports("background-color","color-mix(in srgb, white 94%, transparent)")&&!matchMedia("(prefers-reduced-transparency: reduce)").matches);
- const read=el=>el.evaluate(node=>{const c=getComputedStyle(node),v=c.backgroundColor;const slash=v.match(/\/\s*([\d.]+)(%)?\s*\)$/),rgba=v.match(/^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/);return {alpha:slash?Number(slash[1])/(slash[2]?100:1):rgba?Number(rgba[1]):v==="transparent"?0:1,blur:c.backdropFilter||c.webkitBackdropFilter||"none",opacity:c.opacity};});
+ const read=el=>el.evaluate(node=>{const c=getComputedStyle(node),v=c.backgroundColor;const slash=v.match(/\/\s*([\d.]+)(%)?\s*\)$/),rgba=v.match(/^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/);return {alpha:slash?Number(slash[1])/(slash[2]?100:1):rgba?Number(rgba[1]):v==="transparent"?0:1,blur:[c.getPropertyValue("backdrop-filter"),c.getPropertyValue("-webkit-backdrop-filter")].find(v=>v&&v!=="none")||"none",opacity:c.opacity};});
  const header=page.locator(".site-header"),panel=page.locator(".panel").first(),grid=page.locator(".data-table").first();
  await page.locator("#glass-toggle").click();await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","glass");
  await expect.poll(async()=>(await read(header)).alpha).toBeCloseTo(supported ? .94 : 1,2);
