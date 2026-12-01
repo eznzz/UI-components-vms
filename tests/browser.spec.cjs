@@ -216,7 +216,7 @@ for(const width of [320,390,1280])test("notification popup and independent Seen 
 for(const width of [320,1280])test("notification item opens module and marks only that event Seen "+width,async({page})=>{
  await page.setViewportSize({width,height:844});await page.goto("/");
  const bell=page.locator(width<768?".umds-mobile-notifications":".umds-notification-area a"),popup=page.locator("#umdsNotificationPopup"),item=popup.locator('[data-umds-open-event="object-horizon"]');
- await bell.click();await expect(item).toBeVisible();const marker=item.locator(".umds-badge.umds-unseen-marker");await expect(marker).toHaveText("Новое");await expect(marker.locator(".umds-dot")).toHaveCSS("width","6px");await expect(popup.locator(".umds-event-item button")).toHaveCount(0);
+ await bell.click();await expect(item).toBeVisible();const grid=popup.getByRole("table",{name:"Последние уведомления"});await expect(grid).toHaveClass(/umds-data-grid/);await expect(grid.locator("tbody tr")).toHaveCount(5);await expect(item.locator("..")).toHaveJSProperty("tagName","TD");const marker=item.locator(".umds-badge.umds-unseen-marker");await expect(marker).toHaveText("Новое");await expect(marker.locator(".umds-dot")).toHaveCSS("width","6px");await expect(popup.locator(".umds-event-item button")).toHaveCount(0);const bounds=await grid.boundingBox();const panelBounds=await popup.boundingBox();expect(bounds.x+bounds.width).toBeLessThanOrEqual(panelBounds.x+panelBounds.width+1);
  await expect(popup.getByText("К разделу",{exact:true})).toHaveCount(0);
  await item.focus();await page.keyboard.press("Enter");
  await expect(popup).toBeHidden();await expect(page).toHaveURL(/#objects$/);await expect(page.locator("#objects h2")).toBeFocused();
@@ -247,13 +247,13 @@ for(const width of [390,1280])test("system theme panel order and canonical roles
 for(const dark of [false,true])test("Glass preview surfaces, persistence and Solid fallback "+(dark?"dark":"light"),async({page},info)=>{
  await page.setViewportSize({width:1280,height:900});await page.emulateMedia({colorScheme:dark?"dark":"light"});await page.goto("/");
  const body=page.locator("body"),rail=page.locator("#sidebar"),card=page.locator(".content__card").first(),glass=page.locator("#umdsGlass");
- const alpha=el=>el.evaluate(node=>{const canvas=document.createElement("canvas");canvas.width=canvas.height=1;const ctx=canvas.getContext("2d");ctx.fillStyle=getComputedStyle(node).backgroundColor;ctx.fillRect(0,0,1,1);return ctx.getImageData(0,0,1,1).data[3]/255;});
+ const alpha=el=>el.evaluate(node=>{const color=getComputedStyle(node).backgroundColor;const slash=color.match(/\/\s*([\d.]+)(%)?\s*\)$/);if(slash)return Number(slash[1])/(slash[2]?100:1);const rgba=color.match(/^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/);if(rgba)return Number(rgba[1]);if(/^rgb\(|^color\(/.test(color))return 1;if(color==="transparent")return 0;throw new Error("Unexpected computed color: "+color);});
  const blur=el=>el.evaluate(node=>{const css=getComputedStyle(node);return css.backdropFilter||css.webkitBackdropFilter||"none";});
  const supported=await page.evaluate(()=> (CSS.supports("backdrop-filter","blur(12px)")||CSS.supports("-webkit-backdrop-filter","blur(12px)"))&&CSS.supports("background-color","color-mix(in srgb, white 94%, transparent)")&&!matchMedia("(prefers-reduced-transparency: reduce)").matches);
  await expect(body).toHaveAttribute("data-umds-appearance","solid");expect(await alpha(rail)).toBe(1);
  await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();await glass.check();
  await expect(body).toHaveAttribute("data-umds-appearance","glass");await expect(body).toHaveAttribute("data-umds-typography","standard");
- expect(await alpha(rail)).toBeCloseTo(supported ? .94 : 1,2);expect(await alpha(card)).toBeCloseTo(supported ? .94 : 1,2);
+ await expect.poll(()=>alpha(rail)).toBeCloseTo(supported ? .94 : 1,2);await expect.poll(()=>alpha(card)).toBeCloseTo(supported ? .94 : 1,2);
  expect(await blur(rail)).toBe(supported?"blur(12px)":"none");expect(await blur(card)).toBe("none");
  if(supported)expect(await alpha(page.locator(".umds-data-grid").first())).toBe(1);
  expect(await alpha(page.locator('tr[data-umds-unseen=true] td').first())).toBe(1);
