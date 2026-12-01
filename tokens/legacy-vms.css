@@ -173,4 +173,8 @@
   --vms-status-in-transit: var(--umds-status-in-transit);
   --vms-status-in-port: var(--umds-status-in-port);
   --vms-status-maintenance: var(--umds-status-maintenance);
+  --vms-color-unseen-bg: var(--umds-color-unseen-bg);
+  --vms-color-unseen-marker: var(--umds-color-unseen-marker);
+  --vms-unseen-marker-size: var(--umds-unseen-marker-size);
+  --vms-glass-opacity: var(--umds-glass-opacity);
 }
