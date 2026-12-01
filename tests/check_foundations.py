@@ -163,3 +163,14 @@ assert liquid_css.count("--liquid-filter-role: overlay") == 1
 assert "--umds-liquid-blur: 20px;" in tokens and "--umds-liquid-overlay-blur: 24px;" in tokens
 assert "--umds-liquid-saturation: 150%;" in tokens
 print("Liquid concrete filter role and token contract checks passed")
+
+# Owner-approved unified nested material reuses the Optical tint, not new filters.
+assert "--umds-glass-kpi-opacity: 0.32;" in tokens
+assert "--liquid-child:color-mix(in srgb,var(--umds-color-surface) calc(var(--umds-glass-kpi-opacity) * 100%),transparent)" in liquid_css
+assert "background-color:var(--liquid-child);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-glass-rim)" in liquid_css
+assert "background-color:var(--liquid-child-kpi)" in liquid_css
+print("Unified nested Glass material source checks passed")
+
+# Nested material must not inherit the legacy background transition.
+assert "[data-umds-layout=unified]" in liquid_css and "{transition-property:color}" in liquid_css
+print("Unified nested material transition contract passed")

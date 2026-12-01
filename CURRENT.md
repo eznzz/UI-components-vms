@@ -85,3 +85,9 @@ CI #646: 197/198; Notification Popup, Reduced Motion and all three packed geomet
 
 ## CI #651 corrective checkpoint
 Main 7516e7a: 196/198, all 60 geometry combinations passed. WebKit computed prefixed Liquid filter correctly; parent assertion assumed standard property exists. Chromium intrinsic notification growth exceeded viewport before re-positioning. Candidate anchors popup right edge in CSS layout and checks immediate bounds, verifies inactive supported filter aliases and catalog saturation. 198 scenarios preserved; CI and manual acceptance pending.
+
+## Owner-approved Unified nested Glass checkpoint
+Baseline main e472804d: CI #655 198/198, 60/60 geometry, 5/5 static; Pages #42 deployed. Owner approved replacing transparent Unified cards/KPIs/tables with canonical 32% nested optical tint, directional highlights and inset rims, with one live backdrop sheet and unchanged existing appearances. Added assertions to the existing Liquid scenario (198 tests and 60 geometry combinations retained). CI and manual visual/performance acceptance pending.
+
+## CI #658 attempt 2 corrective checkpoint
+195/198, static 5/5, geometry 60/60. All three engines failed the immediate #overview nested alpha assertion (Chromium .371241, Firefox .975, WebKit 1); legacy background transition is the likely cause. Candidate restricts permanent Unified nested material transitions to color, including Solid/fallback, and logs immediate/final computed color, independent decoded alpha, active transitions, tokens and both filter aliases. Exact 32% check retained, both catalog themes explicit; no changes to manifesto, tokens, filter roles or geometry. CI pending.

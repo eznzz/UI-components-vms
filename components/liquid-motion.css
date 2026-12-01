@@ -80,8 +80,25 @@ body[data-umds-appearance=liquid] .toc{background-color:var(--umds-color-surface
    display:block;position:absolute;inset:0;z-index:-1;border-radius:inherit;background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim);
    --liquid-filter-role: navigation;pointer-events:none
   }
-  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.content__card,.page .panel,.umds-compact-kpis>div):not([data-umds-glass-surface=solid]){background:transparent;box-shadow:none;border:0}
-  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-data-grid,.data-table):not([data-umds-glass-surface=solid]){background:transparent}
+  /* Material changes are atomic, including Solid islands and capability fallback.
+     Override the legacy card background transition without touching interactive controls
+     or temporary overlay motion. Use the same color-only policy as Optical Glass. */
+  body[data-umds-appearance=liquid][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.content__card,.panel,.chart-kpi,.umds-compact-kpis>div,[data-umds-glass-surface=card],.umds-data-grid,.data-table,.umds-data-grid thead,.data-table thead,.umds-data-group):not(.umds-dialog,.umds-confirm,.umds-notification-panel,.umds-notification-popup,.umds-menu-list,.umds-picker-list,.umds-context-list,.user-menu__dropdown,[data-umds-glass-surface=overlay],.umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *, .umds-menu-list *, .umds-picker-list *, .umds-context-list *, .user-menu__dropdown *, [data-umds-glass-surface=overlay] *){transition-property:color}
+  /* Owner-approved nested optical material: one live backdrop sheet only.
+     Reuse the canonical Optical 32% tint and inset rim, never add a filter.
+     Keep plots, chart-only wrappers and popup feeds transparent. */
+  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page){
+   --liquid-child:color-mix(in srgb,var(--umds-color-surface) calc(var(--umds-glass-kpi-opacity) * 100%),transparent);
+   --liquid-child-kpi:color-mix(in srgb,var(--umds-color-surface-subtle) calc(var(--umds-glass-kpi-opacity) * 100%),transparent);
+  }
+  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.content__card,.panel,.chart-kpi,.umds-compact-kpis>div,[data-umds-glass-surface=card]):not([data-umds-glass-surface=solid], [data-umds-glass-surface=solid] *, [data-umds-glass-surface=overlay], [data-umds-glass-surface=overlay] *, .umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *, .umds-menu-list *, .umds-picker-list *, .umds-context-list *, .user-menu__dropdown *){
+   background-color:var(--liquid-child);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-glass-rim)
+  }
+  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.chart-kpi,.umds-compact-kpis>div):not([data-umds-glass-surface=solid], [data-umds-glass-surface=solid] *, [data-umds-glass-surface=overlay] *, .umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *){background-color:var(--liquid-child-kpi)}
+  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.umds-data-grid,.data-table):not([data-umds-glass-surface=solid], [data-umds-glass-surface=solid] *, [data-umds-glass-surface=overlay] *, .umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *){background-color:var(--liquid-child)}
+  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.umds-data-grid,.data-table):not([data-umds-glass-surface=solid], [data-umds-glass-surface=solid] *, [data-umds-glass-surface=overlay] *, .umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *) :is(thead,.umds-data-group){background-color:var(--liquid-child-kpi)}
+  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.umds-chart,.chart-panel:not(.content__card):not(.panel)):not([data-umds-glass-surface=solid], [data-umds-glass-surface=solid] *){background:transparent;box-shadow:none}
+  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) [data-umds-glass-surface=solid] :is(.content__card,.panel,.chart-kpi,.umds-compact-kpis>div,.umds-data-grid,.data-table){background-color:var(--umds-color-surface);background-image:none;box-shadow:none}
 @media(prefers-reduced-motion:reduce){body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-desktop-notifications,.umds-mobile-notifications,.umds-mobile-burger,.umds-notification-trigger,.umds-rail-toggle):active{transform:none}}
 
 @media (prefers-reduced-transparency:reduce){body[data-umds-appearance=liquid]>.umds-wallpaper-layer{display:none;background-image:none}}
