@@ -77,3 +77,30 @@ for name in ("midnight-depth-light", "midnight-depth-dark", "prism-glass-light",
     assert 0 < len(data) <= 350000, (wallpaper, len(data))
     assert data[:4] == b"RIFF" and data[8:12] == b"WEBP", wallpaper
 print("Glass wallpaper asset checks passed")
+
+# Static Glass has no live blur or filter, and all four exact soft raster assets exist.
+import hashlib
+soft_hashes = {
+    "midnight-depth-light": "a666383669039b7f27519b72c5548372c3a5b9ea",
+    "midnight-depth-dark": "74a9532c6b778bcdb25e1ac246e541e107d1bb00",
+    "prism-glass-light": "3b73a08a07a7e2a9db2bf997632a7e716637547b",
+    "prism-glass-dark": "c08986e26d027b50abeb5376cef2367228c60928",
+}
+glass_css = (root / "components/glass.css").read_text()
+assert not re.search(r"(?<![-\w])(?:-webkit-)?(?:backdrop-)?filter\s*:", glass_css)
+for name, sha in soft_hashes.items():
+    data = (root / "assets/glass" / (name + "-soft.webp")).read_bytes()
+    assert 0 < len(data) <= 350000
+    assert data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+    assert hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == sha
+    assert name + "-soft.webp" in glass_css
+    assert name + ".webp" in glass_css
+for filename in ("index.html", "compact.html"):
+    html = (root / filename).read_text()
+    sidebar = html.split('<aside class="sidebar"', 1)[1].split("</aside>", 1)[0]
+    assert 'data-umds-center' not in sidebar
+    assert 'href="#notifications"' not in sidebar
+    assert 'data-count-kind="attention"' not in sidebar
+    assert html.count('class="umds-desktop-notifications"') == 1
+    assert html.count('class="umds-mobile-notifications"') == 1
+print("Static Glass and notification placement checks passed")
