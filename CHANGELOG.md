@@ -94,3 +94,6 @@
 
 ### Data Grid default for structured records
 All enumerated section datasets (notifications, files, locations, people, objects, reports, logs and other records) use the existing canonical Data Grid by default. Use native table semantics, semantic headers, density tokens, managed scroll, and shared Seen/Unseen state. Compact popups may use a single composite column; do not introduce a second table family or card-mode default. Navigation, form choices, KPI summaries and non-tabular explanatory content retain their canonical components. Charts retain a Data Grid text equivalent. Dashboard records are fictional; host owns real data and permissions.
+
+
+2026-12-01 — Unseen background softened to #F5F6F8 (Light) / #262C36 (Dark). The existing Новое badge is the primary indicator; selected colors and marker remain unchanged. Applies to all canonical unseen surfaces, Solid and Glass. No decorative glow, animation or opacity changes.
