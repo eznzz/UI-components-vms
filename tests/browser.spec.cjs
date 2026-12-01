@@ -98,3 +98,24 @@ for(const dark of [false,true])test("Analytical Edition computed styles "+(dark?
  await expect(page.locator(".umds-textarea").first()).toHaveCSS("border-top-color",border);
  await expect(page.locator(".data-table th").first()).toHaveCSS("font-weight","500");
 });
+
+for(const dark of [false,true])test("Typography reference roles "+(dark?"dark":"light"),async({page})=>{
+ await page.addInitScript(d=>localStorage.setItem("umds-theme",d?"dark":"light"),dark);
+ await page.goto("/components/");
+ const roles=[["caption",12,400,16],["label",13,500,18],["body",14,400,20],["button",14,500,20],["input",14,400,20],["navigation",14,500,20],["data",14,400,20],["data-compact",13,400,18],["table-header",12,500,16],["badge",12,500,16],["section",15,500,22],["panel",17,600,24],["heading",20,600,28],["page-title",24,600,32],["display",32,700,40],["kpi",32,600,40],["chart-label",12,400,16],["mobile-input",16,400,24],["brand",14,700,20],["brand-compact",12,700,16],["brand-mark",20,600,24],["avatar",13,600,18],["avatar-large",16,600,24],["profile-name",14,600,20],["rail",12,500,16],["rail-active",12,600,16],["body-emphasis",14,600,20],["navigation-active",14,600,20]];
+ const check=async(el,s,w,l)=>{
+  await expect(el).toHaveCSS("font-size",s+"px");await expect(el).toHaveCSS("font-weight",String(w));await expect(el).toHaveCSS("line-height",l+"px");
+  expect(await el.evaluate(e=>getComputedStyle(e).fontFamily.replace(/["']/g,"").replace(/\s+/g,""))).toBe("Inter,Arial,sans-serif");
+ };
+ for(const [r,s,w,l] of roles)await check(page.locator(".type-"+r).first(),s,w,l);
+ await check(page.locator(".button.primary").first(),14,500,20);
+ await check(page.locator(".field label").first(),13,500,18);
+ await check(page.locator("#adv-combo-input"),14,400,20);
+ await check(page.locator(".umds-textarea").first(),14,400,20);
+ await check(page.locator(".data-table th").first(),12,500,16);
+ await page.goto("/");
+ await check(page.locator(".sidebar__nav a.active"),12,600,16);
+ await check(page.locator(".sidebar__nav a:not(.active)").first(),12,500,16);
+ await check(page.locator("#userTrigger .avatar"),13,600,18);
+ await check(page.locator(".umds-compact-kpis strong").first(),32,600,40);
+});

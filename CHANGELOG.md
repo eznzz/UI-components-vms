@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Typography normalization
+- Restrict text stack to Inter and Arial, generic sans-serif last; retain icon-only Font Awesome. Deprecate mono token as read alias. Normalize component typography, add named profile/rail/brand roles and numeric-cell contract. Add strict reference governance, catalog samples and regression tests. CI/manual review pending.
+
 ## Unreleased — Light surface refinement
 - Light surface-subtle #E9EBEF → #EFF0F3 globally, including Compact Sidebar and KPI tiles; preserve Dark and other tokens. Update catalog, docs and computed-style tests.
 

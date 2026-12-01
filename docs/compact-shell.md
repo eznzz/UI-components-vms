@@ -12,3 +12,5 @@ Canonical App Shell layout for new work, not a palette or a separate component f
 - Review fixed 98px rail at 320–1920 viewport widths, short screens, Light/Dark, focus and profile popup clipping, 200% zoom, touch, long labels, screenshots and assistive technology. Layout and geometry accepted by the owner on 2026-12-01; Compact promoted to canonical and decorative shell borders removed at owner request. Actual browser screenshots, physical devices and accessibility acceptance remain open; no Stable release or consumer migration approval.
 
 Sidebar and nested KPI tile backgrounds share surface-subtle (#EFF0F3 Light / #242831 Dark); no shell-specific color override.
+
+Typography roles: rail 12/500/16, rail-active 12/600/16, brand-compact 12/700/16, brand-mark 20/600/24, avatar 13/600/18, avatar-large 16/600/24, profile-name 14/600/20 and caption 12/400/16. Same exact tokens in both themes.

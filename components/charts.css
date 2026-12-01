@@ -16,7 +16,7 @@
 .umds-chart.sparkline{min-height:80px;max-width:320px}
 @media(max-width:850px){.chart-grid{grid-template-columns:1fr}}
 
-.chart-panel svg text { font-family: var(--umds-font-body); font-size: var(--umds-type-chart-label-size); font-weight: var(--umds-type-chart-label-weight); }
-.chart-panel svg text.umds-chart-total { font-size: var(--umds-type-page-title-size); font-weight: var(--umds-type-kpi-weight); }
+.chart-panel svg text { font-family: var(--umds-font-body); ;font-size:var(--umds-type-chart-label-size);font-weight:var(--umds-type-chart-label-weight);line-height:var(--umds-type-chart-label-line);}
+.chart-panel svg text.umds-chart-total { ;font-size:var(--umds-type-page-title-size);font-weight:var(--umds-type-page-title-weight);line-height:var(--umds-type-page-title-line);}
 
 @media(max-width:480px){.chart-grid{grid-template-columns:minmax(0,1fr)}.chart-panel,.umds-chart,.chart-panel details{min-width:0;max-width:100%}.chart-panel details{overflow-x:auto}}

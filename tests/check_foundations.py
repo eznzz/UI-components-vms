@@ -40,3 +40,15 @@ for p in [root / "style.css", root / "tokens/tokens.css", * (root / "components"
 print("Namespace and token alias checks passed")
 
 assert (root / "index.html").read_bytes() == (root / "compact.html").read_bytes(), "Canonical dashboard and compatibility demo must match"
+
+# Canonical typography guard: exactly two named text families; no raw text sizes/weights.
+assert re.search(r"--umds-font-body:\s*'Inter', Arial, sans-serif;", tokens)
+assert re.search(r"--umds-font-mono:\s*var\(--umds-font-body\);", tokens)
+for p in [root / "style.css", *(root / "components").glob("*.css")]:
+    css = re.sub(r"/\*.*?\*/", "", p.read_text(), flags=re.S)
+    assert not re.search(r"(?<![-\w])font-(?:size|weight)\s*:\s*\d", css), p
+    for value in re.findall(r"(?<![-\w])font-family\s*:\s*([^;}]+)", css):
+        assert value.strip() in ("inherit","var(--umds-font-body)","var(--font-body)"), (p,value)
+    for value in re.findall(r"(?<![-\w])font\s*:\s*([^;}]+)", css):
+        assert value.strip() == "inherit", (p,value)
+print("Typography reference static checks passed")

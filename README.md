@@ -90,3 +90,6 @@ Approved neutral Light/Dark palette and Inter roles; Primary unchanged, function
 
 ## Canonical Analytical Edition
 Graphite & Midnight Blue · Solid Active. Industry-neutral monitoring and decision intelligence presentation for data-driven company optimization. See [Foundations](docs/foundations.md), [Compact Shell](docs/compact-shell.md) and [Constitution](docs/DESIGN_SYSTEM_CONSTITUTION.md). Supersedes the prior Minimal Enterprise palette; retains typography and geometry. No calculation engine or stable release implied.
+
+## Typography reference contract
+Inter (open font) + Arial (installed fallback), generic sans-serif last. Font Awesome is icon-only. Use the exact canonical role/variant/state from [Typography](docs/typography.md) and [Component standards](docs/components.md); no independent consumer typography overrides.
