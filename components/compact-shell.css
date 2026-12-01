@@ -99,7 +99,6 @@
 .umds-event-meta{color:var(--umds-color-muted);font-size:var(--umds-type-caption-size);font-weight:var(--umds-type-caption-weight);line-height:var(--umds-type-caption-line)}
 .umds-seen-action{cursor:pointer}
 .umds-seen-action:focus-visible,.umds-mobile-notifications:focus-visible,.umds-event-filters select:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:-2px}
-[data-umds-unseen=true],tr[data-umds-unseen=true]>td{background:var(--umds-color-unseen-bg)}
 [data-umds-unseen=false]>.umds-unseen-marker,[data-umds-unseen=false] .umds-unseen-marker{display:none}
 @media(max-width:767px){
  .umds-shell-compact .umds-notification-area{display:none}
@@ -156,8 +155,6 @@
 .umds-notification-grid{table-layout:fixed;background:var(--umds-color-surface)}
 .umds-notification-grid td{vertical-align:middle}
 .umds-notification-grid .umds-notification-item-link{padding:0;min-height:0;font:inherit;gap:0 var(--umds-space-2);position:relative}
-.umds-notification-grid tr[data-umds-unseen=true] td{background:var(--umds-color-unseen-bg)}
-.umds-notification-grid tr[data-umds-unseen=false] td{background:var(--umds-color-surface)}
 
 /* Align badge beside event text without splitting the clickable grid cell. */
 .umds-notification-grid .umds-notification-item-link{grid-template-columns:minmax(0,1fr);align-items:center}
