@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Manifest typography and KPI catalog specimens
+- Bind chart KPI cards explicitly to the canonical `--umds-font-body` stack and the label/KPI/caption role tokens. Add the four Dashboard KPI data cards to Components and verify data parity and computed typography in browser/static checks.
+
 ## Unreleased — v1.2 RC Liquid & Motion composition
 - Add independent Liquid Glass preference and bounded live backdrop material with Solid fallback; retain Optical and Solid.
 - Animate mobile drawer and temporary surfaces with reduced-motion fallback.
