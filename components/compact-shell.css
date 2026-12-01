@@ -104,8 +104,6 @@
 .umds-seen-action{cursor:pointer}
 .umds-seen-action:focus-visible,.umds-mobile-notifications:focus-visible,.umds-event-filters select:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:-2px}
 [data-umds-unseen=true],tr[data-umds-unseen=true]>td{background:var(--umds-color-unseen-bg)}
-.umds-unseen-marker{display:inline-flex;align-items:center;gap:var(--umds-space-1);color:var(--umds-color-unseen-marker);font-size:var(--umds-type-caption-size);font-weight:var(--umds-type-label-weight);line-height:var(--umds-type-caption-line)}
-.umds-unseen-marker::before{content:"";width:var(--umds-unseen-marker-size);height:var(--umds-unseen-marker-size);border-radius:50%;background:currentColor;flex-shrink:0}
 [data-umds-unseen=false]>.umds-unseen-marker,[data-umds-unseen=false] .umds-unseen-marker{display:none}
 @media(max-width:767px){
  .umds-shell-compact .umds-notification-area{display:none}
