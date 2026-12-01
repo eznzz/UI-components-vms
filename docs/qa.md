@@ -13,3 +13,5 @@ Review actual screenshots from the exact candidate commit, both themes, desktop 
 Manual matrix: both themes, 320/360/375/390/428/600/768/1024/1280/1440/1920 widths, 200% zoom, keyboard-only, reduced motion, localized long strings, popup clipping, native dates, file preview fallback, focus restoration, actual iOS Safari and Android Chrome, screen reader. No approved screenshot baseline yet. WCAG 2.2 AA is a target, not certification. Consumers may synchronize only a reviewed pinned snapshot after visual approval.
 
 Canonical Dashboard at index.html: verify Compact rail geometry, no Topbar, bottom profile, footer, absence of decorative borders/shadows, bounded disclosure and persisted theme across Compact/Classic. Retain Classic regressions at classic.html. Component catalog remains its dedicated documentation shell.
+
+Compact rail must measure 98 CSS px at every tested viewport width in Light/Dark; no demo width override. Check narrow content, disclosure containment and functional control boundaries.

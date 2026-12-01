@@ -22,3 +22,5 @@ Core static/browser gates and visual review before consumer adoption. Full-kit r
 
 ## Canonical App Shell
 [Compact Shell](compact-shell.md) — layout accepted 2026-12-01; implementation QA pending, not a new component family or release. Compact is the default reference; Classic is compatibility-only. Decorative shell borders removed; revised CI pending.
+
+Owner-approved refinement: single 98px Compact rail at every viewport width and in both themes; previous width variants removed. Revised QA pending.

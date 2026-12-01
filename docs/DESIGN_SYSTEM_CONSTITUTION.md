@@ -8,7 +8,7 @@ The canonical UI source is eznzz/UMDS-kit. The system is framework-free HTML/CSS
 - Light and Dark share typography, spacing and geometry. Use semantic foreground/background pairs, especially primary/on-primary. Resolve theme-dependent aliases at the consuming scope or body.
 - Use a 4px spacing scale (4, 8, 12, 16, 20, 24, 32, 40, 48, 64 at 16px reference root), control sizes 32/40/48 and radius 6 for controls, 8 for panels, 12 for cards/modals, 999 for pills. Component-specific exceptions must be documented.
 - Semantic warning/info/destructive colors, Flat UI, icon sizing, density and breakpoint policies are defined in Foundations. Apply tokens incrementally; browser verification and remaining migration are required.
-- Use [Compact Shell](compact-shell.md) as the canonical App Shell: narrow left rail, bottom profile, page-local title, no global Topbar and text footer. Classic Sidebar/Topbar/Content is retained for compatibility only. Extend shared patterns rather than duplicating shell logic. Breakpoints may be content-driven; document them.
+- Use [Compact Shell](compact-shell.md) as the canonical App Shell: fixed 98px left rail (shell-specific exception to spacing scale), bottom profile, page-local title, no global Topbar and text footer. Classic Sidebar/Topbar/Content is retained for compatibility only. Extend shared patterns rather than duplicating shell logic. Breakpoints may be content-driven; document them.
 
 ## Components and patterns
 - Reuse existing components first. Separate reusable CSS/JS behavior from catalog-only demos and product data. Use native semantics where possible; avoid page-specific IDs in reusable modules.
