@@ -53,6 +53,15 @@ for p in [root / "style.css", *(root / "components").glob("*.css")]:
         assert value.strip() in ("inherit","var(--umds-font-body)","var(--font-body)"), (p,value)
     for value in re.findall(r"(?<![-\w])font\s*:\s*([^;}]+)", css):
         assert value.strip() == "inherit", (p,value)
+# KPI card specimens must use the canonical text stack and mirror Dashboard data.
+charts_css = (root / "components/charts.css").read_text()
+catalog_html = (root / "components/index.html").read_text()
+chart_section = catalog_html.split('<section id="charts"', 1)[1].split('<section id="breadcrumbs"', 1)[0]
+assert ".chart-kpi-grid .chart-kpi{".replace(" ", "") in charts_css.replace(" ", "")
+assert "font-family:var(--umds-font-body)" in charts_css
+assert len(re.findall(r'<article class="chart-kpi" data-kpi=', chart_section)) == 4
+for value in ("128", "112", "11", "99,8%"):
+    assert re.search(r'<strong class="kpi-value">' + re.escape(value) + r'</strong>', chart_section)
 print("Typography reference static checks passed")
 
 # Disabled module remains distinguishable without relying on opacity.
