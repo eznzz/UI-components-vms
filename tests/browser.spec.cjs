@@ -362,6 +362,14 @@ test("dashboard uses shared analytical components and functional object filters"
  await page.locator("#umdsObjectSearch").fill("Horizon");await expect(page.locator("#objects tbody tr:visible")).toHaveCount(1);await expect(page.locator("#umdsObjectResults")).toHaveText("1 / 3 записей");
  await page.locator("#umdsObjectStatus").selectOption("Активен");await expect(page.locator("#objects tbody tr:visible")).toHaveCount(0);await page.locator("#umdsObjectSearch").fill("");await expect(page.locator("#objects tbody tr:visible")).toHaveCount(2);
  await page.locator("#umdsObjectStatus").selectOption("");await page.locator('#objects [data-umds-seen="object-horizon"]').click();await expect(page.locator("#umdsKpiNewEvents")).toHaveText("10");expect(errors).toEqual([]);
+ await page.goto("/components/");
+ const catalogCards=page.locator("#charts .chart-kpi-grid .chart-kpi");await expect(catalogCards).toHaveCount(4);
+ for(const [index,value] of ["128","112","11","99,8%"].entries())await expect(catalogCards.nth(index).locator(".kpi-value")).toHaveText(value);
+ const type=await catalogCards.first().evaluate(el=>{const body=getComputedStyle(document.body),card=getComputedStyle(el),value=getComputedStyle(el.querySelector(".kpi-value"));return {cardFamily:card.fontFamily.replace(/["']/g,"").replace(/\\s+/g," ").trim(),bodyFamily:body.fontFamily.replace(/["']/g,"").replace(/\\s+/g," ").trim(),manifestFamily:body.getPropertyValue("--umds-font-body").replace(/["']/g,"").replace(/\\s+/g," ").trim(),valueSize:value.fontSize,valueWeight:value.fontWeight,valueLine:value.lineHeight,kpiSize:body.getPropertyValue("--umds-type-kpi-size").trim(),kpiWeight:body.getPropertyValue("--umds-type-kpi-weight").trim(),kpiLine:body.getPropertyValue("--umds-type-kpi-line").trim(),rootSize:getComputedStyle(document.documentElement).fontSize};});
+ const toPx=v=>v.endsWith("rem")?(parseFloat(v)*parseFloat(type.rootSize))+"px":v;
+ expect(type.cardFamily).toBe(type.bodyFamily);expect(type.bodyFamily).toBe(type.manifestFamily);
+ expect(type.valueSize).toBe(toPx(type.kpiSize));expect(type.valueWeight).toBe(type.kpiWeight);expect(type.valueLine).toBe(toPx(type.kpiLine));
+ expect(errors).toEqual([]);
 });
 test("shared notification center in catalog has dot-only rows, context and close",async({page})=>{
  await page.goto("/components/");const root=page.locator("#notification-demo"),trigger=root.locator(".umds-notification-trigger"),panel=root.locator(".umds-notification-panel"),more=root.locator("[data-notification-more]"),menu=root.locator(".umds-notification-context");
