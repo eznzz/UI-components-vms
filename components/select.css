@@ -5,7 +5,7 @@ select.umds-select{
  inline-size:100%;min-inline-size:0;max-inline-size:100%;min-block-size:var(--umds-input-height);
  padding-block:var(--umds-space-1);padding-inline-start:var(--umds-input-padding-x);
  padding-inline-end:var(--umds-space-10);border:1px solid var(--umds-color-control-border);
- border-radius:var(--umds-input-radius);background-color:var(--umds-select-background,var(--umds-color-input-bg));
+ border-radius:var(--umds-input-radius);background-color:var(--umds-color-input-bg);
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23596373' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
  background-repeat:no-repeat;background-position:right var(--umds-input-padding-x) center;background-size:var(--umds-icon-sm);
  color:var(--umds-color-text);font-family:var(--umds-font-body);font-size:var(--umds-type-input-size);
