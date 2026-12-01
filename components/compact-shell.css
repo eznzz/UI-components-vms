@@ -133,10 +133,6 @@
 .umds-event-activate:hover{text-decoration:underline}
 
 /* Notification rows are a single accessible navigation target. */
-.umds-notification-item-link{display:grid;gap:var(--umds-space-1);padding:var(--umds-space-3);min-height:var(--umds-touch-target);color:var(--umds-color-text);text-decoration:none;overflow-wrap:anywhere;font-size:var(--umds-type-body-size);line-height:var(--umds-type-body-line);font-weight:var(--umds-type-body-weight)}
-.umds-notification-item-link strong{font-weight:var(--umds-type-body-emphasis-weight)}
-.umds-notification-item-link:hover strong{text-decoration:underline}
-.umds-notification-item-link:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:-2px}
 
 /* System theme panel: canonical roles and 4px spacing grid. */
 .umds-shell-compact #umdsThemePanel{padding:0;gap:var(--umds-space-4);font-family:var(--umds-font-body);font-size:var(--umds-type-body-size);font-weight:var(--umds-type-body-weight);line-height:var(--umds-type-body-line)}
@@ -154,12 +150,9 @@
 #umdsRecentGridScroll{flex:1 1 auto;min-width:0}
 .umds-notification-grid{table-layout:fixed;background:var(--umds-color-surface)}
 .umds-notification-grid td{vertical-align:middle}
-.umds-notification-grid .umds-notification-item-link{padding:0;min-height:0;font:inherit;gap:0 var(--umds-space-2);position:relative}
 
 /* Align badge beside event text without splitting the clickable grid cell. */
-.umds-notification-grid .umds-notification-item-link{grid-template-columns:minmax(0,1fr);align-items:center}
-.umds-notification-grid .umds-notification-item-link strong{grid-column:1;grid-row:1}
-.umds-notification-grid .umds-notification-item-link .umds-event-meta{grid-column:1;grid-row:2}
+
 
 /* Dashboard uses the same grid frame and density rules as the component kit. */
 .umds-shell-compact .content__card{border-radius:var(--umds-radius-card);min-width:0;overflow-wrap:anywhere}
@@ -168,7 +161,6 @@
 .umds-shell-compact .umds-data-scroll{min-width:0}
 .umds-shell-compact .umds-data-grid .umds-event-activate{min-height:0;font:inherit;text-decoration:underline;text-underline-offset:2px}
 .umds-shell-compact .umds-data-grid .umds-event-activate:focus-visible{outline-offset:2px}
-.umds-notification-grid .umds-notification-item-link:focus-visible{outline-offset:2px}
 @media(pointer:coarse){
  .umds-notification-grid .umds-notification-item-link,.umds-shell-compact .umds-data-grid .umds-event-activate{min-height:var(--umds-touch-target)}
 }
