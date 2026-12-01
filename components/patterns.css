@@ -14,7 +14,7 @@
 .umds-confirm p{overflow-wrap:anywhere;margin:var(--umds-space-3) 0 var(--umds-space-6)}
 .umds-confirm .umds-pattern-actions{justify-content:flex-end}
 .umds-data-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-panel)}
-.umds-data-grid{width:100%;border-collapse:collapse;text-align:start;font-family:var(--umds-font-body);color:var(--umds-color-text);font-size:var(--umds-type-data-size);font-weight:var(--umds-type-data-weight);line-height:var(--umds-type-data-line);}
+.umds-data-grid{background:var(--umds-color-surface);width:100%;border-collapse:collapse;text-align:start;font-family:var(--umds-font-body);color:var(--umds-color-text);font-size:var(--umds-type-data-size);font-weight:var(--umds-type-data-weight);line-height:var(--umds-type-data-line);}
 .umds-data-grid caption{text-align:start;padding:var(--umds-space-2);font-size:var(--umds-type-body-emphasis-size);font-weight:var(--umds-type-body-emphasis-weight);line-height:var(--umds-type-body-emphasis-line);}
 .umds-data-grid :is(th,td){height:var(--umds-row-default);box-sizing:border-box;padding:var(--umds-space-2) var(--umds-space-3);border-bottom:1px solid var(--umds-color-border);text-align:start;overflow-wrap:anywhere}
 .umds-data-grid th{font-weight:var(--umds-type-table-header-weight);font-size:var(--umds-type-table-header-size);line-height:var(--umds-type-table-header-line)}
