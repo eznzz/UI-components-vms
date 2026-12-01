@@ -10,17 +10,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tokens/tokens.css?v=optical-glass53">
+  <link rel="stylesheet" href="tokens/tokens.css?v=chart54">
   <link rel="stylesheet" href="style.css?v=1.1-rc4">
   <link rel="stylesheet" href="components/patterns.css?v=48">
-  <link rel="stylesheet" href="components/charts.css?v=49">
+  <link rel="stylesheet" href="components/charts.css?v=54">
   <link rel="stylesheet" href="components/essentials.css?v=48">
   <link rel="stylesheet" href="components/basic.css?v=48">
   <link rel="stylesheet" href="components/notification-center.css?v=51">
   <link rel="stylesheet" href="components/dashboard.css?v=48">
   <link rel="stylesheet" href="components/badge.css?v=1">
   <link rel="stylesheet" href="components/compact-shell.css?v=52">
-<link rel="stylesheet" href="components/responsive.css?v=51"><link rel="stylesheet" href="components/glass.css?v=9">
+<link rel="stylesheet" href="components/responsive.css?v=54"><link rel="stylesheet" href="components/glass.css?v=10">
 </head>
 <body>
 <div class="umds-wallpaper-layer" aria-hidden="true"></div>
@@ -80,7 +80,7 @@
         </div>
         <p class="umds-compact-note">Все данные демонстрационные.</p>
       </section>
-      <section id="reports" class="content__card"><h2>Активность</h2><div class="chart-panel"><div id="chart-area" class="umds-chart" role="img" aria-label="Динамика операций по месяцам: 42, 51, 47, 63, 59, 72"></div></div><div class="umds-data-scroll" data-width="narrow" tabindex="0" role="region" aria-label="Данные графика"><table class="umds-data-grid" aria-label="Динамика активности"><thead><tr><th scope="col">Период</th><th scope="col" data-numeric>Значение</th></tr></thead><tbody><tr><td>Май</td><td data-numeric>42</td></tr><tr><td>Июнь</td><td data-numeric>51</td></tr><tr><td>Июль</td><td data-numeric>47</td></tr><tr><td>Август</td><td data-numeric>63</td></tr><tr><td>Сентябрь</td><td data-numeric>59</td></tr><tr><td>Октябрь</td><td data-numeric>72</td></tr></tbody></table></div></section>
+      <section id="reports" class="content__card"><h2>Активность</h2><div class="chart-panel"><div id="chart-area" class="umds-chart" data-chart-width="full" role="img" aria-label="Динамика операций по месяцам: 42, 51, 47, 63, 59, 72"></div></div><div class="umds-data-scroll" data-width="narrow" tabindex="0" role="region" aria-label="Данные графика"><table class="umds-data-grid" aria-label="Динамика активности"><thead><tr><th scope="col">Период</th><th scope="col" data-numeric>Значение</th></tr></thead><tbody><tr><td>Май</td><td data-numeric>42</td></tr><tr><td>Июнь</td><td data-numeric>51</td></tr><tr><td>Июль</td><td data-numeric>47</td></tr><tr><td>Август</td><td data-numeric>63</td></tr><tr><td>Сентябрь</td><td data-numeric>59</td></tr><tr><td>Октябрь</td><td data-numeric>72</td></tr></tbody></table></div></section>
 <div class="chart-grid umds-dashboard-chart-grid"><section class="content__card chart-panel"><h2>Статусы объектов</h2><div id="chart-donut" class="umds-chart" role="img" aria-label="128 объектов: активны 112, ожидание 10, обслуживание 6"></div><details><summary>Данные графика</summary><div class="umds-data-scroll" tabindex="0" role="region" aria-label="Статусы объектов"><table class="umds-data-grid" data-density="compact"><thead><tr><th scope="col">Категория</th><th scope="col" data-numeric>Количество</th></tr></thead><tbody><tr><td><span class="umds-badge status-transit"><span class="umds-dot" aria-hidden="true"></span>Активен</span></td><td data-numeric>112</td></tr><tr><td><span class="umds-badge status-port"><span class="umds-dot" aria-hidden="true"></span>Ожидание</span></td><td data-numeric>10</td></tr><tr><td>Обслуживание</td><td data-numeric>6</td></tr></tbody></table></div></details></section><section class="content__card chart-panel"><h2>Операции по площадкам</h2><div id="chart-bar" class="umds-chart" role="img" aria-label="Площадка A 24, площадка B 38, площадка C 19"></div><details><summary>Данные графика</summary><div class="umds-data-scroll" tabindex="0" role="region" aria-label="Операции по площадкам"><table class="umds-data-grid" data-density="compact"><thead><tr><th scope="col">Категория</th><th scope="col" data-numeric>Количество</th></tr></thead><tbody><tr><td>Площадка A</td><td data-numeric>24</td></tr><tr><td>Площадка B</td><td data-numeric>38</td></tr><tr><td>Площадка C</td><td data-numeric>19</td></tr></tbody></table></div></details></section></div>
       <section id="objects" class="content__card"><h2>Объекты</h2><div class="umds-dashboard-filters"><label for="umdsObjectSearch">Поиск объектов</label><input id="umdsObjectSearch" type="search" placeholder="Название или ID"><label for="umdsObjectStatus">Статус</label><select id="umdsObjectStatus"><option value="">Все</option><option>Активен</option><option>Ожидание</option></select><span id="umdsObjectResults" role="status">3 записи</span></div><div class="umds-data-scroll" data-width="narrow" tabindex="0" role="region" aria-label="Реестр объектов"><table class="umds-data-grid" aria-label="Реестр объектов"><thead><tr><th scope="col" class="umds-data-name">Объект</th><th scope="col">ID</th><th scope="col">Статус</th></tr></thead><tbody><tr><td class="umds-data-name">Aurora</td><td>OBJ-001</td><td><span class="umds-badge status-transit"><span class="umds-dot" aria-hidden="true"></span>Активен</span></td></tr><tr data-umds-unseen="true" data-umds-event="object-horizon"><td class="umds-data-name"><span class="umds-dot umds-unseen-marker" role="img" aria-label="Новое"></span><button type="button" class="umds-event-activate" data-umds-seen="object-horizon">Horizon</button></td><td>OBJ-002</td><td><span class="umds-badge status-port"><span class="umds-dot" aria-hidden="true"></span>Ожидание</span></td></tr><tr data-umds-unseen="true" data-umds-event="object-orion"><td class="umds-data-name"><span class="umds-dot umds-unseen-marker" role="img" aria-label="Новое"></span><button type="button" class="umds-event-activate" data-umds-seen="object-orion">Orion</button></td><td>OBJ-003</td><td><span class="umds-badge status-transit"><span class="umds-dot" aria-hidden="true"></span>Активен</span></td></tr></tbody></table></div></section>
 <section class="content__card" id="tasks"><h2>Выполнение задач</h2><div class="umds-dashboard-tasks"><div class="umds-progress"><div class="umds-progress-head"><label for="task-0">Обновление данных</label><span>75%</span></div><progress id="task-0" value="75" max="100">75%</progress></div><div class="umds-progress"><div class="umds-progress-head"><label for="task-1">Формирование отчётов</label><span>100%</span></div><progress id="task-1" value="100" max="100">100%</progress></div><div class="umds-progress"><div class="umds-progress-head"><label for="task-2">Проверка объектов</label><span>48%</span></div><progress id="task-2" value="48" max="100">48%</progress></div></div></section>
@@ -93,7 +93,7 @@
 </div>
 <script src="script.js?v=50"></script>
 <script src="components/compact-shell-demo.js?v=48"></script>
-<script src="components/charts.js?v=49"></script>
+<script src="components/charts.js?v=54"></script>
 <script src="components/dashboard.js?v=48"></script>
 
 </body>
