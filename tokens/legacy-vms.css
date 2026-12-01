@@ -197,4 +197,8 @@
   --vms-glass-wallpaper-wash: var(--umds-glass-wallpaper-wash);
   --vms-glass-muted-ratio: var(--umds-glass-muted-ratio);
   --vms-glass-rim: var(--umds-glass-rim);
+  --vms-chart-compact-limit: var(--umds-chart-compact-limit);
+  --vms-chart-category-inline: var(--umds-chart-category-inline);
+  --vms-chart-axis-inline: var(--umds-chart-axis-inline);
+  --vms-chart-donut-inline: var(--umds-chart-donut-inline);
 }

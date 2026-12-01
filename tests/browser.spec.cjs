@@ -259,14 +259,15 @@ for(const dark of [false,true])test("Glass preview surfaces, persistence and Sol
  const kpi=page.locator(".umds-compact-kpis>div").first();await expect.poll(()=>alpha(kpi)).toBeCloseTo(supported ? .32 : 1,2);
  for(const surface of [rail,card]){if(supported){await expect(surface).toHaveCSS("background-image",/linear-gradient/);await expect(surface).toHaveCSS("box-shadow",/inset/);}else{await expect(surface).toHaveCSS("background-image","none");}await expect(surface).toHaveCSS("opacity","1");}
 
- if(supported)expect(await alpha(page.locator(".umds-data-grid").first())).toBe(1);
- expect(await alpha(page.locator('#objects .umds-data-grid'))).toBe(1);expect(await page.locator('#objects tr[data-umds-unseen=true] td').first().evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(await page.locator('#objects tbody tr').first().locator('td').first().evaluate(el=>getComputedStyle(el).backgroundColor));
+ expect(await alpha(page.getByRole("table",{name:"Динамика активности",exact:true}))).toBeCloseTo(supported ? .32 : 1,2);
+ expect(await alpha(page.locator("#umdsNotificationPopup .umds-notification-grid"))).toBeCloseTo(supported ? 0 : 1,2);
+ expect(await alpha(page.locator('#objects .umds-data-grid'))).toBeCloseTo(supported ? .32 : 1,2);expect(await alpha(page.locator('#umdsObjectStatus'))).toBeCloseTo(supported ? .65 : 1,2);expect(await alpha(page.locator('.umds-compact-footer'))).toBeCloseTo(supported ? .78 : 1,2);expect(await alpha(page.locator('.umds-desktop-notifications'))).toBeCloseTo(supported ? .78 : 1,2);expect(await page.locator('#objects tr[data-umds-unseen=true] td').first().evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(await page.locator('#objects tbody tr').first().locator('td').first().evaluate(el=>getComputedStyle(el).backgroundColor));
  expect(await alpha(page.locator(".sidebar__nav a.active"))).toBe(1);
  await expect(rail).toHaveCSS("opacity","1");
  await page.reload();await expect(body).toHaveAttribute("data-umds-appearance","glass");
  await info.attach("optical-glass-material-reference",{body:await page.screenshot({animations:"disabled"}),contentType:"image/png"});
  await info.attach("glass-rail-material",{body:await rail.screenshot({animations:"disabled"}),contentType:"image/png"});await info.attach("glass-information-material",{body:await card.screenshot({animations:"disabled"}),contentType:"image/png"});
- await page.locator(".umds-desktop-notifications").click();const popup=page.locator("#umdsNotificationPopup");await expect(popup).toBeVisible();expect(await blur(popup)).toBe("none");expect(await alpha(popup)).toBe(1);
+ await page.locator(".umds-desktop-notifications").click();const popup=page.locator("#umdsNotificationPopup");await expect(popup).toBeVisible();expect(await blur(popup)).toBe("none");expect(await alpha(popup)).toBeCloseTo(supported ? .90 : 1,2);if(supported){await expect(popup).toHaveCSS("background-image",/linear-gradient/);expect(await alpha(popup.locator(".umds-notification-grid"))).toBe(0);}
  await info.attach("glass-desktop",{body:await page.screenshot({animations:"disabled"}),contentType:"image/png"});
  await page.keyboard.press("Escape");await page.setViewportSize({width:390,height:844});
  expect(await blur(page.locator(".umds-mobile-header"))).toBe("none");
@@ -284,9 +285,10 @@ for(const dark of [false,true])test("shared Glass contract in component catalog 
  await expect.poll(async()=>(await read(header)).alpha).toBeCloseTo(supported ? .78 : 1,2);
  expect((await read(header)).blur).toBe("none");
  expect((await read(panel)).alpha).toBeCloseTo(supported ? .78 : 1,2);expect((await read(panel)).blur).toBe("none");expect((await read(panel)).opacity).toBe("1");if(supported){await expect(panel).toHaveCSS("background-image",/linear-gradient/);await expect(panel).toHaveCSS("box-shadow",/inset/);await expect(header).toHaveCSS("box-shadow",/inset/);}
- if(supported)expect((await read(grid)).alpha).toBe(1);expect((await read(grid)).blur).toBe("none");
- for(const selector of [".umds-menu-list",".umds-picker-list",".umds-context-list",".umds-notification-panel"]){const overlay=page.locator(selector).first();expect((await read(overlay)).blur).toBe("none");expect((await read(overlay)).alpha).toBe(1);}
- for(const selector of [".umds-dialog",".umds-confirm"]){const modal=page.locator(selector).first();expect((await read(modal)).blur).toBe("none");expect((await read(modal)).alpha).toBe(1);}
+ expect((await read(grid)).alpha).toBeCloseTo(supported ? .32 : 1,2);expect((await read(grid)).blur).toBe("none");
+ for(const selector of [".umds-menu-list",".umds-picker-list",".umds-context-list",".umds-notification-panel"]){const overlay=page.locator(selector).first();expect((await read(overlay)).blur).toBe("none");expect((await read(overlay)).alpha,selector+" material alpha").toBeCloseTo(supported ? .90 : 1,2);}
+ expect((await read(page.locator(".umds-notification-center-popup .umds-notification-grid"))).alpha).toBeCloseTo(supported ? 0 : 1,2);
+ for(const selector of [".umds-dialog",".umds-confirm"]){const modal=page.locator(selector).first();expect((await read(modal)).blur).toBe("none");expect((await read(modal)).alpha).toBeCloseTo(supported ? .90 : 1,2);}
  await page.goto("/classic.html");await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","glass");
  await page.goto("/");await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","glass");
  await page.goto("/components/");await expect(page.locator("#glass-toggle")).toHaveAttribute("aria-pressed","true");await page.locator("#glass-toggle").click();await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","solid");expect((await read(header)).alpha).toBe(1);
@@ -373,7 +375,7 @@ for(const width of [390,1280])test("Glass wallpaper collections follow resolved 
 
 test("dashboard uses shared analytical components and functional object filters",async({page})=>{
  await page.setViewportSize({width:1280,height:900});const errors=[];page.on("pageerror",e=>errors.push(e.message));await page.goto("/");
- for(const id of ["chart-area","chart-bar","chart-donut","chart-sparkline"])await expect(page.locator("#"+id+" svg")).toHaveCount(1);
+ for(const id of ["chart-area","chart-bar","chart-donut"])await expect(page.locator("#"+id+" svg")).toHaveCount(1);await expect(page.locator(".umds-compact-kpis .chart-kpi")).toHaveCount(4);await expect(page.locator(".umds-compact-kpis .umds-chart")).toHaveCount(0);
  await expect(page.locator("#chart-donut .umds-chart-total")).toHaveText("128");
  await expect(page.locator("#tasks progress")).toHaveCount(3);await expect(page.locator("#umdsKpiNewEvents")).toHaveText("11");
  await page.locator("#umdsObjectSearch").fill("Horizon");await expect(page.locator("#objects tbody tr:visible")).toHaveCount(1);await expect(page.locator("#umdsObjectResults")).toHaveText("1 / 3 записей");
@@ -410,7 +412,7 @@ test("responsive workspace at 320 through 3840 CSS pixels",async({page})=>{
  for(const width of [320,390,768,1024,1280,1440,1920,2560,3440,3840]){
   await page.setViewportSize({width,height:900});await expect.poll(async()=>content.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(width<768?1:await main.evaluate(el=>el.clientWidth>=1600?4:el.clientWidth>=1152?3:el.clientWidth>=704?2:1));
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
-  const c=await chart.boundingBox();expect(c.height).toBeLessThanOrEqual(225);expect(c.width).toBeLessThanOrEqual(641);
+  const c=await chart.boundingBox();expect(c.height).toBeLessThanOrEqual(225);expect(await chart.evaluate(el=>Math.abs(el.clientWidth-el.parentElement.clientWidth))).toBeLessThanOrEqual(2);
   await expect(page.locator(".umds-compact-title")).toHaveCSS("font-size","22px");
   if(width>=768){await expect(bell).toBeVisible();const first=await bell.boundingBox();await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));const last=await bell.boundingBox();expect(Math.abs(first.y-last.y)).toBeLessThanOrEqual(1);expect(last.x+last.width).toBeLessThanOrEqual(width);await page.evaluate(()=>window.scrollTo(0,0));}
  }
@@ -419,7 +421,7 @@ test("catalog responsive geometry at wide and ultrawide widths",async({page})=>{
  await page.goto("/components/");for(const width of [320,390,768,1024,1440,1920,2560,3440,3840]){
  await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
  const offenders=await page.locator(".page > .section").evaluateAll(sections=>sections.flatMap(el=>{const r=el.getBoundingClientRect();return r.left<-.5||r.right>innerWidth+1?[el.id||el.getAttribute("aria-label")||"(unnamed section)"]:[]}));expect(offenders).toEqual([]);
- for(const id of ["chart-line","chart-bar","chart-donut","chart-area"]){const c=await page.locator("#"+id).boundingBox();if(c){expect(c.height).toBeLessThanOrEqual(225);expect(c.width).toBeLessThanOrEqual(641);}}
+ for(const id of ["chart-line","chart-bar","chart-donut","chart-area"]){const c=await page.locator("#"+id).boundingBox();if(c){expect(c.height).toBeLessThanOrEqual(225);if(id!=="chart-area")expect(c.width).toBeLessThanOrEqual(641);else expect(await page.locator("#"+id).evaluate(el=>Math.abs(el.clientWidth-(el.parentElement.clientWidth-parseFloat(getComputedStyle(el.parentElement).paddingLeft)-parseFloat(getComputedStyle(el.parentElement).paddingRight))))).toBeLessThanOrEqual(2);}}
  }
 });
 
@@ -432,5 +434,47 @@ for(const width of [320,1440,3840])test("all catalog sections and dashboard typo
   const sections=page.locator(".page > .section");await expect(sections).toHaveCount(32);await expect(page.locator(".page > .section[id]")).toHaveCount(31);await expect(page.locator('.page > .section[aria-label="Data Grid width and novelty specimens"]')).toHaveCount(1);
   const offenders=await sections.evaluateAll(els=>els.flatMap(el=>{const r=el.getBoundingClientRect();return r.left<-.5||r.right>innerWidth+1?[el.id]:[]}));expect(offenders).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
+ }
+});
+
+test("data-aware compact and full-width charts preserve plot height and workspace spans",async({page})=>{
+ for(const path of ["/","/components/"]){
+  await page.goto(path);
+  for(const width of [320,1440,2560,3840]){
+   await page.setViewportSize({width,height:900});
+   const area=page.locator("#chart-area"),bar=page.locator("#chart-bar"),donut=page.locator("#chart-donut");
+   await expect(area).toHaveAttribute("data-chart-layout","full");
+   await expect(bar).toHaveAttribute("data-chart-layout","compact");await expect(bar).toHaveAttribute("data-chart-count","3");
+   await expect(donut).toHaveAttribute("data-chart-layout","compact");
+   for(const [plot,limit] of [[bar,352],[donut,320]]){
+    const box=await plot.boundingBox();expect(box.width).toBeLessThanOrEqual(limit+1);expect(box.height).toBeLessThanOrEqual(225);
+    const card=plot.locator("xpath=ancestor::*[contains(concat(' ',normalize-space(@class),' '),' content__card ') or contains(concat(' ',normalize-space(@class),' '),' panel ')][1]");
+    expect((await card.boundingBox()).width).toBeLessThanOrEqual(641);
+    await expect(card).toHaveCSS("grid-column-start","auto");
+   }
+   await expect(area).toHaveCSS("height","224px");
+   const geometry=await area.evaluate(el=>{const panel=el.closest(".content__card,.panel"),grid=panel.parentElement,css=getComputedStyle(grid),available=grid.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);return {plot:el.clientWidth,panel:panel.getBoundingClientRect().width,available,inner:panel.clientWidth-parseFloat(getComputedStyle(panel).paddingLeft)-parseFloat(getComputedStyle(panel).paddingRight)}});
+   expect(Math.abs(geometry.panel-geometry.available)).toBeLessThanOrEqual(2);expect(Math.abs(geometry.plot-geometry.inner)).toBeLessThanOrEqual(2);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
+  }
+ }
+});
+
+test("canonical native Select across Dashboard, notification filters and Data Grid",async({page})=>{
+ for(const width of [390,1440,3840]){
+  await page.setViewportSize({width,height:900});
+  for(const path of ["/","/components/"]){
+   await page.goto(path);
+   await expect(page.locator("select:not(.umds-select)")).toHaveCount(0);
+   const fields=page.locator("select.umds-select");await expect(fields).toHaveCount(path==="/"?4:7);
+   for(const field of await fields.all()){
+    const style=await field.evaluate(el=>{const c=getComputedStyle(el);return {appearance:c.appearance,background:c.backgroundImage,padding:parseFloat(c.paddingInlineEnd),height:el.getBoundingClientRect().height,position:c.backgroundPosition};});
+    expect(style.appearance).toBe("none");expect(style.background).toContain("data:image/svg+xml");expect(style.padding).toBeGreaterThanOrEqual(40);
+    expect(style.height).toBeGreaterThanOrEqual(width<768?44:40);
+    expect(style.height).toBeLessThanOrEqual(49);
+   }
+   if(path==="/"){await page.locator("#umdsEventModule").selectOption("objects");await expect(page.locator("#umdsEventModule")).toHaveValue("objects");await expect(page.locator(".umds-compact-kpis .umds-chart")).toHaveCount(0);if(width>=768)for(const field of await page.locator(".umds-event-filters select").all())expect((await field.boundingBox()).width).toBeLessThanOrEqual(257);}
+   else{await page.locator("#table-density").selectOption("compact");await expect(page.locator("#table-density")).toHaveValue("compact");await expect(page.locator("#status-error")).toHaveAttribute("aria-invalid","true");await expect(page.locator("#status-disabled")).toBeDisabled();}
+  }
  }
 });

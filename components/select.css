@@ -1,0 +1,21 @@
+/* Canonical native Select: identical in forms, filters and Data Grid toolbars.
+   Native keyboard, validation, value/change events and OS option picker retained. */
+select.umds-select{
+ appearance:none;-webkit-appearance:none;box-sizing:border-box;display:block;
+ inline-size:100%;min-inline-size:0;max-inline-size:100%;min-block-size:var(--umds-input-height);
+ padding-block:var(--umds-space-1);padding-inline-start:var(--umds-input-padding-x);
+ padding-inline-end:var(--umds-space-10);border:1px solid var(--umds-color-control-border);
+ border-radius:var(--umds-input-radius);background-color:var(--umds-color-input-bg);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23596373' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right var(--umds-input-padding-x) center;background-size:var(--umds-icon-sm);
+ color:var(--umds-color-text);font-family:var(--umds-font-body);font-size:var(--umds-type-input-size);
+ font-weight:var(--umds-type-input-weight);line-height:var(--umds-type-input-line);text-overflow:ellipsis;cursor:pointer;
+}
+body.dark select.umds-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23A4ADBB' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+select.umds-select:dir(rtl){background-position:left var(--umds-input-padding-x) center}
+select.umds-select:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px;border-color:var(--umds-color-focus)}
+select.umds-select[aria-invalid=true]{border-color:var(--umds-color-error)}
+select.umds-select:disabled{background-color:var(--umds-color-input-disabled-bg);color:var(--umds-color-disabled-text);cursor:not-allowed}
+select.umds-select option,select.umds-select optgroup{background:var(--umds-color-surface);color:var(--umds-color-text)}
+@media(max-width:767px),(pointer:coarse){select.umds-select{min-block-size:var(--umds-touch-target);font-size:var(--umds-type-mobile-input-size);font-weight:var(--umds-type-mobile-input-weight);line-height:var(--umds-type-mobile-input-line)}}
+@media(forced-colors:active){select.umds-select,body.dark select.umds-select{appearance:auto;-webkit-appearance:auto;background-image:none;padding-inline-end:var(--umds-input-padding-x)}}
