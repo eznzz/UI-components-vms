@@ -28,3 +28,7 @@
 .umds-data-grid[data-density=compact] td{font-size:var(--umds-type-data-compact-size);font-weight:var(--umds-type-data-compact-weight);line-height:var(--umds-type-data-compact-line);}
 .umds-data-grid input{font-family:var(--umds-font-body)}
 .umds-data-grid [data-numeric]{font-variant-numeric:tabular-nums;text-align:end}
+
+/* Stable trailing column for record novelty, independent of business status. */
+.umds-data-grid :is(th,td).umds-data-new{width:6rem;text-align:center;vertical-align:middle;white-space:nowrap;padding-inline:var(--umds-space-2)}
+.umds-data-grid .umds-data-new .umds-badge{margin-inline:auto}
