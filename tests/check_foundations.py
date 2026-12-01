@@ -65,3 +65,6 @@ for block in re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}",tokens):
 assert '--umds-type-nav-count-size: .625rem;' in tokens
 assert '--umds-rail-expanded: 112px;' in tokens
 assert '--umds-rail-collapsed: 56px;' in tokens
+
+assert '--umds-rail-label-width: var(--umds-rail-expanded);' in tokens
+assert aliases.get('--vms-rail-label-width') == '--umds-rail-label-width'

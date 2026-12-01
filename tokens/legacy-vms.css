@@ -96,6 +96,7 @@
   --vms-type-nav-count-weight: var(--umds-type-nav-count-weight);
   --vms-type-nav-count-line: var(--umds-type-nav-count-line);
   --vms-rail-expanded: var(--umds-rail-expanded);
+  --vms-rail-label-width: var(--umds-rail-label-width);
   --vms-rail-collapsed: var(--umds-rail-collapsed);
   --vms-rail-drawer: var(--umds-rail-drawer);
   --vms-rail-mobile-header: var(--umds-rail-mobile-header);
