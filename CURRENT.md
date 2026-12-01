@@ -1,28 +1,32 @@
 # CURRENT — Universal Monitoring Design System Kit
 
 **Checkpoint:** 2026-12-01  
-**Release:** v1.1 RC — Analytical Edition; Glass preview candidate for Pages testing, final wallpaper pending.  
-**Baseline:** main `71843ad80ad617f2ec9d7adddbcc7af4c6fc8950` (before this documentation checkpoint).
+**Release:** v1.1 RC — Analytical Edition, Graphite & Midnight Blue; Glass preview.  
+**Owner decision:** Data Table responsive measure, dot-only Unseen, borderless/headerless Compact notifications accepted.  
+**Main baseline:** `8838b07fc23d41799ce3325f0d26e4f18e1bc804` (PR #39).  
+**Candidate:** [PR #40](https://github.com/eznzz/UMDS-kit/pull/40), `fix/data-grid-indicators-and-width`. Implementation committed; final CI, merge and Pages deployment not yet confirmed.
 
-## 1. Repository and validation status
+## 1. Current validation and repository state
 
-- PR #31 — runtime rail-label-width token and legacy alias: merged.
-- PR #32 — module activity, Notification Center and initial Unseen specimens: merged.
-- PR #31 head CI runs 46637812318 / 46637801478 passed; PR #32 head CI runs 46638663565 / 46638653220 passed.
-- Main CI [46644049983](https://github.com/eznzz/UMDS-kit/actions/runs/46644049983): in_progress at checkpoint. Jobs: static: success; browser: in_progress.
-- Main Pages deployment [46644048307](https://github.com/eznzz/UMDS-kit/actions/runs/46644048307): success.
-- No stable release, production migration or consumer synchronization approved.
-- Implementation candidate in `fix/compact-personalization-popovers`; review and CI required. Main baseline CI 46644049983 completed successfully (static and browser).
+| PR | State at checkpoint | Scope |
+|---|---|---|
+| #34 | Merged; 102 browser tests passed | Personalization and notification popup |
+| #35 | Merged; CI 46649624862 passed | System theme layout |
+| #36 | Open, superseded by #37; do not merge separately | Notification item activation |
+| #37 | Merged; 132/132 browser tests passed, CI 46656838322 | Shared Glass preview and dashboard data grids |
+| #38 | Merged | Compact density and nested action menu |
+| #39 | Merged; 135/135 browser tests passed, CI 46662851135 | Prior Unseen badge/soft fill (superseded by #40) |
+| #40 | Owner-approved design; candidate open; new CI required | Dot-only novelty, responsive table width, borderless/headerless notifications |
 
-## 2. Existing canonical foundations
+Previous test results are not evidence for the new candidate. No stable release, consumer migration or server implementation authorized. Pages publication of the new candidate remains unverified.
+
+## 2. Canonical foundations and shell
 
 Framework-free HTML/CSS/JS; UMDS namespace and compatibility aliases. Compact Shell is canonical; Classic compatibility only. One Data Grid family. Inter / Arial / generic sans-serif; Font Awesome Free 6.5.2 for icons only. Strict reference conformity applies to all components and products. Graphite & Midnight Blue, Light/Dark, Solid Primary active navigation. Light subtle surface #EFF0F3, Dark #242831. Existing weights and spacing preserved. No decorative borders/shadows in Solid shell.
 
 Desktop ≥768px: expanded rail minimum 112px, measure actual active label font and padding, round to 4px, cap min(240px,40vw), wrap rather than shrink. Collapsed 56px; 16px glyphs; 36px internal collapse control below navigation. Mobile ≤767px: 56px header, 44px Burger, drawer up to 264px/85vw, row height ≥48px; desktop preference retained. Disabled modules visible without click, focus, active state or count.
 
-## 3. Activity and Notification Center — approved final contract
-
-Merged PR #32 implements independent module counts, separated desktop notification area above profile, mobile header bell, filters and initial linked Unseen specimens. Its individual viewed buttons and earlier notification layout are **superseded by the following approved requirements**, pending implementation.
+## 3. Notification Center and activity contract
 
 - Per-module count = unseen authorized events; attention count = outstanding actionable alerts, not total unseen. Primary/on-primary module badges, inverted for active navigation; destructive/on-destructive attention badge. 10/600/14, minimum 14px, 1–9 exact, 9+ for ≥10, hidden at zero, exact accessible count. Close to 16px icons, no clipping.
 - Mobile bell on right of header; Burger has no badge. Desktop separate notification area above profile, after collapse control and spacer. No duplicate destinations with inconsistent state.
@@ -33,17 +37,25 @@ Merged PR #32 implements independent module counts, separated desktop notificati
 - Seen, Acknowledged, Resolved independent; viewing never acknowledges or resolves. Acknowledgment reduces outstanding attention, not unseen count unless actual viewing independently occurred. Significant new version creates new unseen event; no arbitrary repeated polling events.
 - Host-authoritative account-scoped state: user_id, module_id, entity_id, event_id, event_version, seen_at, acknowledged_at, resolved_at; deduplicate and enforce permissions server-side. Synchronize counts and all linked instances. Browser demo is not a backend.
 
-## 4. Universal Seen / Unseen — approved final visual contract
+The popup and full center use the same Compact Data Table, `data-border="0"` on frame and table. No column header row for these single-column notification tables; retain accessible table names and section headings. The overflow command is an absolutely positioned nested action menu, not a feed row. First Escape closes the nested menu, second closes the main popup; restore corresponding trigger focus. Opening a menu alone does not change counts.
 
-Canonical semantic tokens: --umds-color-unseen-marker (#30476D Light / #A0B7E0 Dark), --umds-unseen-marker-size (6px). The old --umds-color-unseen-bg remains a deprecated surface alias and is not applied. Use one canonical attribute contract; reconcile existing data-umds-unseen with proposed data-umds-seen during implementation, without competing sources of truth.
+## 4. Data Table and Unseen — current owner-approved contract
 
-Dot-only Unseen: reserve a 16px leading slot inside the name cell, after normal cell padding. Seen and Unseen share identical surface and geometry. Use accessible name Новое on the dot. For lists, cards and other titled information items use the same leading marker without fill. Preserve business status, selection and focus independently.
+One canonical structured-data family, Data Grid / Data Table. Use native semantic tables for objects, files, locations, people, logs, notifications and all other structured datasets. Charts retain a tabular equivalent; KPI, form and navigation primitives remain distinct.
 
-Apply to Data Grid, List, Tree row, File Item, Event Log, Timeline, Notification Item, Card, KPI Card, Accordion header; Tabs and Sidebar use counts/markers; Charts show new data-version marker without changing data colors. Controls are not information items. Provide Seen/Unseen specimens and regression checks for every applicable family.
+| Width variant | Max width | Use |
+|---|---|---|
+| Narrow | 32rem (512px at 16px root) | One to three short columns |
+| Default | 64rem (1024px at 16px root) | Ordinary registers |
+| Full | Available container | Dense analytical datasets or constrained popup |
 
-## 5. Typography — approved, pending implementation
+Use `umds-data-scroll` (legacy `table-scroll`), `data-width="narrow|full"` with Default implicit. Align to inline start; keep numeric values inline-end; wrap long text; manage horizontal scrolling without page overflow. Width and density are independent. Compact/Default/Comfortable row minima 32/40/48px, Compact vertical padding 4px; content and accessible touch targets may expand rows. Ordinary tables retain semantic headers and functional borders.
 
-Three scales: Small / Standard / Large. Existing sizes become Large. Standard for new accounts; migrate existing preferences without silently shrinking current Large. Token overrides in rem, no global zoom, transform scale or root font-size lock. Same approved weights; browser zoom remains supported.
+Novelty is exclusively a semantic 6px dot before the record name. Reserve a 16px leading slot inside `.umds-data-name` beyond normal cell padding; Seen and Unseen text positions are identical. Accessible label Новое; hide dot on Seen. Colors #30476D Light / #A0B7E0 Dark. No visible novelty badge, separate novelty column, row/card fill, shadow, glow or animated indication. Business badges and selected/active/hover/focus states are independent. Keep deprecated unseen-bg token as surface alias for compatibility, not as a visual rule. Use data-umds-unseen as the single current DOM state. Lists, trees, cards and other titled records follow the same dot-only principle; tabs/sidebar keep counts, charts may indicate new version without changing series colors. Full family specimen coverage remains a QA task.
+
+## 5. Typography — implemented in Compact
+
+Three scales: Small / Standard / Large. Legacy sizes correspond to Large; Standard for new accounts. Rem-based token overrides, unchanged weights, browser zoom supported. No root scale lock.
 
 | Role | Small size/line | Standard size/line | Large size/line | Weight |
 |---|---|---|---|---|
@@ -70,15 +82,13 @@ Three scales: Small / Standard / Large. Existing sizes become Large. Standard fo
 | Chart label | 10/14 | 11/15 | 12/16 | 400 |
 | Profile name | 12/16 | 13/18 | 14/20 | 600 |
 
-Fixed: branding, avatar text, 32px avatar, icons, 10/600/14 nav counts, 6px Unseen marker, 16/24 mobile Input, 44px touch targets and rail minima. 10px only approved compact auxiliary roles; data body ≥12px. Remeasure rail on scale changes. Update typography Constitution exception and computed-style checks.
+Fixed branding, avatar/icon geometry, 6px marker, 10/600/14 nav counts, mobile input 16/24 and 44px touch targets. Rail remeasures after scale change.
 
-## 6. System Theme Settings — approved, pending implementation
+## 6. System theme and account preferences — implemented in demo
 
-New nested “Системная тема” section in profile menu with back navigation; replaces standalone dark-theme switch. Color radio choices Светлая / Тёмная / Автоматически, independent “Режим стекла” switch, font choice Мелкий / Стандартный / Крупный. Immediate application, no Save button. Native accessible controls, visible focus, keyboard navigation, mobile fit and Escape behavior.
+Nested profile panel Системная тема with bottom Back, Light/Dark/Auto, independent Solid/Glass switch and three typography scales. Immediate apply; no Save. Auto follows live OS prefers-color-scheme, not an independent time schedule. Defaults auto/solid/standard; per-account localStorage key `umds-preferences:<encoded account>`. Cross-tab and account changes handled; local browser data is not a server or cross-device store. Production host must persist per-account preferences and authoritative notification states. Demo event records remain fictional and in memory.
 
-Canonical preferences: theme light/dark/auto; appearance solid/glass; typography small/standard/large. Defaults auto, solid, standard for new users; preserve existing explicit theme/size preferences. Auto follows prefers-color-scheme live. Host persists per account; browser cache only local acceleration. Test account changes, storage failures, reload, cross-tab sync and system theme changes. 18 preference combinations, 12 resolved visual combinations.
-
-## 7. Glass Edition — approved, pending implementation
+## 7. Glass Edition — preview implemented, final artwork pending
 
 Final approved wallpaper pair: Midnight Depth, second generated pair based on owner-supplied glass reference, with matching composition and light/dark color treatment (not guaranteed pixel-identical). Source renders were 1672×941; prepare exact 1920×1080 WebP, target ≤350 KB each, no text/logos, local assets, load only current Glass theme. Approved source images must be recovered from the conversation and verified; not yet committed. Do not substitute earlier rejected pair.
 
@@ -88,19 +98,19 @@ Final approved wallpaper pair: Midnight Depth, second generated pair based on ow
 - No animated background or filter, WebGL/Canvas effects, excessive compositing layers. Use static artwork; fallback opaque Solid when blur unsupported or reduced transparency requested; consider preblurred assets if measurements require.
 - Performance targets, not measured results: 60 FPS where hardware supports, ≤5% FPS regression vs Solid on representative same-device workloads, 16.67ms frame budget at 60Hz. Compare large grid scrolling, live charts, notification popup, resize and mobile drawer; inspect frame timing and contrast. Do not claim target achieved without evidence.
 
-## 8. Next implementation and release gate
+Shared CSS `components/glass.css` is loaded after component styles. Existing palette gradient is only a preview. Catalog and Classic share demo appearance. No claim of final contrast, measured FPS or physical-device acceptance.
 
-Implement the approved final Seen/Unseen contract and personalization package in a new feature PR from current main (number assigned by GitHub; #33 was anticipated before this checkpoint). Update shared tokens/aliases, runtime and catalog, approved artwork, Constitution, foundations/typography/components/compact-shell/integration/QA documentation, CHANGELOG and CURRENT. Preserve legacy compatibility and existing regression tests. Add static and browser tests for state semantics, all scales/themes/styles, device widths, focus, contrast and preference isolation. Run CI; manually inspect rendered Light/Dark Glass screenshots and physical device/AT behavior; benchmark FPS before acceptance. No stable tag and no consumer sync until explicit approval. Consumer eznzz/ui-monitoring-project remains unchanged in this checkpoint.
+## 8. Next steps and release gates
 
-## 9. Personalization candidate — QA pending
+1. Check exact latest PR #40 head static and browser CI; investigate and fix any failures before merge. Expected suite size 138 (not yet verified).
+2. Merge only a passing candidate; verify main CI and Pages deployment against the resulting merge commit.
+3. Inspect Light/Dark, Solid/Glass, all typography scales, 320/390/1280/1920 widths, long labels, keyboard/touch and zoom; verify sparse grid measure, dot geometry, borderless notifications and nested action popup.
+4. Recover and verify the owner-approved Midnight Depth artwork, prepare local WebP assets and measure contrast and performance.
+5. Complete universal dot-only specimens, physical-device and assistive-technology QA. Stable release and consumer synchronization require separate approval.
 
-- Profile duplicates removed; nested personal data (demo) and system theme panels.
-- Account-scoped browser preferences and live OS auto mode; Small/Standard/Large tokens; rail remeasurement.
-- Desktop/mobile notification popup with independent attention and Seen counts, full-center link, overflow mass Seen command and item activation. Existing demo records remain illustrative and in-memory; host persistence, permissions and full universal specimen coverage are pending.
-- Glass preview control enabled; approved Midnight Depth artwork is still missing. Temporary preview uses existing semantic palette only; no substitute wallpaper or performance claims.
-- Canonical and compatibility dashboard HTML synchronized; token aliases registered; browser regressions updated for the new contract. CI and visual acceptance pending; no release or consumer synchronization.
+Sources of truth: [Constitution](docs/DESIGN_SYSTEM_CONSTITUTION.md), [Compact Shell](docs/compact-shell.md), [Foundations](docs/foundations.md), [QA](docs/qa.md), [Roadmap](docs/ROADMAP.md), [CHANGELOG](CHANGELOG.md).
 
-## 10. Prior checkpoint history
+## 9. Historical checkpoints (not current requirements)
 
 2026-11-30 — v1.1 release candidate, not stable. Scope: shared foundations, dashboard shell, components, patterns and charts. All 17 approved expansion components remain in scope. Existing Core implementation and tests retained. Approved standards: framework-free HTML/CSS/JS, canonical UMDS namespace, Flat UI, Inter 400/500/600/700, Font Awesome Free 6.5.2, shared Light/Dark geometry and one Data Grid family.
 
@@ -134,29 +144,3 @@ Next: Core static/browser CI, manual visual and accessibility review, then expli
 2026-12-01 — Integrated PR #37 initial CI 46651566797: static passed, browser 116/120 passed; four Glass alpha failures in Firefox/WebKit. Candidate simplifies color mix and reduced-transparency media handling, checks computed CSS alpha directly, and uses canonical compact single-column Data Grid in the recent notification popup with whole-cell native link and shared Новое badge. Combined CI, visual inspection and Pages publication pending. Midnight Depth artwork and performance acceptance remain outstanding.
 
 2026-12-01 — CI 46653138264: static passed, browser 108/120; prior Glass errors resolved, twelve failures from ambiguous row selectors after popup Data Grid introduction. Scoped selectors and cross-view synchronization assertions added. Centralized Glass policy in components/glass.css across Compact, Classic and component catalog; added shared appearance bridge and family regressions. New CI pending. No release/consumer synchronization.
-
-
-### Shared Glass appearance contract — preview
-`components/glass.css` is the single appearance policy, loaded after component styles. Solid is the default; `body[data-umds-appearance=glass]` opts in. Surface families: shell and temporary dropdown/popover/notification/context overlays 94% alpha and 12px backdrop blur; cards/KPIs/chart panels/dialogs 94% alpha without blur; controls, grids, plot surfaces, business statuses, selected/active and badges stay opaque or retain their native semantic styling. No nested blur, element opacity or animated filters. New components use the appropriate existing family or `data-umds-glass-surface="overlay|card|solid"`. Reduced transparency and unsupported CSS fall back to Solid. Preview uses only the semantic palette gradient; approved Midnight Depth artwork and performance/contrast acceptance are still pending. Catalog/Classic share demo appearance; production persistence belongs to the host.
-
-
-### Data Grid default for structured records
-All enumerated section datasets (notifications, files, locations, people, objects, reports, logs and other records) use the existing canonical Data Grid by default. Use native table semantics, semantic headers, density tokens, managed scroll, and shared Seen/Unseen state. Compact popups may use a single composite column; do not introduce a second table family or card-mode default. Navigation, form choices, KPI summaries and non-tabular explanatory content retain their canonical components. Charts retain a Data Grid text equivalent. Dashboard records are fictional; host owns real data and permissions.
-
-2026-12-01 — CI 46654879709: static passed; 122/126 browser tests passed, four WebKit Glass blur failures. Candidate restores direct prefixed/unprefixed blur and checks both computed properties. Dashboard now uses Data Grid for full notification center, files and chart equivalent; five file records share existing event state. New regressions added. CI and Pages visual acceptance pending; no stable release or consumer sync.
-
-
-### Dashboard grid formatting and notification actions
-All dashboard data tables use the shared `umds-data-scroll` frame and `umds-data-grid` geometry. Notification popup and full center use `data-density="compact"` (32px minimum rows, 4px vertical padding, compact data type); multiline content and touch targets may expand rows. The overflow action is a nested floating menu within the notification popup, not a row in the feed. Escape first closes the nested menu, then the notification popup; focus returns to the corresponding trigger. Mass Seen remains independent of outstanding attention. Candidate requires CI and visual review.
-
-
-2026-12-01 — Prior softened Unseen backgrounds and visible badges are superseded by dot-only novelty.
-
-
-Superseded: the separate Новое column is removed; use the dot-only contract below.
-
-
-### Data Table: responsive measure, borders and novelty (owner revision)
-Canonical Data Grid / Data Table keeps semantic table markup and density independent from layout. Use a shared scroll frame (`umds-data-scroll`; legacy `table-scroll`). Narrow (`data-width="narrow"`, max 32rem) for one to three short columns; Default (max 64rem) for ordinary registers; Full (`data-width="full"`) only when justified by dense analytical data, or constrained popup width. Width never exceeds the available container; align to inline start, keep numeric values aligned at inline end, allow long text to wrap and use managed horizontal overflow when needed. Do not stretch sparse records across a large screen. Notification popup and full center use Compact and `data-border="0"` on frame and table: no outer frame or cell borders. Other grids preserve functional borders. For any unseen record, use a 6px semantic dot before the name inside `.umds-data-name` (16px reserved slot in addition to standard padding), accessible label Новое; hide on Seen without shifting the text. No separate novelty column, visible novelty badge, row/card fill, shadow or glow. Business status badges, hover, focus, active and selected styles are independent. Retain legacy tokens/classes only for compatibility, not for novelty rendering. Candidate CI and visual review pending.
-
-Single-column notification Data Tables (popup and full center) omit the redundant visible column header entirely; retain a descriptive accessible table name and surrounding section headings. Other data tables retain semantic column headers.
