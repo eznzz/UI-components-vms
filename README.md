@@ -82,5 +82,5 @@ The repository is `eznzz/UMDS-kit`. Universal Monitoring Design System Kit is th
 
 The namespace migration is described in [Namespace migration](docs/namespace-migration.md).
 
-## Alternative shell proposal
-[Compact Shell specimen](compact.html) — narrow icon navigation, bottom account menu, page-local title and text footer. Same Light/Dark tokens; classic layout remains default. [Specification](docs/compact-shell.md). Pending visual approval.
+## Alternative shell
+[Compact Shell specimen](compact.html) — narrow icon navigation, bottom account menu, page-local title and text footer. Same Light/Dark tokens; classic layout remains default. [Specification](docs/compact-shell.md). Layout accepted; implementation QA and screenshot review pending.
