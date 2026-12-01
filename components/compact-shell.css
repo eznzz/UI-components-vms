@@ -33,11 +33,10 @@
 .umds-compact-chart{display:block;width:100%;height:auto;max-height:12rem;margin-bottom:var(--umds-space-3);overflow:visible}
 .umds-compact-gridline{stroke:var(--umds-color-border);fill:none;vector-effect:non-scaling-stroke}
 .umds-compact-trend{stroke:var(--umds-color-primary);stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
-.umds-compact-scroll{overflow:auto;max-width:100%}
 .umds-shell-compact .umds-compact-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--umds-space-3);padding:var(--umds-space-3) var(--umds-space-6);background:var(--umds-color-surface);border:0;color:var(--umds-color-muted);font-size:var(--umds-type-caption-size);font-weight:var(--umds-type-caption-weight);line-height:var(--umds-type-caption-line);}
 .umds-compact-footer nav{display:flex;flex-wrap:wrap;gap:var(--umds-space-2) var(--umds-space-4)}
 .umds-compact-footer a{display:inline-flex;align-items:center;min-height:var(--umds-touch-target);overflow-wrap:anywhere}
-.umds-compact-footer a:focus-visible,.umds-compact-scroll:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}
+.umds-compact-footer a:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}
 @media(max-width:480px){.umds-shell-compact .content,.umds-shell-compact .umds-compact-footer{padding:var(--umds-space-3)}.umds-shell-compact .user-menu__dropdown{padding:var(--umds-space-2)}}
 
 .umds-compact-footer a{color:var(--umds-color-muted)}
@@ -128,7 +127,7 @@
 .umds-popup-header h2{flex:1;font-size:var(--umds-type-panel-size);line-height:var(--umds-type-panel-line);margin:0}
 #umdsRecentGridScroll{overflow:auto;min-height:0;overscroll-behavior:contain}
 #umdsAllNotifications{display:flex;align-items:center;justify-content:center;min-height:var(--umds-touch-target);color:var(--umds-color-primary)}
-#umdsPopupActions{border-block:1px solid var(--umds-color-border)}
+
 @media(max-width:767px){.umds-notification-popup{max-height:calc(100dvh - var(--umds-rail-mobile-header) - 1rem)}}
 
 .umds-event-activate{font:inherit;font-weight:var(--umds-weight-semibold);text-align:start;color:inherit;background:transparent;border:0;padding:0;min-height:var(--umds-touch-target);cursor:pointer}
@@ -155,10 +154,8 @@
    Native link is the only interactive target and fills the cell. */
 #umdsRecentGridScroll{flex:1 1 auto;min-width:0}
 .umds-notification-grid{table-layout:fixed;background:var(--umds-color-surface)}
-.umds-notification-grid td{height:auto;padding:0;vertical-align:top}
-.umds-notification-grid th{padding:var(--umds-space-2) var(--umds-space-3)}
-.umds-notification-grid .umds-notification-item-link{padding:var(--umds-space-2) var(--umds-space-3);font-size:var(--umds-type-data-size);line-height:var(--umds-type-data-line)}
-.umds-notification-grid[data-density=compact] .umds-notification-item-link{font-size:var(--umds-type-data-compact-size);line-height:var(--umds-type-data-compact-line)}
+.umds-notification-grid td{vertical-align:middle}
+.umds-notification-grid .umds-notification-item-link{padding:0;min-height:0;font:inherit;gap:0 var(--umds-space-2);position:relative}
 .umds-notification-grid tr[data-umds-unseen=true] td{background:var(--umds-color-unseen-bg)}
 .umds-notification-grid tr[data-umds-unseen=false] td{background:var(--umds-color-surface)}
 
@@ -167,3 +164,19 @@
 .umds-notification-grid .umds-notification-item-link strong{grid-column:1;grid-row:1}
 .umds-notification-grid .umds-notification-item-link .umds-event-meta{grid-column:1;grid-row:2}
 .umds-notification-grid .umds-notification-item-link .umds-badge{grid-column:2;grid-row:1 / span 2;align-self:center}
+
+/* Dashboard uses the same grid frame and density rules as the component kit. */
+.umds-shell-compact .content__card{border-radius:var(--umds-radius-card);min-width:0;overflow-wrap:anywhere}
+.umds-shell-compact .content__card h3{font-size:var(--umds-type-section-size);font-weight:var(--umds-type-section-weight);line-height:var(--umds-type-section-line);margin:var(--umds-space-4) 0 var(--umds-space-2)}
+.umds-shell-compact .content__card .umds-data-scroll+p{margin:var(--umds-space-3) 0 0}
+.umds-shell-compact .umds-data-scroll{min-width:0}
+.umds-shell-compact .umds-data-grid .umds-event-activate{min-height:0;font:inherit;text-decoration:underline;text-underline-offset:2px}
+.umds-shell-compact .umds-data-grid .umds-event-activate:focus-visible{outline-offset:2px}
+.umds-notification-grid .umds-notification-item-link::after{content:"";position:absolute;inset:calc(-1 * var(--umds-space-1)) calc(-1 * var(--umds-space-3))}
+.umds-notification-grid .umds-notification-item-link:focus-visible{outline-offset:2px}
+@media(pointer:coarse){
+ .umds-notification-grid .umds-notification-item-link,.umds-shell-compact .umds-data-grid .umds-event-activate{min-height:var(--umds-touch-target)}
+}
+/* Nested action popover is anchored to the header, not inserted in the feed. */
+#umdsPopupActions.umds-menu-list{position:absolute;inset:auto var(--umds-space-3) auto auto;top:calc(var(--umds-space-3) + var(--umds-touch-target));width:max-content;max-width:calc(100% - 2 * var(--umds-space-3));z-index:2;padding:var(--umds-space-1);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-panel);background:var(--umds-color-surface);box-shadow:var(--umds-shadow-popover)}
+#umdsPopupActions #umdsSeenAll{display:block;width:100%;text-align:start;white-space:normal;overflow-wrap:anywhere;font-size:var(--umds-type-button-size);font-weight:var(--umds-type-button-weight);line-height:var(--umds-type-button-line)}
