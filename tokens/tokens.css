@@ -1,4 +1,4 @@
-/* UMDS Design System v0.6.8 candidate — single source of truth for shared semantic tokens. */
+/* UMDS v1.1 RC — Minimal Enterprise semantic tokens. */
 :root {
   --umds-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif;
   --umds-font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
@@ -10,13 +10,13 @@
   --umds-type-caption-weight: var(--umds-weight-regular);
   --umds-type-caption-line: 1rem;
   --umds-type-label-size: 0.8125rem;
-  --umds-type-label-weight: var(--umds-weight-semibold);
+  --umds-type-label-weight: var(--umds-weight-medium);
   --umds-type-label-line: 1.125rem;
   --umds-type-body-size: 0.875rem;
   --umds-type-body-weight: var(--umds-weight-regular);
   --umds-type-body-line: 1.25rem;
   --umds-type-button-size: 0.875rem;
-  --umds-type-button-weight: var(--umds-weight-semibold);
+  --umds-type-button-weight: var(--umds-weight-medium);
   --umds-type-button-line: 1.25rem;
   --umds-type-input-size: 0.875rem;
   --umds-type-input-weight: var(--umds-weight-regular);
@@ -31,13 +31,13 @@
   --umds-type-data-compact-weight: var(--umds-weight-regular);
   --umds-type-data-compact-line: 1.125rem;
   --umds-type-table-header-size: 0.75rem;
-  --umds-type-table-header-weight: var(--umds-weight-semibold);
+  --umds-type-table-header-weight: var(--umds-weight-medium);
   --umds-type-table-header-line: 1rem;
   --umds-type-badge-size: 0.75rem;
-  --umds-type-badge-weight: var(--umds-weight-semibold);
+  --umds-type-badge-weight: var(--umds-weight-medium);
   --umds-type-badge-line: 1rem;
   --umds-type-section-size: 0.9375rem;
-  --umds-type-section-weight: var(--umds-weight-semibold);
+  --umds-type-section-weight: var(--umds-weight-medium);
   --umds-type-section-line: 1.375rem;
   --umds-type-panel-size: 1.0625rem;
   --umds-type-panel-weight: var(--umds-weight-semibold);
@@ -52,7 +52,7 @@
   --umds-type-display-weight: var(--umds-weight-bold);
   --umds-type-display-line: 2.5rem;
   --umds-type-kpi-size: 2rem;
-  --umds-type-kpi-weight: var(--umds-weight-bold);
+  --umds-type-kpi-weight: var(--umds-weight-semibold);
   --umds-type-kpi-line: 2.5rem;
   --umds-type-chart-label-size: 0.75rem;
   --umds-type-chart-label-weight: var(--umds-weight-regular);
@@ -104,19 +104,20 @@
   --umds-color-warning-bg: #FFFBEB;
   --umds-color-success-bg: #ECFDF5;
   --umds-color-error-bg: #FEF2F2;
-  --umds-color-selected-bg: #E6EFFB;
+  --umds-color-selected-bg: #DCE9FA;
   --umds-color-disabled-text: #6B7280;
   --umds-color-overlay: rgba(5,12,24,.65);
   --umds-color-primary: #24518F;
   --umds-color-primary-hover: #1B4074;
   --umds-color-primary-active: #172F51;
   --umds-color-on-primary: #FFFFFF;
-  --umds-color-text: #32373C;
-  --umds-color-muted: #6B7280;
-  --umds-color-canvas: #EEF2F6;
+  --umds-color-text: #243041;
+  --umds-color-muted: #566477;
+  --umds-color-canvas: #F1F4F8;
   --umds-color-surface: #FFFFFF;
-  --umds-color-surface-subtle: #F7F9FC;
+  --umds-color-surface-subtle: #E8EDF4;
   --umds-color-border: #CBD5E1;
+  --umds-color-control-border: #748295;
   --umds-color-focus: #24518F;
   --umds-color-focus-ring: rgba(36, 81, 143, .18);
   --umds-color-error: #B42330;
@@ -141,7 +142,7 @@ body.dark {
   --umds-color-warning-bg: #3B2C13;
   --umds-color-success-bg: #123529;
   --umds-color-error-bg: #44252B;
-  --umds-color-selected-bg: #263C58;
+  --umds-color-selected-bg: #2A4060;
   --umds-color-disabled-text: #9CA3AF;
   --umds-color-overlay: rgba(0,0,0,.65);
   --umds-shadow-panel: none;
@@ -151,12 +152,13 @@ body.dark {
   --umds-color-primary-hover: #A4CAFA;
   --umds-color-primary-active: #C8DEFF;
   --umds-color-on-primary: #111827;
-  --umds-color-text: #E5E7EB;
-  --umds-color-muted: #9CA3AF;
+  --umds-color-text: #E5EAF1;
+  --umds-color-muted: #AAB5C4;
   --umds-color-canvas: #111827;
-  --umds-color-surface: #1F2937;
-  --umds-color-surface-subtle: #263344;
+  --umds-color-surface: #1C2533;
+  --umds-color-surface-subtle: #222E3E;
   --umds-color-border: #4B5563;
+  --umds-color-control-border: #68798F;
   --umds-color-focus: #81B4F1;
   --umds-color-focus-ring: rgba(129, 180, 241, .22);
   --umds-color-error: #FFA8AE;

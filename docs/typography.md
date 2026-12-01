@@ -5,24 +5,26 @@ Inter is the primary family; retain the existing fallback stack. Supported weigh
 | Role | Size px | Weight | Line px |
 | --- | ---: | ---: | ---: |
 | caption | 12 | 400 | 16 |
-| label | 13 | 600 | 18 |
+| label | 13 | 500 | 18 |
 | body | 14 | 400 | 20 |
-| button | 14 | 600 | 20 |
+| button | 14 | 500 | 20 |
 | input | 14 | 400 | 20 |
 | navigation | 14 | 500 | 20 |
 | data | 14 | 400 | 20 |
 | data-compact | 13 | 400 | 18 |
-| table-header | 12 | 600 | 16 |
-| badge | 12 | 600 | 16 |
-| section | 15 | 600 | 22 |
+| table-header | 12 | 500 | 16 |
+| badge | 12 | 500 | 16 |
+| section | 15 | 500 | 22 |
 | panel | 17 | 600 | 24 |
 | heading | 20 | 600 | 28 |
 | page-title | 24 | 600 | 32 |
 | display | 32 | 700 | 40 |
-| kpi | 32 | 700 | 40 |
+| kpi | 32 | 600 | 40 |
 | chart-label | 12 | 400 | 16 |
 | mobile-input | 16 | 400 | 24 |
 
 Use all three role properties (size, weight, line) together. Headings follow document semantics, independent of visual style. Use tabular numerals for comparable numerical data when appropriate. Meaningful UI text defaults to at least 12px; decorative icon glyphs are not text and may use other sizes. Use 16px input text on coarse-pointer devices. SVG chart text scales with the viewBox; verify readability and retain the accessible data summary. Body and control sizes are the same in Light and Dark. Use localized labels; avoid clipping long text. CDN loading is retained for compatibility; local font distribution and license verification are future work.
 
 The catalog shows the role samples. This is the approved unified scale; implementation acceptance is via visual review and browser QA, not a claim of existing WCAG compliance.
+
+Minimal Enterprise: 400 regular body/data, 500 medium controls/labels/secondary headings, 600 hierarchy/active rail/KPI, 700 reserved for display/brand. Compact rail captions 12/500/16; active 12/600/16. Footer 12/400/16. Same sizes and weights in both themes.

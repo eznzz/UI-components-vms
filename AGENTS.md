@@ -15,3 +15,5 @@ Flat UI is normative: no decorative shadows on permanent surfaces. Use semantic 
 Core static, browser and manual visual QA gates remain mandatory; consumer synchronization requires explicit scope, pinned hashes and manual visual approval.
 
 Compact Shell is canonical for new application layouts with a fixed 98px rail in both themes at all viewport widths; Classic is compatibility-only. Follow docs/compact-shell.md. Do not add decorative 1px borders to Compact rail, content panels, KPI tiles or footer; preserve functional control/table boundaries and focus indicators. Consumer migration is separate.
+
+Minimal Enterprise is the approved visual standard. Use shared palette and typography roles (400/500/600; 700 display/brand only). Use control-border for functional control boundaries; use muted for inactive rail icons/footer links, text for ordinary KPI values. Preserve Primary and semantic status hues; no decorative shell borders. Check contrast tests before merge.
