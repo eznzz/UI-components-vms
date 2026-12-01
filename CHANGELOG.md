@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — v1.2 RC Liquid & Motion composition
+- Add independent Liquid Glass preference and bounded live backdrop material with Solid fallback; retain Optical and Solid.
+- Animate mobile drawer and temporary surfaces with reduced-motion fallback.
+- Pack Dashboard/catalog rows by measured natural heights without dense reordering; Sidebar-style catalog navigation and shared native Select labels.
+- Add unified Dashboard workspace and unified catalog view without duplicating canonical markup. Candidate CI and manual acceptance pending.
+
 ### Unreleased — Responsive Analytical Edition
 - Bounded workspace and 1–4 Dashboard tracks; catalog specimens reflow across 1–3 tracks; chart plot geometry no longer grows proportionally with monitor width.
 - Desktop Notification Center moved from rail to fixed upper-right title level, popup and preferences standardized with shared floating dimensions; bounded tablet/desktop rail.

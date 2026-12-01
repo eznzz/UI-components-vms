@@ -478,3 +478,29 @@ test("canonical native Select across Dashboard, notification filters and Data Gr
   }
  }
 });
+
+
+test("Liquid preference, scoped material and unified view",async({page})=>{
+ await page.setViewportSize({width:1280,height:900});await page.goto("/");
+ await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();await page.locator("#umdsLiquid").click();await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","liquid");
+ await page.reload();await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","liquid");
+ await page.goto("/components/");await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","liquid");await expect(page.locator("#liquid-toggle")).toHaveAttribute("aria-pressed","true");
+ await page.goto("/workspace.html");await expect(page.locator("body")).toHaveAttribute("data-umds-layout","unified");await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","liquid");
+ const support=await page.evaluate(()=> (CSS.supports("backdrop-filter","blur(1px)")||CSS.supports("-webkit-backdrop-filter","blur(1px)"))&&CSS.supports("background-color","color-mix(in srgb,white 70%,transparent)")&&!matchMedia("(prefers-reduced-transparency: reduce)").matches);
+ if(support){const layer=await page.locator("#main-content").evaluate(el=>getComputedStyle(el,"::before").getPropertyValue("backdrop-filter")||getComputedStyle(el,"::before").getPropertyValue("-webkit-backdrop-filter"));expect(layer).toContain("blur");await expect(page.locator("#overview")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");}
+ await expect(page.locator("#chart-area svg")).toHaveCount(1);
+});
+test("mobile drawer motion preserves inert, focus and reduced motion",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/");const rail=page.locator("#sidebar"),burger=page.locator("#umdsMobileBurger");
+ await expect(rail).toBeHidden();await burger.click();await expect(rail).toBeVisible();await expect(burger).toHaveAttribute("aria-expanded","true");
+ expect(await rail.evaluate(el=>getComputedStyle(el).transitionDuration)).toContain("0.3s");
+ await page.keyboard.press("Escape");await expect(burger).toBeFocused();await expect(rail).toBeHidden();expect(await rail.evaluate(el=>el.inert)).toBe(true);
+ await page.emulateMedia({reducedMotion:"reduce"});await burger.click();await expect(rail).toBeVisible();expect(await rail.evaluate(el=>getComputedStyle(el).transitionDuration)).toBe("0s");
+});
+test("packed composition and catalog sidebar retain canonical order",async({page})=>{
+ await page.setViewportSize({width:1920,height:900});await page.goto("/");const content=page.locator("#main-content");await expect(content).toHaveAttribute("data-umds-packed","true");
+ await expect.poll(()=>page.locator("#notifications").evaluate(el=>el.style.gridRowEnd)).toMatch(/^span /);
+ expect(await content.evaluate(el=>getComputedStyle(el).gridAutoFlow)).toBe("row");
+ await page.goto("/components/");await expect(page.locator(".page")).toHaveAttribute("data-umds-packed","true");await expect(page.locator(".umds-catalog-nav a")).toHaveCount(31);await expect(page.locator(".umds-catalog-nav a").first()).toHaveAttribute("aria-current","location");
+ await page.setViewportSize({width:390,height:844});const menu=page.locator(".umds-catalog-menu");await expect(menu).toBeVisible();await expect(page.locator(".umds-catalog-nav")).toBeHidden();await menu.click();await expect(page.locator(".umds-catalog-nav")).toBeVisible();
+});
