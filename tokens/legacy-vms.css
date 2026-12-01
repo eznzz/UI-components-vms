@@ -192,4 +192,9 @@
   --vms-floating-padding: var(--umds-floating-padding);
   --vms-floating-gap: var(--umds-floating-gap);
   --vms-rail-wide-max: var(--umds-rail-wide-max);
+  --vms-glass-rail-opacity: var(--umds-glass-rail-opacity);
+  --vms-glass-kpi-opacity: var(--umds-glass-kpi-opacity);
+  --vms-glass-wallpaper-wash: var(--umds-glass-wallpaper-wash);
+  --vms-glass-muted-ratio: var(--umds-glass-muted-ratio);
+  --vms-glass-rim: var(--umds-glass-rim);
 }
