@@ -33,3 +33,26 @@ body:has(.layout>.page) .page{padding:var(--umds-space-6) var(--umds-space-6) va
 
 /* Keep a single reading column on mobile; overlays must remain viewport-relative. */
 @media(max-width:767px){.umds-shell-compact .content{grid-template-columns:minmax(0,1fr)}.umds-shell-compact .content>:is(#reports,#objects,#notifications,#tasks){grid-column:1}}
+
+/* Smaller catalog families occupy tracks rather than stretching one specimen across a screen.
+   Large demonstrations keep full workspace width. Preserve source/keyboard order. */
+@media(min-width:90rem){
+ body:has(.layout>.page) .page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--umds-layout-gap);align-items:start}
+ .page>.hero,.page>:is(#foundations,#typography,#data-table,#essentials,#charts,#patterns,#guidelines){grid-column:1/-1}
+ .page>.section{margin:0;min-width:0}
+ .page>.section>.panel{min-width:0}
+}
+@media(min-width:126rem){
+ body:has(.layout>.page) .page{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .page>:is(#inputs,#checkboxes,#file-preview,#error-page){grid-column:span 2}
+}
+/* Structural/control specimens use intrinsic geometry and bounded readable measures. */
+.page :is(.umds-accordion,.umds-tree,.umds-stepper,.umds-error-page,.umds-menu-wrap){max-inline-size:min(100%,40rem);min-inline-size:0}
+.page :is(.umds-chip-group,.umds-pagination,.umds-breadcrumbs,.umds-stepper,.umds-error-actions,.demo-row){max-inline-size:100%;min-inline-size:0;flex-wrap:wrap}
+.page :is(.umds-picker-field,.umds-picker-list,.umds-file-list,.umds-file-preview-body,.umds-textarea,.umds-progress){min-inline-size:0;max-inline-size:100%}
+.page :is(.umds-picker,.umds-textarea-field){max-inline-size:min(100%,var(--umds-form-field-max))}
+.page .umds-picker-list{overscroll-behavior:contain}
+.page .umds-file-list li{min-inline-size:0}
+.page .umds-menu-wrap{max-inline-size:min(100%,var(--umds-form-field-max))}
+.page .umds-notification-panel .umds-data-scroll{min-block-size:0;overscroll-behavior:contain}
+.page :is(.umds-file-preview-body,.umds-error-description,.umds-tree-row,.umds-chip,.umds-stepper li){overflow-wrap:anywhere}
