@@ -1,6 +1,6 @@
 /* Source-ordered, measured row packing; no DOM rearrangement or dense placement. */
 (()=>{'use strict';
- const body=document.body;if(new URLSearchParams(location.search).get('layout')==='unified')body.dataset.umdsLayout='unified';
+ const body=document.body;body.dataset.umdsLayout='unified';body.dataset.umdsAppearance='liquid';
  const reducedTransparency=matchMedia('(prefers-reduced-transparency: reduce)');
  // Resolve the canonical tokens before applying a concrete filter function list.
  // WebKit can accept blur() in CSS.supports yet reject a var()-based compound filter.
@@ -18,7 +18,7 @@
  const attempts=candidates.map(prop=>{const results={};for(const [role,value] of Object.entries(values)){for(const p of properties)probe.style.removeProperty(p);probe.style.setProperty(prop,value);results[role]={specified:probe.style.getPropertyValue(prop),computed:read(probe)};}return {property:prop,results};});
  probe.remove();
  const usable=attempts.find(a=>Object.entries(a.results).every(([role,result])=>result.computed.some(v=>v.includes('blur('+ (role==='navigation'?blur:overlayBlur)+')')&&/saturate\(/.test(v))));
- const property=usable?.property||candidates[0];
+ const property=usable?.property;
  let installed=0;
  if(property){for(const sheet of document.styleSheets){if(!sheet.href||!new URL(sheet.href).pathname.endsWith('/liquid-motion.css'))continue;for(const rule of sheet.cssRules){const role=rule.style?.getPropertyValue('--liquid-filter-role').trim();if(role&&values[role]){rule.style.setProperty(property,values[role]);installed++;}}}}
  // Expose diagnostics without UA branching or relaxing supported-browser tests.
@@ -28,8 +28,8 @@
  capability();if(typeof reducedTransparency.addEventListener==='function')reducedTransparency.addEventListener('change',capability);else if(typeof reducedTransparency.addListener==='function')reducedTransparency.addListener(capability);
  const grids=[...document.querySelectorAll('.umds-shell-compact .content,.layout>.page')];
  // A real, aria-hidden decorative layer avoids engine-dependent ::before backdrop sampling.
- // Insert only in unified view; never participates in layout, focus or interaction.
- if(body.dataset.umdsLayout==='unified')for(const grid of grids){const sheet=document.createElement('div');sheet.className='umds-liquid-sheet';sheet.setAttribute('aria-hidden','true');grid.prepend(sheet);}
+ // Insert for every canonical content grid; never participates in layout, focus or interaction.
+ for(const grid of grids){const sheet=document.createElement('div');sheet.className='umds-liquid-sheet';sheet.setAttribute('aria-hidden','true');grid.prepend(sheet);}
  if(typeof ResizeObserver==='function'){
   const observed=new Set(),states=new WeakMap();let frame=0;const schedule=()=>{if(!frame)frame=requestAnimationFrame(pack)};
   const observer=new ResizeObserver(schedule);
