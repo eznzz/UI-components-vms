@@ -27,4 +27,4 @@ Use all three role properties (size, weight, line) together. Headings follow doc
 
 The catalog shows the role samples. This is the approved unified scale; implementation acceptance is via visual review and browser QA, not a claim of existing WCAG compliance.
 
-Minimal Enterprise: 400 regular body/data, 500 medium controls/labels/secondary headings, 600 hierarchy/active rail/KPI, 700 reserved for display/brand. Compact rail captions 12/500/16; active 12/600/16. Footer 12/400/16. Same sizes and weights in both themes.
+Analytical Edition (retaining the approved Minimal Enterprise type scale): 400 regular body/data, 500 medium controls/labels/secondary headings, 600 hierarchy/active rail/KPI, 700 reserved for display/brand. Compact rail captions 12/500/16; active 12/600/16. Footer 12/400/16. Same sizes and weights in both themes.

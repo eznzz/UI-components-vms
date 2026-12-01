@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Analytical Edition
+- Replace the Minimal Enterprise palette with Graphite & Midnight Blue; retain approved typography and geometry. Compact Sidebar uses Solid Active, monochrome identity and muted inactive icons; add state contrast and navigation regressions. Record decision-intelligence purpose and analytical data semantics in normative documentation. Keep semantic status colors and public contracts. No consumer synchronization or stable tag.
+
 ## Unreleased — Minimal Enterprise
 - Apply owner-approved neutral palette, reduced secondary typography weights, neutral KPIs and inactive navigation icons. Add functional control-border token and alias; preserve Primary, semantic colors, geometry and 98px rail. Add contrast and computed style regression checks. Manual visual review pending.
 

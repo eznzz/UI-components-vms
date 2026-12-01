@@ -695,3 +695,8 @@ body.dark .theme-toggle__switch{background:var(--umds-color-primary)}
 @media(pointer:coarse){.btn,.burger,.user-menu__trigger,.user-menu__list :is(a,button){min-height:var(--umds-touch-target)}}
 
 body.dark .theme-toggle__switch::after{background:var(--umds-color-on-primary)}
+
+/* Analytical Edition monochrome identity; shared across shells. */
+.sidebar__logo-mark{background:var(--umds-color-text);color:var(--umds-color-canvas)}
+.user-menu__trigger .avatar,.user-menu__header .avatar{background:var(--umds-color-muted);color:var(--umds-color-on-primary)}
+.btn:active:not(:disabled){background:var(--umds-color-primary-active)}

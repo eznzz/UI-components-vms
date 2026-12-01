@@ -8,3 +8,5 @@ Vendor approved files into consumer repositories; preserve local adapters and re
 For new shell integrations, use [Compact Shell](compact-shell.md) as canonical. Classic remains a compatibility layout; migrate consumers separately after review. Preserve control borders, focus, business behavior and local adapters.
 
 Minimal Enterprise synchronization must include tokens, legacy aliases, styles and updated role documentation together. Use control-border for necessary control boundaries; do not substitute it for all table/panel separators. Consumers review independently.
+
+Analytical Edition supersedes the previous palette. Synchronize canonical tokens, shared CSS, Compact CSS, catalog specimens and documentation together; maintain existing aliases and APIs. Consumer adoption remains separately scoped.

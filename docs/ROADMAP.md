@@ -27,3 +27,6 @@ Owner-approved refinement: single 98px Compact rail at every viewport width and 
 
 ## Minimal Enterprise visual refinement
 Owner approved 2026-12-01: neutral Light/Dark palette, accessible functional control borders, reduced secondary weights, restrained Primary usage. Implemented candidate; automated and manual visual acceptance pending. No separate release tag.
+
+## Analytical Edition — Graphite & Midnight Blue
+Owner-approved canonical palette and Solid Active Compact navigation, monochrome identity, neutral KPIs. Retain geometry/type scale. Analytical data provenance (actual/calculated/plan/forecast), objective-relative status and uncertainty visualization are design principles; dedicated analytical specimens and validation are follow-up work, not new implemented calculation features. Candidate CI/manual QA pending.

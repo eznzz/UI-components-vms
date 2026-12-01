@@ -17,3 +17,5 @@ Canonical Dashboard at index.html: verify Compact rail geometry, no Topbar, bott
 Compact rail must measure 98 CSS px at every tested viewport width in Light/Dark; no demo width override. Check narrow content, disclosure containment and functional control boundaries.
 
 Minimal Enterprise: verify token contrast (normal text >=4.5:1, functional borders >=3:1 across primary surfaces), computed control borders and typography weights, inactive/active rail icons, neutral KPIs, both themes. Existing regression suite retained; visual review of exact candidate required.
+
+Analytical Edition: verify every Compact navigation item's default, active, hover, pressed and keyboard focus states, exactly one aria-current=page, on-primary icon/text, neutral inactive icons, monochrome logo/avatar, theme persistence, and 98px geometry. Verify actual/plan/forecast distinctions in future analytical specimens. Full visual/device/AT acceptance remains required.
