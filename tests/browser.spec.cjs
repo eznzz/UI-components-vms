@@ -412,7 +412,7 @@ test("responsive workspace at 320 through 3840 CSS pixels",async({page})=>{
 test("catalog responsive geometry at wide and ultrawide widths",async({page})=>{
  await page.goto("/components/");for(const width of [320,390,768,1024,1440,1920,2560,3440,3840]){
  await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
- const offenders=await page.locator(".page > .section").evaluateAll(sections=>sections.flatMap(el=>{const r=el.getBoundingClientRect();return r.left<-.5||r.right>innerWidth+1?[el.id]:[]}));expect(offenders).toEqual([]);
+ const offenders=await page.locator(".page > .section").evaluateAll(sections=>sections.flatMap(el=>{const r=el.getBoundingClientRect();return r.left<-.5||r.right>innerWidth+1?[el.id||el.getAttribute("aria-label")||"(unnamed section)"]:[]}));expect(offenders).toEqual([]);
  for(const id of ["chart-line","chart-bar","chart-donut","chart-area"]){const c=await page.locator("#"+id).boundingBox();if(c){expect(c.height).toBeLessThanOrEqual(225);expect(c.width).toBeLessThanOrEqual(641);}}
  }
 });
@@ -423,7 +423,7 @@ for(const width of [320,1440,3840])test("all catalog sections and dashboard typo
   await page.goto("/");await page.evaluate(p=>localStorage.setItem("umds-preferences:demo",JSON.stringify(p)),{theme,typography,appearance:"solid",wallpaper:"midnight"});await page.reload();await expect(page.locator("body")).toHaveAttribute("data-umds-typography",typography);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
   await page.goto("/components/");await page.locator("body").evaluate((el,v)=>el.dataset.umdsTypography=v,typography);
-  const sections=page.locator(".page > .section");await expect(sections).toHaveCount(31);
+  const sections=page.locator(".page > .section");await expect(sections).toHaveCount(32);await expect(page.locator(".page > .section[id]")).toHaveCount(31);await expect(page.locator('.page > .section[aria-label="Data Grid width and novelty specimens"]')).toHaveCount(1);
   const offenders=await sections.evaluateAll(els=>els.flatMap(el=>{const r=el.getBoundingClientRect();return r.left<-.5||r.right>innerWidth+1?[el.id]:[]}));expect(offenders).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
  }
