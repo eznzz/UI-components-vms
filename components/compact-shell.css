@@ -161,10 +161,10 @@
 /* Experimental Glass: semantic palette preview only, no replacement wallpaper.
    All Solid rules remain the fallback. Never set element opacity. */
 @supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) and (background-color: color-mix(in srgb, white 94%, transparent)){
- @media not (prefers-reduced-transparency: reduce){
+ @media all{
   body[data-umds-appearance=glass] .umds-shell-compact{
-   --preview-glass-surface:color-mix(in srgb,var(--umds-color-surface) calc(var(--umds-glass-opacity) * 100%),transparent);
-   --preview-glass-subtle:color-mix(in srgb,var(--umds-color-surface-subtle) calc(var(--umds-glass-opacity) * 100%),transparent);
+   --preview-glass-surface:color-mix(in srgb,var(--umds-color-surface) 94%,transparent);
+   --preview-glass-subtle:color-mix(in srgb,var(--umds-color-surface-subtle) 94%,transparent);
    background:linear-gradient(135deg,var(--umds-color-canvas),var(--umds-color-surface-subtle));
   }
   body[data-umds-appearance=glass] .umds-shell-compact :is(.sidebar,.umds-mobile-header,.umds-notification-popup,.umds-notification-center,.user-menu__dropdown){
@@ -188,3 +188,23 @@
   body[data-umds-appearance=glass] .umds-shell-compact .content__card{transition:none}
  }
 }
+
+/* Explicit positive preference overrides the preview, including engines that
+   do not recognize the reduced-transparency media feature. */
+@media (prefers-reduced-transparency: reduce){
+ body[data-umds-appearance=glass] .umds-shell-compact{
+  --preview-glass-surface:var(--umds-color-surface);
+  --preview-glass-subtle:var(--umds-color-surface-subtle);
+  background:var(--umds-color-canvas);
+ }
+ body[data-umds-appearance=glass] .umds-shell-compact :is(.sidebar,.umds-mobile-header,.umds-notification-popup,.umds-notification-center,.user-menu__dropdown){backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+/* Single-column Data Grid: each notification occupies one full-width cell.
+   Native link is the only interactive target and fills the cell. */
+#umdsRecentEvents{flex:1 1 auto;min-width:0}
+#umdsRecentEvents .umds-data-grid{table-layout:fixed;background:var(--umds-color-surface)}
+#umdsRecentEvents .umds-data-grid td{height:auto;padding:0;vertical-align:top}
+#umdsRecentEvents .umds-data-grid th{padding:var(--umds-space-2) var(--umds-space-3)}
+#umdsRecentEvents .umds-notification-item-link{padding:var(--umds-space-2) var(--umds-space-3);font-size:var(--umds-type-data-size);line-height:var(--umds-type-data-line)}
+#umdsRecentEvents .umds-data-grid tr[data-umds-unseen=true] td{background:var(--umds-color-unseen-bg)}
+#umdsRecentEvents .umds-data-grid tr[data-umds-unseen=false] td{background:var(--umds-color-surface)}
