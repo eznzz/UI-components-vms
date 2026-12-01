@@ -6,3 +6,6 @@
 .umds-badge.status-maintenance .umds-dot{background:var(--umds-status-maintenance)}
 .umds-badge.umds-unseen-marker{color:var(--umds-color-unseen-marker);width:fit-content;max-width:100%}
 .umds-badge.umds-unseen-marker .umds-dot{width:var(--umds-unseen-marker-size);height:var(--umds-unseen-marker-size)}
+
+/* Dot-only novelty variant for Data Grid; accessible label is supplied by the host. */
+.umds-dot.umds-unseen-marker{display:inline-block;width:var(--umds-unseen-marker-size);height:var(--umds-unseen-marker-size);color:var(--umds-color-unseen-marker)}

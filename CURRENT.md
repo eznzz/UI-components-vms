@@ -35,7 +35,7 @@ Merged PR #32 implements independent module counts, separated desktop notificati
 
 ## 4. Universal Seen / Unseen — approved final visual contract
 
-Canonical semantic tokens to register (and legacy aliases): --umds-color-unseen-bg (#E6E9ED Light / #39404F Dark), --umds-color-unseen-marker (#30476D Light / #A0B7E0 Dark), --umds-unseen-marker-size (6px). Use one canonical attribute contract; reconcile existing data-umds-unseen with proposed data-umds-seen during implementation, without competing sources of truth.
+Canonical semantic tokens to register (and legacy aliases): --umds-color-unseen-bg (#F5F6F8 Light / #262C36 Dark), --umds-color-unseen-marker (#30476D Light / #A0B7E0 Dark), --umds-unseen-marker-size (6px). Use one canonical attribute contract; reconcile existing data-umds-unseen with proposed data-umds-seen during implementation, without competing sources of truth.
 
 Full-row Unseen: background covers every cell and full width/height of row, margin 0, radius 0, no internal gaps or decorative borders; normal content padding and functional dividers retained. Marker and accessible text distinguish from Selected. Preserve business status, selection and focus independently. Cards use whole existing surface; no isolated inner highlight.
 
@@ -148,3 +148,9 @@ All enumerated section datasets (notifications, files, locations, people, object
 
 ### Dashboard grid formatting and notification actions
 All dashboard data tables use the shared `umds-data-scroll` frame and `umds-data-grid` geometry. Notification popup and full center use `data-density="compact"` (32px minimum rows, 4px vertical padding, compact data type); multiline content and touch targets may expand rows. The overflow action is a nested floating menu within the notification popup, not a row in the feed. Escape first closes the nested menu, then the notification popup; focus returns to the corresponding trigger. Mass Seen remains independent of outstanding attention. Candidate requires CI and visual review.
+
+
+2026-12-01 — Unseen background softened to #F5F6F8 (Light) / #262C36 (Dark). The existing Новое badge is the primary indicator; selected colors and marker remain unchanged. Applies to all canonical unseen surfaces, Solid and Glass. No decorative glow, animation or opacity changes.
+
+
+All record grids supporting Unseen use a dedicated visible column Новое immediately after the record name/title. Use the canonical text badge with 6px dot, not a dot alone; seen cells remain empty and retain column width. Applies equally to Compact notifications. CI and visual acceptance pending.
