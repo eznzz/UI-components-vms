@@ -66,6 +66,9 @@ for(const dark of [false,true])test("Analytical Edition computed styles "+(dark?
  await page.goto("/");
  const color=dark?"rgb(228, 231, 237)":"rgb(35, 40, 51)",muted=dark?"rgb(164, 173, 187)":"rgb(89, 99, 115)",primary=dark?"rgb(160, 183, 224)":"rgb(48, 71, 109)",border=dark?"rgb(116, 129, 150)":"rgb(117, 128, 145)",on=dark?"rgb(18, 20, 24)":"rgb(255, 255, 255)",hover=dark?"rgb(177, 196, 230)":"rgb(41, 61, 94)";
  const nav=page.locator(".sidebar__nav a");
+ const subtle=dark?"rgb(36, 40, 49)":"rgb(239, 240, 243)";
+ await expect(page.locator("#sidebar")).toHaveCSS("background-color",subtle);
+ for(const tile of await page.locator(".umds-compact-kpis>div").all())await expect(tile).toHaveCSS("background-color",subtle);
  await expect(page.locator(".sidebar__logo-mark")).toHaveCSS("background-color",color);
  await expect(page.locator("#userTrigger .avatar")).toHaveCSS("background-color",muted);
  for(const item of await nav.all()){

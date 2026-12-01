@@ -12,7 +12,7 @@ The canonical design tokens live in [`tokens/tokens.css`](../tokens/tokens.css).
 | `--umds-color-on-primary` | `#FFFFFF` | `#121418` |
 | `--umds-color-canvas` | `#F4F5F7` | `#121418` |
 | `--umds-color-surface` | `#FFFFFF` | `#1C2027` |
-| `--umds-color-surface-subtle` | `#E9EBEF` | `#242831` |
+| `--umds-color-surface-subtle` | `#EFF0F3` | `#242831` |
 | `--umds-color-selected-bg` | `#E6E9ED` | `#39404F` |
 | `--umds-color-text` | `#232833` | `#E4E7ED` |
 | `--umds-color-muted` | `#596373` | `#A4ADBB` |
@@ -54,3 +54,5 @@ Spacing and radius demonstrate geometry independently, without decorative shadow
 
 ## Analytical Edition — Graphite & Midnight Blue (normative)
 Owner approved 2026-12-01. Graphite neutral surfaces; Midnight Blue for actions, focus, selected controls and meaningful data visualization. Compact navigation uses Solid Active: primary background with on-primary icon/text; hover uses primary-hover and pressed uses primary-active. Inactive icons muted, labels text; logo and avatars monochrome. Selected-bg remains a separate subtle selection token for other components. Ordinary KPI values use text. Functional control borders remain distinct from subtle separators. Existing semantic status pairs and legacy chart hues remain unchanged. Normal text targets 4.5:1 and necessary control boundaries 3:1; automated token checks do not constitute WCAG certification.
+
+Light surface refinement: surface-subtle is #EFF0F3 across all components, including Compact Sidebar and nested KPI tiles. Dark palette, input-disabled-bg and Solid Active remain unchanged.

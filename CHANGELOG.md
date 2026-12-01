@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Light surface refinement
+- Light surface-subtle #E9EBEF → #EFF0F3 globally, including Compact Sidebar and KPI tiles; preserve Dark and other tokens. Update catalog, docs and computed-style tests.
+
 ## Unreleased — Analytical Edition
 - Replace the Minimal Enterprise palette with Graphite & Midnight Blue; retain approved typography and geometry. Compact Sidebar uses Solid Active, monochrome identity and muted inactive icons; add state contrast and navigation regressions. Record decision-intelligence purpose and analytical data semantics in normative documentation. Keep semantic status colors and public contracts. No consumer synchronization or stable tag.
 
