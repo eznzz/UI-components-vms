@@ -1,7 +1,7 @@
 /* UMDS v1.1 RC — Analytical Edition — Graphite & Midnight Blue semantic tokens. */
 :root {
-  --umds-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif;
-  --umds-font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  --umds-font-body: 'Inter', Arial, sans-serif;
+  --umds-font-mono: var(--umds-font-body); /* deprecated read alias; no third text family */
   --umds-weight-regular: 400;
   --umds-weight-medium: 500;
   --umds-weight-semibold: 600;
@@ -62,6 +62,36 @@
   --umds-type-mobile-input-line: 1.5rem;
   --umds-type-display-tracking: -0.02em;
   --umds-type-kpi-tracking: -0.02em;
+  --umds-type-brand-size: 0.875rem;
+  --umds-type-brand-weight: var(--umds-weight-bold);
+  --umds-type-brand-line: 1.25rem;
+  --umds-type-brand-compact-size: 0.75rem;
+  --umds-type-brand-compact-weight: var(--umds-weight-bold);
+  --umds-type-brand-compact-line: 1rem;
+  --umds-type-brand-mark-size: 1.25rem;
+  --umds-type-brand-mark-weight: var(--umds-weight-semibold);
+  --umds-type-brand-mark-line: 1.5rem;
+  --umds-type-avatar-size: 0.8125rem;
+  --umds-type-avatar-weight: var(--umds-weight-semibold);
+  --umds-type-avatar-line: 1.125rem;
+  --umds-type-avatar-large-size: 1rem;
+  --umds-type-avatar-large-weight: var(--umds-weight-semibold);
+  --umds-type-avatar-large-line: 1.5rem;
+  --umds-type-profile-name-size: 0.875rem;
+  --umds-type-profile-name-weight: var(--umds-weight-semibold);
+  --umds-type-profile-name-line: 1.25rem;
+  --umds-type-rail-size: 0.75rem;
+  --umds-type-rail-weight: var(--umds-weight-medium);
+  --umds-type-rail-line: 1rem;
+  --umds-type-rail-active-size: 0.75rem;
+  --umds-type-rail-active-weight: var(--umds-weight-semibold);
+  --umds-type-rail-active-line: 1rem;
+  --umds-type-body-emphasis-size: 0.875rem;
+  --umds-type-body-emphasis-weight: var(--umds-weight-semibold);
+  --umds-type-body-emphasis-line: 1.25rem;
+  --umds-type-navigation-active-size: 0.875rem;
+  --umds-type-navigation-active-weight: var(--umds-weight-semibold);
+  --umds-type-navigation-active-line: 1.25rem;
   --umds-space-1: 0.25rem;
   --umds-space-2: 0.5rem;
   --umds-space-3: 0.75rem;

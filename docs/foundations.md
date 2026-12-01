@@ -56,3 +56,5 @@ Spacing and radius demonstrate geometry independently, without decorative shadow
 Owner approved 2026-12-01. Graphite neutral surfaces; Midnight Blue for actions, focus, selected controls and meaningful data visualization. Compact navigation uses Solid Active: primary background with on-primary icon/text; hover uses primary-hover and pressed uses primary-active. Inactive icons muted, labels text; logo and avatars monochrome. Selected-bg remains a separate subtle selection token for other components. Ordinary KPI values use text. Functional control borders remain distinct from subtle separators. Existing semantic status pairs and legacy chart hues remain unchanged. Normal text targets 4.5:1 and necessary control boundaries 3:1; automated token checks do not constitute WCAG certification.
 
 Light surface refinement: surface-subtle is #EFF0F3 across all components, including Compact Sidebar and nested KPI tiles. Dark palette, input-disabled-bg and Solid Active remain unchanged.
+
+Text families: Inter, Arial, sans-serif only; see Typography. All text uses the canonical stack; font-mono is a deprecated compatibility alias. Icon assets are separate.

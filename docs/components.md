@@ -120,3 +120,6 @@ Combobox disclosure uses Font Awesome Free `fa-chevron-down` when closed and `fa
 ## Canonical App Shell
 Solid Active is the normative Compact navigation state; use Primary fill, on-primary foreground, and appropriate hover/pressed/focus colors. Selected-bg remains for non-navigation selection. Monochrome identity elements.
 [Compact Shell](compact-shell.md) extends the existing shell as the canonical layout, with fixed 98px navigation and bottom account disclosure. Uses the approved Analytical Edition Graphite & Midnight Blue palette. Classic is compatibility-only. Compact shell has no decorative 1px borders; functional component boundaries remain. Layout accepted, revised implementation QA pending.
+
+## Mandatory reference conformity
+Use exactly the approved text stack (Inter, Arial, sans-serif), with Font Awesome only for icons. Every component must match the canonical reference for the same variant, state, density and device class, including all three typography properties, color, spacing, radius, interaction and accessibility. Reuse the existing CSS/JS and tokens; no local visual approximations or competing component standards. Exceptions/new roles require approved upstream PR, matching specimen, documentation and regression tests before consumer adoption. See docs/typography.md and docs/qa.md.

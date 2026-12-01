@@ -10,3 +10,5 @@ For new shell integrations, use [Compact Shell](compact-shell.md) as canonical. 
 Minimal Enterprise synchronization must include tokens, legacy aliases, styles and updated role documentation together. Use control-border for necessary control boundaries; do not substitute it for all table/panel separators. Consumers review independently.
 
 Analytical Edition supersedes the previous palette. Synchronize canonical tokens, shared CSS, Compact CSS, catalog specimens and documentation together; maintain existing aliases and APIs. Consumer adoption remains separately scoped.
+
+Consumers use the exact canonical reference component variant and complete typography role triple. No extra named text fonts or local style approximations. Pin the updated tokens and CSS atomically; font-mono remains a deprecated alias to font-body.

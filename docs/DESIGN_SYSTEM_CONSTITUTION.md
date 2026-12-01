@@ -38,3 +38,6 @@ Permanent surfaces (cards, panels, controls, grids, sidebar, topbar) have no dec
 
 ## Acceptance
 Core (foundations, components, charts and shared shell) requires static, browser and manual visual review before stable release. Consumers must record approved pinned hashes. See [QA](qa.md).
+
+## Mandatory reference conformity
+Use exactly the approved text stack (Inter, Arial, sans-serif), with Font Awesome only for icons. Every component must match the canonical reference for the same variant, state, density and device class, including all three typography properties, color, spacing, radius, interaction and accessibility. Reuse the existing CSS/JS and tokens; no local visual approximations or competing component standards. Exceptions/new roles require approved upstream PR, matching specimen, documentation and regression tests before consumer adoption. See docs/typography.md and docs/qa.md.

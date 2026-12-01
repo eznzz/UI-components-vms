@@ -13,3 +13,5 @@ Next: Core static/browser CI, manual visual and accessibility review, then expli
 2026-12-01 — PR #23 merged and Pages deployment passed (46625871363); PR browser CI 66/66 passed (46624746433). Owner approved Analytical Edition — Graphite & Midnight Blue and Solid Active; candidate palette, CSS, catalog and regression tests updated. Manual and new CI acceptance pending. No consumer changes.
 
 2026-12-01 — PR #24 merged; main static/browser CI and Pages deployment passed (46628004476 / 46628002883). Owner approved lighter Light surface-subtle #EFF0F3 globally. Candidate QA pending.
+
+2026-12-01 — PR #25 merged; main CI and Pages passed (46629285343 / 46629284369). Owner requested two named text fonts and strict reference conformity; normalization candidate and regression checks added. CI/manual review pending.

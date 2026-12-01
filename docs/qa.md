@@ -19,3 +19,5 @@ Compact rail must measure 98 CSS px at every tested viewport width in Light/Dark
 Minimal Enterprise: verify token contrast (normal text >=4.5:1, functional borders >=3:1 across primary surfaces), computed control borders and typography weights, inactive/active rail icons, neutral KPIs, both themes. Existing regression suite retained; visual review of exact candidate required.
 
 Analytical Edition: verify every Compact navigation item's default, active, hover, pressed and keyboard focus states, exactly one aria-current=page, on-primary icon/text, neutral inactive icons, monochrome logo/avatar, theme persistence, and 98px geometry. Verify actual/plan/forecast distinctions in future analytical specimens. Full visual/device/AT acceptance remains required.
+
+Typography reference gate: static checks reject raw font-size/weight declarations and unapproved explicit families in canonical component CSS; browser tests compare catalog role specimens and selected runtime component computed styles in both themes. This does not prove every possible consumer variant or actual downloaded font rendering; manual font-loading/fallback/device review remains required.
