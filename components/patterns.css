@@ -30,6 +30,6 @@
 .umds-data-grid [data-numeric]{font-variant-numeric:tabular-nums;text-align:end}
 
 /* Stable narrow column after record name for novelty, independent of business status. */
-.umds-data-grid :is(th,td).umds-data-new{width:var(--umds-space-6);min-width:var(--umds-space-6);text-align:center;vertical-align:middle;white-space:nowrap;padding-inline:var(--umds-space-1)}
+.umds-data-grid :is(th,td).umds-data-new{width:calc(6 * var(--umds-space-4));min-width:calc(6 * var(--umds-space-4));text-align:center;vertical-align:middle;white-space:nowrap;padding-inline:var(--umds-space-1)}
 .umds-data-grid .umds-data-new .umds-dot{display:inline-block;vertical-align:middle}
 .umds-data-grid tr[data-umds-unseen=false] .umds-unseen-marker{display:none}
