@@ -85,3 +85,8 @@
 - Synchronize Combobox Font Awesome chevron with disclosure state; remove misleading decorative shadow from radius specimens. Existing elevation tokens retained pending policy review.
 
 - Adopt normative Flat UI; remove dashboard card/topbar/switch decorative shadows, retain optional overlay shadows and focus rings; legacy panel elevation resolves to none. Add visual review artifacts and acceptance gate.
+
+### Unreleased — Glass preview integration
+- Shared Glass surface policy across dashboard and component catalog, opt-in demo appearance persistence, reduced-transparency fallback and nested blur prevention.
+- Scoped notification Data Grid regression assertions and shared Seen state verification.
+- Final artwork and performance acceptance pending.
