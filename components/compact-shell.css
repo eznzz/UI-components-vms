@@ -200,9 +200,9 @@ body[data-umds-wallpaper=midnight] [data-wallpaper-indicator=midnight],body[data
 @media(min-width:768px) and (max-width:1199px){.umds-shell-compact:not([data-rail-mode=collapsed]){--sidebar-w:clamp(96px,var(--umds-rail-label-width),112px)}}
 .umds-shell-compact .umds-desktop-notifications{display:none}
 @media(min-width:768px){
- .umds-shell-compact .umds-desktop-notifications{position:fixed;inset-block-start:var(--umds-space-4);inset-inline-end:var(--umds-space-6);display:grid;place-items:center;min-inline-size:var(--umds-touch-target);min-block-size:var(--umds-touch-target);border-radius:var(--umds-radius-panel);background:var(--umds-color-surface);color:var(--umds-color-text);z-index:var(--umds-z-sidebar);text-decoration:none}
+ .umds-shell-compact .umds-desktop-notifications{position:fixed;inset-block-start:var(--umds-space-6);inset-inline-end:var(--umds-space-6);display:grid;place-items:center;min-inline-size:var(--umds-touch-target);min-block-size:var(--umds-touch-target);border-radius:var(--umds-radius-panel);background:var(--umds-color-surface);color:var(--umds-color-text);z-index:var(--umds-z-sidebar);text-decoration:none}
  .umds-shell-compact .umds-desktop-notifications:hover{background:var(--umds-color-surface-subtle)}
- .umds-shell-compact .umds-desktop-notifications .icon{font-size:var(--umds-icon-sm)}
+ .umds-shell-compact .umds-desktop-notifications .icon{font-size:var(--umds-icon-sm);color:var(--umds-color-muted)}
  .umds-shell-compact .umds-compact-title{padding-inline-end:calc(var(--umds-touch-target) + var(--umds-space-3));min-block-size:var(--umds-touch-target);display:flex;align-items:center}
 }
 .umds-shell-compact .umds-desktop-notifications:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}
