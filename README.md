@@ -83,7 +83,7 @@ The repository is `eznzz/UMDS-kit`. Universal Monitoring Design System Kit is th
 The namespace migration is described in [Namespace migration](docs/namespace-migration.md).
 
 ## Canonical App Shell
-[Compact Shell Dashboard](index.html) — 98/56px desktop rail and mobile Burger drawer, bottom account menu, page-local title and text footer. Same Light/Dark tokens; Classic is retained at [classic.html](classic.html) for compatibility only. Decorative shell borders are removed. [Specification](docs/compact-shell.md). Layout accepted; revised implementation QA and screenshot review pending.
+[Compact Shell Dashboard](index.html) — 112/56px desktop rail and mobile Burger drawer, bottom account menu, page-local title and text footer. Same Light/Dark tokens; Classic is retained at [classic.html](classic.html) for compatibility only. Decorative shell borders are removed. [Specification](docs/compact-shell.md). Layout accepted; revised implementation QA and screenshot review pending.
 
 ## Minimal Enterprise
 Approved neutral Light/Dark palette and Inter roles; Primary unchanged, functional control-border distinct from decorative separators. See [Foundations](docs/foundations.md) and [Typography](docs/typography.md). Review in Dashboard and component catalog. Candidate QA pending.

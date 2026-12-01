@@ -63,5 +63,5 @@ for block in re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}",tokens):
     assert 3 <= ratio('inactive-module') < ratio('muted')
 
 assert '--umds-type-nav-count-size: .625rem;' in tokens
-assert '--umds-rail-expanded: 98px;' in tokens
+assert '--umds-rail-expanded: 112px;' in tokens
 assert '--umds-rail-collapsed: 56px;' in tokens

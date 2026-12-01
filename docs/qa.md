@@ -14,7 +14,7 @@ Manual matrix: both themes, 320/360/375/390/428/600/768/1024/1280/1440/1920 widt
 
 Canonical Dashboard at index.html: verify responsive Compact rail geometry, no desktop Topbar, bottom profile, footer, absence of decorative borders/shadows, bounded disclosure and persisted theme across Compact/Classic. Retain Classic regressions at classic.html. Component catalog remains its dedicated documentation shell.
 
-Compact rail measures 98/56 CSS px on desktop; mobile drawer uses Burger. Check both themes. Check narrow content, disclosure containment and functional control boundaries.
+Compact rail measures 112/56 CSS px on desktop; mobile drawer uses Burger. Check both themes. Check narrow content, disclosure containment and functional control boundaries.
 
 Minimal Enterprise: verify token contrast (normal text >=4.5:1, functional borders >=3:1 across primary surfaces), computed control borders and typography weights, inactive/active rail icons, neutral KPIs, both themes. Existing regression suite retained; visual review of exact candidate required.
 
@@ -24,4 +24,6 @@ Typography reference gate: static checks reject raw font-size/weight declaration
 
 Inactive Module: verify exact colors, unchanged geometry, no href/tab stop/aria-current, no navigation on click, no hover or active fill, both themes, and one available current item. Host access enforcement is separate.
 
-Responsive navigation gate: desktop hover/focus toggle bounds, both widths, per-account preference persistence and isolation, mobile closed drawer/inert content and focus restoration, count 0/1/9/10/99, clipping at 320/360/375/390/428/767 widths, both themes. Manual touch/AT/device visual QA required.
+Responsive navigation gate: desktop internal toggle bounds and single-line labels, both widths, per-account preference persistence and isolation, mobile closed drawer/inert content and focus restoration, count 0/1/9/10/99, clipping at 320/360/375/390/428/767 widths, both themes. Manual touch/AT/device visual QA required.
+
+Regression: verify all navigation glyphs 16px across the viewport/theme matrix; all canonical desktop labels including active Notifications fit on one line. Verify internal toggle geometry and permanent visibility; preserve mobile focus restoration after fragment navigation.
