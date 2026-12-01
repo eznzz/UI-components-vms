@@ -1,0 +1,8 @@
+.umds-badge{display:inline-flex;align-items:center;gap:var(--umds-space-2);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-pill);padding:5px var(--umds-space-3);color:var(--umds-color-text);font-size:var(--umds-type-badge-size);font-weight:var(--umds-type-badge-weight);line-height:var(--umds-type-badge-line);}
+.umds-dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex-shrink:0}
+.umds-badge:is(.status-transit,.status-port,.status-maintenance){color:var(--umds-color-text)}
+.umds-badge.status-transit .umds-dot{background:var(--umds-status-in-transit)}
+.umds-badge.status-port .umds-dot{background:var(--umds-status-in-port)}
+.umds-badge.status-maintenance .umds-dot{background:var(--umds-status-maintenance)}
+.umds-badge.umds-unseen-marker{color:var(--umds-color-unseen-marker);width:fit-content;max-width:100%}
+.umds-badge.umds-unseen-marker .umds-dot{width:var(--umds-unseen-marker-size);height:var(--umds-unseen-marker-size)}
