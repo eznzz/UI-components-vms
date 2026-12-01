@@ -31,7 +31,7 @@ test("classic mobile shell",async({page})=>{await page.setViewportSize({width:39
 test("namespace and legacy theme migration",async({page})=>{
  await page.addInitScript(()=>{if(!localStorage.getItem("umds-theme"))localStorage.setItem("vms-theme","dark");});await page.goto("/components/");await expect(page.locator("body")).toHaveClass(/dark/);expect(await page.evaluate(()=>localStorage.getItem("umds-theme"))).toBe("dark");
  expect(await page.evaluate(()=>["Basic","Advanced","Structural","Files","Interaction","Patterns"].every(n=>window["UMDS"+n]&&window["UMDS"+n]===window["VMS"+n]))).toBe(true);
- await page.addStyleTag({url:"/tokens/legacy-vms.css"});expect(await page.evaluate(()=>{const s=getComputedStyle(document.body);return s.getPropertyValue("--vms-color-primary").trim()===s.getPropertyValue("--umds-color-primary").trim()&&s.getPropertyValue("--umds-color-primary").trim()==="#81B4F1";})).toBe(true);
+ await page.addStyleTag({url:"/tokens/legacy-vms.css"});expect(await page.evaluate(()=>{const s=getComputedStyle(document.body);return s.getPropertyValue("--vms-color-primary").trim()===s.getPropertyValue("--umds-color-primary").trim()&&s.getPropertyValue("--umds-color-primary").trim()==="#A0B7E0";})).toBe(true);
  await page.locator("#theme-toggle").click();expect(await page.evaluate(()=>[localStorage.getItem("umds-theme"),localStorage.getItem("vms-theme")])).toEqual(["light","light"]);
 });
 
@@ -61,11 +61,29 @@ for(const dark of [false,true])test("compact shell "+(dark?"dark":"light"),async
  await page.goto("/compact.html");await page.locator("#userTrigger").click();await page.locator("#themeToggle").click();expect(await page.evaluate(()=>localStorage.getItem("umds-theme"))).toBe(dark?"light":"dark");await page.reload();expect(await page.evaluate(()=>document.body.classList.contains("dark"))).toBe(!dark);await page.goto("/classic.html");expect(await page.evaluate(()=>document.body.classList.contains("dark"))).toBe(!dark);await page.goto("/");await expect(page.locator(".umds-shell-compact")).toHaveCount(1);expect(await page.evaluate(()=>document.body.classList.contains("dark"))).toBe(!dark);
 });
 
-for(const dark of [false,true])test("Minimal Enterprise computed styles "+(dark?"dark":"light"),async({page})=>{
+for(const dark of [false,true])test("Analytical Edition computed styles "+(dark?"dark":"light"),async({page})=>{
  await page.addInitScript(d=>localStorage.setItem("umds-theme",d?"dark":"light"),dark);
  await page.goto("/");
- const color=dark?"rgb(229, 234, 241)":"rgb(36, 48, 65)",muted=dark?"rgb(170, 181, 196)":"rgb(86, 100, 119)",primary=dark?"rgb(129, 180, 241)":"rgb(36, 81, 143)",border=dark?"rgb(104, 121, 143)":"rgb(116, 130, 149)";
- await expect(page.locator(".sidebar__nav a.active .icon")).toHaveCSS("color",primary);
+ const color=dark?"rgb(228, 231, 237)":"rgb(35, 40, 51)",muted=dark?"rgb(164, 173, 187)":"rgb(89, 99, 115)",primary=dark?"rgb(160, 183, 224)":"rgb(48, 71, 109)",border=dark?"rgb(116, 129, 150)":"rgb(117, 128, 145)",on=dark?"rgb(18, 20, 24)":"rgb(255, 255, 255)",hover=dark?"rgb(177, 196, 230)":"rgb(41, 61, 94)";
+ const nav=page.locator(".sidebar__nav a");
+ await expect(page.locator(".sidebar__logo-mark")).toHaveCSS("background-color",color);
+ await expect(page.locator("#userTrigger .avatar")).toHaveCSS("background-color",muted);
+ for(const item of await nav.all()){
+  await item.click();await expect(item).toHaveAttribute("aria-current","page");
+  await expect(nav.filter({has:page.locator(".icon")})).not.toHaveCount(0);
+  await expect(page.locator(".sidebar__nav a.active")).toHaveCount(1);
+  await expect(item).toHaveCSS("background-color",hover);
+  await expect(item).toHaveCSS("color",on);
+  await expect(item.locator(".icon")).toHaveCSS("color",on);
+  await page.mouse.move(300,5);
+  await expect(item).toHaveCSS("background-color",primary);
+  for(const inactive of await page.locator(".sidebar__nav a:not(.active)").all()){
+   await expect(inactive.locator(".icon")).toHaveCSS("color",muted);
+   await expect(inactive).toHaveCSS("color",color);
+  }
+ }
+ await page.keyboard.press("Tab");await page.keyboard.press("Shift+Tab");
+ await expect(page.locator(".sidebar__nav a.active")).toHaveCSS("outline-color",on);
  await expect(page.locator(".sidebar__nav a:not(.active) .icon").first()).toHaveCSS("color",muted);
  await expect(page.locator(".umds-compact-kpis strong").first()).toHaveCSS("color",color);
  await expect(page.locator(".umds-compact-kpis strong").first()).toHaveCSS("font-weight","600");

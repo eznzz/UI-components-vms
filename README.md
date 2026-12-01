@@ -87,3 +87,6 @@ The namespace migration is described in [Namespace migration](docs/namespace-mig
 
 ## Minimal Enterprise
 Approved neutral Light/Dark palette and Inter roles; Primary unchanged, functional control-border distinct from decorative separators. See [Foundations](docs/foundations.md) and [Typography](docs/typography.md). Review in Dashboard and component catalog. Candidate QA pending.
+
+## Canonical Analytical Edition
+Graphite & Midnight Blue · Solid Active. Industry-neutral monitoring and decision intelligence presentation for data-driven company optimization. See [Foundations](docs/foundations.md), [Compact Shell](docs/compact-shell.md) and [Constitution](docs/DESIGN_SYSTEM_CONSTITUTION.md). Supersedes the prior Minimal Enterprise palette; retains typography and geometry. No calculation engine or stable release implied.

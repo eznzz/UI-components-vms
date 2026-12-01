@@ -15,7 +15,7 @@ def luminance(h):
     return sum(x*y for x,y in zip(vals,(.2126,.7152,.0722)))
 for block in re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}",tokens):
     colors = dict(re.findall(r"--umds-color-([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;",block))
-    for a,b in [("primary","on-primary"),("destructive","on-destructive"),("info","info-bg"),("warning","warning-bg"),("success","success-bg"),("error","error-bg")]:
+    for a,b in [("primary","on-primary"),("primary-hover","on-primary"),("primary-active","on-primary"),("text","canvas"),("muted","on-primary"),("destructive","on-destructive"),("info","info-bg"),("warning","warning-bg"),("success","success-bg"),("error","error-bg")]:
         x,y=sorted([luminance(colors[a]),luminance(colors[b])])
         assert (y+.05)/(x+.05)>=4.5,(a,b)
     for surface in ("canvas","surface","surface-subtle","input-bg"):
@@ -26,6 +26,9 @@ for block in re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}",tokens):
         assert (y+.05)/(x+.05)>=3,("control-border",surface)
     x,y=sorted([luminance(colors["primary"]),luminance(colors["selected-bg"])])
     assert (y+.05)/(x+.05)>=4.5,("primary","selected-bg")
+    for state in ("primary","primary-hover","primary-active"):
+        x,y=sorted([luminance(colors[state]),luminance(colors["surface-subtle"])])
+        assert (y+.05)/(x+.05)>=3,(state,"surface-subtle")
 print("Foundation static checks passed")
 
 legacy = (root / "tokens/legacy-vms.css").read_text()

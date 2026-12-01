@@ -9,3 +9,5 @@ Next: Core static/browser CI, manual visual and accessibility review, then expli
 2026-12-01 — PR #21 merged; candidate CI 60/60 browser tests passed (run 46620543516). Owner approved fixed 98px Compact rail across all widths/themes; removed demo width selector. New revision QA pending; Classic compatibility and consumer repositories unchanged.
 
 2026-12-01 — PR #22 merged; main CI and Pages deployment passed (46622876682 / 46622875170). Minimal Enterprise palette and typography approved by owner; candidate implementation and contrast regression checks added. New CI and visual acceptance pending. No consumer changes or stable tag.
+
+2026-12-01 — PR #23 merged and Pages deployment passed (46625871363); PR browser CI 66/66 passed (46624746433). Owner approved Analytical Edition — Graphite & Midnight Blue and Solid Active; candidate palette, CSS, catalog and regression tests updated. Manual and new CI acceptance pending. No consumer changes.

@@ -7,9 +7,15 @@
 .umds-shell-compact .sidebar__nav{min-height:0;overflow-y:auto;overflow-x:hidden;padding:var(--umds-space-1)}
 .umds-shell-compact .sidebar__nav a{flex-direction:column;justify-content:center;text-align:center;gap:var(--umds-space-1);min-height:var(--umds-space-16);padding:var(--umds-space-2) var(--umds-space-1);font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line);font-weight:var(--umds-weight-medium);overflow-wrap:anywhere;color:var(--umds-color-text)}
 .umds-shell-compact .sidebar__nav a .icon{width:auto;font-size:var(--umds-icon-md);color:var(--umds-color-muted)}
-.umds-shell-compact .sidebar__nav a.active .icon{color:var(--umds-color-primary)}
-.umds-shell-compact .sidebar__nav a.active,.umds-shell-compact .sidebar__nav a.active:hover,.umds-shell-compact .sidebar__nav a.active:focus-visible{background:var(--umds-color-selected-bg);color:var(--umds-color-primary);font-weight:var(--umds-weight-semibold)}
+.umds-shell-compact .sidebar__nav a.active .icon{color:var(--umds-color-on-primary)}
+.umds-shell-compact .sidebar__nav a.active,.umds-shell-compact .sidebar__nav a.active:hover,.umds-shell-compact .sidebar__nav a.active:focus-visible{background:var(--umds-color-primary);color:var(--umds-color-on-primary);font-weight:var(--umds-weight-semibold)}
+.umds-shell-compact .sidebar__nav a.active:hover{background:var(--umds-color-primary-hover)}
+.umds-shell-compact .sidebar__nav a.active:active{background:var(--umds-color-primary-active)}
 .umds-shell-compact .sidebar__nav a:focus-visible{outline-offset:-2px}
+.umds-shell-compact .sidebar__nav a.active:focus-visible{outline-color:var(--umds-color-on-primary)}
+.umds-shell-compact .sidebar__nav a:not(.active):hover{color:var(--umds-color-text)}
+.umds-shell-compact .sidebar__logo-mark{background:var(--umds-color-text);color:var(--umds-color-canvas)}
+.umds-shell-compact .user-menu__trigger .avatar,.umds-shell-compact .user-menu__header .avatar{background:var(--umds-color-muted);color:var(--umds-color-on-primary)}
 .umds-shell-compact .sidebar__footer{display:block;padding:var(--umds-space-2) 0 0;margin-top:auto;border:0;flex-shrink:0}
 .umds-shell-compact .user-menu__trigger{width:100%;min-height:var(--umds-touch-target);padding:var(--umds-space-1);flex-direction:column;gap:var(--umds-space-1)}
 .umds-shell-compact .user-menu__trigger .name{display:block;font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line);overflow-wrap:anywhere}
