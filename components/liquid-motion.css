@@ -80,6 +80,10 @@ body[data-umds-appearance=liquid] .toc{background-color:var(--umds-color-surface
    display:block;position:absolute;inset:0;z-index:-1;border-radius:inherit;background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim);
    --liquid-filter-role: navigation;pointer-events:none
   }
+  /* Material changes are atomic, including Solid islands and capability fallback.
+     Override the legacy card background transition without touching interactive controls
+     or temporary overlay motion. Use the same color-only policy as Optical Glass. */
+  body[data-umds-appearance=liquid][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.content__card,.panel,.chart-kpi,.umds-compact-kpis>div,[data-umds-glass-surface=card],.umds-data-grid,.data-table,.umds-data-grid thead,.data-table thead,.umds-data-group):not(.umds-dialog,.umds-confirm,.umds-notification-panel,.umds-notification-popup,.umds-menu-list,.umds-picker-list,.umds-context-list,.user-menu__dropdown,[data-umds-glass-surface=overlay],.umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *, .umds-menu-list *, .umds-picker-list *, .umds-context-list *, .user-menu__dropdown *, [data-umds-glass-surface=overlay] *){transition-property:color}
   /* Owner-approved nested optical material: one live backdrop sheet only.
      Reuse the canonical Optical 32% tint and inset rim, never add a filter.
      Keep plots, chart-only wrappers and popup feeds transparent. */

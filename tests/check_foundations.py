@@ -170,3 +170,7 @@ assert "--liquid-child:color-mix(in srgb,var(--umds-color-surface) calc(var(--um
 assert "background-color:var(--liquid-child);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-glass-rim)" in liquid_css
 assert "background-color:var(--liquid-child-kpi)" in liquid_css
 print("Unified nested Glass material source checks passed")
+
+# Nested material must not inherit the legacy background transition.
+assert "[data-umds-layout=unified]" in liquid_css and "{transition-property:color}" in liquid_css
+print("Unified nested material transition contract passed")

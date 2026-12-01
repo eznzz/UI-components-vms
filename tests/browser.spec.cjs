@@ -492,8 +492,33 @@ test("Liquid preference, scoped material and unified view",async({page})=>{
  const diagnostic=await body.evaluate(el=>JSON.parse(el.dataset.liquidFilterDiagnostics||"{}"));console.log("Liquid filter diagnostics",JSON.stringify(diagnostic));
  await expect(body).toHaveAttribute("data-liquid-capable",String(support));
  if(support){expect(diagnostic.installed).toBe(4);expect(diagnostic.blur).toBe("20px");expect(diagnostic.overlayBlur).toBe("24px");expect(diagnostic.saturation).toBe("150%");}
- const readNested=locator=>locator.evaluate(el=>{const c=getComputedStyle(el),v=c.backgroundColor,slash=v.match(/\/\s*([\d.]+)(%)?\s*\)$/),rgba=v.match(/^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/);return {alpha:slash?Number(slash[1])/(slash[2]?100:1):rgba?Number(rgba[1]):v==="transparent"?0:1,filters:[c.getPropertyValue("backdrop-filter"),c.getPropertyValue("-webkit-backdrop-filter"),c.backdropFilter,c.webkitBackdropFilter].filter(v=>v&&v!=="none"),opacity:c.opacity,image:c.backgroundImage,shadow:c.boxShadow};});
- const expectNested=async(locator,rim)=>{const m=await readNested(locator);expect(m.alpha,JSON.stringify(m)).toBeCloseTo(.32,2);expect(m.filters).toEqual([]);expect(m.opacity).toBe("1");if(rim){expect(m.image).toContain("linear-gradient");expect(m.shadow).toContain("inset");}};
+ const readNested=locator=>locator.evaluate(el=>{
+  const c=getComputedStyle(el),v=c.backgroundColor;
+  // Do not infer opaque alpha from an unfamiliar serialization. Normalize with a
+  // one-pixel detached canvas in the test only; never sample the composed page.
+  const canvas=document.createElement("canvas");canvas.width=canvas.height=1;
+  const ctx=canvas.getContext("2d",{willReadFrequently:true});
+  if(!ctx||!CSS.supports("color",v))throw new Error("Cannot decode computed color: "+v);
+  ctx.fillStyle=v;ctx.fillRect(0,0,1,1);
+  const pixelAlpha=ctx.getImageData(0,0,1,1).data[3]/255;
+  const slash=v.match(/\/\s*([\d.]+)(%)?\s*\)$/),rgba=v.match(/^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/);
+  const alpha=slash?Number(slash[1])/(slash[2]?100:1):rgba?Number(rgba[1]):pixelAlpha;
+  return {id:el.id||el.className||el.tagName,theme:document.body.classList.contains("dark")?"dark":"light",color:v,alpha,pixelAlpha,tint:c.getPropertyValue("--umds-glass-kpi-opacity").trim(),child:c.getPropertyValue("--liquid-child").trim(),kpi:c.getPropertyValue("--liquid-child-kpi").trim(),transition:c.transitionProperty,animations:el.getAnimations().map(a=>a.transitionProperty||a.animationName||a.constructor.name),filters:[c.getPropertyValue("backdrop-filter"),c.getPropertyValue("-webkit-backdrop-filter"),c.backdropFilter,c.webkitBackdropFilter].filter(v=>v&&v!=="none"),opacity:c.opacity,image:c.backgroundImage,shadow:c.boxShadow};
+ });
+ const expectNested=async(locator,rim)=>{
+  const immediate=await readNested(locator);
+  console.log("Nested Glass immediate",JSON.stringify(immediate));
+  // The actual CSS must forbid background transitions, not merely wait them out.
+  expect(immediate.transition.split(/\s*,\s*/).every(p=>p==="color"||p==="none"),JSON.stringify(immediate)).toBe(true);
+  expect(immediate.animations.some(p=>p==="all"||p.startsWith("background")),JSON.stringify(immediate)).toBe(false);
+  await expect.poll(async()=> (await readNested(locator)).alpha,{message:"Nested Glass final alpha: "+JSON.stringify(immediate)}).toBeCloseTo(.32,2);
+  const m=await readNested(locator);console.log("Nested Glass final",JSON.stringify(m));
+  expect(m.alpha,JSON.stringify(m)).toBeCloseTo(.32,2);
+  expect(m.pixelAlpha,JSON.stringify(m)).toBeCloseTo(.32,2);
+  expect(immediate.alpha,JSON.stringify(immediate)).toBeCloseTo(.32,2);
+  expect(m.tint).toBe("0.32");expect(m.filters).toEqual([]);expect(m.opacity).toBe("1");
+  if(rim){expect(m.image).toContain("linear-gradient");expect(m.shadow).toContain("inset");}
+ };
  const sheet=page.locator("#main-content > .umds-liquid-sheet");
  await expect(sheet).toHaveCount(1);await expect(sheet).toHaveAttribute("aria-hidden","true");
  if(support){
@@ -527,10 +552,12 @@ test("Liquid preference, scoped material and unified view",async({page})=>{
   await expectNested(page.locator(".page .data-table").first(),false);
   await expect(page.locator("#chart-area")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
   await expect(page.locator(".umds-notification-center-popup .umds-notification-grid")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
-  await page.evaluate(()=>document.body.classList.toggle("dark"));
-  await expectNested(page.locator(".page .panel").first(),true);
-  await expectNested(page.locator(".page .chart-kpi").first(),true);
-  await expectNested(page.locator(".page .data-table").first(),false);
+  for(const dark of [false,true]){
+   await page.evaluate(dark=>document.body.classList.toggle("dark",dark),dark);
+   await expectNested(page.locator(".page .panel").first(),true);
+   await expectNested(page.locator(".page .chart-kpi").first(),true);
+   await expectNested(page.locator(".page .data-table").first(),false);
+  }
   // Exercise the same opaque fallback used when live filters/transparency are unavailable.
   await page.evaluate(()=>document.body.dataset.liquidCapable="false");
   await expect(catalogSheet).toBeHidden();expect((await readNested(page.locator(".page .panel").first())).alpha).toBe(1);
