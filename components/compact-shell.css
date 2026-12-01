@@ -143,7 +143,7 @@
 .umds-shell-compact #umdsThemePanel h3{font-weight:var(--umds-type-panel-weight)}
 .umds-shell-compact #umdsThemePanel legend{font-size:var(--umds-type-label-size);font-weight:var(--umds-type-label-weight);line-height:var(--umds-type-label-line);padding-bottom:var(--umds-space-2)}
 .umds-shell-compact #umdsThemePanel label{padding-inline:var(--umds-space-2);gap:var(--umds-space-3);border-radius:var(--umds-radius-control);min-height:var(--umds-touch-target)}
-.umds-shell-compact #umdsThemePanel label:has(input:not(:disabled)):hover{background:var(--umds-color-surface-subtle)}
+
 .umds-shell-compact #umdsThemePanel label:has(input:disabled){color:var(--umds-color-disabled-text);cursor:not-allowed}
 .umds-shell-compact #umdsThemePanel small{display:block;color:var(--umds-color-muted);font-size:var(--umds-type-caption-size);font-weight:var(--umds-type-caption-weight);line-height:var(--umds-type-caption-line);padding-inline:var(--umds-space-2)}
 .umds-shell-compact #umdsThemePanel [data-umds-back]{display:flex;align-items:center;justify-content:center;gap:var(--umds-space-2);width:100%;font-size:var(--umds-type-button-size);font-weight:var(--umds-type-button-weight);line-height:var(--umds-type-button-line);padding:var(--umds-space-2) var(--umds-space-3)}
@@ -181,8 +181,8 @@
 /* Intrinsic popup measure follows its widest title or metadata line; wrap only when viewport-constrained. */
 #umdsRecentGridScroll{width:auto;max-width:100%;margin-inline-end:0}
 #umdsRecentGridScroll .umds-notification-grid{table-layout:auto;width:100%}
-#umdsRecentGridScroll .umds-notification-item-link{display:block}
-#umdsRecentGridScroll .umds-notification-item-link :is(strong,.umds-event-meta){display:block}
+
+
 
 /* Wallpaper picker uses the active resolved theme; only visible with Glass. */
 .umds-wallpaper-switcher{display:grid;grid-template-columns:var(--umds-touch-target) minmax(0,1fr) var(--umds-touch-target);align-items:center;gap:var(--umds-space-1)}
@@ -194,3 +194,12 @@
 .umds-wallpaper-indicators{display:flex;justify-content:center;gap:var(--umds-space-2)}
 .umds-wallpaper-indicators span{width:var(--umds-unseen-marker-size);height:var(--umds-unseen-marker-size);border-radius:50%;background:var(--umds-color-border)}
 body[data-umds-wallpaper=midnight] [data-wallpaper-indicator=midnight],body[data-umds-wallpaper=prism] [data-wallpaper-indicator=prism]{background:var(--umds-color-primary)}
+
+/* Shared Switch & Radio inside the preference container. No button-like radio rows. */
+.umds-shell-compact #umdsThemePanel .umds-theme-controls{display:grid;gap:var(--umds-space-3);padding:var(--umds-space-3);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-panel);min-width:0}
+.umds-shell-compact #umdsThemePanel .umds-theme-group{display:grid;gap:var(--umds-space-2);padding-block:var(--umds-space-3);border-block:1px solid var(--umds-color-border);min-width:0}
+.umds-shell-compact #umdsThemePanel .umds-radio-group{display:grid;gap:0;min-width:0}
+.umds-shell-compact #umdsThemePanel :is(.umds-radio-group label,.umds-switch){background:transparent;border:0;border-radius:0;padding-inline:0;gap:var(--umds-space-2)}
+.umds-shell-compact #umdsThemePanel .umds-switch input{flex-shrink:0}
+.umds-shell-compact #umdsThemePanel .umds-radio-group legend{margin-bottom:0}
+.umds-shell-compact #umdsThemePanel small{padding-inline:0}
