@@ -92,6 +92,17 @@
   --vms-type-navigation-active-size: var(--umds-type-navigation-active-size);
   --vms-type-navigation-active-weight: var(--umds-type-navigation-active-weight);
   --vms-type-navigation-active-line: var(--umds-type-navigation-active-line);
+  --vms-type-nav-count-size: var(--umds-type-nav-count-size);
+  --vms-type-nav-count-weight: var(--umds-type-nav-count-weight);
+  --vms-type-nav-count-line: var(--umds-type-nav-count-line);
+  --vms-rail-expanded: var(--umds-rail-expanded);
+  --vms-rail-collapsed: var(--umds-rail-collapsed);
+  --vms-rail-drawer: var(--umds-rail-drawer);
+  --vms-rail-mobile-header: var(--umds-rail-mobile-header);
+  --vms-rail-toggle-width: var(--umds-rail-toggle-width);
+  --vms-rail-toggle-height: var(--umds-rail-toggle-height);
+  --vms-rail-count-height: var(--umds-rail-count-height);
+  --vms-rail-count-slot: var(--umds-rail-count-slot);
   --vms-space-1: var(--umds-space-1);
   --vms-space-2: var(--umds-space-2);
   --vms-space-3: var(--umds-space-3);

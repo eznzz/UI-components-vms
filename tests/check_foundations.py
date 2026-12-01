@@ -61,3 +61,7 @@ for block in re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}",tokens):
         a,b=sorted([luminance(colors[c]),bg])
         return (b+.05)/(a+.05)
     assert 3 <= ratio('inactive-module') < ratio('muted')
+
+assert '--umds-type-nav-count-size: .625rem;' in tokens
+assert '--umds-rail-expanded: 98px;' in tokens
+assert '--umds-rail-collapsed: 56px;' in tokens

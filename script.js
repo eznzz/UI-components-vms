@@ -75,7 +75,81 @@
     document.addEventListener('click', e => { if (!menu.contains(e.target)) close(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(true); });
   }
-  function init() { initTheme(); initSidebar(); initUserMenu(); }
+
+  // Canonical reusable shell controller; account data is supplied by the host.
+  function initCompactShell() {
+    const root = document.querySelector('.umds-shell-compact');
+    if (!root || root.dataset.umdsShellReady === 'true') return;
+    root.dataset.umdsShellReady = 'true';
+    const rail = root.querySelector('.sidebar'), toggle = root.querySelector('.umds-rail-toggle');
+    const burger = root.querySelector('.umds-mobile-burger'), overlay = root.querySelector('.umds-mobile-overlay');
+    const main = root.querySelector('.main'), nav = root.querySelector('.sidebar__nav');
+    if (!rail || !toggle || !burger || !overlay || !main || !nav) return;
+    const mq = matchMedia('(max-width: 767px)');
+    const key = () => 'umds-sidebar-mode:' + encodeURIComponent(root.dataset.umdsAccount || 'demo');
+    let mode = 'expanded', opened = false;
+    const load = () => { try { mode = localStorage.getItem(key()) === 'collapsed' ? 'collapsed' : 'expanded'; } catch (_) { mode = 'expanded'; } };
+    function setMode(value, persist = true) {
+      mode = value === 'collapsed' ? 'collapsed' : 'expanded';
+      root.dataset.railMode = mode;
+      toggle.setAttribute('aria-expanded', String(mode === 'expanded'));
+      toggle.setAttribute('aria-label', mode === 'expanded' ? 'Свернуть меню' : 'Развернуть меню');
+      toggle.querySelector('i').className = 'fa-solid fa-chevron-' + (mode === 'expanded' ? 'left' : 'right');
+      if (persist) {
+        try { localStorage.setItem(key(), mode); } catch (_) {}
+        root.dispatchEvent(new CustomEvent('umds:sidebar-mode-change', {bubbles:true,detail:{mode,account:root.dataset.umdsAccount||'demo'}}));
+      }
+    }
+    function count() {
+      const n = Number(root.dataset.umdsUnread);
+      const unread = Number.isSafeInteger(n) && n > 0 ? n : 0;
+      root.querySelectorAll('[data-umds-count]').forEach(b => { b.hidden = unread === 0; b.textContent = unread > 9 ? '9+' : String(unread); b.closest('.umds-nav-glyph')?.classList.toggle('has-count',unread > 0); });
+      root.querySelectorAll('[data-umds-unread-total]').forEach(el => {el.textContent = String(unread);});
+      nav.querySelector('a[href="#notifications"]')?.setAttribute('aria-label','Уведомления, непрочитанных: ' + unread);
+      burger.setAttribute('aria-label',(opened?'Закрыть меню':'Открыть меню')+', непрочитанных: '+unread);
+    }
+    function drawer(value, restore = false) {
+      opened = mq.matches && !!value;
+      root.dataset.drawerOpen = String(opened);
+      rail.inert = mq.matches && !opened;
+      main.inert = opened;
+      overlay.hidden = !opened;
+      burger.setAttribute('aria-expanded',String(opened));
+      burger.querySelector('i').className = 'fa-solid fa-' + (opened?'xmark':'bars');
+      if (!opened) {
+        const menu=root.querySelector('#userMenu');
+        menu?.classList.remove('open');
+        root.querySelector('#userTrigger')?.setAttribute('aria-expanded','false');
+      }
+      count();
+      if (opened) nav.querySelector('a[href]')?.focus({preventScroll:true});
+      else if (restore && mq.matches) burger.focus({preventScroll:true});
+    }
+    load(); setMode(mode,false); drawer(false);
+    toggle.addEventListener('click',()=>setMode(mode==='collapsed'?'expanded':'collapsed'));
+    burger.addEventListener('click',()=>drawer(!opened,opened));
+    overlay.addEventListener('click',()=>drawer(false,true));
+    rail.addEventListener('click',e=>{if(opened && e.target.closest('a[href]'))drawer(false,true);});
+    root.addEventListener('keydown',e=>{
+      if (!opened) return;
+      if(e.key==='Escape'){if(root.querySelector('#userMenu.open'))return; e.preventDefault();drawer(false,true);}
+      if(e.key==='Tab'){
+        const focusable=[burger,...rail.querySelectorAll('a[href],button:not(:disabled)')].filter(el=>el.getClientRects().length && getComputedStyle(el).visibility!=='hidden');
+        const first=focusable[0],last=focusable[focusable.length-1];
+        if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
+        else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
+      }
+    });
+    mq.addEventListener('change',()=>drawer(false));
+    window.addEventListener('storage',e=>{if(e.key===key()){load();setMode(mode,false);}});
+    new MutationObserver(records=>{
+      if(records.some(r=>r.attributeName==='data-umds-account')){load();setMode(mode,false);drawer(false);}
+      count();
+    }).observe(root,{attributes:true,attributeFilter:['data-umds-account','data-umds-unread']});
+    root.addEventListener('umds:sidebar-mode-set',e=>setMode(e.detail?.mode,false));
+  }
+
+  function init() { initTheme(); initSidebar(); initUserMenu(); initCompactShell(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.addEventListener('storage', e => { if (e.key === STORAGE_KEY || e.key === 'vms-theme') applyTheme(e.newValue === 'dark'); });
 })();

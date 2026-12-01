@@ -41,3 +41,9 @@ Analytical Edition (retaining the approved Minimal Enterprise type scale): 400 r
 
 ## Mandatory reference conformity
 The canonical tokens, reusable component implementation, and matching catalog specimens form the reference contract. For the same semantic role, variant, state, density and device class, use the exact same family, size, weight and line-height in both themes and all consumers. Do not substitute a visually similar font, infer weight from HTML defaults, mix role properties, hard-code typography, or override canonical CSS locally. Use the complete role triple; explicit emphasis, icon-only geometry and native browser controls are documented exceptions. Compare computed styles against the matching specimen before acceptance. A new role/exception requires an upstream approved change, documentation, specimen and regression test; never silently diverge. Use data-numeric on comparable numeric table cells for tabular digits and end alignment; do not assume every column is numeric. Font Awesome is icon-only; native browser fallback and glyph substitution are not additional authored text families.
+
+| Additional role | Size px | Weight | Line px |
+|---|---:|---:|---:|
+| nav-count | 10 | 600 | 14 |
+
+The 10px nav-count role is an owner-approved numeric badge-only exception to the 12px meaningful text minimum; the exact unread count is exposed in accessible labels and normal-size content. Never use it for other text.

@@ -92,6 +92,17 @@
   --umds-type-navigation-active-size: 0.875rem;
   --umds-type-navigation-active-weight: var(--umds-weight-semibold);
   --umds-type-navigation-active-line: 1.25rem;
+  --umds-type-nav-count-size: .625rem;
+  --umds-type-nav-count-weight: var(--umds-weight-semibold);
+  --umds-type-nav-count-line: .875rem;
+  --umds-rail-expanded: 98px;
+  --umds-rail-collapsed: 56px;
+  --umds-rail-drawer: 264px;
+  --umds-rail-mobile-header: 56px;
+  --umds-rail-toggle-width: 1rem;
+  --umds-rail-toggle-height: 3rem;
+  --umds-rail-count-height: .875rem;
+  --umds-rail-count-slot: 2.5rem;
   --umds-space-1: 0.25rem;
   --umds-space-2: 0.5rem;
   --umds-space-3: 0.75rem;
