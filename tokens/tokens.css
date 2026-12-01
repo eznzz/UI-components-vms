@@ -1,5 +1,20 @@
 /* UMDS v1.1 RC — Analytical Edition — Graphite & Midnight Blue semantic tokens. */
 :root {
+  --umds-motion-open: 300ms;
+  --umds-motion-close: 220ms;
+  --umds-motion-overlay: 200ms;
+  --umds-motion-popover: 240ms;
+  --umds-motion-settings: 260ms;
+  --umds-motion-ease: cubic-bezier(.2,.8,.2,1);
+  --umds-liquid-nav-tint: 70%;
+  --umds-liquid-card-tint: 82%;
+  --umds-liquid-overlay-tint: 88%;
+  --umds-liquid-blur: 20px;
+  --umds-liquid-overlay-blur: 24px;
+  --umds-liquid-saturation: 150%;
+  --umds-liquid-rim: inset 0 1px 0 rgba(255,255,255,.92), inset 1px 0 0 rgba(255,255,255,.6), inset -1px -1px 0 rgba(48,71,109,.22), inset 0 -7px 16px rgba(48,71,109,.08);
+  --umds-liquid-highlight: linear-gradient(145deg,rgba(255,255,255,.24),transparent 40%,rgba(255,255,255,.07));
+
   --umds-layout-gap: var(--umds-space-4);
   --umds-layout-column-min: 20rem;
   --umds-layout-workspace-max: 160rem;
@@ -204,6 +219,9 @@
   --umds-status-maintenance: #D97706;
 }
 body.dark {
+  --umds-liquid-rim: inset 0 1px 0 rgba(255,255,255,.46), inset 1px 0 0 rgba(255,255,255,.20), inset -1px -1px 0 rgba(0,0,0,.5), inset 0 -7px 16px rgba(130,168,230,.12);
+  --umds-liquid-highlight: linear-gradient(145deg,rgba(255,255,255,.10),transparent 40%,rgba(130,168,230,.06));
+
   color-scheme: dark;
   --umds-color-info: #81B4F1;
   --umds-color-warning: #FBBF24;

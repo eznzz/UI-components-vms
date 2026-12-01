@@ -31,3 +31,6 @@ Responsive navigation gate: desktop internal toggle bounds and single-line label
 Regression: verify all navigation glyphs 16px across the viewport/theme matrix; all canonical desktop labels including active Notifications fit on one line. Verify internal toggle geometry and permanent visibility; preserve mobile focus restoration after fragment navigation.
 
 Check independent module and attention counts, badge bounds in both desktop widths and mobile drawer, header bell, no Burger badge, filters, explicit seen vs acknowledgment, visible New marker and state in grid and cards, no selection/status loss. Device and AT review pending.
+
+## Liquid & Motion candidate QA
+Preserve all previous browser scenarios; additionally verify third appearance persistence, opaque fallback, motion/reduced-motion, packed multi-track geometry, catalog sidebar navigation, unified workspace and Select computed style. Verify iOS Safari/Android Chrome on physical devices, rendered contrast and GPU/scroll performance before acceptance. No WCAG certification.

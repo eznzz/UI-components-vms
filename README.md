@@ -93,3 +93,8 @@ Graphite & Midnight Blue · Solid Active. Industry-neutral monitoring and decisi
 
 ## Typography reference contract
 Inter (open font) + Arial (installed fallback), generic sans-serif last. Font Awesome is icon-only. Use the exact canonical role/variant/state from [Typography](docs/typography.md) and [Component standards](docs/components.md); no independent consumer typography overrides.
+
+### v1.2 RC preview
+- [Unified Liquid workspace](workspace.html) — same Dashboard with one content sheet.
+- [Unified component catalog](components/index.html?layout=unified) — same interactive specimens in one content sheet.
+- Liquid Glass is an independent preview; existing Optical Glass and Solid remain. See the constitution amendment and QA gates.

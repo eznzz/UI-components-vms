@@ -144,3 +144,22 @@ assert len(re.findall(r'class="chart-kpi"', dashboard_html)) == 4
 assert ".umds-compact-footer" in glass_css
 assert ".umds-notification-popup" in glass_css and "background-color:var(--glass-float)" in glass_css
 print("Canonical Select, uniform dashboard KPI and notification Glass checks passed")
+
+# Liquid is separate from the existing static Optical stylesheet.
+liquid_css=(root/"components/liquid-motion.css").read_text()
+assert "body[data-umds-appearance=liquid]" in liquid_css
+assert "prefers-reduced-transparency:reduce" in liquid_css and "prefers-reduced-motion:reduce" in liquid_css
+assert "grid-auto-flow:row" in liquid_css and "grid-auto-flow:dense" not in liquid_css
+assert (root/"workspace.html").is_file()
+assert "layout=unified" in (root/"workspace.html").read_text()
+for p in ("index.html","compact.html","classic.html","components/index.html"):
+    html=(root/p).read_text()
+    assert html.index("glass.css?v=")<html.index("liquid-motion.css?v=")
+print("Liquid and Motion source checks passed")
+
+# Runtime resolves the exact canonical material values, never hardcodes an alternative tint.
+assert liquid_css.count("--liquid-filter-role: navigation") == 3
+assert liquid_css.count("--liquid-filter-role: overlay") == 1
+assert "--umds-liquid-blur: 20px;" in tokens and "--umds-liquid-overlay-blur: 24px;" in tokens
+assert "--umds-liquid-saturation: 150%;" in tokens
+print("Liquid concrete filter role and token contract checks passed")

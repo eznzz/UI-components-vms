@@ -1,5 +1,19 @@
 /* Optional read-only compatibility aliases. Load after tokens.css. */
 :root, body.dark {
+  --vms-motion-open: var(--umds-motion-open);
+  --vms-motion-close: var(--umds-motion-close);
+  --vms-motion-overlay: var(--umds-motion-overlay);
+  --vms-motion-popover: var(--umds-motion-popover);
+  --vms-motion-settings: var(--umds-motion-settings);
+  --vms-motion-ease: var(--umds-motion-ease);
+  --vms-liquid-nav-tint: var(--umds-liquid-nav-tint);
+  --vms-liquid-card-tint: var(--umds-liquid-card-tint);
+  --vms-liquid-overlay-tint: var(--umds-liquid-overlay-tint);
+  --vms-liquid-blur: var(--umds-liquid-blur);
+  --vms-liquid-overlay-blur: var(--umds-liquid-overlay-blur);
+  --vms-liquid-saturation: var(--umds-liquid-saturation);
+  --vms-liquid-rim: var(--umds-liquid-rim);
+  --vms-liquid-highlight: var(--umds-liquid-highlight);
   --vms-font-body: var(--umds-font-body);
   --vms-font-mono: var(--umds-font-mono);
   --vms-weight-regular: var(--umds-weight-regular);

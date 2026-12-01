@@ -669,7 +669,7 @@ body {--blue-active: var(--umds-color-primary-active);
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
 }
 /* v0.6.2 theme consistency */
 body{color-scheme:light;font-size:var(--umds-type-body-size);font-weight:var(--umds-type-body-weight);line-height:var(--umds-type-body-line);}
