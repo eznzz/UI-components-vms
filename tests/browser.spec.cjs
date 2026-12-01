@@ -492,6 +492,8 @@ test("Liquid preference, scoped material and unified view",async({page})=>{
  const diagnostic=await body.evaluate(el=>JSON.parse(el.dataset.liquidFilterDiagnostics||"{}"));console.log("Liquid filter diagnostics",JSON.stringify(diagnostic));
  await expect(body).toHaveAttribute("data-liquid-capable",String(support));
  if(support){expect(diagnostic.installed).toBe(4);expect(diagnostic.blur).toBe("20px");expect(diagnostic.overlayBlur).toBe("24px");expect(diagnostic.saturation).toBe("150%");}
+ const readNested=locator=>locator.evaluate(el=>{const c=getComputedStyle(el),v=c.backgroundColor,slash=v.match(/\/\s*([\d.]+)(%)?\s*\)$/),rgba=v.match(/^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/);return {alpha:slash?Number(slash[1])/(slash[2]?100:1):rgba?Number(rgba[1]):v==="transparent"?0:1,filters:[c.getPropertyValue("backdrop-filter"),c.getPropertyValue("-webkit-backdrop-filter"),c.backdropFilter,c.webkitBackdropFilter].filter(v=>v&&v!=="none"),opacity:c.opacity,image:c.backgroundImage,shadow:c.boxShadow};});
+ const expectNested=async(locator,rim)=>{const m=await readNested(locator);expect(m.alpha,JSON.stringify(m)).toBeCloseTo(.32,2);expect(m.filters).toEqual([]);expect(m.opacity).toBe("1");if(rim){expect(m.image).toContain("linear-gradient");expect(m.shadow).toContain("inset");}};
  const sheet=page.locator("#main-content > .umds-liquid-sheet");
  await expect(sheet).toHaveCount(1);await expect(sheet).toHaveAttribute("aria-hidden","true");
  if(support){
@@ -500,7 +502,14 @@ test("Liquid preference, scoped material and unified view",async({page})=>{
   await expect.poll(async()=>{const m=await material();return [m.standard,m.prefixed,m.standardIDL,m.prefixedIDL].find(v=>v&&v!=="none")||"none";},{message:"Unified sheet computed backdrop-filter: "+JSON.stringify(diagnostic)}).toContain("blur(20px)");
   const m=await material();expect([m.standard,m.prefixed,m.standardIDL,m.prefixedIDL].some(v=>/blur\(20px\).*saturate\((?:1\.5|150%)\)/.test(v||"")),JSON.stringify(m)).toBe(true);
   expect(m.blur).toBe("20px");expect(m.saturation).toBe("150%");expect(m.position).toBe("absolute");expect(m.pointer).toBe("none");
-  await expect(page.locator("#overview")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+  await expectNested(page.locator("#overview"),true);
+  await expectNested(page.locator(".umds-compact-kpis>div").first(),true);
+  await expectNested(page.locator("#reports .umds-data-grid"),false);
+  await expectNested(page.locator("#reports .umds-data-grid thead"),false);
+  await expectNested(page.locator(".content__card.chart-panel").first(),true);
+  await expect(page.locator("#chart-area")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+  await expect(page.locator("#reports .chart-panel")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+  const solid=page.locator("#overview");await solid.evaluate(el=>el.setAttribute("data-umds-glass-surface","solid"));await expect.poll(async()=> (await readNested(solid)).alpha).toBe(1);await expect.poll(async()=> (await readNested(page.locator(".umds-compact-kpis>div").first())).alpha).toBe(1);await solid.evaluate(el=>el.removeAttribute("data-umds-glass-surface"));await expectNested(solid,true);
   // A missing unsupported alias is not an active filter. The supported alias must
   // explicitly compute to none; both aliases and IDL accessors must be inactive.
   const unfiltered=async locator=>locator.evaluate(el=>{const c=getComputedStyle(el),props=["backdrop-filter","-webkit-backdrop-filter"];return {supported:props.filter(p=>CSS.supports(p,"blur(1px)")).map(p=>c.getPropertyValue(p)),active:[...props.map(p=>c.getPropertyValue(p)),c.backdropFilter,c.webkitBackdropFilter].filter(v=>v&&v!=="none")};});
@@ -512,6 +521,19 @@ test("Liquid preference, scoped material and unified view",async({page})=>{
  const catalogSheet=page.locator(".page > .umds-liquid-sheet");await expect(catalogSheet).toHaveCount(1);
  if(support){await expect.poll(()=>catalogSheet.evaluate(el=>{const c=getComputedStyle(el);return [c.getPropertyValue("backdrop-filter"),c.getPropertyValue("-webkit-backdrop-filter"),c.backdropFilter,c.webkitBackdropFilter].find(v=>v&&v!=="none")||"none";})).toContain("blur(20px)");
   const c=await catalogSheet.evaluate(el=>{const s=getComputedStyle(el),p=getComputedStyle(el.parentElement);return {filters:[s.getPropertyValue("backdrop-filter"),s.getPropertyValue("-webkit-backdrop-filter"),s.backdropFilter,s.webkitBackdropFilter],parent:[p.getPropertyValue("backdrop-filter"),p.getPropertyValue("-webkit-backdrop-filter"),p.backdropFilter,p.webkitBackdropFilter]};});expect(c.filters.some(v=>/blur\(20px\).*saturate\((?:1\.5|150%)\)/.test(v||"")),JSON.stringify(c)).toBe(true);expect(c.parent.filter(v=>v&&v!=="none")).toEqual([]);
+  await expectNested(page.locator(".page .panel").first(),true);
+  await expectNested(page.locator(".page .chart-panel").first(),true);
+  await expectNested(page.locator(".page .chart-kpi").first(),true);
+  await expectNested(page.locator(".page .data-table").first(),false);
+  await expect(page.locator("#chart-area")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+  await expect(page.locator(".umds-notification-center-popup .umds-notification-grid")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+  await page.evaluate(()=>document.body.classList.toggle("dark"));
+  await expectNested(page.locator(".page .panel").first(),true);
+  await expectNested(page.locator(".page .chart-kpi").first(),true);
+  await expectNested(page.locator(".page .data-table").first(),false);
+  // Exercise the same opaque fallback used when live filters/transparency are unavailable.
+  await page.evaluate(()=>document.body.dataset.liquidCapable="false");
+  await expect(catalogSheet).toBeHidden();expect((await readNested(page.locator(".page .panel").first())).alpha).toBe(1);
  }else await expect(catalogSheet).toBeHidden();
 });
 test("mobile drawer motion preserves inert, focus and reduced motion",async({page})=>{
