@@ -243,6 +243,7 @@
     root.querySelectorAll('[data-umds-back]').forEach(b=>b.addEventListener('click',()=>{const previous=nested;panel(null,false);$(previous==='umdsProfilePanel'?'umdsProfileOpen':'umdsThemeOpen').focus();}));
     $('umdsPopupClose').addEventListener('click',()=>closePopup(true));
     $('umdsAllNotifications').addEventListener('click',()=>closePopup());
+    root.addEventListener('umds:notification-opened',()=>closePopup());
     $('umdsPopupMore').addEventListener('click',()=>{const actions=$('umdsPopupActions');actions.hidden=!actions.hidden;$('umdsPopupMore').setAttribute('aria-expanded',String(!actions.hidden));position();});
     document.addEventListener('click',e=>{if(!popup.contains(e.target)&&!bells.some(b=>b.contains(e.target)))closePopup();});
     document.addEventListener('keydown',e=>{
