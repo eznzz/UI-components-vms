@@ -1,5 +1,17 @@
 /* UMDS v1.1 RC — Analytical Edition — Graphite & Midnight Blue semantic tokens. */
 :root {
+  --umds-layout-gap: var(--umds-space-4);
+  --umds-layout-column-min: 20rem;
+  --umds-layout-workspace-max: 160rem;
+  --umds-chart-block-size: 14rem;
+  --umds-chart-spark-block-size: 4rem;
+  --umds-chart-max-inline: 40rem;
+  --umds-form-field-max: 28rem;
+  --umds-floating-min: 20.625rem;
+  --umds-floating-max: 30rem;
+  --umds-floating-padding: var(--umds-space-3);
+  --umds-floating-gap: var(--umds-space-2);
+  --umds-rail-wide-max: 160px;
   --umds-font-body: 'Inter', Arial, sans-serif;
   --umds-font-mono: var(--umds-font-body); /* deprecated read alias; no third text family */
   --umds-weight-regular: 400;
