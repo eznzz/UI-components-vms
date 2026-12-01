@@ -76,3 +76,6 @@ PR #47 merged at 85b7ef35afab4abeab5416313268821556a5cee5; preceding CI #640 pas
 
 ## CI #644 correction checkpoint
 CI #644: 184/195, 11 failures. Fixed anchored popup geometry (fade only, stable measurement), exact Reduced Motion duration, capability-gated Liquid blur including unprefixed/prefixed computed styles, and source-monotonic measured skyline placement. Added geometry regression for overlaps/order/avoidable gaps across Dashboard and catalog widths. All prior scenarios retained; constitution/tokens unchanged. New CI and visual acceptance pending.
+
+## CI #646 correction checkpoint
+CI #646: 197/198; Notification Popup, Reduced Motion and all three packed geometry scenarios passed. Remaining WebKit Unified Liquid returned none despite capability. Candidate removes duplicate CSS capability gate, uses a real absolute aria-hidden sheet instead of a pseudo-element, preserves both property spellings and all material tokens. Existing Liquid test strengthened to check capability, 20px blur/150% saturation, opaque fallback and catalog unified view. 198 scenarios retained; constitution unchanged. New CI and visual acceptance pending.

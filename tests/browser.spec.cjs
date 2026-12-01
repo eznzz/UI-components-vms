@@ -487,8 +487,24 @@ test("Liquid preference, scoped material and unified view",async({page})=>{
  await page.goto("/components/");await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","liquid");await expect(page.locator("#liquid-toggle")).toHaveAttribute("aria-pressed","true");
  await page.goto("/workspace.html");await expect(page.locator("body")).toHaveAttribute("data-umds-layout","unified");await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","liquid");
  const support=await page.evaluate(()=> (CSS.supports("backdrop-filter","blur(1px)")||CSS.supports("-webkit-backdrop-filter","blur(1px)"))&&CSS.supports("background-color","color-mix(in srgb,white 70%,transparent)")&&!matchMedia("(prefers-reduced-transparency: reduce)").matches);
- if(support){await expect.poll(()=>page.locator("#main-content").evaluate(el=>{const c=getComputedStyle(el,"::before");return [c.getPropertyValue("backdrop-filter"),c.getPropertyValue("-webkit-backdrop-filter")].find(v=>v&&v!=="none")||"none";})).toContain("blur");await expect(page.locator("#overview")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");}
+ const body=page.locator("body");
+ await expect(body).toHaveAttribute("data-liquid-capable",String(support));
+ const sheet=page.locator("#main-content > .umds-liquid-sheet");
+ await expect(sheet).toHaveCount(1);await expect(sheet).toHaveAttribute("aria-hidden","true");
+ if(support){
+  await expect(sheet).toBeVisible();
+  const material=()=>sheet.evaluate(el=>{const c=getComputedStyle(el);return {standard:c.getPropertyValue("backdrop-filter"),prefixed:c.getPropertyValue("-webkit-backdrop-filter"),blur:c.getPropertyValue("--umds-liquid-blur").trim(),saturation:c.getPropertyValue("--umds-liquid-saturation").trim(),position:c.position,pointer:c.pointerEvents,capable:document.body.dataset.liquidCapable};});
+  await expect.poll(async()=>{const m=await material();return [m.standard,m.prefixed].find(v=>v&&v!=="none")||"none";},{message:"Unified sheet computed backdrop-filter"}).toContain("blur(20px)");
+  const m=await material();expect([m.standard,m.prefixed].some(v=>/blur\\(20px\\).*saturate\\((?:1\\.5|150%)\\)/.test(v))).toBe(true);
+  expect(m.blur).toBe("20px");expect(m.saturation).toBe("150%");expect(m.position).toBe("absolute");expect(m.pointer).toBe("none");
+  await expect(page.locator("#overview")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+  await expect(page.locator("#main-content")).toHaveCSS("backdrop-filter","none");
+ }else{await expect(sheet).toBeHidden();}
+
  await expect(page.locator("#chart-area svg")).toHaveCount(1);
+ await page.goto("/components/?layout=unified");await expect(page.locator("body")).toHaveAttribute("data-umds-layout","unified");
+ const catalogSheet=page.locator(".page > .umds-liquid-sheet");await expect(catalogSheet).toHaveCount(1);
+ if(support){await expect.poll(()=>catalogSheet.evaluate(el=>{const c=getComputedStyle(el);return [c.getPropertyValue("backdrop-filter"),c.getPropertyValue("-webkit-backdrop-filter")].find(v=>v&&v!=="none")||"none";})).toContain("blur(20px)");}else await expect(catalogSheet).toBeHidden();
 });
 test("mobile drawer motion preserves inert, focus and reduced motion",async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto("/");const rail=page.locator("#sidebar"),burger=page.locator("#umdsMobileBurger");

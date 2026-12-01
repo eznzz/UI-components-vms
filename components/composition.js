@@ -3,8 +3,11 @@
  const body=document.body;if(new URLSearchParams(location.search).get('layout')==='unified')body.dataset.umdsLayout='unified';
  const reducedTransparency=matchMedia('(prefers-reduced-transparency: reduce)');
  const capability=()=>{body.dataset.liquidCapable=String((CSS.supports('backdrop-filter','blur(1px)')||CSS.supports('-webkit-backdrop-filter','blur(1px)'))&&CSS.supports('background-color','color-mix(in srgb,white 70%,transparent)')&&!reducedTransparency.matches);};
- capability();reducedTransparency.addEventListener('change',capability);
+ capability();if(typeof reducedTransparency.addEventListener==='function')reducedTransparency.addEventListener('change',capability);else reducedTransparency.addListener(capability);
  const grids=[...document.querySelectorAll('.umds-shell-compact .content,.layout>.page')];
+ // A real, aria-hidden decorative layer avoids engine-dependent ::before backdrop sampling.
+ // Insert only in unified view; never participates in layout, focus or interaction.
+ if(body.dataset.umdsLayout==='unified')for(const grid of grids){const sheet=document.createElement('div');sheet.className='umds-liquid-sheet';sheet.setAttribute('aria-hidden','true');grid.prepend(sheet);}
  if(typeof ResizeObserver==='function'){
   const observed=new Set(),states=new WeakMap();let frame=0;const schedule=()=>{if(!frame)frame=requestAnimationFrame(pack)};
   const observer=new ResizeObserver(schedule);
@@ -12,7 +15,7 @@
   function clear(items){for(const el of items)for(const prop of props)el.style.removeProperty(prop);}
   function pack(){frame=0;for(const grid of grids){
    const active=innerWidth>=(grid.classList.contains('page')?1440:768)&&getComputedStyle(grid).display==='grid';
-   const items=[...grid.children].flatMap(el=>el.classList.contains('umds-dashboard-chart-grid')?[...el.children]:[el]);
+   const items=[...grid.children].filter(el=>!el.classList.contains('umds-liquid-sheet')).flatMap(el=>el.classList.contains('umds-dashboard-chart-grid')?[...el.children]:[el]);
    if(!active){if(states.has(grid)){clear(items);grid.removeAttribute('data-umds-packed');states.delete(grid);}continue;}
    grid.dataset.umdsPacked='true';const css=getComputedStyle(grid),tracks=css.gridTemplateColumns.trim().split(/\s+/).length,step=parseFloat(css.gridAutoRows)||4,gap=parseFloat(css.columnGap)||16;
    const signature=tracks+'|'+items.map(el=>el.dataset.chartLayout||'').join('|');

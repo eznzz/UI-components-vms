@@ -39,8 +39,8 @@ body:has(.layout>.page) .toc{padding:var(--umds-space-3);gap:var(--umds-space-1)
 .umds-liquid-toggle[aria-pressed=true]{background:var(--umds-color-primary);color:var(--umds-color-on-primary)}
 .umds-liquid-toggle:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}
 body[data-umds-appearance=liquid] .toc{background-color:var(--umds-color-surface-subtle)}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and (background-color:color-mix(in srgb,white 70%,transparent)){
- @media all{
+.umds-liquid-sheet{display:none;pointer-events:none}
+/* Capability is resolved once by composition.js. Do not duplicate its predicate in @supports. */
   body[data-umds-appearance=liquid][data-liquid-capable=true]{
    --liquid-wall:url("../assets/glass/midnight-depth-light.webp");
    --liquid-nav:color-mix(in srgb,var(--umds-color-surface) var(--umds-liquid-nav-tint),transparent);
@@ -56,7 +56,7 @@ body[data-umds-appearance=liquid] .toc{background-color:var(--umds-color-surface
   body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-wallpaper-preview{background-image:var(--liquid-wall);background-size:cover;background-position:center}
   body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.sidebar,.toc,.umds-mobile-header,.topbar,.site-header,.umds-desktop-notifications,.umds-mobile-notifications){
    background-color:var(--liquid-nav);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim);
-   -webkit-backdrop-filter:blur(var(--umds-liquid-blur)) saturate(var(--umds-liquid-saturation));backdrop-filter:blur(var(--umds-liquid-blur)) saturate(var(--umds-liquid-saturation));
+   backdrop-filter:blur(var(--umds-liquid-blur)) saturate(var(--umds-liquid-saturation));-webkit-backdrop-filter:blur(var(--umds-liquid-blur)) saturate(var(--umds-liquid-saturation));
   }
   /* Keep fixed descendants viewport-relative: blur the chrome's pseudo layer, not its containing box. */
   body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.sidebar,.umds-mobile-header,.site-header,.topbar){backdrop-filter:none;-webkit-backdrop-filter:none;isolation:isolate}
@@ -65,23 +65,23 @@ body[data-umds-appearance=liquid] .toc{background-color:var(--umds-color-surface
   body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-notification-popup,.umds-notification-panel,.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,.umds-dialog,.umds-confirm):not([data-umds-glass-surface=solid]),
   body[data-umds-appearance=liquid][data-liquid-capable=true] #umdsPopupActions.umds-menu-list:not([data-umds-glass-surface=solid]){
    background-color:var(--liquid-overlay);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim),var(--umds-shadow-popover);
-   -webkit-backdrop-filter:blur(var(--umds-liquid-overlay-blur)) saturate(var(--umds-liquid-saturation));backdrop-filter:blur(var(--umds-liquid-overlay-blur)) saturate(var(--umds-liquid-saturation));
+   backdrop-filter:blur(var(--umds-liquid-overlay-blur)) saturate(var(--umds-liquid-saturation));-webkit-backdrop-filter:blur(var(--umds-liquid-overlay-blur)) saturate(var(--umds-liquid-saturation));
   }
   body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-notification-popup,.umds-notification-center-popup) .umds-notification-grid{background:transparent}
   body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.sidebar__footer,.chart-panel:not(.content__card):not(.panel),.umds-chart){background:transparent;box-shadow:none}
   body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-desktop-notifications,.umds-mobile-notifications,.umds-mobile-burger,.umds-notification-trigger,.umds-rail-toggle):active{transform:scale(.97)}
   body[data-umds-appearance=liquid][data-liquid-capable=true] [data-umds-glass-surface=solid]{background:var(--umds-color-surface);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
   body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-shell-compact .sidebar{border-start-end-radius:var(--umds-radius-card);border-end-end-radius:var(--umds-radius-card)}
-  /* One optical sheet; no filtered containing block around fixed descendants. */
+  /* One real decorative optical sheet (WebKit pseudo-element compatibility).
+     Absolute, noninteractive and outside grid flow; the parent is never filtered. */
   body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page){position:relative;isolation:isolate;border-radius:var(--umds-radius-card)}
-  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page)::before{
-   content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim);
-   -webkit-backdrop-filter:blur(var(--umds-liquid-blur)) saturate(var(--umds-liquid-saturation));backdrop-filter:blur(var(--umds-liquid-blur)) saturate(var(--umds-liquid-saturation));pointer-events:none
+  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page)>.umds-liquid-sheet{
+   display:block;position:absolute;inset:0;z-index:-1;border-radius:inherit;background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim);
+   backdrop-filter:blur(var(--umds-liquid-blur)) saturate(var(--umds-liquid-saturation));-webkit-backdrop-filter:blur(var(--umds-liquid-blur)) saturate(var(--umds-liquid-saturation));pointer-events:none
   }
   body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.content__card,.page .panel,.umds-compact-kpis>div):not([data-umds-glass-surface=solid]){background:transparent;box-shadow:none;border:0}
   body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-data-grid,.data-table):not([data-umds-glass-surface=solid]){background:transparent}
- }
-}
 @media(prefers-reduced-motion:reduce){body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-desktop-notifications,.umds-mobile-notifications,.umds-mobile-burger,.umds-notification-trigger,.umds-rail-toggle):active{transform:none}}
 
 @media (prefers-reduced-transparency:reduce){body[data-umds-appearance=liquid]>.umds-wallpaper-layer{display:none;background-image:none}}
+
