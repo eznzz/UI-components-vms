@@ -171,7 +171,7 @@
       if (!opened) return;
       if(e.key==='Escape'){if(root.querySelector('#userMenu.open'))return; e.preventDefault();drawer(false,true);}
       if(e.key==='Tab'){
-        const focusable=[burger,root.querySelector('.umds-mobile-notifications'),...rail.querySelectorAll('a[href],button:not(:disabled)')].filter(el=>el&&el.getClientRects().length && getComputedStyle(el).visibility!=='hidden');
+        const focusable=[burger,root.querySelector('.umds-mobile-notifications'),...rail.querySelectorAll('a[href],button:not(:disabled),input:not(:disabled)')].filter(el=>el&&el.getClientRects().length && getComputedStyle(el).visibility!=='hidden');
         const first=focusable[0],last=focusable[focusable.length-1];
         if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
         else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
@@ -217,7 +217,7 @@
     function panel(id,focus=true){
       nested=id;list.hidden=!!id;
       for(const name of ['umdsThemePanel','umdsProfilePanel'])$(name).hidden=name!==id;
-      if(focus)(id?$(id).querySelector('button'):$('umdsThemeOpen')).focus();
+      if(focus)(id==='umdsThemePanel'?$(id).querySelector('h3'):id?$(id).querySelector('button'):$('umdsThemeOpen')).focus();
     }
     function closePopup(restore=false){
       if(popup.hidden)return;

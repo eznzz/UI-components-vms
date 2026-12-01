@@ -211,3 +211,19 @@ for(const width of [320,390,1280])test("notification popup and independent Seen 
  await page.keyboard.press("Escape");await expect(popup).toBeHidden();await expect(bell).toBeFocused();
  await bell.click();await page.locator("#umdsAllNotifications").click();await expect(popup).toBeHidden();await expect(page).toHaveURL(/#notifications$/);
 });
+
+for(const width of [390,1280])test("system theme panel order and canonical roles "+width,async({page})=>{
+ await page.setViewportSize({width,height:844});await page.goto("/");
+ if(width<768)await page.locator("#umdsMobileBurger").click();
+ await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();
+ const panel=page.locator("#umdsThemePanel"),back=panel.locator("[data-umds-back]"),heading=panel.locator("h3");
+ await expect(heading).toBeFocused();await expect(panel.locator(":scope > :last-child")).toHaveAttribute("data-umds-back","");
+ await expect(panel.locator("#umdsAutoThemeNote")).toHaveText("По системной теме устройства");
+ for(const [scale,size,line] of [["small",12,16],["standard",13,18],["large",14,20]]){
+  await panel.locator('input[name=umds-type-choice][value='+scale+']').check();
+  await expect(back).toHaveCSS("font-size",size+"px");await expect(back).toHaveCSS("line-height",line+"px");await expect(back).toHaveCSS("font-weight","500");
+  await expect(panel.locator("label").first()).toHaveCSS("font-size",size+"px");
+  await expect(panel.locator("label").first()).toHaveCSS("min-height","44px");await expect(panel).toHaveCSS("row-gap","16px");
+ }
+ await back.click();await expect(panel).toBeHidden();await expect(page.locator("#umdsThemeOpen")).toBeFocused();
+});

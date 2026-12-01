@@ -141,3 +141,14 @@
 
 .umds-event-activate{font:inherit;font-weight:var(--umds-weight-semibold);text-align:start;color:inherit;background:transparent;border:0;padding:0;min-height:var(--umds-touch-target);cursor:pointer}
 .umds-event-activate:hover{text-decoration:underline}
+
+/* System theme panel: canonical roles and 4px spacing grid. */
+.umds-shell-compact #umdsThemePanel{padding:0;gap:var(--umds-space-4);font-family:var(--umds-font-body);font-size:var(--umds-type-body-size);font-weight:var(--umds-type-body-weight);line-height:var(--umds-type-body-line)}
+.umds-shell-compact #umdsThemePanel h3{font-weight:var(--umds-type-panel-weight)}
+.umds-shell-compact #umdsThemePanel legend{font-size:var(--umds-type-label-size);font-weight:var(--umds-type-label-weight);line-height:var(--umds-type-label-line);padding-bottom:var(--umds-space-2)}
+.umds-shell-compact #umdsThemePanel label{padding-inline:var(--umds-space-2);gap:var(--umds-space-3);border-radius:var(--umds-radius-control);min-height:var(--umds-touch-target)}
+.umds-shell-compact #umdsThemePanel label:has(input:not(:disabled)):hover{background:var(--umds-color-surface-subtle)}
+.umds-shell-compact #umdsThemePanel label:has(input:disabled){color:var(--umds-color-disabled-text);cursor:not-allowed}
+.umds-shell-compact #umdsThemePanel small{display:block;color:var(--umds-color-muted);font-size:var(--umds-type-caption-size);font-weight:var(--umds-type-caption-weight);line-height:var(--umds-type-caption-line);padding-inline:var(--umds-space-2)}
+.umds-shell-compact #umdsThemePanel [data-umds-back]{display:flex;align-items:center;justify-content:center;gap:var(--umds-space-2);width:100%;font-size:var(--umds-type-button-size);font-weight:var(--umds-type-button-weight);line-height:var(--umds-type-button-line);padding:var(--umds-space-2) var(--umds-space-3)}
+.umds-shell-compact #umdsThemePanel [data-umds-back] i{font-size:var(--umds-icon-sm)}
