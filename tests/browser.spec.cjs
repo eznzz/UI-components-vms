@@ -946,3 +946,19 @@ test("catalog chart resize redraws only changed SVG and retains theme updates",a
  await page.locator("#umdsCatalogTheme").selectOption("dark");
  await expect.poll(()=>page.evaluate(()=>window.__catalogChartRefs.every(x=>x.p.querySelector("svg")!==x.svg))).toBe(true);
 });
+
+test("Minimal Foundations semantic colors resolve in both themes",async({page})=>{
+ for(const path of ["/","/components/"]){
+  await page.goto(path);
+  for(const dark of [false,true]){
+   const values=await page.evaluate(dark=>{
+    document.body.classList.toggle("dark",dark);
+    const s=getComputedStyle(document.body),v=n=>s.getPropertyValue("--umds-color-"+n).trim().toUpperCase();
+    return {primary:v("primary"),info:v("info"),focus:v("focus"),unseen:v("unseen-marker"),infoBg:v("info-bg"),subtle:v("surface-subtle"),error:v("error"),destructive:v("destructive"),onPrimary:v("on-primary"),onDestructive:v("on-destructive")};
+   },dark);
+   expect(values.primary).toBe(dark?"#A0B7E0":"#30476D");
+   expect([values.info,values.focus,values.unseen]).toEqual(Array(3).fill(values.primary));
+   expect(values.infoBg).toBe(values.subtle);expect(values.destructive).toBe(values.error);expect(values.onDestructive).toBe(values.onPrimary);
+  }
+ }
+});
