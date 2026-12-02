@@ -66,7 +66,7 @@ for p in [root / "style.css", *(root / "components").glob("*.css")]:
 charts_css = (root / "components/charts.css").read_text()
 catalog_html = (root / "components/index.html").read_text()
 chart_section = catalog_html.split('<section id="charts"', 1)[1].split('<section id="breadcrumbs"', 1)[0]
-assert ".chart-kpi-grid .chart-kpi{" in charts_css
+assert ":is(.chart-kpi-grid,.umds-compact-kpis)>.chart-kpi{" in charts_css
 assert "font-family:var(--umds-font-body)" in charts_css
 assert len(re.findall(r'<article class="chart-kpi" data-kpi=', chart_section)) == 4
 for value in ("128", "112", "11", "99,8%"):
@@ -194,3 +194,14 @@ for block in re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}", tokens):
 for density, size in (("compact","sm"),("default","md"),("comfortable","lg")):
     assert f"--umds-row-{density}: var(--umds-control-{size});" in tokens
 print("Minimal Foundations palette and geometry alias checks passed")
+
+# Shared KPI contract and identical imports for all canonical pages.
+for name in ("index.html","compact.html","components/index.html"):
+    html=(root/name).read_text()
+    assert "conformity.css?v=" in html
+    assert len(re.findall(r'class="chart-kpi-label"',html)) == 4
+    assert len(re.findall(r'<strong class="kpi-value"(?:\s[^>]*)?>',html)) == 4
+assert ".umds-compact-kpis strong{" not in (root/"components/compact-shell.css").read_text()
+assert ".umds-shell-compact .umds-compact-kpis small{" not in (root/"components/dashboard.css").read_text()
+assert ".hint{margin-block:" not in (root/"components/catalog.css").read_text()
+print("Shared component conformity checks passed")
