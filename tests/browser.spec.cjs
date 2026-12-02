@@ -881,3 +881,32 @@ test("Side Sheet exit retains native modality until animation completes",async({
  await expect(sheet).toBeVisible();
  await expect(sheet).toHaveCSS("animation-name","umds-sheet-enter");
 });
+
+test("Side Sheet canonical controls validate and preserve switch changes",async({page})=>{
+ await page.emulateMedia({reducedMotion:"reduce"});
+ await page.goto("/components/");
+ const sheet=page.locator("#side-sheet-demo"),create=page.locator("#side-sheet-demo-create"),edit=page.locator("#side-sheet-demo-edit");
+ await create.click();
+ const name=sheet.locator("#sheet-record-name"),toggle=sheet.getByRole("switch"),save=sheet.getByRole("button",{name:"Сохранить",exact:true});
+ await save.click();
+ await expect(name).toHaveAttribute("aria-invalid","true");
+ await expect(name).toBeFocused();
+ await expect(sheet.locator("#sheet-name-error")).not.toBeEmpty();
+ await name.fill("Canonical QA");
+ await expect(name).not.toHaveAttribute("aria-invalid","true");
+ await toggle.check();
+ await save.click();
+ await expect(sheet.locator("form")).toHaveAttribute("aria-busy","true");
+ await expect(toggle).toBeDisabled();
+ await expect(sheet).toBeHidden();
+ await edit.click();
+ await expect(name).toHaveValue("Canonical QA");
+ await expect(toggle).toBeChecked();
+ await toggle.uncheck();
+ await page.keyboard.press("Escape");
+ await expect(sheet.getByRole("group",{name:"Несохранённые изменения"})).toBeVisible();
+ await sheet.getByRole("button",{name:"Отменить изменения",exact:true}).click();
+ await expect(sheet).toBeHidden();
+ await edit.click();
+ await expect(toggle).toBeChecked();
+});
