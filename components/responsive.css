@@ -44,7 +44,7 @@ body:has(.layout>.page) .page{padding:var(--umds-space-6) var(--umds-space-6) va
 .page :is(#foundations,#buttons,#essentials)>:not(.panel){grid-column:1/-1}
 .page :is(#foundations,#buttons,#essentials)>.panel,.page :is(#foundations,#buttons,#essentials)>.section-header{margin:0}
 .umds-shell-compact .umds-dashboard-chart-grid>.content__card{margin:0;min-width:0}
-.umds-shell-compact .content>#tasks{grid-column:1/-1}
+ .umds-shell-compact .umds-dashboard-chart-grid>#tasks{grid-column:auto}
 .page .chart-grid,.page .grid-form{
  grid-template-columns:repeat(auto-fit,minmax(min(100%,max(var(--umds-layout-column-min),calc((100% - 2 * var(--umds-layout-gap))/3))),1fr))
 }
