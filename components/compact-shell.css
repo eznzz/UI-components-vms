@@ -1,11 +1,6 @@
 /* Canonical Compact Shell; extends the existing Dashboard shell. */
 .umds-shell-compact{--sidebar-w:var(--umds-rail-expanded);display:flex;min-height:100vh;min-height:100dvh}
 .umds-shell-compact .sidebar{position:sticky;inset:auto;top:0;transform:none;width:var(--sidebar-w);max-width:none;height:100vh;height:100dvh;flex-shrink:0;padding:var(--umds-space-2) var(--umds-space-1);background:var(--umds-color-surface-subtle);color:var(--umds-color-text);border:0;box-shadow:none;overflow:visible;z-index:var(--umds-z-sidebar)}
-.umds-shell-compact .sidebar__logo{justify-content:center;flex-direction:column;gap:var(--umds-space-1);padding:var(--umds-space-2) 0;margin:0 0 var(--umds-space-2);border:0}
-.umds-shell-compact .sidebar__logo-mark{width:var(--umds-control-sm);height:var(--umds-control-sm);border-radius:var(--umds-radius-control);font-size:var(--umds-type-brand-mark-size);font-weight:var(--umds-type-brand-mark-weight);line-height:var(--umds-type-brand-mark-line);}
-.umds-shell-compact .sidebar__logo-text{letter-spacing:0;font-size:var(--umds-type-brand-compact-size);font-weight:var(--umds-type-brand-compact-weight);line-height:var(--umds-type-brand-compact-line);}
-.umds-shell-compact .sidebar__nav{min-height:0;overflow-y:auto;overflow-x:hidden;padding:var(--umds-space-1)}
-.umds-shell-compact .sidebar__nav a,.umds-shell-compact .sidebar__nav .umds-nav-inactive-module{flex-direction:column;justify-content:center;text-align:center;gap:var(--umds-space-1);min-height:var(--umds-space-16);padding:var(--umds-space-2) var(--umds-space-1);overflow-wrap:anywhere;color:var(--umds-color-text);font-size:var(--umds-type-rail-size);font-weight:var(--umds-type-rail-weight);line-height:var(--umds-type-rail-line);}
 .umds-shell-compact .sidebar__nav a .icon,.umds-shell-compact .sidebar__nav .umds-nav-inactive-module .icon{width:auto;font-size:var(--umds-icon-sm);color:var(--umds-color-muted)}
 .umds-shell-compact .sidebar__nav a.active .icon{color:var(--umds-color-on-primary)}
 .umds-shell-compact .sidebar__nav a.active,.umds-shell-compact .sidebar__nav a.active:hover,.umds-shell-compact .sidebar__nav a.active:focus-visible{background:var(--umds-color-primary);color:var(--umds-color-on-primary);font-size:var(--umds-type-rail-active-size);font-weight:var(--umds-type-rail-active-weight);line-height:var(--umds-type-rail-active-line);}
@@ -14,7 +9,6 @@
 .umds-shell-compact .sidebar__nav a:focus-visible{outline-offset:-2px}
 .umds-shell-compact .sidebar__nav a.active:focus-visible{outline-color:var(--umds-color-on-primary)}
 .umds-shell-compact .sidebar__nav a:not(.active):hover{color:var(--umds-color-text)}
-.umds-shell-compact .sidebar__logo-mark{background:var(--umds-color-text);color:var(--umds-color-canvas);font-size:var(--umds-type-brand-mark-size);font-weight:var(--umds-type-brand-mark-weight);line-height:var(--umds-type-brand-mark-line);}
 .umds-shell-compact .user-menu__trigger .avatar,.umds-shell-compact .user-menu__header .avatar{background:var(--umds-color-muted);color:var(--umds-color-on-primary)}
 .umds-shell-compact .sidebar__footer{display:block;padding:var(--umds-space-2) 0 0;margin-top:auto;border:0;flex-shrink:0}
 .umds-shell-compact .user-menu__trigger{width:100%;min-height:var(--umds-touch-target);padding:var(--umds-space-1);flex-direction:column;gap:var(--umds-space-1)}
