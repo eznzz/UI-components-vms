@@ -1,5 +1,9 @@
 # CURRENT — UMDS-kit Responsive Analytical Edition
 
+## Owner visual acceptance — partial (2026-12-02)
+
+Owner reported PASS for seven of ten manual published-interface checklist items: Pietra Noctis selection indicator, single catalog theme selector, Dashboard button, footer alignment, Side Sheet opening/closing, Light/Dark/Auto, and Solid/Liquid Glass. Three items remain unconfirmed (not failed): shared Desktop Rail styling, independent Sparkline, and Side Sheet controls/save. Additional owner-reported visual defect: buttons are not aligned in the Components style sheet/catalog; exact specimen, viewport and expected alignment remain to be identified. Track as an open regression, not a passed acceptance item. Verify deployed SHA separately; owner observation does not establish revision identity. No stable certification.
+
 ## Active checkpoint — PR #56 merged (2026-12-02)
 
 [PR #56](https://github.com/eznzz/UMDS-kit/pull/56) merged with owner authorization at `8db081516960335530ad57d7a63f7abc2367ec85` before remaining acceptance gates. Candidate `70044bb70d9b736e3ed13a807e7ea80e9f6ebf9a` and merge commit have identical Git tree `d34c648b98103d3a07088ac219fbf1257a9e4d28`. [Foundations CI](https://github.com/eznzz/UMDS-kit/actions/runs/46934733084) on the candidate: static PASS, Performance Probe 5/5, Performance Runner 13/13, Core Browser 261/261 (279 counted tests, no failures). Candidate Visual 78/78 and Published Pages 66/66 are historical results on earlier revision `2a7a187d1eb67c53181a2d544d90b02c8a234804`, not confirmed on the final candidate; Published Pages tests target production. Main CI and deployment for the merge SHA remain unverified at this checkpoint.
