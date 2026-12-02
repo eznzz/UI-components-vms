@@ -1,5 +1,7 @@
 # CURRENT — UMDS-kit Responsive Analytical Edition
 
+- Side Sheet governance: VDMS Drawer and object-type catalog reviewed read-only. Contextual create/edit/details/history usage and write safety documented in Constitution and Components; production mutation lifecycle, dirty-state close guard and candidate visual acceptance remain unverified.
+
 ## Active checkpoint — PR #55 (2026-12-02)
 
 Main baseline: merged PRs #53/#54, commit 7c627398d8738e28b700c721c14a1919f442f7a1. Active candidate: [PR #55](https://github.com/eznzz/UMDS-kit/pull/55), draft. Previous candidate 2286eb2 passed static, 225/225 browser and 66/66 published Pages tests. The latter targets production, not candidate. Subsequent skyline and wallpaper tests require fresh CI. Native browser zoom, candidate visual review and Firefox picker intermittent failure diagnosis remain open. No merge or release approval.
