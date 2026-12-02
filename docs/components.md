@@ -1,5 +1,13 @@
 # Component Standards — Universal Monitoring Design System Kit v1.1 RC
 
+## Side Sheet — contextual record workspace (candidate)
+
+**When:** prefer Side Sheet for contextual Create, Create child, Edit, Details and read-only History initiated from a grid/catalog entry. Keep the underlying source visible (modal inert) and restore its focus on close. Avoid using Side Sheet for ordinary navigation, tiny inline edits, brief confirmations or complex multi-step pages. See the [normative interaction contract](DESIGN_SYSTEM_CONSTITUTION.md#side-sheet--contextual-record-workspace-normative-candidate-pr-55).
+
+**How:** load `components/side-sheet.css` and `components/side-sheet.js`, provide a native dialog and call `UMDSSideSheet.bind(dialog,{trigger,onOpen,onClose,onCancel,onBeforeClose})`. The host owns record identity, authorization, validation, dirty/pending state, persistence, success refresh, conflict resolution and fallback focus. Use `onBeforeClose` to prevent backdrop/Escape/Cancel loss of unsaved or pending work; confirm discard explicitly. An ambiguous write outcome requires reload/reconciliation rather than an unguarded retry. Read-only content may allow Escape/backdrop dismissal. Keep descriptive heading, body loading/error/empty states and reachable actions. The catalog demo is non-persistent; it does not demonstrate authenticated writes or transaction handling.
+
+**Acceptance matrix:** entry/return focus; Tab containment; Escape/backdrop/read-only closure; pristine/dirty/pending write closure; create/edit/child/history; permissions; field validation; duplicate-submit prevention; successful save + source refresh; conflict and ambiguous outcome; mobile safe area; theme and reduced-transparency fallback. Verify zoom/reflow and no overlap with Skyline. VDMS remains a read-only reference, not a runtime dependency.
+
 ## Skyline scale and wallpaper acceptance
 
 The shared skyline packer invalidates cached spans when fractional track geometry, typography, DPR or spacing changes. The effective viewport matrix covers 80–200% on Dashboard and Components; it does not emulate native browser zoom. Pietra Noctis adds a grayscale 3840×2160 SVG pair to Midnight Depth and Aurora Flow. Static Glass remains filter-free. Candidate visual acceptance and native zoom review are required before merge.
