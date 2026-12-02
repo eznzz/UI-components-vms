@@ -37,7 +37,7 @@
 .umds-compact-footer nav{display:flex;flex-wrap:wrap;gap:var(--umds-space-2) var(--umds-space-4)}
 .umds-compact-footer a{display:inline-flex;align-items:center;min-height:var(--umds-touch-target);overflow-wrap:anywhere}
 .umds-compact-footer a:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}
-@media(max-width:480px){.umds-shell-compact .content,.umds-shell-compact .umds-compact-footer{padding:var(--umds-space-3)}.umds-shell-compact .user-menu__dropdown{padding:var(--umds-space-2)}}
+@media(max-width:480px){.umds-shell-compact .content,.umds-shell-compact .umds-compact-footer{padding:var(--umds-space-3)}.umds-shell-compact .user-menu__dropdown{padding:var(--umds-space-4)}}
 
 .umds-compact-footer a{color:var(--umds-color-muted)}
 .umds-compact-footer a:hover,.umds-compact-footer a:focus-visible{color:var(--umds-color-primary)}
