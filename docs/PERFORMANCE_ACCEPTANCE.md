@@ -18,3 +18,12 @@ Investigate repeatable regressions rather than changing Skyline or visual tokens
 | Revision | Browser / hardware | Scenario | Mode / viewport | Frame P95 | Long tasks | CPU | Memory | Trace |
 |---|---|---|---|---|---|---|---|---|
 | Pending | — | — | — | — | — | — | — | — |
+
+## Automated subset (experimental)
+From the candidate checkout, install the same Playwright dependency as Foundations CI (npm install --no-save @playwright/test@1.51.1; npx playwright install chromium). Serve the baseline and candidate worktrees on ports 8081 and 8082 respectively using python3 -m http.server. On a desktop with a graphical session run:
+
+```sh
+node tests/performance-compare.cjs http://127.0.0.1:8081/ http://127.0.0.1:8082/ performance-report.json
+```
+
+The runner records 80 samples, five repetitions per revision and scenario, and raw frame intervals, median/range/delta summaries and valid sample counts. It takes at least 16 minutes plus navigation overhead. Verify both URLs serve the intended revisions and equivalent default app preferences before running. The runner does not set UMDS material or theme preferences, verify revision identity, capture hardware traces, or perform native zoom. Its scope is headed Chromium idle and scripted scroll at two CSS viewport widths; complete the other manual scenarios separately. Reject incomplete or invalid sample groups rather than declaring acceptance. Not yet executed or validated on a real browser.
