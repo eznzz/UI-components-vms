@@ -1,13 +1,14 @@
 // Opt-in benchmark. Serve exact revisions separately before running.
-const {chromium}=require("@playwright/test");
 const fs=require("node:fs");
 const path=require("node:path");
 const [baseline,candidate,output="performance-report.json"]=process.argv.slice(2);
-if(!baseline||!candidate)throw new Error("Usage: node tests/performance-compare.cjs BASE_URL CANDIDATE_URL [output.json]");
+
 const median=a=>{const s=a.slice().sort((x,y)=>x-y);return s.length?s[Math.floor((s.length-1)/2)]:null;};
 const metrics=["observedFps","frameMs.median","frameMs.p95","frameMs.p99","longTasks.count","longTasks.totalMs"];
 const get=(o,k)=>k.split(".").reduce((v,p)=>v?.[p],o);
-(async()=>{
+async function run(){
+ if(!baseline||!candidate)throw new Error("Usage: node tests/performance-compare.cjs BASE_URL CANDIDATE_URL [output.json]");
+ const {chromium}=require("@playwright/test");
  const browser=await chromium.launch({headless:false});
  const samples=[];
  try{
@@ -19,21 +20,31 @@ const get=(o,k)=>k.split(".").reduce((v,p)=>v?.[p],o);
      try{
       const page=await context.newPage();
       const base=revision==="baseline"?baseline:candidate;
-      await page.goto(new URL(route,base.replace(/\/?$/,"/")).href);
+      const target=new URL(route,base.replace(/\/?$/,"/")).href;
+      const response=await page.goto(target);
+      if(!response?.ok())throw new Error(`Navigation failed: ${target} (${response?.status() ?? "no response"})`);
+      await page.bringToFront();
       await page.evaluate(()=>document.fonts.ready);
       await page.waitForTimeout(2000);
       await page.addScriptTag({path:path.join(__dirname,"performance-probe.js")});
       const result=await page.evaluate(async scenario=>{
        const start=performance.now();
        const root=document.scrollingElement;
-       let raf;
+       let raf, minScroll=Infinity, maxScroll=-Infinity;
+       if(scenario==="scroll"&&(!root||root.scrollHeight<=innerHeight))throw new Error("Page is not scrollable");
        function scroll(now){
         const max=Math.max(0,root.scrollHeight-innerHeight);
         root.scrollTop=max*(1-Math.abs(2*((now-start)%4000)/4000-1));
+        minScroll=Math.min(minScroll,root.scrollTop);
+        maxScroll=Math.max(maxScroll,root.scrollTop);
         raf=requestAnimationFrame(scroll);
        }
        if(scenario==="scroll")raf=requestAnimationFrame(scroll);
-       try{return await globalThis.umdsPerformanceProbe(10000);}
+       try{
+        const result=await globalThis.umdsPerformanceProbe(10000);
+        if(scenario==="scroll"&&!(maxScroll>minScroll))return {...result,valid:false,invalidReason:"No observed scroll movement"};
+        return result;
+       }
        finally{cancelAnimationFrame(raf);}
       },scenario);
       samples.push({revision,width,route,scenario,repeat,result});
@@ -52,6 +63,22 @@ const get=(o,k)=>k.split(".").reduce((v,p)=>v?.[p],o);
    }
    comparisons.push({width,route,scenario,values});
   }
-  fs.writeFileSync(output,JSON.stringify({baseline,candidate,browser:browser.version(),scope:"headed Chromium, default app preferences, light OS preference, idle and scripted scroll; not native zoom or GPU profiling",samples,comparisons},null,2));
+  const complete=isComplete(samples);
+  fs.writeFileSync(output,JSON.stringify({complete,baseline,candidate,browser:browser.version(),scope:"headed Chromium, default app preferences, light OS preference, idle and scripted scroll; not native zoom or GPU profiling",samples,comparisons},null,2));
+  if(!complete)throw new Error("Incomplete benchmark: expected 80 valid samples with finite frame metrics");
  }finally{await browser.close();}
-})().catch(e=>{console.error(e);process.exitCode=1;});
+}
+function isComplete(samples){
+ if(samples.length!==80)return false;
+ const keys=new Set();
+ for(const s of samples){
+  if(![1440,2560].includes(s.width)||!["","components/"].includes(s.route)||!["idle","scroll"].includes(s.scenario)||!["baseline","candidate"].includes(s.revision)||!Number.isInteger(s.repeat)||s.repeat<0||s.repeat>=5||s.result?.valid!==true)return false;
+  if(!metrics.slice(0,4).every(k=>Number.isFinite(get(s.result,k))&&get(s.result,k)>0))return false;
+  const key=JSON.stringify([s.width,s.route,s.scenario,s.revision,s.repeat]);
+  if(keys.has(key))return false;
+  keys.add(key);
+ }
+ return keys.size===80;
+}
+module.exports={isComplete};
+if(require.main===module)run().catch(e=>{console.error(e);process.exitCode=1;});
