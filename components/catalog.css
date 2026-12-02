@@ -178,7 +178,7 @@ body{color-scheme:light;font-size:var(--umds-type-body-size);font-weight:var(--u
    Standalone Hint retains symmetric spacing; typography and foundation
    specimens use a compact gap because their captions belong to the sample. */
 .foundation-sample{display:grid;align-content:start;gap:var(--umds-space-2)}
-.foundation-sample>.hint,.typography-specimens>.hint{margin-block:0}
+
 #patterns>.panel{display:grid;gap:var(--umds-space-4)}
 #patterns #pattern-result{margin:0}
 #patterns #pattern-result:empty{margin:0;block-size:0;position:absolute;inline-size:1px;overflow:hidden}
