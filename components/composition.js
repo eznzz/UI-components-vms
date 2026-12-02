@@ -30,12 +30,16 @@
    for(const grid of grids){
     const css=getComputedStyle(grid);
     const active=innerWidth>=(grid.classList.contains('page')?1440:768)&&css.display==='grid';
-    const items=[...grid.children].filter(el=>!el.classList.contains('umds-liquid-sheet')).flatMap(el=>el.classList.contains('umds-dashboard-chart-grid')?[...el.children]:[el]).filter(el=>el.getBoundingClientRect().height>0);
-    if(!active){if(states.has(grid)){clear(items);grid.removeAttribute('data-umds-packed');states.delete(grid);}continue;}
+    const candidates=[...grid.children].filter(el=>!el.classList.contains('umds-liquid-sheet')).flatMap(el=>el.classList.contains('umds-dashboard-chart-grid')?[...el.children]:[el]);
+    if(!active){clear(candidates);grid.removeAttribute('data-umds-packed');states.delete(grid);continue;}
     grid.dataset.umdsPacked='true';
     const tracks=css.gridTemplateColumns.trim().split(/\s+/).length;
     const step=parseFloat(css.gridAutoRows)||4;
     const packingGap=parseFloat(css.columnGap)||12;
+    const previous=states.get(grid);
+    if(previous&&(previous.tracks!==tracks||previous.width!==grid.clientWidth))clear(candidates);
+    const items=candidates.filter(el=>el.getBoundingClientRect().height>0);
+    for(const el of candidates)if(!items.includes(el))clear([el]);
     const spans=items.map(el=>{
      const s=getComputedStyle(el),a=s.gridColumnStart,b=s.gridColumnEnd;
      const full=a==='1'&&b==='-1';
@@ -45,9 +49,7 @@
      return {width,auto:a==='auto',span:Math.max(1,Math.ceil((height+packingGap)/step))};
     });
     const signature=tracks+'|'+spans.map(s=>s.width+':'+s.auto).join('|');
-    const previous=states.get(grid);
-    if(previous&&previous.signature!==signature)clear(items);
-    states.set(grid,{signature});
+    states.set(grid,{signature,tracks,width:grid.clientWidth});
     const skyline=Array(tracks).fill(1);
     let cursor=1,lastColumn=0;
     for(let i=0;i<items.length;i++){
