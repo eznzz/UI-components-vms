@@ -1,7 +1,7 @@
 /* Unified Flat UI with optional high-performance Liquid Glass. Static artwork only. */
 @media(min-width:768px){
  .umds-shell-compact .content[data-umds-packed=true],.page[data-umds-packed=true]{grid-auto-rows:var(--umds-space-1);row-gap:0;align-items:start;grid-auto-flow:row}
- .page[data-umds-packed=true]{column-gap:var(--umds-space-3)}
+ body:has(.layout>.page) .layout>.page[data-umds-packed=true]{column-gap:var(--umds-space-3);row-gap:0}
 }
 @media(min-width:90rem){.page[data-umds-packed=true]>footer{grid-column:1/-1}}
 body:has(.layout>.page) .toc{padding:var(--umds-space-3);gap:var(--umds-space-2);border:0;border-radius:var(--umds-radius-card)}
