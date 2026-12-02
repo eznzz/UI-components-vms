@@ -38,19 +38,23 @@
     const step=parseFloat(packedCss.gridAutoRows)||4;
     const packingGap=parseFloat(packedCss.columnGap)||12;
     const previous=states.get(grid);
-    if(previous&&(previous.tracks!==tracks||previous.width!==grid.clientWidth))clear(candidates);
-    const items=candidates.filter(el=>el.getBoundingClientRect().height>0);
-    for(const el of candidates)if(!items.includes(el))clear([el]);
-    const spans=items.map(el=>{
-     const s=getComputedStyle(el),a=s.gridColumnStart,b=s.gridColumnEnd;
-     const full=a==='1'&&b==='-1';
-     const width=full?tracks:Math.min(tracks,Number((a+' '+b).match(/span (\d+)/)?.[1]||1));
-     const rect=el.getBoundingClientRect(),mt=parseFloat(s.marginTop)||0,mb=parseFloat(s.marginBottom)||0;
-     const height=rect.height+mt+mb;
-     return {width,auto:a==='auto',span:Math.max(1,Math.ceil((height+packingGap)/step))};
-    });
-    const signature=tracks+'|'+spans.map(s=>s.width+':'+s.auto).join('|');
-    states.set(grid,{signature,tracks,width:grid.clientWidth});
+    const signature=tracks+'|'+grid.clientWidth+'|'+candidates.map(el=>el.dataset.chartLayout||'').join('|');
+    let state=previous;
+    if(!state||state.signature!==signature||state.items.length!==candidates.length||state.items.some((el,i)=>el!==candidates[i])){
+     clear(candidates);
+     const widths=candidates.map(el=>{
+      const s=getComputedStyle(el),a=s.gridColumnStart,b=s.gridColumnEnd;
+      return {width:a==='1'&&b==='-1'?tracks:Math.min(tracks,Number((a+' '+b).match(/span (\d+)/)?.[1]||1)),auto:a==='auto'};
+     });
+     state={signature,items:candidates,widths};states.set(grid,state);
+    }
+    const items=[],spans=[];
+    for(let i=0;i<candidates.length;i++){
+     const el=candidates[i];
+     if(!observed.has(el)){observed.add(el);observer.observe(el);}
+     if(getComputedStyle(el).display==='none'){clear([el]);continue;}
+     items.push(el);spans.push(state.widths[i]);
+    }
     const skyline=Array(tracks).fill(1);
     let cursor=1,lastColumn=0;
     for(let i=0;i<items.length;i++){
@@ -63,12 +67,14 @@
      }
      const start=item.auto&&item.width===1?'auto':String(best.c+1);
      const finish=item.auto&&item.width===1?String(best.c+2):'span '+item.width;
-     const rowEnd='span '+item.span;
      if(el.style.gridColumnStart!==start)el.style.gridColumnStart=start;
      if(el.style.gridColumnEnd!==finish)el.style.gridColumnEnd=finish;
      if(el.style.gridRowStart!==String(best.row))el.style.gridRowStart=String(best.row);
+     const s=getComputedStyle(el);
+     const height=el.getBoundingClientRect().height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0);
+     const span=Math.max(1,Math.ceil((height+packingGap)/step)),rowEnd='span '+span;
      if(el.style.gridRowEnd!==rowEnd)el.style.gridRowEnd=rowEnd;
-     for(let c=best.c;c<best.c+item.width;c++)skyline[c]=best.row+item.span;
+     for(let c=best.c;c<best.c+item.width;c++)skyline[c]=best.row+span;
      cursor=best.row;
      lastColumn=best.c;
      if(!observed.has(el)){observed.add(el);observer.observe(el);}

@@ -153,5 +153,7 @@ body{color-scheme:light;font-size:var(--umds-type-body-size);font-weight:var(--u
  .umds-catalog-menu:hover{background:var(--umds-color-surface)}
  .toc .umds-catalog-nav{max-height:min(65dvh,32rem);overflow:auto}
  .toc .umds-catalog-menu[aria-expanded=false]+.umds-catalog-nav{display:none}
- .layout+footer{margin:var(--umds-space-4) var(--umds-space-4) var(--umds-space-6);padding:var(--umds-space-4)}
+ .layout+footer{margin:var(--umds-space-4) var(--umds-space-4) var(--umds-space-6);width:auto;padding:var(--umds-space-4)}
 }
+
+.layout+footer{background:var(--umds-color-surface)}

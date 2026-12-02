@@ -39,4 +39,4 @@
 .chart-grid>.panel[data-chart-layout=full]{grid-column:1/-1}
 
 /* Numeric KPI values use the same canonical Inter stack as every other text role. */
-.chart-kpi-grid .chart-kpi .kpi-value{font-family:var(--umds-font-body)}
+.chart-kpi .kpi-value{font-family:var(--umds-font-body)}

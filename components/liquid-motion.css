@@ -97,8 +97,31 @@ body:has(.layout>.page) .layout{gap:var(--umds-space-4);margin-block:var(--umds-
 body:has(.layout>.page) .layout+footer{margin-block-start:var(--umds-space-4)}
 body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.layout>.toc,.layout>.page),body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] > .layout + footer{border-radius:var(--umds-radius-card)}
 body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] .layout>.toc,body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] > .layout + footer{background-color:var(--liquid-nav);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim)}
-body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] .layout>.page{background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim)}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] .layout>.page{background:transparent;box-shadow:none}
 @media(max-width:767px){
  body:has(.layout>.page) .layout{display:block;margin-block:var(--umds-space-3) var(--umds-space-4)}
  body:has(.layout>.page) .layout+footer{margin-block-start:var(--umds-space-4)}
 }
+
+/* Detached Liquid Glass tiles use one consistent radius on every corner. */
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(
+ .umds-shell-compact .sidebar,
+ .umds-shell-compact .content,
+ .umds-shell-compact .umds-compact-footer,
+ .layout>.toc,
+ .layout>.page,
+ .content__card,
+ .panel,
+ .chart-kpi,
+ .umds-compact-kpis>div,
+ [data-umds-glass-surface=card],
+ .umds-notification-popup,
+ .umds-notification-panel,
+ .user-menu__dropdown,
+ .umds-picker-list,
+ .umds-menu-list,
+ .umds-context-list,
+ .umds-dialog,
+ .umds-confirm
+){border-radius:var(--umds-radius-liquid-tile)}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] > .layout + footer{border-radius:var(--umds-radius-liquid-tile)}

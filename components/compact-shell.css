@@ -218,3 +218,5 @@ body[data-umds-wallpaper=midnight] [data-wallpaper-indicator=midnight],body[data
 .umds-shell-compact .umds-notification-popup #umdsAllNotifications{flex-shrink:0}
 
 @media(max-width:767px){.umds-event-filters label{max-inline-size:100%}}
+
+@media(max-width:480px){.umds-shell-compact .user-menu__dropdown{padding:var(--umds-space-4)}}
