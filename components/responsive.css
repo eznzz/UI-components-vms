@@ -31,7 +31,7 @@ body:has(.layout>.page) .page{padding:var(--umds-space-6) var(--umds-space-6) va
    Preserve catalog sections, their headings, and semantic DOM order. */
 @media(min-width:768px){
  .umds-shell-compact .content,body:has(.layout>.page) .page{
-  display:grid;grid-template-columns:repeat(var(--umds-adaptive-tracks,1),minmax(0,1fr));
+  display:grid;grid-template-columns:repeat(var(--_umds-adaptive-tracks,1),minmax(0,1fr));
   gap:var(--umds-layout-gap);align-items:start;
  }
  .page>.section{margin:0;min-width:0}
