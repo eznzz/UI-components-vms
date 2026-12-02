@@ -88,6 +88,7 @@ for name in ("midnight-depth-light", "midnight-depth-dark", "aurora-flow-light",
     assert 'width="3840" height="2160" viewBox="0 0 3840 2160"' in svg, wallpaper
     assert "<svg " in svg and "</svg>" in svg and "http://" not in svg.replace('xmlns="http://www.w3.org/2000/svg"', "")
 assert not list((root / "assets/glass").glob("prism-glass-*"))
+assert not list((root / "assets/glass").glob("*.webp"))
 print("4K Liquid wallpaper asset checks passed")
 
 # Retired Optical renderer and derivatives must not return.
@@ -149,8 +150,10 @@ assert "--umds-liquid-saturation:" not in tokens
 composition = (root / "components/composition.js").read_text()
 assert "CSS.supports('background-color'" in composition
 assert "CSS.supports('backdrop-filter'" not in composition
-for p in ("index.html","compact.html","components/index.html","script.js","components/appearance.js"):
-    assert "Prism Glass" not in (root / p).read_text()
+for p in ("index.html","compact.html","components/index.html","script.js","components/appearance.js","components/compact-shell.css","components/liquid-motion.css"):
+    source = (root / p).read_text()
+    assert "Prism Glass" not in source
+    assert "prism" not in source.lower()
 print("Static Liquid Glass performance contract checks passed")
 
 # Owner-approved unified nested material reuses the Optical tint, not new filters.
