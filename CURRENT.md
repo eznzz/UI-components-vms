@@ -1,5 +1,9 @@
 # CURRENT — UMDS-kit Responsive Analytical Edition
 
+## PR #56 — verified checkpoint (2026-12-02)
+
+Exact tested head `0f557fbb0dabddf3fba40a4c4f1adb3af58a82b9`: [Core](https://github.com/eznzz/UMDS-kit/actions/runs/46885440479) static PASS and 246/246; [Candidate Visual](https://github.com/eznzz/UMDS-kit/actions/runs/46885440639) 78/78; [Published Pages](https://github.com/eznzz/UMDS-kit/actions/runs/46885440785) 66/66 (production, not candidate). Total 390/390. Draft, mergeable at inspection. Node dependency deprecation warnings non-blocking. Next increment adds dynamic Skyline height recovery regression test (expected Core 249); preserve source order and existing assertions, defer generalized backfill until measured need. Manual screenshot review, native zoom, exact profile inset, canonical Side Sheet audit and performance remain open. No merge or notification implementation.
+
 ## Post-merge visual refinement — candidate
 
 Owner visual review identified missing Pietra indicator, duplicate catalog theme controls, footer alignment, rail styling/profile inset, chart-family whitespace and Side Sheet control/motion issues. Candidate branch `fix/post-merge-visual-refinement` addresses these incrementally. Separate Sparkline into an independent source-ordered packing tile before considering generalized backfill; retain no-overlap/order checks. Native zoom, manual acceptance and performance remain open. Notification System remains future scope.
