@@ -143,7 +143,7 @@ print("Liquid and Motion source checks passed")
 
 # Liquid Glass is statically composited; no runtime blur, filter probing or backdrop sampling.
 assert "--liquid-filter-role" not in liquid_css
-assert not re.search(r"backdrop-filter\\s*:\\s*blur", liquid_css)
+assert not re.search(r"backdrop-filter\s*:\s*blur", liquid_css)
 assert "--umds-liquid-blur:" not in tokens and "--umds-liquid-overlay-blur:" not in tokens
 assert "--umds-liquid-saturation:" not in tokens
 composition = (root / "components/composition.js").read_text()
