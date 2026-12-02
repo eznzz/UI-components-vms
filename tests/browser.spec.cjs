@@ -283,9 +283,9 @@ test("Liquid detached tiles share the canonical 24px radius",async({page})=>{
 });
 
 for(const dark of [false,true])test("Unified catalog and legacy URL migration "+(dark?"dark":"light"),async({page})=>{
- await page.goto("/");await page.evaluate(d=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:d?"dark":"light",appearance:"glass",typography:"large",wallpaper:"prism"})),dark);
+ await page.goto("/");await page.evaluate(d=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:d?"dark":"light",appearance:"glass",typography:"large",wallpaper:"retired"})),dark);
  for(const path of ["/components/","/components/?layout=standard","/classic.html","/compact.html","/workspace.html","/?layout=standard"]){
-  await page.goto(path);const body=page.locator("body");await expect(body).toHaveAttribute("data-umds-layout","unified");await expect(body).toHaveAttribute("data-umds-appearance","liquid");await expect(body).toHaveAttribute("data-umds-wallpaper","prism");await expect(body).toHaveAttribute("data-umds-typography","large");
+  await page.goto(path);const body=page.locator("body");await expect(body).toHaveAttribute("data-umds-layout","unified");await expect(body).toHaveAttribute("data-umds-appearance","liquid");await expect(body).toHaveAttribute("data-umds-wallpaper","aurora");await expect(body).toHaveAttribute("data-umds-typography","large");
   expect(await body.evaluate(el=>el.classList.contains("dark"))).toBe(dark);await expect(page.locator(".umds-liquid-sheet")).toHaveCount(1);
   await expect(page.locator("#liquid-toggle,#umdsLiquid")).toHaveCount(0);await expect(page.locator("#glass-toggle,#umdsGlass")).toHaveCount(1);await expect(page.locator("#glass-toggle,#umdsGlass")).toBeChecked();
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("umds-preferences:demo")).appearance)).toBe("liquid");
@@ -348,17 +348,17 @@ test("sparse data uses leading half of full-width frame; popup intrinsic measure
  await page.setViewportSize({width:320,height:844});await page.locator("[data-umds-center]:visible").click();await expect(popup).toBeVisible();expect((await popup.boundingBox()).width).toBeLessThanOrEqual(304);
 });
 
-for(const width of [390,1280])test("Liquid original wallpapers and account preferences "+width,async({page})=>{
+for(const width of [390,1280])test("Liquid 4K SVG wallpapers and account preferences "+width,async({page})=>{
  await page.setViewportSize({width,height:844});await page.emulateMedia({colorScheme:"light"});await page.goto("/");
  const body=page.locator("body"),picker=page.locator("#umdsWallpaperPicker"),layer=page.locator(".umds-wallpaper-layer");
  const open=async()=>{if(width<768)await page.locator("#umdsMobileBurger").click();await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();};
  const live=await body.getAttribute("data-liquid-capable")==="true";
- const assertWallpaper=async(name)=>{if(live){await expect.poll(()=>layer.evaluate(el=>getComputedStyle(el).backgroundImage)).toContain(name+".webp");const url=await layer.evaluate(el=>getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1]);expect(await page.evaluate(async url=>{const img=new Image();img.src=url;await img.decode();return [img.naturalWidth,img.naturalHeight]},url)).toEqual([1920,1080]);}};
- await open();await expect(picker).toBeHidden();await page.locator("#umdsGlass").locator("..").click();await expect(picker).toBeVisible();await assertWallpaper("midnight-depth-light");await page.locator("#umdsWallpaperNext").click();await assertWallpaper("prism-glass-light");await page.emulateMedia({colorScheme:"dark"});await expect(body).toHaveClass(/dark/);await assertWallpaper("prism-glass-dark");
- await page.reload();await expect(body).toHaveAttribute("data-umds-wallpaper","prism");await open();await page.locator("input[name=umds-theme-choice][value=light]").check();await assertWallpaper("prism-glass-light");
+ const assertWallpaper=async(name)=>{if(live){await expect.poll(()=>layer.evaluate(el=>getComputedStyle(el).backgroundImage)).toContain(name+".svg");const url=await layer.evaluate(el=>getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1]);expect(await page.evaluate(async url=>{const img=new Image();img.src=url;await img.decode();return [img.naturalWidth,img.naturalHeight]},url)).toEqual([3840,2160]);}};
+ await open();await expect(picker).toBeHidden();await page.locator("#umdsGlass").locator("..").click();await expect(picker).toBeVisible();await assertWallpaper("midnight-depth-light");await page.locator("#umdsWallpaperNext").click();await assertWallpaper("aurora-flow-light");await page.emulateMedia({colorScheme:"dark"});await expect(body).toHaveClass(/dark/);await assertWallpaper("aurora-flow-dark");
+ await page.reload();await expect(body).toHaveAttribute("data-umds-wallpaper","aurora");await open();await page.locator("input[name=umds-theme-choice][value=light]").check();await assertWallpaper("aurora-flow-light");
  await page.locator(".umds-shell-compact").evaluate(el=>el.dataset.umdsAccount="wallpaper-test-other");await expect(body).toHaveAttribute("data-umds-wallpaper","midnight");await expect(body).toHaveAttribute("data-umds-appearance","solid");
- await page.locator(".umds-shell-compact").evaluate(el=>el.dataset.umdsAccount="demo");await expect(body).toHaveAttribute("data-umds-wallpaper","prism");
- await page.goto("/components/");await expect(body).toHaveAttribute("data-umds-wallpaper","prism");await page.goto("/classic.html");await expect(body).toHaveAttribute("data-umds-wallpaper","prism");
+ await page.locator(".umds-shell-compact").evaluate(el=>el.dataset.umdsAccount="demo");await expect(body).toHaveAttribute("data-umds-wallpaper","aurora");
+ await page.goto("/components/");await expect(body).toHaveAttribute("data-umds-wallpaper","aurora");await page.goto("/classic.html");await expect(body).toHaveAttribute("data-umds-wallpaper","aurora");
 });
 
 test("dashboard uses shared analytical components and functional object filters",async({page})=>{
@@ -391,7 +391,7 @@ test("system preferences reuse Switch and Radio within a single container",async
 });
 
 for(const width of [390,1440,3440])test("visual acceptance matrix Unified themes and fallback "+width,async({page},info)=>{
- await page.setViewportSize({width,height:900});for(const [theme,appearance,wallpaper] of [["light","solid","midnight"],["dark","solid","midnight"],["light","liquid","midnight"],["dark","liquid","midnight"],["light","liquid","prism"],["dark","liquid","prism"],["light","fallback","midnight"],["dark","fallback","midnight"]]){
+ await page.setViewportSize({width,height:900});for(const [theme,appearance,wallpaper] of [["light","solid","midnight"],["dark","solid","midnight"],["light","liquid","midnight"],["dark","liquid","midnight"],["light","liquid","aurora"],["dark","liquid","aurora"],["light","fallback","midnight"],["dark","fallback","midnight"]]){
   await page.goto("/");await page.evaluate(p=>localStorage.setItem("umds-preferences:demo",JSON.stringify(p)),{theme,appearance:appearance==="fallback"?"liquid":appearance,wallpaper,typography:"standard"});await page.reload();await page.evaluate(()=>document.fonts.ready);
   const body=page.locator("body");await expect(body).toHaveAttribute("data-umds-appearance",appearance==="fallback"?"liquid":appearance);if(appearance==="fallback")await body.evaluate(el=>el.dataset.liquidCapable="false");await expect(body).toHaveAttribute("data-umds-wallpaper",wallpaper);
   if(theme==="dark")await expect(body).toHaveClass(/dark/);else await expect(body).not.toHaveClass(/dark/);
