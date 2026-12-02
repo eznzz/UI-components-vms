@@ -18,6 +18,7 @@ jobs:
       - run: node tests/advanced.test.cjs
       - run: node tests/files.test.cjs
       - run: node --test tests/performance-probe.test.cjs
+      - run: node --test tests/performance-compare.test.cjs
       - name: Check Core JavaScript syntax
         shell: bash
         run: |
