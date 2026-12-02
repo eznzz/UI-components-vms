@@ -847,3 +847,17 @@ test("Side Sheet contextual triggers expose only their own expanded state and re
   await expect(page.locator('[aria-controls="side-sheet-demo"][aria-expanded="true"]')).toHaveCount(0);
  }
 });
+
+test("Desktop rail logo and profile control have symmetric edge insets",async({page})=>{
+ for(const width of [1024,1440,2560]){
+  await page.setViewportSize({width,height:900});
+  await page.goto("/");
+  await page.evaluate(()=>document.fonts.ready);
+  await expect.poll(()=>page.locator(".sidebar").evaluate(rail=>{
+   const bounds=rail.getBoundingClientRect();
+   const logo=rail.querySelector(".sidebar__logo-mark").getBoundingClientRect();
+   const profile=rail.querySelector(".user-menu__trigger").getBoundingClientRect();
+   return Math.abs((logo.top-bounds.top)-(bounds.bottom-profile.bottom));
+  })).toBeLessThanOrEqual(1);
+ }
+});
