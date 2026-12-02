@@ -43,6 +43,8 @@ for(const dark of [false,true])test("flat UI visual review "+(dark?"dark":"light
 
 
 for(const dark of [false,true])test("responsive compact shell "+(dark?"dark":"light"),async({page},info)=>{
+ // This scenario exercises 13 viewport sizes and captures 13 full-page screenshots.
+ test.setTimeout(120000);
  await page.addInitScript(d=>{if(localStorage.getItem("umds-theme")===null)localStorage.setItem("umds-theme",d?"dark":"light");},dark);
  for(const width of [320,360,375,390,428,480,600,767,768,1024,1280,1440,1920]){
   await page.setViewportSize({width,height:680});await page.goto("/");
