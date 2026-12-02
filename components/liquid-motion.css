@@ -171,3 +171,6 @@ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-side-sheet:not
   box-shadow:none;
  }
 }
+
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-wallpaper=pietra]{--liquid-wall:url('../assets/glass/pietra-noctis-light.svg')}
+body.dark[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-wallpaper=pietra]{--liquid-wall:url('../assets/glass/pietra-noctis-dark.svg')}
