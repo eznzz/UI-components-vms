@@ -1,5 +1,20 @@
 # Changelog
 
+- Document Side Sheet as a contextual record workspace using read-only VDMS methodology research: create/edit/history entry points, write safety, focus and lifecycle acceptance. No changes to VDMS and no merge.
+
+## PR #55 — candidate, unreleased
+
+- Add Pietra Noctis Light/Dark 4K vector wallpapers and three-way wallpaper navigation.
+- Invalidate skyline span cache on fractional track geometry and scale changes; add effective viewport and wallpaper regression tests.
+- Update canonical catalog inventory for Side Sheet without weakening geometry checks.
+- Final CI and candidate visual acceptance pending.
+
+
+## Unreleased — Mobile Liquid Glass and right-side data sheet (candidate)
+- Make the mobile top header and Burger/menu controls explicit static Liquid surfaces with opaque accessibility fallback.
+- Add a reusable native right-side details Side Sheet (read-only catalog specimen, Light/Dark/Liquid styles, focus restoration, outside click and Escape).
+- Document the VDMS interaction reference (read-only research), API and regression/visual QA requirements. No VDMS or consumer repository changes.
+
 ## Unreleased — Browser regression fixes
 - Make Liquid detached-tile radius rules win over the Unified content-sheet radius declaration.
 - Set an explicit Large typography fixture for the canonical role-reference test and cover Small, Standard and Large preference scales independently.

@@ -34,20 +34,24 @@
     if(!active){clear(candidates);grid.removeAttribute('data-umds-packed');states.delete(grid);continue;}
     grid.dataset.umdsPacked='true';
     const packedCss=getComputedStyle(grid);
-    const tracks=packedCss.gridTemplateColumns.trim().split(/\s+/).length;
+    
     const step=parseFloat(packedCss.gridAutoRows)||4;
-    const packingGap=parseFloat(packedCss.columnGap)||12;
+    const rawGap=parseFloat(packedCss.columnGap);
+    const packingGap=Number.isFinite(rawGap)?rawGap:12;
     const previous=states.get(grid);
-    const signature=tracks+'|'+grid.clientWidth+'|'+candidates.map(el=>el.dataset.chartLayout||'').join('|');
+    const signature=[innerWidth,grid.getBoundingClientRect().width,step,packingGap,devicePixelRatio,getComputedStyle(document.documentElement).fontSize,body.dataset.umdsTypography].join('|')+'|'+candidates.map(el=>el.dataset.chartLayout||'').join('|');
     let state=previous;
     if(!state||state.signature!==signature||state.items.length!==candidates.length||state.items.some((el,i)=>el!==candidates[i])){
      clear(candidates);
+     // Read responsive tracks only after removing stale placements and implicit tracks.
+     const tracks=getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
      const widths=candidates.map(el=>{
       const s=getComputedStyle(el),a=s.gridColumnStart,b=s.gridColumnEnd;
       return {width:a==='1'&&b==='-1'?tracks:Math.min(tracks,Number((a+' '+b).match(/span (\d+)/)?.[1]||1)),auto:a==='auto'};
      });
-     state={signature,items:candidates,widths};states.set(grid,state);
+     state={signature,items:candidates,widths,tracks};states.set(grid,state);
     }
+    const tracks=state.tracks;
     const items=[],spans=[];
     for(let i=0;i<candidates.length;i++){
      const el=candidates[i];
@@ -83,6 +87,8 @@
   }
   for(const grid of grids)observer.observe(grid);
   window.addEventListener('resize',schedule,{passive:true});
+  window.visualViewport?.addEventListener('resize',schedule,{passive:true});
+  new MutationObserver(schedule).observe(body,{attributes:true,attributeFilter:['data-umds-typography','data-umds-appearance','class']});
   document.fonts?.ready.then(schedule);
   schedule();
  }

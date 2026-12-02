@@ -1,7 +1,8 @@
 const {test,expect}=require("@playwright/test");
 
-const ORIGIN="https://eznzz.github.io";
-const PREFIX="/UMDS-kit";
+const BASE=new URL(process.env.UMDS_PAGES_BASE_URL||"https://eznzz.github.io/UMDS-kit/");
+const ORIGIN=BASE.origin;
+const PREFIX=BASE.pathname.replace(/\/$/,"");
 const SITE=ORIGIN+PREFIX;
 
 async function openPage(page,path){
@@ -136,7 +137,7 @@ test.beforeEach(async({page})=>{
  page.on("pageerror",error=>page.__pagesDiagnostics.pageErrors.push(error.message));
  page.on("response",response=>{
   const url=new URL(response.url());
-  if(url.hostname==="eznzz.github.io"&&response.status()>=400){
+  if(url.origin===ORIGIN&&response.status()>=400){
    page.__pagesDiagnostics.badResponses.push({
     status:response.status(),
     url:response.url()
@@ -285,4 +286,38 @@ for(const width of [320,360,390,428,600,768,1024,1280,1440,1920,3840]){
 
   assertNoRuntimeErrors(page);
  });
+}
+
+if(process.env.UMDS_CANDIDATE_VISUAL==="1"){
+ for(const theme of ["light","dark"]){
+  for(const width of [390,1440]){
+   test("Candidate Pietra and Side Sheet "+theme+" "+width,async({page},info)=>{
+    await page.setViewportSize({width,height:900});
+    await page.addInitScript(theme=>{
+     localStorage.setItem("umds-theme",theme);
+     localStorage.setItem("umds-preferences:demo",JSON.stringify({theme,typography:"standard",appearance:"liquid",wallpaper:"pietra"}));
+    },theme);
+    await openPage(page,"/");
+    await expect(page.locator("body")).toHaveAttribute("data-umds-wallpaper","pietra");
+    await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","liquid");
+    await capturePage(page,info,"candidate-pietra-dashboard-"+theme+"-"+width);
+    if(width<768){
+     await page.locator("#umdsMobileBurger").click();
+     await info.attach("candidate-mobile-menu-"+theme,{body:await page.screenshot({animations:"disabled"}),contentType:"image/png"});
+     await page.keyboard.press("Escape");
+    }
+    await openPage(page,"/components/?layout=unified");
+    await page.locator("#side-sheet-demo-open").click();
+    const sheet=page.locator("#side-sheet-demo");
+    await expect(sheet).toBeVisible();
+    const bounds=await sheet.boundingBox();
+    expect(Math.abs(bounds.x+bounds.width-width)).toBeLessThanOrEqual(2);
+    if(width<600)expect(Math.abs(bounds.width-width)).toBeLessThanOrEqual(2);
+    await info.attach("candidate-side-sheet-"+theme+"-"+width,{body:await page.screenshot({animations:"disabled"}),contentType:"image/png"});
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
+    assertNoRuntimeErrors(page);
+   });
+  }
+ }
 }

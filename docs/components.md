@@ -1,5 +1,18 @@
 # Component Standards — Universal Monitoring Design System Kit v1.1 RC
 
+## Side Sheet — contextual record workspace (candidate)
+
+**When:** prefer Side Sheet for contextual Create, Create child, Edit, Details and read-only History initiated from a grid/catalog entry. Keep the underlying source visible (modal inert) and restore its focus on close. Avoid using Side Sheet for ordinary navigation, tiny inline edits, brief confirmations or complex multi-step pages. See the [normative interaction contract](DESIGN_SYSTEM_CONSTITUTION.md#side-sheet--contextual-record-workspace-normative-candidate-pr-55).
+
+**How:** load `components/side-sheet.css` and `components/side-sheet.js`, provide a native dialog and call `UMDSSideSheet.bind(dialog,{trigger,onOpen,onClose,onCancel,onBeforeClose})`. The host owns record identity, authorization, validation, dirty/pending state, persistence, success refresh, conflict resolution and fallback focus. Use `onBeforeClose` to prevent backdrop/Escape/Cancel loss of unsaved or pending work; confirm discard explicitly. An ambiguous write outcome requires reload/reconciliation rather than an unguarded retry. Read-only content may allow Escape/backdrop dismissal. Keep descriptive heading, body loading/error/empty states and reachable actions. The catalog demo is non-persistent; it does not demonstrate authenticated writes or transaction handling.
+
+**Acceptance matrix:** entry/return focus; Tab containment; Escape/backdrop/read-only closure; pristine/dirty/pending write closure; create/edit/child/history; permissions; field validation; duplicate-submit prevention; successful save + source refresh; conflict and ambiguous outcome; mobile safe area; theme and reduced-transparency fallback. Verify zoom/reflow and no overlap with Skyline. VDMS remains a read-only reference, not a runtime dependency.
+
+## Skyline scale and wallpaper acceptance
+
+The shared skyline packer invalidates cached spans when fractional track geometry, typography, DPR or spacing changes. The effective viewport matrix covers 80–200% on Dashboard and Components; it does not emulate native browser zoom. Pietra Noctis adds a grayscale 3840×2160 SVG pair to Midnight Depth and Aurora Flow. Static Glass remains filter-free. Candidate visual acceptance and native zoom review are required before merge.
+
+
 All interactive components must support visible keyboard focus, semantic HTML, and readable text in both themes. The demos are examples, not production-certified accessibility implementations.
 
 ## Buttons
@@ -139,3 +152,11 @@ Universal New/Unseen: data-umds-unseen=true on a row/list/card/item, subtle sele
 
 ## Composition and unified workspace candidate
 Reuse native Select for simple filters with explicit labels; keep platform option picker distinct from custom Dropdown Menu. Sidebar-style catalog navigation uses existing navigation roles and anchor order. Unified workspace uses canonical components and a single live backdrop sheet. Owner-approved nested 32% Glass surfaces distinguish cards, chart cards, KPIs and tables; directional highlights and inset rims do not change geometry. Plot-only wrappers and popup feeds remain transparent. Preserve controls, semantic states, table boundaries and Solid islands; no duplicate renderer or additional backdrop filter.
+
+## Side Sheet — right-side data details (candidate)
+
+Use `components/side-sheet.css` and `components/side-sheet.js` (global `UMDSSideSheet.bind(dialog,{trigger,onOpen,onClose,onCancel,onBeforeClose})`). This is a reusable, framework-free overlay for **read-only object details** or an explicitly managed editor, not another page layout or navigation drawer. The catalog's `#side-sheet` specimen is the reference. It follows the useful **interaction** of the VDMS reference `web/shared/ui/Drawer.tsx` (right-edge native modal dialog; no VDMS source is copied and VDMS is not modified).
+
+Markup: a native `<dialog class="umds-side-sheet" aria-labelledby="...">` with `.umds-side-sheet__header`, a heading marked `data-umds-sheet-title`, `.umds-side-sheet__body`, optional `.umds-side-sheet__footer`, and any close buttons marked `data-umds-sheet-close`. The opener button uses `aria-haspopup="dialog"` and `aria-controls`. `bind` returns `open(source?)`, `close()`, `isOpen`, and `destroy()`. Opening focuses the heading; native `showModal()` makes the rest of the document inert and traps keyboard focus. Escape and outside backdrop dismiss a read-only sheet; close restores the opener's focus. The host must protect unsaved edits: return `false` from `onBeforeClose(reason,event)` to block any Escape, backdrop, close-button or API dismissal until the host confirms that closing is safe. `onCancel` can additionally veto Escape. Never save changes automatically on dismissal. Do not use this component to bypass permissions or render untrusted HTML.
+
+Geometry: right-aligned maximum 35rem / viewport width, full viewport height, independent body scroll, edge-to-edge under 600px, readable header/footer, semantic functional separators, 44px close touch target, Light/Dark/Auto and reduced-motion support. Solid is the default. Under capable Liquid, the sheet and header/footer use the **existing** static translucent Liquid tokens with highlights and inset rims; no runtime blur or backdrop-filter. Reduced Transparency and technical fallback remain opaque. Product hosts provide actual data, localization, permissions and persistence. Browser and real-device visual/performance acceptance are required before release or consumer synchronization.

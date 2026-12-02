@@ -1,0 +1,51 @@
+name: Candidate visual acceptance
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: candidate-visual-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  candidate-visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      UMDS_PAGES_BASE_URL: http://127.0.0.1:8080/
+      PLAYWRIGHT_HTML_OPEN: never
+      UMDS_CANDIDATE_VISUAL: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Record exact candidate
+        run: |
+          git rev-parse HEAD | tee candidate-sha.txt
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+      - run: npm install --no-save --no-package-lock @playwright/test@1.51.1
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Serve candidate and run visual suite
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 > candidate-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8080/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8080/components/ >/dev/null
+          npx playwright test --config=playwright.pages.config.cjs --retries=0 --reporter=line,html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: umds-candidate-visual-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: |
+            playwright-report/
+            candidate-sha.txt
+            candidate-server.log
+          retention-days: 14
