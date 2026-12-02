@@ -1,5 +1,14 @@
 # Universal Monitoring Design System Kit — roadmap
 
+## Active increment — PR #55
+
+- Side Sheet: right-side modal reference inspired by read-only VDMS review; static Liquid Glass, mobile full width, focus and dismissal contract.
+- Mobile header and Burger: static Glass material.
+- Skyline: scale-aware cache invalidation and effective viewport matrix 80–200%; native zoom and visual review remain gates.
+- Pietra Noctis: third Light/Dark 4K SVG pair, grayscale; candidate visual acceptance pending.
+- Final exact-head CI, candidate visual acceptance and merge approval remain pending.
+
+
 > Responsive candidate: the current normative geometry, desktop Notification Center placement, floating surface rules and acceptance matrix are defined in [Design System Constitution](DESIGN_SYSTEM_CONSTITUTION.md) and [Responsive audit](RESPONSIVE_AUDIT.md). Historical geometry below is superseded where it conflicts; CI and visual acceptance remain pending.
 
 The approved expansion includes exactly 17 new components. No domain-specific data formats; Data Table remains the data presentation family. Versions below are planning labels, not released tags.
