@@ -33,9 +33,10 @@
     const candidates=[...grid.children].filter(el=>!el.classList.contains('umds-liquid-sheet')).flatMap(el=>el.classList.contains('umds-dashboard-chart-grid')?[...el.children]:[el]);
     if(!active){clear(candidates);grid.removeAttribute('data-umds-packed');states.delete(grid);continue;}
     grid.dataset.umdsPacked='true';
-    const tracks=css.gridTemplateColumns.trim().split(/\s+/).length;
-    const step=parseFloat(css.gridAutoRows)||4;
-    const packingGap=parseFloat(css.columnGap)||12;
+    const packedCss=getComputedStyle(grid);
+    const tracks=packedCss.gridTemplateColumns.trim().split(/\s+/).length;
+    const step=parseFloat(packedCss.gridAutoRows)||4;
+    const packingGap=parseFloat(packedCss.columnGap)||12;
     const previous=states.get(grid);
     if(previous&&(previous.tracks!==tracks||previous.width!==grid.clientWidth))clear(candidates);
     const items=candidates.filter(el=>el.getBoundingClientRect().height>0);
