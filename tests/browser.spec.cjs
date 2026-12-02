@@ -738,3 +738,25 @@ test("Pietra Noctis resolves theme-specific vector wallpaper across pages",async
   for(const path of ["/","/components/"]){await page.goto(path);await expect(page.locator("body")).toHaveAttribute("data-umds-wallpaper","pietra");if(await page.locator("body").getAttribute("data-liquid-capable")==="true"){const layer=page.locator(".umds-wallpaper-layer");await expect(layer).toHaveCSS("background-image",new RegExp("pietra-noctis-"+theme+"\\.svg"));const result=await page.evaluate(async theme=>{const img=new Image();img.src=new URL("assets/glass/pietra-noctis-"+theme+".svg",location.origin+"/").href;await img.decode();return [img.naturalWidth,img.naturalHeight];},theme);expect(result).toEqual([3840,2160]);}}
  }
 });
+
+test("Side Sheet contextual create edit history and guarded discard",async({page})=>{
+ await page.goto("/components/");
+ const sheet=page.locator("#side-sheet-demo"),create=page.locator("#side-sheet-demo-create"),edit=page.locator("#side-sheet-demo-edit"),history=page.locator("#side-sheet-demo-history");
+ await create.click();await expect(sheet).toBeVisible();await expect(page.locator("#sheet-record-name")).toHaveValue("");
+ await page.locator("#sheet-record-name").fill("QA record");
+ page.once("dialog",d=>d.dismiss());await page.keyboard.press("Escape");await expect(sheet).toBeVisible();
+ await sheet.getByRole("button",{name:"Сохранить",exact:true}).click();await expect(sheet).toBeHidden();await expect(create).toBeFocused();
+ await expect(page.locator("#side-sheet-demo-status")).toContainText("QA record");
+ await edit.click();await expect(page.locator("#sheet-record-name")).toHaveValue("QA record");
+ await page.locator("#sheet-record-name").fill("Discard me");page.once("dialog",d=>d.accept());await sheet.getByRole("button",{name:"Отмена",exact:true}).click();await expect(sheet).toBeHidden();await expect(edit).toBeFocused();
+ await history.click();await expect(sheet).toContainText("Текущая ревизия: 2");await page.keyboard.press("Escape");await expect(sheet).toBeHidden();await expect(history).toBeFocused();
+ await page.locator("#side-sheet-demo-open").click();await expect(sheet).toContainText("QA record");await sheet.getByRole("button",{name:"Закрыть",exact:true}).click();await expect(sheet).toBeHidden();
+});
+for(const outcome of ["conflict","uncertain"])test("Side Sheet "+outcome+" blocks retry until reconciliation",async({page})=>{
+ await page.goto("/components/");await page.locator("#side-sheet-demo-edit").click();
+ const sheet=page.locator("#side-sheet-demo"),save=sheet.getByRole("button",{name:"Сохранить",exact:true});
+ await page.locator("#sheet-record-name").fill("QA conflict");await page.locator("#sheet-demo-outcome").selectOption(outcome);
+ await save.click();await expect(save).toBeDisabled();await expect(sheet.locator("#sheet-demo-error")).toContainText(outcome==="conflict"?"Конфликт":"не подтверждено");
+ await expect(sheet).toBeVisible();await expect(save).toBeDisabled();await sheet.getByRole("button",{name:"Обновить данные",exact:true}).click();await expect(sheet).toBeHidden();
+ await page.locator("#side-sheet-demo-edit").click();await expect(page.locator("#sheet-record-name")).toHaveValue("Контрольный узел A");await expect(save).toBeEnabled();
+});
