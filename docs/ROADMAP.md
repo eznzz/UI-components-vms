@@ -1,5 +1,21 @@
 # Universal Monitoring Design System Kit — roadmap
 
+## Active roadmap — post-merge acceptance (2026-12-02)
+
+PR #56 merged with owner authorization at `8db081516960335530ad57d7a63f7abc2367ec85`. Final candidate `70044bb70d9b736e3ed13a807e7ea80e9f6ebf9a` has the identical Git tree. [Foundations CI](https://github.com/eznzz/UMDS-kit/actions/runs/46934733084) confirms static PASS, Performance Probe 5/5, Performance Runner 13/13 and Core Browser 261/261. Candidate Visual 78/78 and Published Pages 66/66 are historical results from `2a7a187d1eb67c53181a2d544d90b02c8a234804` (Published Pages targets production). Do not combine them into a final-revision 423/423 result. Main CI and publication remain unverified at this checkpoint.
+
+| Stage | Status / exit evidence |
+| --- | --- |
+| Merge integrity | Verified identical candidate/main Git trees; see [CURRENT](../CURRENT.md). |
+| Manifest synchronization | PR #57 documentation candidate; reconcile Constitution, CURRENT, Roadmap, QA, remaining supporting docs and conflicting v1.1 RC/v1.2 RC labels before stable version assignment. |
+| Deployment and visual regression | Confirm exact deployed main revision and final Candidate Visual / Published Pages runs; review actual screenshots and profile inset. |
+| Manual accessibility and responsiveness | Native zoom 80–200%, physical devices, keyboard, contrast, reduced motion/transparency and assistive technology; see [QA](qa.md). |
+| Comparative performance | [Protocol](PERFORMANCE_ACCEPTANCE.md): 80 valid automated samples plus manual scenarios and owner review of deltas; no approved numeric budget or measured result yet. |
+| Stable release | Final owner acceptance, consistent version identifier, pinned tag and documented evidence. No consumer synchronization before approval. |
+| Notification System | Separate future PR after current acceptance; resolve counter semantics before implementation. |
+
+The [Constitution](DESIGN_SYSTEM_CONSTITUTION.md) governs normative geometry and behavior. Keep Skyline unchanged unless measured evidence establishes a defect; generalized backfill remains deferred. Historical checkpoints below retain original context but do not describe the current release status.
+
 ## PR #56 — Side Sheet checkpoint (2026-12-02)
 
 Exact head `1b13f55f539f57ceaa3bb16e771134c9cabb5056`: static PASS; [Core](https://github.com/eznzz/UMDS-kit/actions/runs/46903855754) 258/261; [Candidate](https://github.com/eznzz/UMDS-kit/actions/runs/46903855296) 78/78; [Published](https://github.com/eznzz/UMDS-kit/actions/runs/46903855490) 66/66 (production only). All three failures are the new Switch test targeting a visually hidden native input instead of its visible label. Exit modality tests passed. Correction exercises visible label and keyboard Space with checked-state assertions; pending CI. Native browser zoom 80–200%, manual visual review and comparative performance remain open. No merge or notification implementation.
@@ -58,6 +74,6 @@ Owner approved 2026-12-01: neutral Light/Dark palette, accessible functional con
 Owner-approved canonical palette and Solid Active Compact navigation, monochrome identity, neutral KPIs. Retain geometry/type scale. Analytical data provenance (actual/calculated/plan/forecast), objective-relative status and uncertainty visualization are design principles; dedicated analytical specimens and validation are follow-up work, not new implemented calculation features. Candidate CI/manual QA pending.
 
 ## Current responsive rail refinement
-Desktop expanded rail has a 112px minimum with measured label-based growth up to min(240px,40vw); collapsed remains 56px. The muted, transparent 36px-high toggle is permanently visible inside the rail after navigation and before the profile. Mobile Burger and notification badge are unchanged. See docs/compact-shell.md for the canonical contract.
+Follow the Constitution: expanded rail is content-measured within 96–112px at 768–1199px and 112–160px at 1200px and wider; collapsed remains 56px. The muted, transparent 36px-high toggle is permanently visible inside the rail after navigation and before the profile. Mobile Burger and notification badge are unchanged. See docs/compact-shell.md for the canonical contract.
 
-Unified Liquid Glass Edition is the sole appearance and layout. Preserve technical opaque fallback, Light/Dark/Auto, accessibility and old URLs. No consumer sync before manual acceptance.
+Unified is the sole layout; Solid is the default material and Liquid Glass is optional. Preserve technical opaque fallback, Light/Dark/Auto, accessibility and old URLs. No consumer sync before manual acceptance.
