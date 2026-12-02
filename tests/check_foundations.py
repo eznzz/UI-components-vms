@@ -13,8 +13,17 @@ def luminance(h):
     vals = [int(h[i:i+2],16)/255 for i in (1,3,5)]
     vals = [x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4 for x in vals]
     return sum(x*y for x,y in zip(vals,(.2126,.7152,.0722)))
+def resolve_color_roles(block):
+    roles = dict(re.findall(r"--umds-color-([\w-]+):\s*([^;]+);", block))
+    def resolve(name, visited=()):
+        assert name in roles and name not in visited, ("invalid color alias", name, visited)
+        value = roles[name].strip()
+        alias = re.fullmatch(r"var\(--umds-color-([\w-]+)\)", value)
+        return resolve(alias[1], visited + (name,)) if alias else value
+    return {name: resolve(name) for name in roles}
+
 for block in re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}",tokens):
-    colors = dict(re.findall(r"--umds-color-([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;",block))
+    colors = resolve_color_roles(block)
     for a,b in [("primary","on-primary"),("primary-hover","on-primary"),("primary-active","on-primary"),("text","canvas"),("muted","on-primary"),("destructive","on-destructive"),("info","info-bg"),("warning","warning-bg"),("success","success-bg"),("error","error-bg")]:
         x,y=sorted([luminance(colors[a]),luminance(colors[b])])
         assert (y+.05)/(x+.05)>=4.5,(a,b)
@@ -66,7 +75,7 @@ print("Typography reference static checks passed")
 
 # Disabled module remains distinguishable without relying on opacity.
 for block in re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}",tokens):
-    colors = dict(re.findall(r"--umds-color-([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;",block))
+    colors = resolve_color_roles(block)
     bg = luminance(colors['surface-subtle'])
     def ratio(c):
         a,b=sorted([luminance(colors[c]),bg])
@@ -170,3 +179,16 @@ print("Unified nested material transition contract passed")
 
 assert "body.dataset.umdsLayout='unified'" in (root/'components/composition.js').read_text()
 assert "appearance:['glass','liquid'].includes(stored?.appearance)?'liquid':'solid'" in (root/'script.js').read_text()
+
+# Minimal Foundations: alias roles are resolved within each theme, not inherited
+# as a precomputed Light value on the Dark body.
+for block in re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}", tokens):
+    colors = resolve_color_roles(block)
+    for role, base in (("info","primary"),("info-bg","surface-subtle"),("destructive","error"),
+                       ("on-destructive","on-primary"),("focus","primary"),("unseen-marker","primary")):
+        assert colors[role] == colors[base], (role, base)
+    assert len({v.upper() for v in colors.values() if re.fullmatch(r"#[0-9a-fA-F]{6}",v)}) <= 20
+    assert len({colors[k] for k in ("primary","success","warning","error")}) == 4
+for density, size in (("compact","sm"),("default","md"),("comfortable","lg")):
+    assert f"--umds-row-{density}: var(--umds-control-{size});" in tokens
+print("Minimal Foundations palette and geometry alias checks passed")
