@@ -1,3 +1,5 @@
 # Unified Liquid Glass artwork
 
-Four original 1920×1080 owner-supplied WebP images, Midnight Depth and Prism Glass in Light/Dark, are used as the single fixed wallpaper in the canonical Liquid edition. No softened derivative. Unsupported filters or reduced transparency use an opaque background without loading the wallpaper.
+The canonical wallpaper collections are Midnight Depth and Aurora Flow, each with Light and Dark variants. All four assets are self-contained vector SVGs authored on a 3840×2160 (4K) canvas, so they remain crisp at ultrawide and high-DPI sizes without shipping large raster payloads.
+
+Liquid Glass is rendered with a single fixed wallpaper layer, translucent surface fills, directional gradients and inset edge highlights. There is no live backdrop-filter, runtime filter probing, per-frame blur, Canvas sampling or external image dependency. Browsers without color-mix support, and users who request reduced transparency, receive the opaque Solid fallback without loading wallpaper assets.
