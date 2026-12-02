@@ -1,0 +1,4 @@
+/* Shared component conformity, loaded before page-specific styles. */
+body{font-family:var(--umds-font-body)}
+:where(button,input,select,textarea,optgroup,option,code,pre,kbd,samp){font-family:var(--umds-font-body)}
+.hint{font-family:var(--umds-font-body);font-size:var(--umds-type-caption-size);font-weight:var(--umds-type-caption-weight);line-height:var(--umds-type-caption-line);color:var(--umds-color-muted);margin-block:var(--umds-space-4);margin-inline:0}
