@@ -937,9 +937,10 @@ test("catalog header and button specimens retain accessible aligned controls",as
 test("catalog chart resize redraws only changed SVG and retains theme updates",async({page})=>{
  await page.setViewportSize({width:1280,height:900});await page.goto("/components/");
  await expect(page.locator("#chart-sparkline svg")).toHaveCount(1);
- await page.evaluate(()=>document.fonts.ready);
+ await page.locator("#umdsCatalogTheme").selectOption("light");
+ await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r))));});
  await page.evaluate(()=>{window.__catalogChartRefs=[...document.querySelectorAll(".umds-chart")].filter(p=>p.querySelector("svg")).map(p=>({p,svg:p.querySelector("svg")}));});
- await page.locator("#chart-sparkline").evaluate(p=>p.style.width="120px");
+ await page.locator("#chart-sparkline").evaluate(p=>p.style.inlineSize="120px");
  await expect.poll(()=>page.evaluate(()=>document.querySelector("#chart-sparkline svg").getAttribute("viewBox").split(" ")[2])).toBe("120");
  expect(await page.evaluate(()=>window.__catalogChartRefs.filter(x=>x.p.id!=="chart-sparkline").every(x=>x.p.querySelector("svg")===x.svg))).toBe(true);
  await page.locator("#umdsCatalogTheme").selectOption("dark");
