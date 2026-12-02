@@ -15,6 +15,7 @@ jobs:
     env:
       UMDS_PAGES_BASE_URL: http://127.0.0.1:8080/
       PLAYWRIGHT_HTML_OPEN: never
+      UMDS_CANDIDATE_VISUAL: '1'
     steps:
       - uses: actions/checkout@v4
         with:
