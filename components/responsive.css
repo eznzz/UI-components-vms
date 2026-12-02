@@ -83,19 +83,22 @@ body[data-umds-layout=unified] .umds-shell-compact .main{gap:var(--umds-layout-g
 .umds-row,.umds-dashboard-chart-grid,.page .chart-grid{container-type:normal}
 .page .umds-row{padding-block-end:var(--umds-space-4);border-bottom:1px solid var(--umds-color-border)}
 
-/* Component Width Policy — independent of container span and material. */
+/* Component Width Policy: explicit classes, independent of container span/material.
+   The 900px ceiling is for bounded components, never for a semantic container. */
 .umds-width-intrinsic{inline-size:max-content;max-inline-size:100%;min-inline-size:0}
-.umds-width-bounded{inline-size:100%;max-inline-size:min(100%,var(--umds-component-max,900px));min-inline-size:0}
+.umds-width-bounded{inline-size:100%;max-inline-size:min(100%,var(--_component-max,900px));min-inline-size:0}
 .umds-width-fluid{inline-size:100%;max-inline-size:100%;min-inline-size:0}
-/* Fluid data views: expand the frame, never scale the controls or text. */
-.page .umds-container>.panel:has(.table-scroll,.umds-data-scroll):not(:has(.umds-notification-panel)),.page .umds-container .chart-grid>.panel[data-chart-layout=full]{max-inline-size:100%}
-.umds-shell-compact .content>.umds-container>.umds-data-scroll,.umds-shell-compact .content>.umds-container>.chart-panel,.umds-shell-compact .content>.umds-container>.umds-event-filters,.umds-shell-compact .content>.umds-container>.umds-dashboard-filters,.umds-shell-compact .content .umds-dashboard-chart-grid>#tasks,.umds-shell-compact .content .umds-dashboard-chart-grid>#tasks>.umds-data-scroll{inline-size:100%;max-inline-size:100%}
+.page .umds-container>.panel.umds-width-fluid,.page .umds-container .chart-grid>.panel[data-chart-layout=full]{max-inline-size:100%}
+.umds-shell-compact .content>.umds-container>.umds-width-fluid,.umds-shell-compact .content .umds-dashboard-chart-grid>#tasks,.umds-shell-compact .content .umds-dashboard-chart-grid>#tasks>.umds-width-fluid{inline-size:100%;max-inline-size:100%}
 .umds-shell-compact .content .umds-container :is(.umds-data-scroll,.umds-data-grid,.data-table),.page .umds-container :is(.table-scroll,.umds-data-scroll,.umds-data-grid,.data-table){max-inline-size:100%}
 .umds-shell-compact .content .umds-chart[data-chart-layout=full],.page .umds-container .umds-chart[data-chart-layout=full]{inline-size:100%;max-inline-size:100%;margin-inline:0}
-/* A Half region fills its track; only the bounded chart component is capped. */
 .umds-shell-compact .content .umds-dashboard-chart-grid>.umds-container--half[data-chart-layout=compact]{inline-size:100%;max-inline-size:100%}
 .umds-shell-compact .content .umds-dashboard-chart-grid>.umds-container--half>details{max-inline-size:min(100%,640px);inline-size:100%}
-.umds-container.umds-container--tiles{max-inline-size:100%;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--_tile-preferred,200px)),var(--_tile-preferred,200px)));justify-content:start}
-/* Retain the approved maximum of three local tracks, even in a fluid collection. */
-.umds-container.umds-container--tiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(var(--_tile-preferred,200px),calc((100% - 2 * var(--umds-layout-gap))/3))),1fr))}
+/* A fluid collection has a full-width frame but a bounded cluster of tracks.
+   Fixed maximum track width avoids giant inter-tile gaps at 4K. */
+.umds-container.umds-container--tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--_tile-preferred,200px)),var(--_tile-preferred,200px)));max-inline-size:min(100%,calc(3 * var(--_tile-preferred,200px) + 2 * var(--umds-layout-gap)));justify-content:start}
 .umds-container.umds-container--tiles>*{inline-size:100%;max-inline-size:var(--_tile-max,240px);justify-self:start}
+.umds-container .umds-width-bounded.umds-file-preview{max-inline-size:min(100%,900px)}
+.umds-container .umds-width-bounded.umds-textarea{max-inline-size:min(100%,640px)}
+.umds-container .umds-width-bounded.umds-alert{max-inline-size:min(100%,640px)}
+/* Floating notification panels remain bounded by their own intrinsic policy. */
