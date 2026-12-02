@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — Global Component Conformity (owner accepted)
+
+- Main-first policy: main is the sole active canonical branch; prior candidate branches and reports are historical.
+- Shared KPI markup and styles, global text/Hint foundation, tokenized spacing corrections and cross-page Inter/geometry regression checks accepted by owner.
+- No stable tag; current CI and real font delivery verification remain separate gates.
+
+
 ## Unreleased — PR #56 visual refinement (candidate)
 
 - Pietra wallpaper indicator, single catalog theme selector, canonical Dashboard link and content footer.
