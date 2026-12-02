@@ -804,3 +804,26 @@ test("Skyline typography and effective scale preserve packing bounds",async({pag
  await expect.poll(()=>page.evaluate(()=>Math.abs(document.querySelector("#sparkline").getBoundingClientRect().top-document.querySelector("#breadcrumbs").getBoundingClientRect().top))).toBeLessThanOrEqual(4);
  await page.goto("/");await expect(page.locator(".umds-wallpaper-indicators span")).toHaveCount(3);
  });
+
+test("Skyline catalog dynamic content repacks without overlap or trailing height growth",async({page})=>{
+ test.setTimeout(120000);
+ await page.setViewportSize({width:2560,height:900});await page.goto("/components/");await page.evaluate(()=>document.fonts.ready);
+ const grid=page.locator(".page");await expect(grid).toHaveAttribute("data-umds-packed","true");
+ const geometry=()=>grid.evaluate(el=>{
+  const items=[...el.children].filter(x=>!x.classList.contains("umds-liquid-sheet")&&x.getBoundingClientRect().height>0);
+  const rs=items.map(x=>x.getBoundingClientRect()),errors=[];
+  for(let i=0;i<rs.length;i++)for(let j=i+1;j<rs.length;j++){
+   const a=rs[i],b=rs[j];if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)errors.push("overlap "+i+"/"+j);
+   if(b.top<a.top-1)errors.push("order "+i+"/"+j);
+  }
+  const css=getComputedStyle(el),tail=el.getBoundingClientRect().bottom-Math.max(...rs.map(r=>r.bottom))-parseFloat(css.paddingBottom);
+  if(tail>parseFloat(css.columnGap)+parseFloat(css.gridAutoRows)+2)errors.push("trailing height "+tail);
+  return errors;
+ });
+ await expect.poll(geometry).toEqual([]);
+ const initial=await grid.evaluate(el=>el.getBoundingClientRect().height);
+ const details=page.locator("#chart-area").locator("..").locator("details");
+ await details.evaluate(el=>el.open=true);await expect.poll(geometry).toEqual([]);
+ await details.evaluate(el=>el.open=false);await expect.poll(geometry).toEqual([]);
+ await expect.poll(async()=>Math.abs(await grid.evaluate(el=>el.getBoundingClientRect().height)-initial)).toBeLessThanOrEqual(4);
+});
