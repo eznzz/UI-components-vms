@@ -1,5 +1,9 @@
 # Universal Monitoring Design System Kit — roadmap
 
+## PR #56 — Side Sheet checkpoint (2026-12-02)
+
+Exact head `1b13f55f539f57ceaa3bb16e771134c9cabb5056`: static PASS; [Core](https://github.com/eznzz/UMDS-kit/actions/runs/46903855754) 258/261; [Candidate](https://github.com/eznzz/UMDS-kit/actions/runs/46903855296) 78/78; [Published](https://github.com/eznzz/UMDS-kit/actions/runs/46903855490) 66/66 (production only). All three failures are the new Switch test targeting a visually hidden native input instead of its visible label. Exit modality tests passed. Correction exercises visible label and keyboard Space with checked-state assertions; pending CI. Native browser zoom 80–200%, manual visual review and comparative performance remain open. No merge or notification implementation.
+
 ## PR #56 — verified checkpoint (2026-12-02)
 
 Exact tested head `0f557fbb0dabddf3fba40a4c4f1adb3af58a82b9`: [Core](https://github.com/eznzz/UMDS-kit/actions/runs/46885440479) static PASS and 246/246; [Candidate Visual](https://github.com/eznzz/UMDS-kit/actions/runs/46885440639) 78/78; [Published Pages](https://github.com/eznzz/UMDS-kit/actions/runs/46885440785) 66/66 (production, not candidate). Total 390/390. Draft, mergeable at inspection. Node dependency deprecation warnings non-blocking. Next increment adds dynamic Skyline height recovery regression test (expected Core 249); preserve source order and existing assertions, defer generalized backfill until measured need. Manual screenshot review, native zoom, exact profile inset, canonical Side Sheet audit and performance remain open. No merge or notification implementation.
