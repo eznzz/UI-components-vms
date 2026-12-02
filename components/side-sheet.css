@@ -62,3 +62,9 @@
 .umds-side-sheet__body form{display:grid;gap:var(--umds-space-4)}
 .umds-side-sheet__footer [data-discard-confirm]{display:flex;flex-wrap:wrap;gap:var(--umds-space-3);align-items:center}
 .umds-side-sheet__footer [data-discard-confirm] p{flex-basis:100%;margin:0}
+
+/* Keep the native top layer until the exit finishes. */
+@keyframes umds-sheet-exit{from{transform:translateX(0)}to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:no-preference){
+ .umds-side-sheet[open][data-umds-closing]{animation:umds-sheet-exit 240ms cubic-bezier(.4,0,.75,.25) both}
+}
