@@ -11,7 +11,6 @@
  else if(typeof reducedTransparency.addListener==='function')reducedTransparency.addListener(capability);
 
  const grids=[...document.querySelectorAll('.umds-shell-compact .content,.layout>.page')];
- // A single decorative surface per content grid; it never participates in layout or hit testing.
  for(const grid of grids){
   if(grid.querySelector(':scope > .umds-liquid-sheet'))continue;
   const sheet=document.createElement('div');
@@ -31,27 +30,19 @@
    for(const grid of grids){
     const css=getComputedStyle(grid);
     const active=innerWidth>=(grid.classList.contains('page')?1440:768)&&css.display==='grid';
-    const items=[...grid.children]
-     .filter(el=>!el.classList.contains('umds-liquid-sheet'))
-     .flatMap(el=>el.classList.contains('umds-dashboard-chart-grid')?[...el.children]:[el])
-     .filter(el=>el.getBoundingClientRect().height>0);
-    if(!active){
-     if(states.has(grid)){clear(items);grid.removeAttribute('data-umds-packed');states.delete(grid);}
-     continue;
-    }
+    const items=[...grid.children].filter(el=>!el.classList.contains('umds-liquid-sheet')).flatMap(el=>el.classList.contains('umds-dashboard-chart-grid')?[...el.children]:[el]).filter(el=>el.getBoundingClientRect().height>0);
+    if(!active){if(states.has(grid)){clear(items);grid.removeAttribute('data-umds-packed');states.delete(grid);}continue;}
     grid.dataset.umdsPacked='true';
     const tracks=css.gridTemplateColumns.trim().split(/\s+/).length;
     const step=parseFloat(css.gridAutoRows)||4;
-    // The compact vertical packing gap intentionally follows the horizontal card gap.
     const packingGap=parseFloat(css.columnGap)||12;
     const spans=items.map(el=>{
      const s=getComputedStyle(el),a=s.gridColumnStart,b=s.gridColumnEnd;
      const full=a==='1'&&b==='-1';
      const width=full?tracks:Math.min(tracks,Number((a+' '+b).match(/span (\d+)/)?.[1]||1));
-     const rect=el.getBoundingClientRect();
-     const mt=parseFloat(s.marginTop)||0,mb=parseFloat(s.marginBottom)||0;
+     const rect=el.getBoundingClientRect(),mt=parseFloat(s.marginTop)||0,mb=parseFloat(s.marginBottom)||0;
      const height=rect.height+mt+mb;
-     return {width,auto:a==='auto',height,span:Math.max(1,Math.ceil((height+packingGap)/step))};
+     return {width,auto:a==='auto',span:Math.max(1,Math.ceil((height+packingGap)/step))};
     });
     const signature=tracks+'|'+spans.map(s=>s.width+':'+s.auto).join('|');
     const previous=states.get(grid);
@@ -88,18 +79,11 @@
  }
  const menu=document.querySelector('.umds-catalog-menu'),nav=document.querySelector('.umds-catalog-nav');
  if(menu&&nav){
-  const current=()=>{
-   const id=location.hash||'#foundations';
-   for(const a of nav.querySelectorAll('a[href^="#"]')){
-    if(a.getAttribute('href')===id)a.setAttribute('aria-current','location');
-    else a.removeAttribute('aria-current');
-   }
-  };
+  const current=()=>{const id=location.hash||'#foundations';for(const a of nav.querySelectorAll('a[href^="#"]')){if(a.getAttribute('href')===id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}};
   menu.addEventListener('click',()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true')));
   nav.addEventListener('click',e=>{if(e.target.closest('a')){menu.setAttribute('aria-expanded','false');if(matchMedia('(max-width:767px)').matches)menu.focus({preventScroll:true});}});
   menu.addEventListener('keydown',e=>{if(e.key==='Escape')menu.setAttribute('aria-expanded','false');});
   nav.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.setAttribute('aria-expanded','false');menu.focus();}});
-  window.addEventListener('hashchange',current);
-  current();
+  window.addEventListener('hashchange',current);current();
  }
 })();
