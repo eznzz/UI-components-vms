@@ -1,0 +1,34 @@
+# Bounded Continuous Workspace — normative contract
+
+Owner-approved architecture, 2026-12-03. Approval of rules is not visual acceptance of implementation. Main is the sole active branch. This document supersedes conflicting historical Skyline, Adaptive Grid, Feed/Grid, 1920px global shell and universal 900px component caps.
+
+## Shell and rows
+
+Shell inline width = min(viewport, 3072px, max(1920px, 80% of viewport)). Center the entire shell, including navigation, content and footer. Widths at 1920/2560/3440/3840/5120/7680 CSS px: 1920/2048/2752/3072/3072/3072. No proportional scaling of fonts, icons, controls or spacing. Native browser zoom remains supported. Sidebar 112px expanded, 56px collapsed, mobile drawer below 768px.
+
+Explicit source-ordered rows only. Full = W; Half = (W-16)/2; Third = (W-32)/3, where W is the content box available to the row. Third means equal thirds of remaining space, not literal 30% plus unused remainder. Half becomes one column below 916px. Third becomes two + one full row at 916–1381.99px and one column below 916px; three at 1382px or above. These thresholds refer to actual row/content width, not physical display resolution. No masonry, dense placement, global tile packing or JS measuring heights. Row height follows tallest region. Full/Half/Third use border-box; component width does not constrain the region.
+
+Classes: umds-container, umds-container--full, umds-container--half, umds-container--third, umds-row, umds-row--thirds. Local umds-container--tiles is independent of span; homogeneous collections only, max three tracks, compact leading cluster, no giant gaps. Ordinary regions have no independent decorative card background.
+
+## Width policy
+
+Intrinsic: controls with natural content (buttons, checkbox/radio/switch, badge/chip, pagination); wrap groups rather than scale. Bounded: input/select/picker 400px, form/textarea/alert/tree/accordion/stepper/progress/error/upload 640px, compact chart data-aware <=640px, file preview 900px; prose 80ch, also <=900px. Fluid: data grid scroll frame, full area/timeline chart, inline notification center, collection outer region; 100% of available inner width. Floating panels retain their own viewport bounds, narrow sparse table columns retain their established data-width behavior. Scrollable table internals may exceed frame width without document overflow. Classes umds-width-intrinsic, umds-width-bounded, umds-width-fluid. Preserve individual semantic sizing.
+
+## Container spacing
+
+| Role | Mobile <768 | Tablet 768–1279 | Desktop >=1280 |
+|---|---:|---:|---:|
+| Content padding | 16 | 24 | 24 |
+| Semantic region padding | 12 | 16 | 24 |
+| Column gap | 16 | 16 | 16 |
+| Row gap | 24 | 32 | 32 |
+| Component gap | 16 | 16 | 16 |
+| Label gap | 8 | 8 | 8 |
+| Tile padding (KPI) | 12 | 12 | 12 |
+| Tile gap | 16 | 16 | 16 |
+
+All values CSS px; consume existing space tokens 4/8/12/16/24/32/48/64. Group heading + description gap 8; heading group to content 16; field label to control and control to field help 8; separate groups and content-to-actions 24; complex tile padding 16, tile internal gap 8. Standalone Hint retains symmetric 16px margins only outside gap-managed groups. Inside groups use zero margins and parent gap. Parent owns all inter-child distances, no extra section bottom padding added to row gap. Avoid collapsed margins, clipping, blanket resets of component internals and fixed-height content regions. Border-box and min-inline-size:0, readable wrapping and local data overflow. Same geometry Solid/Liquid, all typography preferences.
+
+## Acceptance
+
+Exact main SHA: static and browser CI, deployed SHA, manual visual acceptance and comparative performance. Test widths 320/390/768/1024/1280/1920/2560/3440/3840/5120/7680; threshold boundaries, equal track width and total span, adaptive padding, gap ownership, long localized labels, tall neighbors, keyboard/focus, all themes/appearance/type preferences, actual native zoom 80–200%. Verify Fluid fills its immediate content box and Bounded caps its own component only; tile track count <=3. No stable release before owner approval. Implementation and test status tracked in CURRENT.md; source audit is not browser evidence.
