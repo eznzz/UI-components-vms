@@ -1,5 +1,12 @@
 # Universal Monitoring Design System Kit — Design System Constitution
 
+## Active development and global conformity — owner approved
+
+`main` is the sole active development, canonical implementation and documentation branch of UMDS Kit. Commit changes directly to main, run CI against the exact main revision, verify GitHub Pages deployment, then perform owner visual acceptance on the published revision. No separate canonical/candidate branch or parallel preview implementation is required. Historical branches, PRs and candidate reports are archival evidence, not current instructions. Stable release tags and consumer synchronization still require explicit approval.
+
+A correction to component X (font family, size, weight, line height, spacing, geometry, material or state) must propagate through the shared canonical implementation to every instance of the same semantic type and variant in Dashboard, Components and Compact. Inventory all occurrences, remove conflicting page-specific duplicates, and verify computed styles and actual Inter delivery for relevant scripts and weights. Document legitimate variant/device/state exceptions; a CSS font-family declaration alone is insufficient. Shared KPI summary uses charts.css and shared label/value/caption roles, 12px padding, 8px gap and 8px radius. Shared standalone Hint uses symmetric 16px margins; gap-managed groups own spacing (no double margins). Shared Patterns use 16px group gaps. Font Awesome is icon-only. CDN delivery remains a limitation until local licensed Inter is integrated.
+
+
 **Revision:** Responsive Analytical Edition, release candidate (RC). **Status:** PR #56 merged with owner authorization; final acceptance pending. **Baseline:** `8db081516960335530ad57d7a63f7abc2367ec85`. Version labels in existing documents and specimens differ (v1.1 RC / v1.2 RC); reconcile before assigning a stable release identifier. See [CURRENT](../CURRENT.md) for verified evidence and [Responsive audit](RESPONSIVE_AUDIT.md) for scope.
 
 ## Scope and authority
@@ -47,7 +54,7 @@ Target WCAG 2.2 AA; no compliance claim without testing. Verify semantics, acces
 Definition of Done: token usage, documented examples, no unrelated regression, interaction tests, keyboard and theme checks, responsive tests, changelog and known limitations. Automated checks complement manual browser and assistive-technology testing. No release is deemed stable solely because documentation exists.
 
 ## Governance
-Review changes via PR; record rationale and affected consumers. Keep README, docs and catalog aligned. Add changes to CHANGELOG. Existing project-specific rules remain in consumers. This release candidate consolidates the agreed policy; browser/AT validation and consumer migration remain incremental. See [Integration](integration.md) and [QA](qa.md).
+Commit changes directly to main; record rationale and affected consumers. Keep README, docs and catalog aligned. Add changes to CHANGELOG. Existing project-specific rules remain in consumers. This release candidate consolidates the agreed policy; browser/AT validation and consumer migration remain incremental. See [Integration](integration.md) and [QA](qa.md).
 
 ## Naming and autonomous distribution
 Use the full name Universal Monitoring Design System Kit in documentation; the repository is `eznzz/UMDS-kit`. The kit is industry-neutral across transportation, infrastructure, industrial and other monitoring systems. The UMDS namespace is canonical; transitional compatibility is documented in [Namespace migration](namespace-migration.md). No domain-specific statuses or business rules are normative. Consumers embed approved files locally, pin the upstream revision and record adapted files; no runtime loading from the upstream repository or Git submodules. Update upstream first, then synchronize consumers in reviewed PRs.
