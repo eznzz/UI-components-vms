@@ -861,3 +861,23 @@ test("Desktop rail logo and profile control have symmetric edge insets",async({p
   })).toBeLessThanOrEqual(1);
  }
 });
+
+test("Side Sheet exit retains native modality until animation completes",async({page})=>{
+ await page.emulateMedia({reducedMotion:"no-preference"});
+ await page.goto("/components/");
+ const trigger=page.locator("#side-sheet-demo-open"),sheet=page.locator("#side-sheet-demo");
+ await trigger.click();
+ await sheet.evaluate(async el=>{await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})));});
+ const state=await sheet.evaluate(el=>{
+  el.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}));
+  return {open:el.open,modal:el.matches(":modal"),closing:el.hasAttribute("data-umds-closing"),expanded:document.getElementById("side-sheet-demo-open").getAttribute("aria-expanded"),animation:getComputedStyle(el).animationName};
+ });
+ expect(state).toEqual({open:true,modal:true,closing:true,expanded:"true",animation:"umds-sheet-exit"});
+ await expect(sheet).toBeHidden();
+ await expect(trigger).toBeFocused();
+ await expect(trigger).toHaveAttribute("aria-expanded","false");
+ await expect(sheet).not.toHaveAttribute("data-umds-closing","");
+ await trigger.click();
+ await expect(sheet).toBeVisible();
+ await expect(sheet).toHaveCSS("animation-name","umds-sheet-enter");
+});
