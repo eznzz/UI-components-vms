@@ -193,3 +193,11 @@ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-switch:not([da
 body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-switch:not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *) input:checked+.umds-track{background-color:color-mix(in srgb,var(--umds-color-primary) 88%,transparent)}
 body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-switch:not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *) .umds-track:before{box-shadow:var(--umds-glass-rim);background-image:var(--umds-liquid-highlight)}
 @media(prefers-reduced-motion:reduce){.toc .umds-catalog-nav,.toc .umds-catalog-menu[aria-expanded=false]+.umds-catalog-nav{transition:none}}
+
+/* Continuous workspace: semantic sections have no independent material. Tiles retain their local material. */
+body[data-umds-layout=unified] :is(.content,.page) .umds-container:not(.umds-container--tiles),body[data-umds-layout=unified] .page .umds-container>.panel:not(.chart-kpi),body[data-umds-layout=unified] .page .chart-grid>.panel{background:transparent;box-shadow:none;border-radius:0}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.umds-container:not(.umds-container--tiles),.umds-container>.panel:not(.chart-kpi),.chart-grid>.panel):not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *,[data-umds-glass-surface=overlay] *){background:transparent;box-shadow:none;border-radius:0}
+body[data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page){background-color:var(--umds-color-surface);border-radius:var(--umds-radius-card)}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page){background:transparent}
+body[data-umds-layout=unified] .umds-shell-compact,body[data-umds-layout=unified] .umds-shell-compact .main{gap:var(--umds-layout-gap)}
+@media(max-width:767px){body[data-umds-layout=unified] .umds-shell-compact,body[data-umds-layout=unified] .umds-shell-compact .main{gap:var(--umds-space-3)}}
