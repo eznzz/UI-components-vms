@@ -760,3 +760,39 @@ for(const outcome of ["conflict","uncertain"])test("Side Sheet "+outcome+" block
  await expect(sheet).toBeVisible();await expect(save).toBeDisabled();await sheet.getByRole("button",{name:"Обновить данные",exact:true}).click();await expect(sheet).toBeHidden();
  await page.locator("#side-sheet-demo-edit").click();await expect(page.locator("#sheet-record-name")).toHaveValue("Контрольный узел A");await expect(save).toBeEnabled();
 });
+
+test("Skyline typography and effective scale preserve packing bounds",async({page})=>{
+ test.setTimeout(240000);
+ for(const typography of ["small","standard","large"]){
+  await page.goto("/");
+  await page.evaluate(typography=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:"light",appearance:"solid",typography,wallpaper:"midnight"})),typography);
+  for(const path of ["/","/components/"]){
+   await page.goto(path);await expect(page.locator("body")).toHaveAttribute("data-umds-typography",typography);
+   const grid=page.locator(path==="/"? "#main-content":".page");
+   for(const scale of [.8,1,1.25,1.5,1.75,2,1]){
+    await page.setViewportSize({width:Math.round(1920/scale),height:Math.round(1080/scale)});
+    await page.evaluate(()=>document.fonts.ready);
+    const active=1920/scale>=(path==="/"?768:1440);
+    if(active)await expect(grid).toHaveAttribute("data-umds-packed","true");else await expect(grid).not.toHaveAttribute("data-umds-packed","true");
+    await expect.poll(()=>grid.evaluate(el=>{
+     const items=[...el.children].filter(c=>!c.classList.contains("umds-liquid-sheet")).flatMap(c=>c.classList.contains("umds-dashboard-chart-grid")?[...c.children]:[c]).filter(c=>c.getBoundingClientRect().height>0);
+     const rects=items.map(c=>c.getBoundingClientRect()),errors=[];
+     for(let i=0;i<rects.length;i++){const a=rects[i];for(let j=i+1;j<rects.length;j++){const b=rects[j];if(b.top<a.top-1)errors.push("order "+i+"/"+j);if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)errors.push("overlap "+i+"/"+j);}}
+     if(document.documentElement.scrollWidth>innerWidth+1)errors.push("document overflow");
+     if(el.dataset.umdsPacked==="true"){
+      const css=getComputedStyle(el),step=parseFloat(css.gridAutoRows),gap=parseFloat(css.columnGap),n=css.gridTemplateColumns.trim().split(/\s+/).length;
+      const skyline=Array(n).fill(1);let cursor=1,lastColumn=0;
+      for(let i=0;i<items.length;i++){const c=getComputedStyle(items[i]),start=parseInt(c.gridColumnStart,10),end=parseInt(c.gridColumnEnd,10),col=Number.isFinite(start)?start-1:end-2,span=Number(c.gridColumnEnd.match(/span (\d+)/)?.[1]||1),row=parseInt(c.gridRowStart,10),height=Number(c.gridRowEnd.match(/span (\d+)/)?.[1]);
+       if(!Number.isFinite(col)||!Number.isFinite(row)||!height||col<0||col+span>n){errors.push("unplaced "+i);continue;}
+       let earliest=Infinity;for(let k=0;k<=n-span;k++){let y=Math.max(cursor,...skyline.slice(k,k+span));if(y===cursor&&k<lastColumn)y++;earliest=Math.min(earliest,y);}
+       if((row-earliest)*step>gap+step)errors.push("avoidable gap "+i);
+       for(let k=col;k<col+span;k++)skyline[k]=row+height;cursor=row;lastColumn=col;
+      }
+      if(rects.length){const bottom=Math.max(...rects.map(r=>r.bottom));const trailing=el.getBoundingClientRect().bottom-bottom;const padding=parseFloat(css.paddingBottom)||0;if(trailing>padding+gap+step+2)errors.push("excess trailing height "+trailing);}
+     }
+     return errors;
+    }),{message:path+" "+typography+" effective scale "+scale}).toEqual([]);
+   }
+  }
+ }
+});
