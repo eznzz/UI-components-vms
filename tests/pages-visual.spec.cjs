@@ -6,8 +6,19 @@ const SITE=ORIGIN+PREFIX;
 
 async function openPage(page,path){
  const suffix=path.startsWith("/")?path:"/"+path;
- await page.goto(SITE+suffix,{waitUntil:"domcontentloaded"});
- await page.evaluate(()=>document.fonts.ready);
+ const requested=new URL(SITE+suffix);
+ const expected=new URL(requested);
+ // workspace.html is a client-side compatibility redirect, not the final document.
+ if(requested.pathname===PREFIX+"/workspace.html")expected.pathname=PREFIX+"/index.html";
+ await page.goto(requested.href,{waitUntil:"domcontentloaded"});
+ await expect(page).toHaveURL(expected.href);
+ await page.waitForLoadState("domcontentloaded");
+ const catalog=expected.pathname.startsWith(PREFIX+"/components/");
+ await expect(page.locator(catalog?".page":"#main-content")).toBeVisible();
+ await expect(page.locator("body")).toHaveAttribute("data-umds-layout","unified");
+ await expect(page.locator((catalog?".page":"#main-content")+" > .umds-liquid-sheet")).toHaveCount(1);
+ await page.evaluate(async()=>{await document.fonts.ready;});
+ await expect(page).toHaveURL(expected.href);
 }
 
 async function auditViewport(page){
@@ -47,15 +58,6 @@ function assertNoRuntimeErrors(page){
 
 test.beforeEach(async({page})=>{
  page.__pagesDiagnostics={pageErrors:[],badResponses:[]};
-
- // GitHub Pages serves this project below /UMDS-kit/. Rewrite root-absolute
- // app paths so the same app routes and assets work under the project prefix.
- await page.route(ORIGIN+"/**",async route=>{
-  const url=new URL(route.request().url());
-  if(url.pathname===PREFIX)url.pathname=PREFIX+"/";
-  else if(!url.pathname.startsWith(PREFIX+"/"))url.pathname=PREFIX+url.pathname;
-  await route.continue({url:url.toString()});
- });
 
  page.on("pageerror",error=>page.__pagesDiagnostics.pageErrors.push(error.message));
  page.on("response",response=>{
