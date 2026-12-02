@@ -169,7 +169,7 @@ a:hover {
 .sidebar__nav a, .sidebar__nav .umds-nav-inactive-module {display: flex;
     align-items: center;
     gap: var(--umds-space-3);
-    padding: 11px 14px;
+    padding: var(--umds-space-3) var(--umds-space-4);
     color: var(--sidebar-text);
     border-radius: var(--umds-radius-control);
     
@@ -266,13 +266,13 @@ a:hover {
 
 .user-menu__trigger {display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--umds-space-3);
     
     color: var(--text);
     background: none;
     border: none;
     cursor: pointer;
-    padding: 6px 10px;
+    padding: var(--umds-space-2) var(--umds-space-3);
     border-radius: var(--umds-radius-control);
     font-family: inherit;
     transition: background .2s;font-size:var(--umds-type-body-size);font-weight:var(--umds-type-body-weight);line-height:var(--umds-type-body-line);}
@@ -366,9 +366,9 @@ a:hover {
 .user-menu__list a,
 .user-menu__list button {display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--umds-space-3);
     width: 100%;
-    padding: 9px 10px;
+    padding: var(--umds-space-2) var(--umds-space-3);
     
     color: var(--text);
     text-decoration: none;
@@ -416,7 +416,7 @@ a:hover {
 .theme-toggle > span:first-child {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--umds-space-3);
 }
 
 .theme-toggle__switch {
@@ -494,7 +494,7 @@ body.dark .theme-toggle__switch::after {
 .form-row input,
 .form-row textarea,
 .form-row select {width: 100%;
-    padding: 10px var(--umds-space-3);
+    padding: var(--umds-space-2) var(--umds-space-3);
     
     font-family: inherit;
     color: var(--text);
@@ -515,7 +515,7 @@ body.dark .theme-toggle__switch::after {
 .btn {display: inline-flex;
     align-items: center;
     gap: var(--umds-space-2);
-    padding: 10px var(--umds-space-5);
+    padding: var(--umds-space-2) var(--umds-space-4);
     
     
     font-family: inherit;
