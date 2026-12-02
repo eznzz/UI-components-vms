@@ -1,4 +1,67 @@
-# Component Standards — Universal Monitoring Design System Kit v1.1 RC
+# Component Standards — Universal Monitoring Design System Kit
+
+## Active component register — owner-approved workspace policy
+
+Normative geometry and spacing: [Continuous Workspace](CONTINUOUS_WORKSPACE.md). The following is an inventory of actual catalog specimens, grouped by family; it is not a count of independently versioned APIs or an acceptance claim. There are 34 catalog sections, including foundations, documentation, compound specimens and a second Data Grid specimen section. Full/Half/Third below are recommended region spans, not assertions about current markup. I = Intrinsic, B = Bounded, F = Fluid. Individual limits apply to components, never their semantic regions. All spacing uses the shared contract; additional internal spacing is indicated below.
+
+| Family / component | Catalog anchor | Region | Width | Formatting contract |
+|---|---|---|---|---|
+| Color / spacing / radius | foundations | Full + local Tile | B tiles | swatch cluster gap 16, sample gap 8 |
+| Typography / Hint | typography | Full | B 80ch/900px | role triples; standalone Hint margins 16, grouped gap-owned |
+| Button | buttons | Half | I | action group gap 8/16, control S/M/L 32/40/48 |
+| Text Field | inputs | Half | B 400 | label/control/help gap 8, field group 16 |
+| Select | selects | Half | B 400 | same field rhythm; native disclosure |
+| Checkbox | checkboxes | Third | I | labeled group gap 8, preserve touch targets |
+| Data Grid | data-table | Full | F | toolbar gap 16, local scroll frame, density row 32/40/48 |
+| Data Grid variants | unnamed labeled section | Full | F | same family; sparse leading columns, novelty dot |
+| Tabs | tabs | Half | B 900 | tab group gap 8, content gap 16 |
+| Modal Dialog | modal | Half specimen | B viewport | floating surface; header/body/actions independent |
+| Side Sheet | side-sheet | Full specimen | B viewport | body groups 16, actions 24; native modality |
+| Toast | toast | Third specimen | B viewport | intrinsic message, wrap, floating overlay |
+| Search & Filters | essentials | Half | B fields 400 | toolbar F when associated with Data Grid; gap 16 |
+| Date Range | essentials | Half | B fields 400 | gap 16 between fields, label 8 |
+| Badge / Status | essentials | Third | I | inline gap 4/8 |
+| Switch | essentials | Third | I | label gap 8; native checked state |
+| Radio | essentials | Third | I | options gap 8; labeled group |
+| Alert | essentials | Half | B 640 | internal gap 4/8, padding 12/16, no external double margin |
+| Inline Validation | essentials | Half | B 400 | field help/error gap 8 |
+| Tooltip | essentials | Third specimen | B viewport | anchored overlay, preserve offset and focus |
+| Skeleton | essentials | Half | B parent | match represented component geometry |
+| Empty State | essentials | Half | B 640 | content group 16; recovery action 24 |
+| KPI Cards | charts / overview | Full + local Tile | B 240 tile max | 12 padding, 8 gap, <=3 tracks |
+| Line Chart | charts | Half | B 640 | data-aware plot, 224 height; details gap 16 |
+| Bar Chart | charts | Third/Half | B data-aware <=640 | same plot height, legend/details 8/16 |
+| Donut Chart | charts | Third/Half | B 320 | legend + accessible data, no stretching |
+| Area Chart | charts / reports | Full | F | fixed plot height; data details 16 |
+| Sparkline / KPI | sparkline | Third | B 240–640 per variant | shared KPI roles; plot not a separate surface |
+| Breadcrumbs | breadcrumbs | Half | I | wrap labels, gap 8 |
+| Textarea | textarea | Half | B 640 | label/help 8, counter alignment |
+| Tag / Chip | chips | Third | I | wrap collection gap 8 |
+| Progress Bar | progress | Third/Half | B 640 | label/value gap 8, track group gap 8 |
+| Pagination | pagination | Third | I | wrap/compact controls gap 4/8 |
+| Dropdown Menu | dropdown-menu | Third | I trigger, B popup | local viewport collision; option padding 8/12 |
+| Autocomplete | autocomplete | Third/Half | B 400 | label 8; list popup independent |
+| Combobox | combobox | Third/Half | B 400 | same picker; chevron and keyboard |
+| MultiSelect | multiselect | Third/Half | B 400 | wrap values, chip gap 4/8 |
+| Accordion | accordion | Half | B 640 | natural heights, panel group 16 |
+| Stepper | stepper | Half | B 640 | wrap long labels, step gap 8/16 |
+| Tree View | tree-view | Half | B 640 | level indentation, row gap; no clipped labels |
+| File Upload | file-upload | Half | B 640 | drop zone/list group 16 |
+| File Preview | file-preview | Full/Half | B 900 | body padding 12, actions group 24, local scrolling |
+| Notification Center | notification-center / notifications | Full inline | F inline, B popup | filters 16, popup independent viewport policy |
+| Context Menu | context-menu | Third | I trigger, B popup | preserve placement and keyboard |
+| Error Page | error-page | Full | B 640 | text group 16, recovery actions 24 |
+| Page Header | patterns | Full | F frame / B text | heading-description 8, actions 24, wrap |
+| Confirmation Dialog | patterns | Half specimen | B viewport | native dialog; actions 24 from content |
+| App Shell / Desktop Rail / Footer | Dashboard / catalog | Shell | F up to 3072 | rail 112/56; content padding 16/24 |
+| Guidelines | guidelines | Full | B 80ch/900 | readable prose, paragraph rhythm |
+
+Also normative layout primitives (not new interactive components): Full Container, Half Container, Third Container, Tile Container, explicit semantic row and the three width policies. Keep existing component IDs, accessibility contracts and public APIs. Recommended placements must be integrated and tested; the inventory does not imply they already exist in every page.
+
+## Detailed component contracts (retained reference)
+
+The active register and linked workspace contract override historical version/layout statements below. Do not treat old candidate labels as current releases.
+
 
 ## Side Sheet — contextual record workspace (merged reference, RC)
 
@@ -6,11 +69,11 @@
 
 **How:** load `components/side-sheet.css` and `components/side-sheet.js`, provide a native dialog and call `UMDSSideSheet.bind(dialog,{trigger,onOpen,onClose,onCancel,onBeforeClose})`. The host owns record identity, authorization, validation, dirty/pending state, persistence, success refresh, conflict resolution and fallback focus. Use `onBeforeClose` to prevent backdrop/Escape/Cancel loss of unsaved or pending work; confirm discard explicitly. An ambiguous write outcome requires reload/reconciliation rather than an unguarded retry. Read-only content may allow Escape/backdrop dismissal. Keep descriptive heading, body loading/error/empty states and reachable actions. The catalog demo is non-persistent; it does not demonstrate authenticated writes or transaction handling.
 
-**Acceptance matrix:** entry/return focus; Tab containment; Escape/backdrop/read-only closure; pristine/dirty/pending write closure; create/edit/child/history; permissions; field validation; duplicate-submit prevention; successful save + source refresh; conflict and ambiguous outcome; mobile safe area; theme and reduced-transparency fallback. Verify zoom/reflow and no overlap with Skyline. VDMS remains a read-only reference, not a runtime dependency.
+**Acceptance matrix:** entry/return focus; Tab containment; Escape/backdrop/read-only closure; pristine/dirty/pending write closure; create/edit/child/history; permissions; field validation; duplicate-submit prevention; successful save + source refresh; conflict and ambiguous outcome; mobile safe area; theme and reduced-transparency fallback. Verify zoom/reflow and no overlap with semantic rows. VDMS remains a read-only reference, not a runtime dependency.
 
-## Skyline scale and wallpaper acceptance
+## Scale and wallpaper acceptance
 
-The shared skyline packer invalidates cached spans on viewport/grid width, typography, DPR or spacing changes and clears stale placement before measuring tracks. The effective viewport matrix covers 80–200% on Dashboard and Components; it does not emulate native browser zoom. Pietra Noctis adds a grayscale 3840×2160 SVG pair to Midnight Depth and Aurora Flow. Static Glass remains filter-free. PR #55 merged after 243/243 Core Browser and 78/78 Candidate Visual automated checks. Manual visual acceptance, native zoom and performance measurements remain post-merge tasks.
+Use the explicit semantic row contract; no Skyline packing. Effective viewport simulation does not substitute for native browser zoom. Pietra Noctis, Midnight Depth and Aurora Flow remain available. Static Glass remains filter-free. Manual visual acceptance and comparative performance remain open.
 
 
 All interactive components must support visible keyboard focus, semantic HTML, and readable text in both themes. The demos are examples, not production-certified accessibility implementations.
