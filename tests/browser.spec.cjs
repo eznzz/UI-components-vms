@@ -913,3 +913,35 @@ test("Side Sheet canonical controls validate and preserve switch changes",async(
  await edit.click();
  await expect(toggle).toBeChecked();
 });
+
+
+test("catalog header and button specimens retain accessible aligned controls",async({page})=>{
+ await page.emulateMedia({reducedMotion:"reduce"});
+ for(const width of [320,390,768,1440,2560]){
+  await page.setViewportSize({width,height:900});await page.goto("/components/");
+  const header=page.locator(".site-header"),theme=header.getByRole("combobox",{name:"Тема",exact:true});
+  await expect(theme).toHaveCount(1);await expect(header.getByText("Тема",{exact:true})).toHaveCount(0);
+  await theme.selectOption("dark");await expect(page.locator("body")).toHaveClass(/dark/);
+  const metrics=await page.evaluate(()=>{
+   const controls=[...document.querySelectorAll(".header-actions > :is(a.button,select,label.umds-switch)")];
+   const rects=controls.map(el=>el.getBoundingClientRect());
+   const buttons=[...document.querySelectorAll("#buttons .panel:nth-child(2) .demo-row .button")].map(el=>el.getBoundingClientRect());
+   return {count:rects.length,contained:rects.every(r=>r.left>=-1&&r.right<=innerWidth+1),height:Math.min(...rects.map(r=>r.height)),aligned:rects.every((r,i)=>rects.slice(i+1).every(q=>Math.min(r.bottom,q.bottom)<=Math.max(r.top,q.top)||Math.abs((r.top+r.bottom-q.top-q.bottom)/2)<=2)),buttonCount:buttons.length,buttonDelta:buttons.length?Math.max(...buttons.map(r=>r.height))-Math.min(...buttons.map(r=>r.height)):0};
+  });
+  expect(metrics.count).toBe(3);expect(metrics.contained).toBe(true);
+  expect(metrics.height).toBeGreaterThanOrEqual(width<768?44:40);expect(metrics.aligned).toBe(true);
+  expect(metrics.buttonCount).toBe(5);expect(metrics.buttonDelta).toBeLessThanOrEqual(1);
+ }
+});
+
+test("catalog chart resize redraws only changed SVG and retains theme updates",async({page})=>{
+ await page.setViewportSize({width:1280,height:900});await page.goto("/components/");
+ await expect(page.locator("#chart-sparkline svg")).toHaveCount(1);
+ await page.evaluate(()=>document.fonts.ready);
+ await page.evaluate(()=>{window.__catalogChartRefs=[...document.querySelectorAll(".umds-chart")].filter(p=>p.querySelector("svg")).map(p=>({p,svg:p.querySelector("svg")}));});
+ await page.locator("#chart-sparkline").evaluate(p=>p.style.width="120px");
+ await expect.poll(()=>page.evaluate(()=>document.querySelector("#chart-sparkline svg").getAttribute("viewBox").split(" ")[2])).toBe("120");
+ expect(await page.evaluate(()=>window.__catalogChartRefs.filter(x=>x.p.id!=="chart-sparkline").every(x=>x.p.querySelector("svg")===x.svg))).toBe(true);
+ await page.locator("#umdsCatalogTheme").selectOption("dark");
+ await expect.poll(()=>page.evaluate(()=>window.__catalogChartRefs.every(x=>x.p.querySelector("svg")!==x.svg))).toBe(true);
+});
