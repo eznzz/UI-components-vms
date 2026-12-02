@@ -14,12 +14,12 @@ body:has(.layout>.page) .layout{grid-template-columns:var(--umds-rail-expanded) 
 /* Only explicitly declared rows may use two columns. All other sections are full. */
 .umds-container--full{grid-column:1/-1}
 .umds-container--half{grid-column:auto}
-.umds-shell-compact .main,body:has(.layout>.page) .page{container-type:inline-size}
+.umds-shell-compact .content,body:has(.layout>.page) .page{container-type:inline-size}
 .umds-row{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--umds-layout-gap);align-items:start;inline-size:100%;min-inline-size:0}
 @container (min-width:916px){.umds-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .umds-row>.umds-container{padding:0;margin:0}
 .umds-row>.umds-container--full{grid-column:1/-1}
-.umds-container--tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--_tile-preferred,200px)),1fr));gap:var(--umds-layout-gap);align-items:start;align-content:start;justify-content:start;max-inline-size:calc(3 * var(--_tile-preferred,200px) + 2 * var(--umds-layout-gap));inline-size:100%}
+.umds-container.umds-container--tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--_tile-preferred,200px)),1fr));gap:var(--umds-layout-gap);align-items:start;align-content:start;justify-content:start;max-inline-size:calc(3 * var(--_tile-preferred,200px) + 2 * var(--umds-layout-gap));inline-size:100%}
 .umds-container--tiles>*{min-inline-size:0;max-inline-size:var(--_tile-max,240px)}
 .umds-container--tiles[data-tile-kind=kpi]{--_tile-preferred:200px;--_tile-max:240px}
 .umds-container--tiles[data-tile-kind=swatch]{--_tile-preferred:144px;--_tile-max:160px}
@@ -55,3 +55,16 @@ body:has(.layout>.page) .layout{grid-template-columns:var(--umds-rail-expanded) 
 body[data-umds-layout=unified] .umds-shell-compact{gap:var(--umds-layout-gap)}
 body[data-umds-layout=unified] .umds-shell-compact .main{gap:var(--umds-layout-gap)}
 @media(max-width:767px){body[data-umds-layout=unified] .umds-shell-compact{gap:var(--umds-space-3)}}
+
+/* Legacy page/card selectors must not reintroduce layout or spacing. */
+.page .umds-row>.umds-container{margin:0;padding:0}
+.page .umds-row>.umds-container>.panel{inline-size:100%;max-inline-size:min(100%,900px)}
+.page .umds-row>.umds-container>.panel.grid-form{max-inline-size:min(100%,640px)}
+.page .umds-container .chart-grid{max-inline-size:100%}
+.page .umds-container .chart-grid>.panel{max-inline-size:min(100%,640px)}
+.page .umds-container .chart-grid>.panel[data-chart-layout=full]{max-inline-size:min(100%,900px)}
+.umds-shell-compact .content>.umds-dashboard-chart-grid{grid-column:1/-1}
+.umds-shell-compact .content .umds-dashboard-chart-grid>.content__card>*{max-inline-size:100%}
+.umds-shell-compact .content .umds-dashboard-chart-grid>#tasks>*{max-inline-size:min(100%,900px)}
+.umds-shell-compact .content :is(.umds-container .umds-data-scroll,.umds-container .chart-panel){max-inline-size:min(100%,900px)}
+.page .umds-container :is(.table-scroll,.umds-data-scroll,.umds-file-preview,.umds-chart){max-inline-size:min(100%,900px)}
