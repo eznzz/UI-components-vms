@@ -1,6 +1,6 @@
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
-const {isComplete,aggregate,writeReport}=require("./performance-compare.cjs");
+const {isComplete,aggregate,writeReport,validSha,revisionMatches}=require("./performance-compare.cjs");
 function matrix(){
  const samples=[];
  for(const width of [1440,2560])for(const route of ["","components/"])for(const scenario of ["idle","scroll"])for(const revision of ["baseline","candidate"])for(let repeat=0;repeat<5;repeat++)
@@ -43,4 +43,17 @@ test("checkpoint replaces report and leaves no temporary file",()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"umds-performance-"));
  try{const file=path.join(dir,"report.json");writeReport(file,{complete:false,recordedSamples:1});writeReport(file,{complete:true,recordedSamples:80});assert.deepEqual(JSON.parse(fs.readFileSync(file,"utf8")),{complete:true,recordedSamples:80});assert.deepEqual(fs.readdirSync(dir),["report.json"]);}
  finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+test("revision SHA must be a full hexadecimal Git SHA",()=>{
+ const sha="7c627398d8738e28b700c721c14a1919f442f7a1";
+ assert.equal(validSha(sha),true);
+ for(const x of [undefined,null,"7c62739","g".repeat(40),sha+"0"])assert.equal(validSha(x),false);
+});
+test("served revision marker must match expected SHA",()=>{
+ const sha="7c627398d8738e28b700c721c14a1919f442f7a1";
+ assert.equal(revisionMatches(sha+"\n",sha),true);
+ assert.equal(revisionMatches(sha.toUpperCase(),sha),true);
+ for(const x of ["","0".repeat(40),null,sha+" extra"])assert.equal(revisionMatches(x,sha),false);
+ assert.equal(revisionMatches("7c62739","7c62739"),false);
 });
