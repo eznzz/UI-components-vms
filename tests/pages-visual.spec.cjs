@@ -21,6 +21,34 @@ async function openPage(page,path){
  await expect(page).toHaveURL(expected.href);
 }
 
+// Keep full visual evidence while respecting browser bitmap dimension limits.
+// Scroll each viewport-sized slice into view; record its document offset and extent.
+async function capturePage(page,info,name){
+ const dimensions=await page.evaluate(()=>({
+  width:Math.max(document.documentElement.scrollWidth,document.documentElement.clientWidth),
+  height:Math.max(document.documentElement.scrollHeight,document.body.scrollHeight),
+  viewport:innerHeight,dpr:devicePixelRatio,x:scrollX,y:scrollY
+ }));
+ await info.attach(name+"-capture-geometry",{body:Buffer.from(JSON.stringify(dimensions,null,2)),contentType:"application/json"});
+ const limit=30000/Math.max(1,dimensions.dpr);
+ if(dimensions.width<=limit&&dimensions.height<=limit){
+  await info.attach(name,{body:await page.screenshot({fullPage:true,animations:"disabled",scale:"css"}),contentType:"image/png"});
+  return;
+ }
+ // Clip document coordinates, rather than requesting a full-height bitmap.
+ const tileHeight=Math.min(8000,Math.floor(limit));
+ const tileWidth=Math.min(8000,Math.floor(limit));
+ let part=0;
+ for(let y=0;y<dimensions.height;y+=tileHeight){
+  for(let x=0;x<dimensions.width;x+=tileWidth){
+   const clip={x,y,width:Math.min(tileWidth,dimensions.width-x),height:Math.min(tileHeight,dimensions.height-y)};
+   await info.attach(name+"-part-"+String(++part).padStart(3,"0")+"-x"+x+"-y"+y,{
+    body:await page.screenshot({clip,animations:"disabled",scale:"css"}),contentType:"image/png"
+   });
+  }
+ }
+}
+
 async function auditViewport(page){
  return page.evaluate(()=>{
   const root=document.documentElement;
@@ -40,6 +68,8 @@ async function auditViewport(page){
    title:document.title,
    viewport:root.clientWidth,
    scrollWidth:root.scrollWidth,
+   scrollHeight:root.scrollHeight,
+   gridRows:getComputedStyle(document.querySelector('.page,#main-content')).gridTemplateRows.split(/\s+/).length,
    bodyTheme:document.body.classList.contains("dark")?"dark":"light",
    appearance:document.body.dataset.umdsAppearance||"unset",
    layout:document.body.dataset.umdsLayout||"unset",
@@ -86,7 +116,7 @@ for(const theme of ["light","dark"]){
    expect(metrics.bodyTheme).toBe(theme);
    expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.viewport+1);
    expect(metrics.missingImages).toEqual([]);
-   await info.attach("dashboard-"+theme+"-"+width,{body:await page.screenshot({fullPage:true,animations:"disabled"}),contentType:"image/png"});
+   await capturePage(page,info,"dashboard-"+theme+"-"+width);
    await info.attach("dashboard-diagnostics-"+theme+"-"+width,{
     body:Buffer.from(JSON.stringify(metrics,null,2)),
     contentType:"application/json"
@@ -107,7 +137,7 @@ for(const theme of ["light","dark"]){
    expect(metrics.bodyTheme).toBe(theme);
    expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.viewport+1);
    expect(metrics.missingImages).toEqual([]);
-   await info.attach("catalog-"+theme+"-"+width,{body:await page.screenshot({fullPage:true,animations:"disabled"}),contentType:"image/png"});
+   await capturePage(page,info,"catalog-"+theme+"-"+width);
    await info.attach("catalog-diagnostics-"+theme+"-"+width,{
     body:Buffer.from(JSON.stringify(metrics,null,2)),
     contentType:"application/json"
@@ -141,7 +171,7 @@ for(const theme of ["light","dark"]){
   await expect(workspaceSheet).toHaveCount(1);
   if(support)await expect(workspaceSheet).toBeVisible();
   else await expect(workspaceSheet).toBeHidden();
-  await info.attach("liquid-workspace-"+theme,{body:await page.screenshot({fullPage:true,animations:"disabled"}),contentType:"image/png"});
+  await capturePage(page,info,"liquid-workspace-"+theme);
 
   await openPage(page,"/components/?layout=unified");
   await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","liquid");
@@ -149,7 +179,7 @@ for(const theme of ["light","dark"]){
   await expect(catalogSheet).toHaveCount(1);
   if(support)await expect(catalogSheet).toBeVisible();
   else await expect(catalogSheet).toBeHidden();
-  await info.attach("liquid-catalog-"+theme,{body:await page.screenshot({fullPage:true,animations:"disabled"}),contentType:"image/png"});
+  await capturePage(page,info,"liquid-catalog-"+theme);
 
   const metrics=await auditViewport(page);
   expect(metrics.bodyTheme).toBe(theme);
@@ -166,24 +196,24 @@ test("Pages component overlays and interaction specimens",async({page},info)=>{
  const combo=page.locator("#adv-combo .umds-picker-toggle");
  await combo.click();
  await expect(combo).toHaveAttribute("aria-expanded","true");
- await info.attach("pages-picker-open",{body:await page.screenshot({fullPage:true,animations:"disabled"}),contentType:"image/png"});
+ await capturePage(page,info,"pages-picker-open");
  await page.locator("#adv-combo-input").press("Escape");
 
  const accordion=page.locator("#struct-accordion details").nth(1);
  await accordion.locator("summary").click();
  await expect(accordion).toHaveAttribute("open","");
- await info.attach("pages-accordion-open",{body:await page.screenshot({fullPage:true,animations:"disabled"}),contentType:"image/png"});
+ await capturePage(page,info,"pages-accordion-open");
 
  const notification=page.locator(".umds-notification-trigger").first();
  await expect(notification).toBeVisible();
  await notification.click();
- await info.attach("pages-notifications-open",{body:await page.screenshot({fullPage:true,animations:"disabled"}),contentType:"image/png"});
+ await capturePage(page,info,"pages-notifications-open");
  await page.keyboard.press("Escape");
 
  const context=page.locator("#context-trigger");
  await expect(context).toBeVisible();
  await context.click();
- await info.attach("pages-context-menu-open",{body:await page.screenshot({fullPage:true,animations:"disabled"}),contentType:"image/png"});
+ await capturePage(page,info,"pages-context-menu-open");
  await page.keyboard.press("Escape");
 
  assertNoRuntimeErrors(page);
@@ -203,10 +233,7 @@ for(const width of [320,360,390,428,600,768,1024,1280,1440,1920,3840]){
    expect(metrics.scrollWidth,name+" "+JSON.stringify(metrics)).toBeLessThanOrEqual(metrics.viewport+1);
    expect(metrics.missingImages,name).toEqual([]);
    if([320,390,1280,1920].includes(width)){
-    await info.attach("responsive-"+name+"-"+width,{
-     body:await page.screenshot({fullPage:true,animations:"disabled"}),
-     contentType:"image/png"
-    });
+    await capturePage(page,info,"responsive-"+name+"-"+width);
    }
   }
 
