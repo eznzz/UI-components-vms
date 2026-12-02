@@ -712,3 +712,29 @@ test("Side Sheet close guard prevents losing pending edits",async({page})=>{
  await page.evaluate(()=>window.__guardedSheet.destroy());
  await expect(sheet).toBeHidden();
 });
+
+
+test("Skyline scale matrix preserves geometry on dashboard and catalog",async({page})=>{
+ test.setTimeout(240000);
+ for(const path of ["/","/components/"]){
+  await page.goto(path);
+  for(const scale of [.8,1,1.25,1.5,1.75,2,1]){
+   await page.setViewportSize({width:Math.round(1920/scale),height:Math.round(1080/scale)});
+   await page.evaluate(()=>document.fonts.ready);
+   const grid=page.locator(path==="/"? "#main-content":".page");
+   await expect.poll(()=>grid.evaluate(el=>{
+    const items=[...el.children].filter(c=>!c.classList.contains("umds-liquid-sheet")).flatMap(c=>c.classList.contains("umds-dashboard-chart-grid")?[...c.children]:[c]).filter(c=>c.getBoundingClientRect().height>0);
+    const rects=items.map(c=>c.getBoundingClientRect()),errors=[];
+    for(let i=0;i<rects.length;i++){const a=rects[i];if(a.left< -1||a.right>innerWidth+1)errors.push("overflow "+i);for(let j=i+1;j<rects.length;j++){const b=rects[j];if(b.top<a.top-1)errors.push("order "+i+"/"+j);if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)errors.push("overlap "+i+"/"+j);}}
+    if(document.documentElement.scrollWidth>innerWidth+1)errors.push("document overflow");return errors;
+   }),{message:path+" effective viewport scale "+scale}).toEqual([]);
+  }
+ }
+});
+
+test("Pietra Noctis resolves theme-specific vector wallpaper across pages",async({page})=>{
+ for(const theme of ["light","dark"]){
+  await page.goto("/");await page.evaluate(theme=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme,typography:"standard",appearance:"liquid",wallpaper:"pietra"})),theme);
+  for(const path of ["/","/components/"]){await page.goto(path);await expect(page.locator("body")).toHaveAttribute("data-umds-wallpaper","pietra");if(await page.locator("body").getAttribute("data-liquid-capable")==="true"){const layer=page.locator(".umds-wallpaper-layer");await expect(layer).toHaveCSS("background-image",new RegExp("pietra-noctis-"+theme+"\\.svg"));const result=await page.evaluate(async theme=>{const img=new Image();img.src=new URL("assets/glass/pietra-noctis-"+theme+".svg",location.origin+"/").href;await img.decode();return [img.naturalWidth,img.naturalHeight];},theme);expect(result).toEqual([3840,2160]);}}
+ }
+});
