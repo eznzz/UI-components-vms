@@ -18,71 +18,83 @@
   sheet.setAttribute('aria-hidden','true');
   grid.prepend(sheet);
  }
- if(typeof ResizeObserver==='function'){
+ if(typeof ResizeObserver==='function'&&window.UMDSAdaptiveGrid){
+  const {plan,trackCount}=window.UMDSAdaptiveGrid;
   const observed=new WeakSet(),states=new WeakMap();
+  const props=['grid-row-end','grid-row-start','grid-column-start','grid-column-end'];
+  const catalogFull=new Set(['foundations','typography','data-table','essentials','charts','patterns','guidelines']);
+  const catalogFlexible=new Set(['buttons','inputs','file-preview','error-page']);
+  const dashboardWide=new Set(['objects','notifications','files']);
   let frame=0;
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(pack);};
   const observer=new ResizeObserver(schedule);
-  const props=['grid-row-end','grid-row-start','grid-column-start','grid-column-end'];
   const clear=items=>{for(const el of items)for(const prop of props)el.style.removeProperty(prop);};
+  const set=(el,prop,value)=>{if(el.style[prop]!==value)el.style[prop]=value;};
+  const measure=el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return Math.max(0,r.height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0));};
+  function widths(el,catalog,n){
+   const full=catalog?(el.classList.contains('hero')||catalogFull.has(el.id)||el.getAttribute('aria-label')?.startsWith('Data Grid')):
+    el.matches('.umds-compact-title,.umds-compact-description,.umds-page-heading,#overview,#reports,[data-chart-layout=full]')&&el.dataset.chartLayout!=='compact';
+   if(full)return [n];
+   if(n===1)return [1];
+   if(catalog&&catalogFlexible.has(el.id)||!catalog&&el.id==='tasks')return [2,1];
+   if(!catalog&&dashboardWide.has(el.id))return [2];
+   return [1];
+  }
+  function signature(grid,items,n,width,gap,root){
+   return JSON.stringify([n,width,gap,root,body.dataset.umdsTypography,items.map(el=>{
+    const r=el.getBoundingClientRect();return [el.dataset.chartLayout||'',Math.round(r.width*10),Math.round(measure(el)*10),getComputedStyle(el).display];
+   })]);
+  }
+  function apply(items,specs,placements){
+   for(let i=0;i<items.length;i++){
+    const el=items[i],p=placements[i];
+    const compact=specs[i].widths.length===1&&p.width===1&&el.dataset.chartLayout==='compact';
+    set(el,'gridColumnStart',compact?'auto':String(p.column+1));
+    set(el,'gridColumnEnd',compact?String(p.column+2):'span '+p.width);
+    set(el,'gridRowStart',String(p.row));
+    set(el,'gridRowEnd','span '+p.height);
+   }
+  }
   function pack(){
    frame=0;
    for(const grid of grids){
-    const css=getComputedStyle(grid);
-    const active=innerWidth>=(grid.classList.contains('page')?1440:768)&&css.display==='grid';
+    const catalog=grid.classList.contains('page');
     const candidates=[...grid.children].filter(el=>!el.classList.contains('umds-liquid-sheet')).flatMap(el=>el.classList.contains('umds-dashboard-chart-grid')?[...el.children]:[el]);
-    if(!active){clear(candidates);grid.removeAttribute('data-umds-packed');states.delete(grid);continue;}
-    grid.dataset.umdsPacked='true';
-    const packedCss=getComputedStyle(grid);
-    
-    const step=parseFloat(packedCss.gridAutoRows)||4;
-    const rawGap=parseFloat(packedCss.columnGap);
-    const packingGap=Number.isFinite(rawGap)?rawGap:12;
+    for(const el of candidates)if(!observed.has(el)){observed.add(el);observer.observe(el);}
+    const active=matchMedia('(min-width:768px)').matches&&getComputedStyle(grid).display==='grid';
+    if(!active){
+     if(states.has(grid)||grid.hasAttribute('data-umds-packed')){clear(candidates);grid.removeAttribute('data-umds-packed');grid.style.removeProperty('--umds-adaptive-tracks');states.delete(grid);}
+     continue;
+    }
+    const root=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;
+    const css=getComputedStyle(grid),width=grid.clientWidth-(parseFloat(css.paddingLeft)||0)-(parseFloat(css.paddingRight)||0);
+    const gap=parseFloat(css.columnGap)||root,step=root/4,n=trackCount(width,gap,24*root);
     const previous=states.get(grid);
-    const signature=[innerWidth,grid.getBoundingClientRect().width,step,packingGap,devicePixelRatio,getComputedStyle(document.documentElement).fontSize,body.dataset.umdsTypography].join('|')+'|'+candidates.map(el=>el.dataset.chartLayout||'').join('|');
-    let state=previous;
-    if(!state||state.signature!==signature||state.items.length!==candidates.length||state.items.some((el,i)=>el!==candidates[i])){
-     clear(candidates);
-     // Read responsive tracks only after removing stale placements and implicit tracks.
-     const tracks=getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
-     const widths=candidates.map(el=>{
-      const s=getComputedStyle(el),a=s.gridColumnStart,b=s.gridColumnEnd;
-      return {width:a==='1'&&b==='-1'?tracks:Math.min(tracks,Number((a+' '+b).match(/span (\d+)/)?.[1]||1)),auto:a==='auto'};
-     });
-     state={signature,items:candidates,widths,tracks};states.set(grid,state);
-    }
-    const tracks=state.tracks;
-    const items=[],spans=[];
-    for(let i=0;i<candidates.length;i++){
-     const el=candidates[i];
-     if(!observed.has(el)){observed.add(el);observer.observe(el);}
-     if(getComputedStyle(el).display==='none'){clear([el]);continue;}
-     items.push(el);spans.push(state.widths[i]);
-    }
-    const skyline=Array(tracks).fill(1);
-    let cursor=1,lastColumn=0;
-    for(let i=0;i<items.length;i++){
-     const el=items[i],item=spans[i];
-     let best=null;
-     for(let c=0;c<=tracks-item.width;c++){
-      let row=Math.max(cursor,...skyline.slice(c,c+item.width));
-      if(row===cursor&&c<lastColumn)row++;
-      if(!best||row<best.row)best={row,c};
+    const before=signature(grid,candidates,n,width,gap,root);
+    if(previous&&previous.signature===before&&previous.items.length===candidates.length&&previous.items.every((el,i)=>el===candidates[i]))continue;
+    grid.style.setProperty('--umds-adaptive-tracks',String(n));
+    grid.dataset.umdsPacked='true';
+    const items=candidates.filter(el=>getComputedStyle(el).display!=='none');
+    for(const el of candidates)if(!items.includes(el))clear([el]);
+    const specs=items.map(el=>{const allowed=widths(el,catalog,n);return {widths:allowed,preferred:allowed[0],heights:{}};});
+    // Batch writes then reads at each permitted width; no per-tile read/write loop.
+    for(let pass=0;pass<2;pass++){
+     const batch=items.map((el,i)=>({el,spec:specs[i],w:specs[i].widths[pass]})).filter(x=>x.w!==undefined);
+     for(const {el,w} of batch){
+      set(el,'gridColumnStart','1');set(el,'gridColumnEnd','span '+w);
+      set(el,'gridRowStart','1');set(el,'gridRowEnd','span 1');
      }
-     const start=item.auto&&item.width===1?'auto':String(best.c+1);
-     const finish=item.auto&&item.width===1?String(best.c+2):'span '+item.width;
-     if(el.style.gridColumnStart!==start)el.style.gridColumnStart=start;
-     if(el.style.gridColumnEnd!==finish)el.style.gridColumnEnd=finish;
-     if(el.style.gridRowStart!==String(best.row))el.style.gridRowStart=String(best.row);
-     const s=getComputedStyle(el);
-     const height=el.getBoundingClientRect().height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0);
-     const span=Math.max(1,Math.ceil((height+packingGap)/step)),rowEnd='span '+span;
-     if(el.style.gridRowEnd!==rowEnd)el.style.gridRowEnd=rowEnd;
-     for(let c=best.c;c<best.c+item.width;c++)skyline[c]=best.row+span;
-     cursor=best.row;
-     lastColumn=best.c;
-     if(!observed.has(el)){observed.add(el);observer.observe(el);}
+     for(const {el,spec,w} of batch)spec.heights[w]=Math.max(1,Math.ceil((measure(el)+gap)/step));
     }
+    let placements=plan(n,specs);
+    apply(items,specs,placements);
+    // Fractional tracks may wrap at different columns. Correct final measured heights
+    // with fixed selected widths in a bounded second placement, never a feedback loop.
+    const actual=items.map((el,i)=>{const w=placements[i].width;return {widths:[w],preferred:w,heights:{[w]:Math.max(1,Math.ceil((measure(el)+gap)/step))}};});
+    if(actual.some((spec,i)=>spec.heights[placements[i].width]!==placements[i].height)){
+     placements=plan(n,actual);apply(items,specs,placements);
+    }
+    states.set(grid,{items:candidates,signature:signature(grid,candidates,n,width,gap,root)});
    }
   }
   for(const grid of grids)observer.observe(grid);
@@ -90,6 +102,7 @@
   window.visualViewport?.addEventListener('resize',schedule,{passive:true});
   new MutationObserver(schedule).observe(body,{attributes:true,attributeFilter:['data-umds-typography','data-umds-appearance','class']});
   document.fonts?.ready.then(schedule);
+  document.fonts?.addEventListener('loadingdone',schedule);
   schedule();
  }
  const menu=document.querySelector('.umds-catalog-menu'),nav=document.querySelector('.umds-catalog-nav');
