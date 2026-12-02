@@ -20,10 +20,25 @@ Investigate repeatable regressions rather than changing Skyline or visual tokens
 | Pending | — | — | — | — | — | — | — | — |
 
 ## Automated subset (experimental)
-From the candidate checkout, install the same Playwright dependency as Foundations CI (npm install --no-save @playwright/test@1.51.1; npx playwright install chromium). Serve the baseline and candidate worktrees on ports 8081 and 8082 respectively using python3 -m http.server. On a desktop with a graphical session run:
+
+Run the benchmark from the final candidate checkout on a desktop with a graphical session. Install the same Playwright dependency as Foundations CI (npm install --no-save @playwright/test@1.51.1; npx playwright install chromium).
+
+Use separate clean detached worktrees for the historical baseline and the candidate. Verify git status --porcelain is empty and record git rev-parse HEAD in each before creating the temporary marker. In each worktree create the marker:
 
 ```sh
-node tests/performance-compare.cjs http://127.0.0.1:8081/ http://127.0.0.1:8082/ performance-report.json
+git rev-parse HEAD > umds-benchmark-revision.txt
 ```
 
-The runner records 80 samples, five repetitions per revision and scenario, and raw frame intervals, median/range/delta summaries and valid sample counts. It takes at least 16 minutes plus navigation overhead. Verify both URLs serve the intended revisions and equivalent default app preferences before running. The runner does not set UMDS material or theme preferences, verify revision identity, capture hardware traces, or perform native zoom. Its scope is headed Chromium idle and scripted scroll at two CSS viewport widths; complete the other manual scenarios separately. Reject incomplete or invalid sample groups rather than declaring acceptance. Not yet executed or validated on a real browser.
+Serve the baseline and candidate worktrees on ports 8081 and 8082 respectively using python3 -m http.server bound to 127.0.0.1. From the candidate checkout run with full Git SHAs, substituting the final candidate SHA:
+
+```sh
+node tests/performance-compare.cjs http://127.0.0.1:8081/ http://127.0.0.1:8082/ performance-report.json 7c627398d8738e28b700c721c14a1919f442f7a1 CANDIDATE_FULL_SHA
+```
+
+Remove the temporary revision markers after the benchmark; never commit them. The marker is operator-provided evidence, not cryptographic verification of all served files. Do not edit the served files during measurement.
+
+The runner requires successful navigation, matching revision markers, expected visible page structure, and observed movement for scroll scenarios. These checks do not prove all application features initialized correctly. It records 80 samples, five repetitions per revision and scenario, and raw frame intervals, median/range/delta summaries and valid sample counts. It takes at least 16 minutes plus navigation overhead. It checkpoints the JSON after each sample; complete must be true and all 80 matrix entries must be valid and unique, with finite positive frame metrics. Partial reports are diagnostic only. Unsupported long-task metrics remain null; zero is a measured value, not missing data.
+
+Observed FPS is calculated from recorded inter-frame intervals, not total wall-clock duration. Probe percentiles use nearest rank; aggregation uses the lower middle sample for even counts (a complete group has five). Long tasks count only entries fully inside the measurement window. Report availability and sample counts for each metric; do not infer performance acceptance from completeness alone.
+
+The runner uses default app preferences, light OS preference, headed Chromium, idle and scripted scroll at 1440 and 2560 CSS px, height 900. It does not set UMDS material preferences, capture hardware traces, or perform native zoom. Verify equivalent default preferences and record hardware, display refresh rate, GPU/acceleration, power mode and actual zoom separately. Five repetitions use alternating order (three baseline-first, two candidate-first per group); note this imbalance when interpreting results. Complete the other manual scenarios separately. No regression budget has been approved. The automated subset has not yet been validated on a real browser.
