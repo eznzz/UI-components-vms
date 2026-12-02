@@ -1,5 +1,10 @@
 # Component Standards — Universal Monitoring Design System Kit v1.1 RC
 
+## Skyline scale and wallpaper acceptance
+
+The shared skyline packer invalidates cached spans when fractional track geometry, typography, DPR or spacing changes. The effective viewport matrix covers 80–200% on Dashboard and Components; it does not emulate native browser zoom. Pietra Noctis adds a grayscale 3840×2160 SVG pair to Midnight Depth and Aurora Flow. Static Glass remains filter-free. Candidate visual acceptance and native zoom review are required before merge.
+
+
 All interactive components must support visible keyboard focus, semantic HTML, and readable text in both themes. The demos are examples, not production-certified accessibility implementations.
 
 ## Buttons
