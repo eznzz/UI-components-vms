@@ -972,3 +972,31 @@ test("Minimal Foundations semantic colors resolve in both themes",async({page})=
   expect(actual).toEqual(roles);
  }
 });
+
+
+test("Unified Spacing preserves symmetric Hint and gap-owned Shared Patterns",async({page})=>{
+ await page.emulateMedia({reducedMotion:"reduce"});
+ for(const width of [320,1280,2560]){
+  await page.setViewportSize({width,height:900});await page.goto("/components/");
+  const hint=page.locator("#side-sheet .panel > .hint").first();
+  await expect(hint).toHaveCSS("margin-top","16px");await expect(hint).toHaveCSS("margin-bottom","16px");
+  const sample=page.locator(".typography-specimen").first();
+  await expect(sample).toHaveCSS("row-gap","8px");
+  await expect(sample.locator(".hint")).toHaveCSS("margin-top","0px");
+  await expect(sample.locator(".hint")).toHaveCSS("margin-bottom","0px");
+  const group=page.locator("#patterns .umds-page-header > div").first();
+  await expect(group).toHaveCSS("row-gap","16px");
+  await expect(group.locator("p")).toHaveCSS("margin-top","0px");
+  await expect(group.locator("p")).toHaveCSS("margin-bottom","0px");
+  const gaps=await group.evaluate(el=>{const a=[...el.children].map(c=>c.getBoundingClientRect());return a.slice(1).map((r,i)=>r.top-a[i].bottom);});
+  for(const gap of gaps)expect(Math.abs(gap-16)).toBeLessThanOrEqual(1);
+  await page.locator("#pattern-delete").click();
+  const dialog=page.locator("#pattern-confirm");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator("form")).toHaveCSS("row-gap","16px");
+  await expect(dialog.locator(".umds-pattern-actions")).toHaveCSS("column-gap","16px");
+  await expect(dialog.locator("p")).toHaveCSS("margin-bottom","0px");
+  await page.keyboard.press("Escape");await expect(page.locator("#pattern-result")).toHaveText("Отменено");
+  await expect(page.locator("#pattern-delete")).toBeFocused();
+ }
+});
