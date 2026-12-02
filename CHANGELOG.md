@@ -1,19 +1,15 @@
 # Changelog
 
-- Document Side Sheet as a contextual record workspace using read-only VDMS methodology research: create/edit/history entry points, write safety, focus and lifecycle acceptance. No changes to VDMS and no merge.
+## PR #55 — merged 2026-12-02 (RC, no stable tag)
 
-## PR #55 — candidate, unreleased
+- Mobile header and Burger static Liquid Glass; native contextual Side Sheet with guarded discard, simulated create/edit/history, conflict and uncertain-write handling; VDMS read-only methodology.
+- Skyline cache reset before track measurement, effective viewport and typography matrix, preserved compact chart contract.
+- Pietra Noctis grayscale Light/Dark 3840×2160 SVG pair and wallpaper cycling.
+- Independent exact-head Candidate Visual workflow, without replacing published Pages checks.
 
-- Add Pietra Noctis Light/Dark 4K vector wallpapers and three-way wallpaper navigation.
-- Invalidate skyline span cache on fractional track geometry and scale changes; add effective viewport and wallpaper regression tests.
-- Update canonical catalog inventory for Side Sheet without weakening geometry checks.
-- Final CI and candidate visual acceptance pending.
+PR #55 merged into main at `cf49ab563b19f418ae358488f3261a9fb40041ba` on 2026-12-02 with owner approval. Exact pre-merge head `e4a35b54d8fb63c689018a23481481e4444e879e`: [Foundations/Core Browser](https://github.com/eznzz/UMDS-kit/actions/runs/46876413622) static PASS and 243/243; [Candidate Visual](https://github.com/eznzz/UMDS-kit/actions/runs/46876413653) 78/78; [Published Pages](https://github.com/eznzz/UMDS-kit/actions/runs/46876413879) 66/66 (pre-merge production only). Total 387/387. No stable release or consumer certification implied.
 
-
-## Unreleased — Mobile Liquid Glass and right-side data sheet (candidate)
-- Make the mobile top header and Burger/menu controls explicit static Liquid surfaces with opaque accessibility fallback.
-- Add a reusable native right-side details Side Sheet (read-only catalog specimen, Light/Dark/Liquid styles, focus restoration, outside click and Escape).
-- Document the VDMS interaction reference (read-only research), API and regression/visual QA requirements. No VDMS or consumer repository changes.
+Post-merge acceptance remains open: verify published deployment of the merged revision; manually inspect candidate/published screenshots; native browser zoom 80–200% (effective viewport tests are not native zoom); compare Liquid Glass performance against `7c627398d8738e28b700c721c14a1919f442f7a1`; verify original Midnight Depth upscale and physical-device rendering. Owner approved merge before these checks. Keep Skyline frozen unless a defect is demonstrated.
 
 ## Unreleased — Browser regression fixes
 - Make Liquid detached-tile radius rules win over the Unified content-sheet radius declaration.
