@@ -1,5 +1,12 @@
 # Universal Monitoring Design System Kit — roadmap
 
+## Active roadmap — main-first
+
+`main` is the sole active development, canonical implementation and documentation branch of UMDS Kit. Commit changes directly to main, run CI against the exact main revision, verify GitHub Pages deployment, then perform owner visual acceptance on the published revision. No separate canonical/candidate branch or parallel preview implementation is required. Historical branches, PRs and candidate reports are archival evidence, not current instructions. Stable release tags and consumer synchronization still require explicit approval.
+
+Owner accepted Global Component Conformity. Minimal Foundations merged; next Adaptive Grid Engine, unified Sidebar, grid visual/zoom/performance acceptance, then Feed/Grid preference (Feed shell max 1920 CSS px). Historical milestones below are archival.
+
+
 ## Active roadmap — post-merge acceptance (2026-12-02)
 
 PR #56 merged with owner authorization at `8db081516960335530ad57d7a63f7abc2367ec85`. Final candidate `70044bb70d9b736e3ed13a807e7ea80e9f6ebf9a` has the identical Git tree. [Foundations CI](https://github.com/eznzz/UMDS-kit/actions/runs/46934733084) confirms static PASS, Performance Probe 5/5, Performance Runner 13/13 and Core Browser 261/261. Candidate Visual 78/78 and Published Pages 66/66 are historical results from `2a7a187d1eb67c53181a2d544d90b02c8a234804` (Published Pages targets production). Do not combine them into a final-revision 423/423 result. Main CI and publication remain unverified at this checkpoint.
