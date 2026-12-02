@@ -66,8 +66,9 @@
       if(row===cursor&&c<lastColumn)row++;
       if(!best||row<best.row)best={row,c};
      }
-     const start=item.auto&&item.width===1?'auto':String(best.c+1);
-     const finish=item.auto&&item.width===1?String(best.c+2):'span '+item.width;
+     // Explicit lines prevent CSS auto-placement from diverging from the skyline.
+     const start=String(best.c+1);
+     const finish='span '+item.width;
      if(el.style.gridColumnStart!==start)el.style.gridColumnStart=start;
      if(el.style.gridColumnEnd!==finish)el.style.gridColumnEnd=finish;
      if(el.style.gridRowStart!==String(best.row))el.style.gridRowStart=String(best.row);
