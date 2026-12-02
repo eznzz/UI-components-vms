@@ -19,7 +19,7 @@
  };
  const sheet=window.UMDSSideSheet.bind(dialog,{trigger,onBeforeClose:()=>{if(pending||uncertain)return false;if(dirty){confirmDiscard();return false;}return true;},onClose:()=>{dirty=false;uncertain=false;mode="details";body.innerHTML=original.body;footer.innerHTML=original.footer;title.textContent=original.title;body.querySelector("dd").textContent=record;footer.querySelector("button").onclick=()=>sheet.close("button");}});
  for(const [kind,label] of [["create","Создать"],["edit","Изменить"],["history","История"]]){
-  const b=document.createElement("button");b.type="button";b.className="button secondary";b.textContent=label;b.id="side-sheet-demo-"+kind;b.setAttribute("aria-haspopup","dialog");b.setAttribute("aria-controls",dialog.id);trigger.parentElement.insertBefore(b,status);
+  const b=document.createElement("button");b.type="button";b.className="button secondary";b.textContent=label;b.id="side-sheet-demo-"+kind;b.setAttribute("aria-haspopup","dialog");b.setAttribute("aria-controls",dialog.id);b.setAttribute("aria-expanded","false");trigger.parentElement.insertBefore(b,status);
   b.addEventListener("click",()=>{if(sheet.isOpen)return;mode=kind;dirty=false;uncertain=false;title.textContent=label+" · объект";
    footer.innerHTML='<button type="button" class="button secondary" data-demo-cancel>Отмена</button>';
    footer.querySelector("button").onclick=()=>sheet.close("button");
