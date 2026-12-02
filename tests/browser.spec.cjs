@@ -495,13 +495,13 @@ test("Liquid preference, static material and unified view",async({page})=>{
   if(!ctx||!CSS.supports("color",v))throw new Error("Cannot decode computed color: "+v);
   ctx.fillStyle=v;ctx.fillRect(0,0,1,1);
   const pixelAlpha=ctx.getImageData(0,0,1,1).data[3]/255;
-  const slash=v.match(/\\/\\s*([\\d.]+)(%)?\\s*\\)$/),rgba=v.match(/^rgba\\([^,]+,[^,]+,[^,]+,\\s*([\\d.]+)\\)$/);
+  const slash=v.match(/\/\s*([\d.]+)(%)?\s*\)$/),rgba=v.match(/^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/);
   const alpha=slash?Number(slash[1])/(slash[2]?100:1):rgba?Number(rgba[1]):pixelAlpha;
   return {id:el.id||el.className||el.tagName,color:v,alpha,pixelAlpha,tint:c.getPropertyValue("--umds-glass-kpi-opacity").trim(),transition:c.transitionProperty,animations:el.getAnimations().map(a=>a.transitionProperty||a.animationName||a.constructor.name),filters:[c.getPropertyValue("backdrop-filter"),c.getPropertyValue("-webkit-backdrop-filter"),c.backdropFilter,c.webkitBackdropFilter].filter(v=>v&&v!=="none"),opacity:c.opacity,image:c.backgroundImage,shadow:c.boxShadow};
  });
  const expectNested=async(locator,rim)=>{
   const immediate=await readNested(locator);
-  expect(immediate.transition.split(/\\s*,\\s*/).every(p=>p==="color"||p==="none"),JSON.stringify(immediate)).toBe(true);
+  expect(immediate.transition.split(/\s*,\s*/).every(p=>p==="color"||p==="none"),JSON.stringify(immediate)).toBe(true);
   expect(immediate.animations.some(p=>p==="all"||p.startsWith("background")),JSON.stringify(immediate)).toBe(false);
   await expect.poll(async()=>(await readNested(locator)).alpha).toBeCloseTo(.32,2);
   const m=await readNested(locator);
