@@ -1,5 +1,10 @@
 # Release candidate QA — Responsive Analytical Edition
 
+## Version checkpoints and history policy
+
+Owner proposal: use immutable approved version checkpoints instead of accumulating intermediate development narratives in active documentation. Main remains the sole active canonical branch. Each separately owner-approved version must pin an exact main commit via a Git tag and GitHub Release, record the test/deployment/visual evidence and preserve a restorable source snapshot. Never move an approved tag; corrections receive a new version. Use semantic versioning (major incompatible, minor compatible feature, patch compatible fix). A release checkpoint is not a substitute for an independent backup of repository and any external data. Historical PR/commit evidence stays in Git; active documents can be condensed after recording the approved checkpoint. Do not rewrite Git history or delete tags/releases. Delete obsolete branches only after confirming their contents are retained and obtaining explicit approval for cleanup. The initial version number and checkpoint SHA require a separate owner decision; do not infer a stable release from component acceptance.
+
+
 ## Active QA procedure — main-first
 
 `main` is the sole active development, canonical implementation and documentation branch of UMDS Kit. Commit changes directly to main, run CI against the exact main revision, verify GitHub Pages deployment, then perform owner visual acceptance on the published revision. No separate canonical/candidate branch or parallel preview implementation is required. Historical branches, PRs and candidate reports are archival evidence, not current instructions. Stable release tags and consumer synchronization still require explicit approval.
@@ -24,15 +29,15 @@ PR #56 merged at `8db081516960335530ad57d7a63f7abc2367ec85` with owner authoriza
 
 | Gate | Workflow / target | Evidence required |
 | --- | --- | --- |
-| Foundations static + Core | foundations.yml; candidate or exact main SHA | All static steps, 5/5 Probe, 13/13 Runner, 261/261 Core; logs and SHA |
-| Candidate visual | candidate-visual.yml; local server at checked-out SHA | 78/78, candidate-sha.txt and screenshot/HTML artifacts |
+| Foundations static + Core | foundations.yml; exact main SHA | Current full suite; logs and SHA |
+| Local visual regression (optional existing workflow) | candidate-visual.yml; manually run on main | Exact main SHA and screenshot/HTML artifacts; no separate candidate branch |
 | Published Pages | pages-visual.yml; deployed Pages URL | 66/66, report and separate exact deployment SHA evidence |
 | Deployment | pages build and deployment | Successful publication of intended main revision |
 
 Record run URLs, checked-out SHA, target deployment SHA where applicable, counts, failures/skips, environment and artifacts. A successful Published Pages run alone does not establish deployed revision identity. Git tree equality supports source equivalence but is not a separate CI run. Do not waive assertions or combine historical counts as final acceptance. Main CI/publication are unverified at this checkpoint.
 
 ## Visual acceptance gate
-Review actual screenshots from the exact candidate commit, both themes, desktop 1280 and mobile 390. Core: dashboard, foundations, picker, accordion, notification/context overlays. Verify real font/icon delivery (not just link declarations), spacing, clipping, contrast, flat surfaces and focus. HTML artifacts are published. Screenshots are not approved merely because CI passed.
+Review actual screenshots from the exact main commit, both themes, desktop 1280 and mobile 390. Core: dashboard, foundations, picker, accordion, notification/context overlays. Verify real font/icon delivery (not just link declarations), spacing, clipping, contrast, flat surfaces and focus. HTML artifacts are published. Screenshots are not approved merely because CI passed.
 
 Manual matrix: both themes, 320/360/375/390/428/600/768/1024/1280/1440/1920/2560/3440/3840 CSS px widths, native browser zoom 80–200%, keyboard-only, reduced motion, localized long strings, popup clipping, native dates, file preview fallback, focus restoration, actual iOS Safari and Android Chrome, screen reader. No approved screenshot baseline yet. WCAG 2.2 AA is a target, not certification. Consumers may synchronize only a reviewed pinned snapshot after visual approval.
 
@@ -40,7 +45,7 @@ Canonical Dashboard at index.html: verify responsive Compact rail geometry, no d
 
 Expanded rail is content-measured within 96–112 CSS px at 768–1199px and 112–160 CSS px at 1200px and wider; collapsed rail is 56 CSS px; mobile under 768px uses Burger. Check both themes. Check narrow content, disclosure containment and functional control boundaries.
 
-Minimal Enterprise: verify token contrast (normal text >=4.5:1, functional borders >=3:1 across primary surfaces), computed control borders and typography weights, inactive/active rail icons, neutral KPIs, both themes. Existing regression suite retained; visual review of exact candidate required.
+Minimal Enterprise: verify token contrast (normal text >=4.5:1, functional borders >=3:1 across primary surfaces), computed control borders and typography weights, inactive/active rail icons, neutral KPIs, both themes. Existing regression suite retained; visual review of exact deployed main revision required.
 
 Analytical Edition: verify every Compact navigation item's default, active, hover, pressed and keyboard focus states, exactly one aria-current=page, on-primary icon/text, neutral inactive icons, monochrome logo/avatar, theme persistence, and responsive rail/drawer geometry. Verify actual/plan/forecast distinctions in future analytical specimens. Full visual/device/AT acceptance remains required.
 
