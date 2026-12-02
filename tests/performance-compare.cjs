@@ -11,7 +11,13 @@ async function run(){
  const {chromium}=require("@playwright/test");
  const browser=await chromium.launch({headless:false});
  const samples=[];
+ const startedAt=new Date().toISOString();
+ function saveReport(complete,error=null){
+  const report={complete,error,expectedSamples:80,recordedSamples:samples.length,baseline,candidate,browser:browser.version(),startedAt,updatedAt:new Date().toISOString(),environment:{platform:process.platform,arch:process.arch,node:process.version},scope:"headed Chromium, default app preferences, light OS preference, idle and scripted scroll; not native zoom or GPU profiling",samples,comparisons:aggregate(samples)};
+  writeReport(output,report);
+ }
  try{
+  saveReport(false);
   for(const width of [1440,2560])for(const route of ["","components/"])for(const scenario of ["idle","scroll"]){
    for(let repeat=0;repeat<5;repeat++){
     const order=repeat%2?["candidate","baseline"]:["baseline","candidate"];
@@ -48,10 +54,20 @@ async function run(){
        finally{cancelAnimationFrame(raf);}
       },scenario);
       samples.push({revision,width,route,scenario,repeat,result});
+      saveReport(false);
      }finally{await context.close();}
     }
    }
   }
+  const complete=isComplete(samples);
+  saveReport(complete);
+  if(!complete)throw new Error("Incomplete benchmark: expected 80 valid samples with finite frame metrics");
+ }catch(error){
+  saveReport(false,String(error.message||error));
+  throw error;
+ }finally{await browser.close();}
+}
+function aggregate(samples){
   const comparisons=[];
   for(const width of [1440,2560])for(const route of ["","components/"])for(const scenario of ["idle","scroll"]){
    const group=samples.filter(s=>s.width===width&&s.route===route&&s.scenario===scenario);
@@ -63,10 +79,7 @@ async function run(){
    }
    comparisons.push({width,route,scenario,values});
   }
-  const complete=isComplete(samples);
-  fs.writeFileSync(output,JSON.stringify({complete,baseline,candidate,browser:browser.version(),scope:"headed Chromium, default app preferences, light OS preference, idle and scripted scroll; not native zoom or GPU profiling",samples,comparisons},null,2));
-  if(!complete)throw new Error("Incomplete benchmark: expected 80 valid samples with finite frame metrics");
- }finally{await browser.close();}
+  return comparisons;
 }
 function isComplete(samples){
  if(samples.length!==80)return false;
@@ -80,5 +93,10 @@ function isComplete(samples){
  }
  return keys.size===80;
 }
-module.exports={isComplete};
+function writeReport(filename,report){
+ const temp=`${filename}.${process.pid}.tmp`;
+ try{fs.writeFileSync(temp,JSON.stringify(report,null,2));fs.renameSync(temp,filename);}
+ finally{if(fs.existsSync(temp))fs.unlinkSync(temp);}
+}
+module.exports={isComplete,aggregate,writeReport};
 if(require.main===module)run().catch(e=>{console.error(e);process.exitCode=1;});
