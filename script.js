@@ -203,7 +203,7 @@
       let stored=null;try{stored=JSON.parse(localStorage.getItem(key()));}catch(_){}
       const legacy=(root.dataset.umdsAccount||'demo')==='demo'?getStoredTheme():null;
       prefs={theme:valid(stored?.theme,['light','dark','auto'],valid(legacy,['light','dark'],'auto')),appearance:['glass','liquid'].includes(stored?.appearance)?'liquid':'solid',typography:valid(stored?.typography,['small','standard','large'],legacy?'large':'standard'),wallpaper:stored?.wallpaper==='midnight'?'midnight':stored?.wallpaper?'aurora':'midnight'};
-      if(stored && stored.appearance!==prefs.appearance)try{localStorage.setItem(key(),JSON.stringify({...stored,...prefs}));}catch(_){}
+      if(stored && (stored.appearance!==prefs.appearance||stored.wallpaper!==prefs.wallpaper))try{localStorage.setItem(key(),JSON.stringify({...stored,...prefs}));}catch(_){}
     }
     function apply(){
       applyTheme(prefs.theme==='dark'||(prefs.theme==='auto'&&mq.matches));
