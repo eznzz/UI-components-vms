@@ -159,7 +159,13 @@ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-side-sheet:not
  background-image:var(--umds-liquid-highlight);
 }
 @media(prefers-reduced-transparency:reduce){
- body[data-umds-appearance=liquid] :is(.umds-shell-compact .umds-mobile-header,.site-header,.umds-mobile-burger,.umds-catalog-menu,.umds-side-sheet,.umds-side-sheet__header,.umds-side-sheet__footer){
+ body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-shell-compact .umds-mobile-header,.site-header,.umds-mobile-burger,.umds-catalog-menu){
+  background-color:var(--umds-color-surface);
+  background-image:none;
+  box-shadow:none;
+ }
+ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-side-sheet:not([data-umds-glass-surface=solid]),
+ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-side-sheet:not([data-umds-glass-surface=solid]) :is(.umds-side-sheet__header,.umds-side-sheet__footer){
   background-color:var(--umds-color-surface);
   background-image:none;
   box-shadow:none;
