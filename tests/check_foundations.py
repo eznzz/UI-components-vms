@@ -41,7 +41,7 @@ for block in re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}",tokens):
 print("Foundation static checks passed")
 
 legacy = (root / "tokens/legacy-vms.css").read_text()
-assert "--umds-radius-liquid-tile: 24px;" in tokens
+assert "--umds-radius-liquid-tile: var(--umds-radius-card);" in tokens
 assert "--vms-radius-liquid-tile: var(--umds-radius-liquid-tile);" in legacy
 aliases = dict(re.findall(r"(--vms-[\w-]+):\s*var\((--umds-[\w-]+)\)", legacy))
 assert set(aliases.values()) == defined
@@ -105,7 +105,9 @@ assert not (root / "components/glass.css").exists()
 assert not (root / "scripts/prepare_glass_wallpapers.py").exists()
 assert not list((root / "assets/glass").glob("*-soft.webp"))
 liquid_css=(root/"components/liquid-motion.css").read_text()
-assert "border-radius:var(--umds-radius-liquid-tile)" in liquid_css
+assert "border-radius:var(--umds-radius-liquid-tile)" not in liquid_css
+assert "){border-radius:var(--umds-radius-card)}" in liquid_css
+assert "){border-radius:var(--umds-radius-panel)}" in liquid_css
 for name in ("midnight-depth-light","midnight-depth-dark","aurora-flow-light","aurora-flow-dark"):
     assert name + ".svg" in liquid_css
 assert "prism-glass" not in liquid_css
