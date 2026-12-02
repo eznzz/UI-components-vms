@@ -1,19 +1,20 @@
 // Opt-in benchmark. Serve exact revisions separately before running.
 const fs=require("node:fs");
 const path=require("node:path");
-const [baseline,candidate,output="performance-report.json"]=process.argv.slice(2);
+const [baseline,candidate,output="performance-report.json",baselineSha,candidateSha]=process.argv.slice(2);
 
 const median=a=>{const s=a.slice().sort((x,y)=>x-y);return s.length?s[Math.floor((s.length-1)/2)]:null;};
 const metrics=["observedFps","frameMs.median","frameMs.p95","frameMs.p99","longTasks.count","longTasks.totalMs"];
 const get=(o,k)=>k.split(".").reduce((v,p)=>v?.[p],o);
 async function run(){
- if(!baseline||!candidate)throw new Error("Usage: node tests/performance-compare.cjs BASE_URL CANDIDATE_URL [output.json]");
+ if(!baseline||!candidate||!validSha(baselineSha)||!validSha(candidateSha))throw new Error("Usage: node tests/performance-compare.cjs BASE_URL CANDIDATE_URL output.json BASE_SHA CANDIDATE_SHA");
+ if(new URL(baseline).href===new URL(candidate).href)throw new Error("Baseline and candidate URLs must differ");
  const {chromium}=require("@playwright/test");
  const browser=await chromium.launch({headless:false});
  const samples=[];
  const startedAt=new Date().toISOString();
  function saveReport(complete,error=null){
-  const report={complete,error,expectedSamples:80,recordedSamples:samples.length,baseline,candidate,browser:browser.version(),startedAt,updatedAt:new Date().toISOString(),environment:{platform:process.platform,arch:process.arch,node:process.version},scope:"headed Chromium, default app preferences, light OS preference, idle and scripted scroll; not native zoom or GPU profiling",samples,comparisons:aggregate(samples)};
+  const report={complete,error,expectedSamples:80,recordedSamples:samples.length,baseline,candidate,baselineSha,candidateSha,revisionEvidence:"served revision marker; operator must verify clean worktrees",browser:browser.version(),startedAt,updatedAt:new Date().toISOString(),environment:{platform:process.platform,arch:process.arch,node:process.version},scope:"headed Chromium, default app preferences, light OS preference, idle and scripted scroll; not native zoom or GPU profiling",samples,comparisons:aggregate(samples)};
   writeReport(output,report);
  }
  try{
@@ -29,7 +30,12 @@ async function run(){
       const target=new URL(route,base.replace(/\/?$/,"/")).href;
       const response=await page.goto(target);
       if(!response?.ok())throw new Error(`Navigation failed: ${target} (${response?.status() ?? "no response"})`);
+      const expectedSha=revision==="baseline"?baselineSha:candidateSha;
+      const marker=await context.request.get(new URL("umds-benchmark-revision.txt",base.replace(/\/?$/,"/")).href,{headers:{"Cache-Control":"no-cache"}});
+      if(!marker.ok()||!revisionMatches(await marker.text(),expectedSha))throw new Error(`Revision marker mismatch: ${revision}`);
       await page.bringToFront();
+      await page.locator(route==="components/"?"#foundations":"#umdsPrimaryNav").waitFor({state:"attached"});
+      await page.locator(route==="components/"?".site-header":".app").waitFor({state:"visible"});
       await page.evaluate(()=>document.fonts.ready);
       await page.waitForTimeout(2000);
       await page.addScriptTag({path:path.join(__dirname,"performance-probe.js")});
@@ -98,5 +104,7 @@ function writeReport(filename,report){
  try{fs.writeFileSync(temp,JSON.stringify(report,null,2));fs.renameSync(temp,filename);}
  finally{if(fs.existsSync(temp))fs.unlinkSync(temp);}
 }
-module.exports={isComplete,aggregate,writeReport};
+function validSha(value){return typeof value==="string"&&/^[a-f0-9]{40}$/i.test(value);}
+function revisionMatches(marker,expected){return validSha(expected)&&typeof marker==="string"&&marker.trim().toLowerCase()===expected.toLowerCase();}
+module.exports={isComplete,aggregate,writeReport,validSha,revisionMatches};
 if(require.main===module)run().catch(e=>{console.error(e);process.exitCode=1;});
