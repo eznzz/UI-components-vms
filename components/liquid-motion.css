@@ -195,9 +195,16 @@ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-switch:not([da
 @media(prefers-reduced-motion:reduce){.toc .umds-catalog-nav,.toc .umds-catalog-menu[aria-expanded=false]+.umds-catalog-nav{transition:none}}
 
 /* Continuous workspace: semantic sections have no independent material. Tiles retain their local material. */
-body[data-umds-layout=unified] :is(.content,.page) .umds-container:not(.umds-container--tiles),body[data-umds-layout=unified] .page .umds-container>.panel:not(.chart-kpi),body[data-umds-layout=unified] .page .chart-grid>.panel{background:transparent;box-shadow:none;border-radius:0}
+body[data-umds-layout=unified] :is(.content,.page) .umds-container:not(.umds-container--tiles):not([data-umds-glass-surface=solid]),body[data-umds-layout=unified] .page .umds-container>.panel:not(.chart-kpi,[data-umds-glass-surface=solid]),body[data-umds-layout=unified] .page .chart-grid>.panel:not([data-umds-glass-surface=solid]){background:transparent;box-shadow:none;border-radius:0}
 body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.umds-container:not(.umds-container--tiles),.umds-container>.panel:not(.chart-kpi),.chart-grid>.panel):not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *,[data-umds-glass-surface=overlay] *){background:transparent;box-shadow:none;border-radius:0}
 body[data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page){background-color:var(--umds-color-surface);border-radius:var(--umds-radius-card)}
 body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page){background:transparent}
 body[data-umds-layout=unified] .umds-shell-compact,body[data-umds-layout=unified] .umds-shell-compact .main{gap:var(--umds-layout-gap)}
 @media(max-width:767px){body[data-umds-layout=unified] .umds-shell-compact,body[data-umds-layout=unified] .umds-shell-compact .main{gap:var(--umds-space-3)}}
+
+/* Static control material: disable native opaque appearance where appropriate, preserve select arrow. */
+body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.field input,.umds-textarea,.umds-picker input,.umds-error-page,.umds-file-preview-body):not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *){background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-glass-rim)}
+body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.field input,.umds-picker input,.umds-textarea):not([type=checkbox],[type=radio],[type=range],[type=file],[data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *){appearance:none;-webkit-appearance:none}
+body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.field input:disabled,.field input[readonly],.umds-textarea:disabled,.umds-textarea[readonly]):not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *){background-color:color-mix(in srgb,var(--umds-color-input-disabled-bg) 82%,transparent)}
+body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-switch .umds-track{transition-property:transform}
+@media(forced-colors:active){body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.field input,.umds-picker input,.umds-textarea){appearance:auto;-webkit-appearance:auto}}
