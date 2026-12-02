@@ -607,7 +607,7 @@ test("Liquid shell, catalog and floating surfaces have deliberate spacing",async
  await expect(kpi).toBeVisible();expect(await kpi.evaluate(el=>getComputedStyle(el).fontFamily)).toContain("Inter");
 
  await page.setViewportSize({width:1920,height:900});await page.goto("/components/");await expect(page.locator(".page")).toHaveAttribute("data-umds-packed","true");
- const packed=await page.locator(".page").evaluate(el=>({tracks:getComputedStyle(el).gridTemplateColumns.trim().split(/\\s+/).length,columnGap:getComputedStyle(el).columnGap,rowGap:getComputedStyle(el).rowGap,rows:[...el.querySelectorAll(":scope > .section")].every(x=>x.style.gridRowEnd.startsWith("span "))}));
+ const packed=await page.locator(".page").evaluate(el=>({tracks:getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length,columnGap:getComputedStyle(el).columnGap,rowGap:getComputedStyle(el).rowGap,rows:[...el.querySelectorAll(":scope > .section")].every(x=>x.style.gridRowEnd.startsWith("span "))}));
  expect(packed.tracks).toBe(3);expect(packed.columnGap).toBe("12px");expect(packed.rowGap).toBe("0px");expect(packed.rows).toBe(true);
 });
 
