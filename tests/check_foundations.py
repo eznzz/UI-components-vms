@@ -147,6 +147,7 @@ assert "--liquid-filter-role" not in liquid_css
 assert not re.search(r"backdrop-filter\s*:\s*blur", liquid_css)
 assert "--umds-liquid-blur:" not in tokens and "--umds-liquid-overlay-blur:" not in tokens
 assert "--umds-liquid-saturation:" not in tokens
+assert "--umds-glass-wallpaper-blur:" not in tokens
 composition = (root / "components/composition.js").read_text()
 assert "CSS.supports('background-color'" in composition
 assert "CSS.supports('backdrop-filter'" not in composition
