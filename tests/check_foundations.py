@@ -203,5 +203,7 @@ for name in ("index.html","compact.html","components/index.html"):
     assert len(re.findall(r'<strong class="kpi-value"(?:\s[^>]*)?>',html)) == 4
 assert ".umds-compact-kpis strong{" not in (root/"components/compact-shell.css").read_text()
 assert ".umds-shell-compact .umds-compact-kpis small{" not in (root/"components/dashboard.css").read_text()
-assert ".hint{margin-block:" not in (root/"components/catalog.css").read_text()
+# Reject a competing standalone Hint rule, not scoped specimen exceptions.
+assert not re.search(r"(?:^|})\s*\.hint\s*\{[^}]*margin-block\s*:", (root/"components/catalog.css").read_text())
+assert "margin-block:var(--umds-space-4)" in (root/"components/conformity.css").read_text()
 print("Shared component conformity checks passed")
