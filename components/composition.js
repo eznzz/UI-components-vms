@@ -63,7 +63,7 @@
     for(const el of candidates)if(!observed.has(el)){observed.add(el);observer.observe(el);}
     const active=matchMedia('(min-width:768px)').matches&&getComputedStyle(grid).display==='grid';
     if(!active){
-     if(states.has(grid)||grid.hasAttribute('data-umds-packed')){clear(candidates);grid.removeAttribute('data-umds-packed');grid.style.removeProperty('--umds-adaptive-tracks');states.delete(grid);}
+     if(states.has(grid)||grid.hasAttribute('data-umds-packed')){clear(candidates);grid.removeAttribute('data-umds-packed');grid.style.removeProperty('--_umds-adaptive-tracks');states.delete(grid);}
      continue;
     }
     const root=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;
@@ -72,7 +72,7 @@
     const previous=states.get(grid);
     const before=signature(grid,candidates,n,width,gap,root);
     if(previous&&previous.signature===before&&previous.items.length===candidates.length&&previous.items.every((el,i)=>el===candidates[i]))continue;
-    grid.style.setProperty('--umds-adaptive-tracks',String(n));
+    grid.style.setProperty('--_umds-adaptive-tracks',String(n));
     grid.dataset.umdsPacked='true';
     const items=candidates.filter(el=>getComputedStyle(el).display!=='none');
     for(const el of candidates)if(!items.includes(el))clear([el]);
