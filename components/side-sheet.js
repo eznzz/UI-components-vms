@@ -5,7 +5,7 @@
  else root.UMDSSideSheet=api;
 })(globalThis,function(){
  "use strict";
- function bind(dialog,{trigger=null,onOpen=()=>{},onClose=()=>{},onCancel=null}={}){
+ function bind(dialog,{trigger=null,onOpen=()=>{},onClose=()=>{},onCancel=null,onBeforeClose=()=>true}={}){
   if(!dialog||dialog.tagName!=="DIALOG")throw new TypeError("UMDSSideSheet.bind requires a <dialog>");
   const heading=dialog.querySelector("[data-umds-sheet-title]")||dialog.querySelector("h2,h3");
   const dismiss=[...dialog.querySelectorAll("[data-umds-sheet-close]")];
@@ -23,7 +23,11 @@
    onOpen();
    return true;
   }
-  function close(){if(dialog.open)dialog.close();}
+  function close(reason="api",event=null){
+   if(!dialog.open||onBeforeClose(reason,event)===false)return false;
+   dialog.close();
+   return true;
+  }
   function closed(){
    trigger?.setAttribute("aria-expanded","false");
    const previous=opener;
@@ -31,22 +35,26 @@
    if(previous?.isConnected&&typeof previous.focus==="function")previous.focus({preventScroll:true});
    onClose();
   }
-  function cancel(event){if(onCancel&&onCancel(event)===false)event.preventDefault();}
+  function cancel(event){
+   event.preventDefault();
+   if(!onCancel||onCancel(event)!==false)close("escape",event);
+  }
   function backdrop(event){
    if(event.target!==dialog)return;
    const rect=dialog.getBoundingClientRect();
-   if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)close();
+   if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)close("backdrop",event);
   }
   const activate=()=>open(trigger);
+  const dismissClick=event=>close("button",event);
   trigger?.addEventListener("click",activate);
   trigger?.setAttribute("aria-expanded","false");
-  dismiss.forEach(button=>button.addEventListener("click",close));
+  dismiss.forEach(button=>button.addEventListener("click",dismissClick));
   dialog.addEventListener("close",closed);
   dialog.addEventListener("cancel",cancel);
   dialog.addEventListener("pointerdown",backdrop);
   return {open,close,get isOpen(){return dialog.open;},destroy(){
    trigger?.removeEventListener("click",activate);
-   dismiss.forEach(button=>button.removeEventListener("click",close));
+   dismiss.forEach(button=>button.removeEventListener("click",dismissClick));
    dialog.removeEventListener("close",closed);
    dialog.removeEventListener("cancel",cancel);
    dialog.removeEventListener("pointerdown",backdrop);
