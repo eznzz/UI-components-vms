@@ -410,7 +410,7 @@ test("responsive workspace at 320 through 3840 CSS pixels",async({page})=>{
  await page.goto("/");await page.evaluate(()=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:"light",appearance:"solid",typography:"standard",wallpaper:"midnight"})));await page.reload();
  const main=page.locator(".umds-shell-compact .main"),content=page.locator("#main-content"),chart=page.locator("#chart-area"),bell=page.locator(".umds-desktop-notifications");
  for(const width of [320,390,768,1024,1280,1440,1920,2560,3440,3840]){
-  await page.setViewportSize({width,height:900});await expect.poll(async()=>content.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(width<768?1:await content.evaluate(el=>{const c=getComputedStyle(el),root=parseFloat(getComputedStyle(document.documentElement).fontSize),gap=parseFloat(c.columnGap),w=el.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);return Math.max(1,Math.floor((w+gap)/(24*root+gap)));}));
+  await page.setViewportSize({width,height:900});await expect.poll(async()=>content.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
   const c=await chart.boundingBox();expect(c.height).toBeLessThanOrEqual(225);expect(await chart.evaluate(el=>Math.abs(el.clientWidth-el.parentElement.clientWidth))).toBeLessThanOrEqual(2);
   await expect(page.locator(".umds-compact-title")).toHaveCSS("font-size","24px");
@@ -570,10 +570,10 @@ test("mobile drawer motion preserves inert, focus and reduced motion",async({pag
  await page.emulateMedia({reducedMotion:"reduce"});await burger.click();await expect(rail).toBeVisible();expect(await rail.evaluate(el=>getComputedStyle(el).transitionDuration)).toBe("0s");
 });
 test("packed composition and catalog sidebar retain canonical order",async({page})=>{
- await page.setViewportSize({width:1920,height:900});await page.goto("/");const content=page.locator("#main-content");await expect(content).toHaveAttribute("data-umds-packed","true");
- await expect.poll(()=>page.locator("#notifications").evaluate(el=>el.style.gridRowEnd)).toMatch(/^span /);
+ await page.setViewportSize({width:1920,height:900});await page.goto("/");const content=page.locator("#main-content");await expect(content).not.toHaveAttribute("data-umds-packed","true");
+ await expect(page.locator("#notifications")).toHaveCSS("grid-row-end","auto");
  expect(await content.evaluate(el=>getComputedStyle(el).gridAutoFlow)).toBe("row");
- await page.goto("/components/");await expect(page.locator(".page")).toHaveAttribute("data-umds-packed","true");await expect(page.locator(".umds-catalog-nav a")).toHaveCount(33);await expect(page.locator(".umds-catalog-nav a[href='#side-sheet']")).toHaveCount(1);await expect(page.locator(".umds-catalog-nav a").first()).toHaveAttribute("aria-current","location");
+ await page.goto("/components/");await expect(page.locator(".page")).not.toHaveAttribute("data-umds-packed","true");await expect(page.locator(".umds-catalog-nav a")).toHaveCount(33);await expect(page.locator(".umds-catalog-nav a[href='#side-sheet']")).toHaveCount(1);await expect(page.locator(".umds-catalog-nav a").first()).toHaveAttribute("aria-current","location");
  await page.setViewportSize({width:390,height:844});const menu=page.locator(".umds-catalog-menu");await expect(menu).toBeVisible();await expect(page.locator(".umds-catalog-nav")).toBeHidden();await menu.click();await expect(page.locator(".umds-catalog-nav")).toBeVisible();
 });
 
@@ -610,16 +610,16 @@ test("Liquid shell, catalog and floating surfaces have deliberate spacing",async
  const kpi=page.locator("#charts .chart-kpi-grid .chart-kpi .kpi-value").first();
  await expect(kpi).toBeVisible();expect(await kpi.evaluate(el=>getComputedStyle(el).fontFamily)).toContain("Inter");
 
- await page.setViewportSize({width:2560,height:900});await page.goto("/components/");await expect(page.locator(".page")).toHaveAttribute("data-umds-packed","true");
+ await page.setViewportSize({width:2560,height:900});await page.goto("/components/");await expect(page.locator(".page")).not.toHaveAttribute("data-umds-packed","true");
  const packed=await page.locator(".page").evaluate(el=>({tracks:getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length,columnGap:getComputedStyle(el).columnGap,rowGap:getComputedStyle(el).rowGap,rows:[...el.querySelectorAll(":scope > .section")].every(x=>x.style.gridRowEnd.startsWith("span "))}));
- expect(packed.tracks).toBe(await page.locator(".page").evaluate(el=>{const c=getComputedStyle(el),root=parseFloat(getComputedStyle(document.documentElement).fontSize),gap=parseFloat(c.columnGap);return Math.max(1,Math.floor((el.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)+gap)/(24*root+gap)));}));expect(packed.columnGap).toBe("16px");expect(packed.rowGap).toBe("0px");expect(packed.rows).toBe(true);
+ expect(packed.tracks).toBe(1);expect(packed.columnGap).toBe("16px");expect(packed.rowGap).toBe("16px");expect(packed.rows).toBe(false);
 });
 
-test("packed geometry: no overlaps, bounded avoidable holes and preserved order",async({page})=>{
+test("Native flow geometry: no overlaps, no inline placement and preserved order",async({page})=>{
  test.setTimeout(240000);
  for(const path of ["/","/components/","/?layout=unified","/components/?layout=unified"])for(const width of [390,1440,1920,2560,3840]){
   await page.setViewportSize({width,height:900});await page.goto(path);await page.evaluate(()=>document.fonts.ready);
-  const grid=page.locator(path.startsWith("/components/")?".page":"#main-content");if(width>=1440)await expect(grid).toHaveAttribute("data-umds-packed","true");
+  const grid=page.locator(path.startsWith("/components/")?".page":"#main-content");if(width>=1440)await expect(grid).not.toHaveAttribute("data-umds-packed","true");
   {
    await expect(page.locator("body")).toHaveAttribute("data-umds-layout","unified");
    const sheet=grid.locator(":scope > .umds-liquid-sheet");await expect(sheet).toHaveCount(1);
@@ -633,17 +633,7 @@ test("packed geometry: no overlaps, bounded avoidable holes and preserved order"
    for(let i=0;i<rs.length;i++)for(let j=i+1;j<rs.length;j++){const a=rs[i],b=rs[j];if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)errors.push("overlap "+a.id+" / "+b.id);if(b.top<a.top-1)errors.push("order "+a.id+" / "+b.id);}
    return errors;
   }),{message:path+" "+width+" geometry"}).toEqual([]);
-  if(width>=1440)await expect.poll(()=>grid.evaluate(el=>{
-   const items=[...el.children].filter(c=>!c.classList.contains("umds-liquid-sheet")).flatMap(c=>c.classList.contains("umds-dashboard-chart-grid")?[...c.children]:[c]);const rs=items.map(c=>c.getBoundingClientRect());const holes=[];
-   const css=getComputedStyle(el),step=parseFloat(css.gridAutoRows),gap=parseFloat(css.columnGap),n=css.gridTemplateColumns.trim().split(/\s+/).length;
-   const skyline=Array(n).fill(1);let cursor=1,lastColumn=0;
-   for(let i=0;i<items.length;i++){const c=getComputedStyle(items[i]),end=parseInt(c.gridColumnEnd,10),start=parseInt(c.gridColumnStart,10),col=Number.isFinite(start)?start-1:end-2;const span=Number((c.gridColumnEnd.match(/span (\d+)/)||[])[1]||1),row=parseInt(c.gridRowStart,10),height=Number((c.gridRowEnd.match(/span (\d+)/)||[])[1]);
-    if(!Number.isFinite(col)||!Number.isFinite(row)||!height){holes.push("unplaced "+i);continue;}
-    let earliest=Infinity;for(let k=0;k<=n-span;k++){let y=Math.max(cursor,...skyline.slice(k,k+span));if(y===cursor&&k<lastColumn)y++;earliest=Math.min(earliest,y);}
-    if((row-earliest)*step>gap+step)holes.push("avoidable gap "+(items[i].id||i));
-    for(let k=col;k<col+span;k++)skyline[k]=row+height;cursor=row;lastColumn=col;
-   }return holes;
-  }),{message:path+" "+width+" avoidable holes"}).toEqual([]);
+  await expect.poll(()=>grid.evaluate(el=>[...el.children].filter(c=>!c.classList.contains("umds-liquid-sheet")).every(c=>!c.style.gridRowStart&&!c.style.gridRowEnd))).toBe(true);
  }
 });
 
@@ -716,7 +706,7 @@ test("Side Sheet close guard prevents losing pending edits",async({page})=>{
 });
 
 
-test("Skyline scale matrix preserves geometry on dashboard and catalog",async({page})=>{
+test("Native flow scale matrix preserves geometry on dashboard and catalog",async({page})=>{
  test.setTimeout(240000);
  for(const path of ["/","/components/"]){
   await page.goto(path);
@@ -775,23 +765,13 @@ test("Adaptive Grid typography and effective scale preserve packing bounds",asyn
     await page.setViewportSize({width:Math.round(1920/scale),height:Math.round(1080/scale)});
     await page.evaluate(()=>document.fonts.ready);
     const active=1920/scale>=768;
-    if(active)await expect(grid).toHaveAttribute("data-umds-packed","true");else await expect(grid).not.toHaveAttribute("data-umds-packed","true");
+    if(active)await expect(grid).not.toHaveAttribute("data-umds-packed","true");else await expect(grid).not.toHaveAttribute("data-umds-packed","true");
     await expect.poll(()=>grid.evaluate(el=>{
      const items=[...el.children].filter(c=>!c.classList.contains("umds-liquid-sheet")).flatMap(c=>c.classList.contains("umds-dashboard-chart-grid")?[...c.children]:[c]).filter(c=>c.getBoundingClientRect().height>0);
      const rects=items.map(c=>c.getBoundingClientRect()),errors=[];
      for(let i=0;i<rects.length;i++){const a=rects[i];for(let j=i+1;j<rects.length;j++){const b=rects[j];if(b.top<a.top-1)errors.push("order "+i+"/"+j);if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)errors.push("overlap "+i+"/"+j);}}
      if(document.documentElement.scrollWidth>innerWidth+1)errors.push("document overflow");
-     if(el.dataset.umdsPacked==="true"){
-      const css=getComputedStyle(el),step=parseFloat(css.gridAutoRows),gap=parseFloat(css.columnGap),n=css.gridTemplateColumns.trim().split(/\s+/).length;
-      const skyline=Array(n).fill(1);let cursor=1,lastColumn=0;
-      for(let i=0;i<items.length;i++){const c=getComputedStyle(items[i]),start=parseInt(c.gridColumnStart,10),end=parseInt(c.gridColumnEnd,10),col=Number.isFinite(start)?start-1:end-2,span=Number(c.gridColumnEnd.match(/span (\d+)/)?.[1]||1),row=parseInt(c.gridRowStart,10),height=Number(c.gridRowEnd.match(/span (\d+)/)?.[1]);
-       if(!Number.isFinite(col)||!Number.isFinite(row)||!height||col<0||col+span>n){errors.push("unplaced "+i);continue;}
-       let earliest=Infinity;for(let k=0;k<=n-span;k++){let y=Math.max(cursor,...skyline.slice(k,k+span));if(y===cursor&&k<lastColumn)y++;earliest=Math.min(earliest,y);}
-       if((row-earliest)*step>gap+step)errors.push("avoidable gap "+i);
-       for(let k=col;k<col+span;k++)skyline[k]=row+height;cursor=row;lastColumn=col;
-      }
-      if(rects.length){const bottom=Math.max(...rects.map(r=>r.bottom));const trailing=el.getBoundingClientRect().bottom-bottom;const padding=parseFloat(css.paddingBottom)||0;if(trailing>padding+gap+step+2)errors.push("excess trailing height "+trailing);}
-     }
+     if(items.some(c=>c.style.gridRowStart||c.style.gridRowEnd))errors.push("unexpected inline placement");
      return errors;
     }),{message:path+" "+typography+" effective scale "+scale}).toEqual([]);
    }
@@ -802,15 +782,15 @@ test("Adaptive Grid typography and effective scale preserve packing bounds",asyn
  test("post-merge catalog controls and independent sparkline packing",async({page})=>{
  await page.setViewportSize({width:2560,height:900});await page.goto("/components/");
  await expect(page.locator(".site-header #theme-toggle")).toHaveCount(0);await expect(page.locator(".site-header #umdsCatalogTheme")).toHaveCount(1);await expect(page.locator(".site-header a.button")).toHaveText(/Dashboard/);
- await expect(page.locator(".page > #sparkline #chart-sparkline")).toHaveCount(1);await expect(page.locator(".page")).toHaveAttribute("data-umds-packed","true");
- await expect.poll(()=>page.evaluate(()=>Math.abs(document.querySelector("#sparkline").getBoundingClientRect().top-document.querySelector("#breadcrumbs").getBoundingClientRect().top))).toBeLessThanOrEqual(4);
+ await expect(page.locator(".page > #sparkline #chart-sparkline")).toHaveCount(1);await expect(page.locator(".page")).not.toHaveAttribute("data-umds-packed","true");
+ await expect.poll(()=>page.evaluate(()=>document.querySelector("#breadcrumbs").getBoundingClientRect().top>=document.querySelector("#sparkline").getBoundingClientRect().bottom-1)).toBe(true);
  await page.goto("/");await expect(page.locator(".umds-wallpaper-indicators span")).toHaveCount(3);
  });
 
-test("Skyline catalog dynamic content repacks without overlap or trailing height growth",async({page})=>{
+test("Native flow catalog dynamic content repacks without overlap or trailing height growth",async({page})=>{
  test.setTimeout(120000);
  await page.setViewportSize({width:2560,height:900});await page.goto("/components/");await page.evaluate(()=>document.fonts.ready);
- const grid=page.locator(".page");await expect(grid).toHaveAttribute("data-umds-packed","true");
+ const grid=page.locator(".page");await expect(grid).not.toHaveAttribute("data-umds-packed","true");
  const geometry=()=>grid.evaluate(el=>{
   const items=[...el.children].filter(x=>!x.classList.contains("umds-liquid-sheet")&&x.getBoundingClientRect().height>0);
   const rs=items.map(x=>x.getBoundingClientRect()),errors=[];
@@ -819,7 +799,7 @@ test("Skyline catalog dynamic content repacks without overlap or trailing height
    if(b.top<a.top-1)errors.push("order "+i+"/"+j);
   }
   const css=getComputedStyle(el),tail=el.getBoundingClientRect().bottom-Math.max(...rs.map(r=>r.bottom))-parseFloat(css.paddingBottom);
-  if(tail>parseFloat(css.columnGap)+parseFloat(css.gridAutoRows)+2)errors.push("trailing height "+tail);
+  if(tail>parseFloat(css.columnGap)+2)errors.push("trailing height "+tail);
   return errors;
  });
  await expect.poll(geometry).toEqual([]);
@@ -1021,27 +1001,33 @@ test("Canonical KPI typography and geometry match across Dashboard and Component
  }
 });
 
-test("Adaptive Grid fills three-track dashboard chart band and aligns catalog groups",async({page})=>{
- await page.goto("/");
- let found=false;
- for(const width of [1440,1536,1600,1664,1728]){
-  await page.setViewportSize({width,height:900});
-  const grid=page.locator("#main-content");await expect(grid).toHaveAttribute("data-umds-packed","true");
-  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
-  const n=await grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
-  if(n!==3)continue;
-  await expect.poll(()=>grid.evaluate(el=>{
-   const a=el.querySelector("#chart-donut").closest(".content__card"),b=el.querySelector("#chart-bar").closest(".content__card"),t=el.querySelector("#tasks"),o=el.querySelector("#objects");
-   const style=e=>getComputedStyle(e);
-   return {sameRow:style(a).gridRowStart===style(b).gridRowStart&&style(b).gridRowStart===style(t).gridRowStart,third:style(t).gridColumnStart==="3",before:!!(t.compareDocumentPosition(o)&Node.DOCUMENT_POSITION_FOLLOWING)};
-  })).toEqual({sameRow:true,third:true,before:true});found=true;break;
+test("Native flow bounds local grids and survives tall content",async({page})=>{
+ for(const path of ["/","/components/"])for(const width of [390,1280,1920,3840]){
+  await page.setViewportSize({width,height:900});await page.goto(path);
+  const grid=page.locator(path==="/"?".content":".page");
+  const groups=page.locator(path==="/"?".umds-dashboard-chart-grid":"#foundations,#buttons,#essentials,.page .chart-grid");
+  for(const group of await groups.all()){
+   const n=await group.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
+   expect(n).toBeGreaterThanOrEqual(1);expect(n).toBeLessThanOrEqual(3);
+  }
+  const first=grid.locator(path==="/"?":scope > #overview":":scope > #foundations");
+  await first.evaluate(el=>el.style.minHeight="1800px");
+  await expect.poll(()=>grid.evaluate(el=>{const a=[...el.children].filter(c=>!c.classList.contains("umds-liquid-sheet")&&c.getBoundingClientRect().height>0);return a.every((c,i)=>!i||c.getBoundingClientRect().top>=a[i-1].getBoundingClientRect().bottom-1)})).toBe(true);
+  await first.evaluate(el=>el.style.removeProperty("min-height"));
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
  }
- expect(found).toBe(true);
- await page.setViewportSize({width:1920,height:900});await page.goto("/components/");
- await expect(page.locator(".page")).toHaveAttribute("data-umds-packed","true");
- for(const id of ["foundations","buttons","essentials"]){
-  const group=page.locator("#"+id);await expect(group).toHaveCSS("column-gap","16px");
-  const subgrid=await group.evaluate(el=>!CSS.supports("grid-template-columns","subgrid")||getComputedStyle(el).gridTemplateColumns.startsWith("subgrid"));
-  expect(subgrid).toBe(true);
+});
+test("Shared rail and Glass material conform across pages",async({page})=>{
+ await page.setViewportSize({width:1280,height:900});
+ await page.goto("/");await page.evaluate(()=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:"light",appearance:"liquid",typography:"standard",wallpaper:"midnight"})));await page.reload();
+ await expect(page.locator("#sidebar")).toHaveCSS("width","112px");
+ await page.goto("/components/");await expect(page.locator(".toc")).toHaveCSS("width","112px");await expect(page.locator(".toc>.eyebrow")).toHaveCSS("text-align","center");
+ const hint=page.locator(".hint").first(),alert=page.locator(".umds-alert").first();
+ for(const prop of ["font-family","font-size","font-weight","line-height"])await expect(alert).toHaveCSS(prop,await hint.evaluate((el,p)=>getComputedStyle(el).getPropertyValue(p),prop));
+ if(await page.locator("body").getAttribute("data-liquid-capable")==="true"){
+  for(const selector of ["#ship","#ship-error","#ship-filled",".umds-error-page",".umds-file-preview-body",".umds-track"]){
+   const el=page.locator(selector).first();await expect(el).toBeAttached();const alpha=await el.evaluate(e=>{const c=document.createElement("canvas");c.width=c.height=1;const ctx=c.getContext("2d");ctx.fillStyle=getComputedStyle(e).backgroundColor;ctx.fillRect(0,0,1,1);return ctx.getImageData(0,0,1,1).data[3]});expect(alpha).toBeGreaterThan(0);expect(alpha).toBeLessThan(255);
+  }
+  await page.locator("[data-toast]").first().click();await expect(page.locator(".umds-toast").first()).toHaveCSS("background-image",/gradient/);
  }
 });
