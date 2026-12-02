@@ -2,10 +2,15 @@
 
 - Side Sheet governance: VDMS Drawer and object-type catalog reviewed read-only. Contextual create/edit/details/history usage and write safety documented in Constitution and Components; production mutation lifecycle, dirty-state close guard and candidate visual acceptance remain unverified.
 
-## Active checkpoint — PR #55 (2026-12-02)
+## Active stabilization checkpoint — PR #55 (2026-12-02)
 
-Main baseline: merged PRs #53/#54, commit 7c627398d8738e28b700c721c14a1919f442f7a1. Active candidate: [PR #55](https://github.com/eznzz/UMDS-kit/pull/55), draft. Previous candidate 2286eb2 passed static, 225/225 browser and 66/66 published Pages tests. The latter targets production, not candidate. Subsequent skyline and wallpaper tests require fresh CI. Native browser zoom, candidate visual review and Firefox picker intermittent failure diagnosis remain open. No merge or release approval.
+Verified candidate `d5bfb858defdb99b1743ffe213d795986919b075`: [Foundations CI](https://github.com/eznzz/UMDS-kit/actions/runs/46869891286) static PASS, browser 242/243. Skyline effective viewport 80–200%, three typography scales, adaptive charts, mobile Glass and Pietra Noctis automated checks pass. Freeze Skyline implementation unless a new defect is demonstrated. Native browser zoom remains unverified.
 
+Remaining failure: WebKit Side Sheet dirty Escape does not expose the discard confirmation (browser.spec.cjs:747). Diagnose and fix universal dismissal without weakening tests. [Published Pages](https://github.com/eznzz/UMDS-kit/actions/runs/46869891419) 66/66 checks production only.
+
+Release gates, in order: Side Sheet fix; fresh exact-head full CI; native zoom; independent candidate visual acceptance; Liquid Glass performance comparison against main `7c627398d8738e28b700c721c14a1919f442f7a1`; final documentation and conflict review; explicit merge approval. HOLD MERGE. No consumer adoption or stable release yet.
+
+## Historical checkpoints (superseded status)
 
 **Checkpoint:** 2026-12-02  
 **Release:** v1.1 RC, candidate only (not stable).  
