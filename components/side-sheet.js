@@ -39,6 +39,13 @@
    event.preventDefault();
    if(!onCancel||onCancel(event)!==false)close("escape",event);
   }
+  // Handle keyboard dismissal consistently, including engines that do not dispatch cancel.
+  function keydown(event){
+   if(!dialog.open||event.key!=="Escape"||event.defaultPrevented||event.isComposing)return;
+   event.preventDefault();
+   if(event.repeat)return;
+   if(!onCancel||onCancel(event)!==false)close("escape",event);
+  }
   function backdrop(event){
    if(event.target!==dialog)return;
    const rect=dialog.getBoundingClientRect();
@@ -51,12 +58,14 @@
   dismiss.forEach(button=>button.addEventListener("click",dismissClick));
   dialog.addEventListener("close",closed);
   dialog.addEventListener("cancel",cancel);
+  dialog.addEventListener("keydown",keydown);
   dialog.addEventListener("pointerdown",backdrop);
   return {open,close,get isOpen(){return dialog.open;},destroy(){
    trigger?.removeEventListener("click",activate);
    dismiss.forEach(button=>button.removeEventListener("click",dismissClick));
    dialog.removeEventListener("close",closed);
    dialog.removeEventListener("cancel",cancel);
+   dialog.removeEventListener("keydown",keydown);
    dialog.removeEventListener("pointerdown",backdrop);
    if(dialog.open)dialog.close();
    trigger?.setAttribute("aria-expanded","false");
