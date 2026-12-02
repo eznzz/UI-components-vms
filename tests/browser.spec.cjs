@@ -827,3 +827,23 @@ test("Skyline catalog dynamic content repacks without overlap or trailing height
  await details.evaluate(el=>el.open=false);await expect.poll(geometry).toEqual([]);
  await expect.poll(async()=>Math.abs(await grid.evaluate(el=>el.getBoundingClientRect().height)-initial)).toBeLessThanOrEqual(4);
 });
+
+
+test("Side Sheet contextual triggers expose only their own expanded state and restore focus",async({page})=>{
+ await page.emulateMedia({reducedMotion:"reduce"});
+ await page.goto("/components/");
+ const sheet=page.locator("#side-sheet-demo");
+ for(const id of ["open","create","edit","history"]){
+  const trigger=page.locator("#side-sheet-demo-"+id);
+  await expect(trigger).toHaveAttribute("aria-expanded","false");
+  await trigger.click();
+  await expect(sheet).toBeVisible();
+  await expect(trigger).toHaveAttribute("aria-expanded","true");
+  await expect(page.locator('[aria-controls="side-sheet-demo"][aria-expanded="true"]')).toHaveCount(1);
+  await expect(sheet).toHaveCSS("animation-name","none");
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await expect(page.locator('[aria-controls="side-sheet-demo"][aria-expanded="true"]')).toHaveCount(0);
+ }
+});
