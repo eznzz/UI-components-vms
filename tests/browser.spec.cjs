@@ -410,7 +410,7 @@ test("responsive workspace at 320 through 3840 CSS pixels",async({page})=>{
  await page.goto("/");await page.evaluate(()=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:"light",appearance:"solid",typography:"standard",wallpaper:"midnight"})));await page.reload();
  const main=page.locator(".umds-shell-compact .main"),content=page.locator("#main-content"),chart=page.locator("#chart-area"),bell=page.locator(".umds-desktop-notifications");
  for(const width of [320,390,768,1024,1280,1440,1920,2560,3440,3840]){
-  await page.setViewportSize({width,height:900});await expect.poll(async()=>content.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(width<768?1:await main.evaluate(el=>el.clientWidth>=1600?4:el.clientWidth>=1152?3:el.clientWidth>=704?2:1));
+  await page.setViewportSize({width,height:900});await expect.poll(async()=>content.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(width<768?1:await content.evaluate(el=>{const c=getComputedStyle(el),root=parseFloat(getComputedStyle(document.documentElement).fontSize),gap=parseFloat(c.columnGap),w=el.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);return Math.max(1,Math.floor((w+gap)/(24*root+gap)));}));
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
   const c=await chart.boundingBox();expect(c.height).toBeLessThanOrEqual(225);expect(await chart.evaluate(el=>Math.abs(el.clientWidth-el.parentElement.clientWidth))).toBeLessThanOrEqual(2);
   await expect(page.locator(".umds-compact-title")).toHaveCSS("font-size","24px");
@@ -612,7 +612,7 @@ test("Liquid shell, catalog and floating surfaces have deliberate spacing",async
 
  await page.setViewportSize({width:2560,height:900});await page.goto("/components/");await expect(page.locator(".page")).toHaveAttribute("data-umds-packed","true");
  const packed=await page.locator(".page").evaluate(el=>({tracks:getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length,columnGap:getComputedStyle(el).columnGap,rowGap:getComputedStyle(el).rowGap,rows:[...el.querySelectorAll(":scope > .section")].every(x=>x.style.gridRowEnd.startsWith("span "))}));
- expect(packed.tracks).toBe(3);expect(packed.columnGap).toBe("12px");expect(packed.rowGap).toBe("0px");expect(packed.rows).toBe(true);
+ expect(packed.tracks).toBe(await page.locator(".page").evaluate(el=>{const c=getComputedStyle(el),root=parseFloat(getComputedStyle(document.documentElement).fontSize),gap=parseFloat(c.columnGap);return Math.max(1,Math.floor((el.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)+gap)/(24*root+gap)));}));expect(packed.columnGap).toBe("16px");expect(packed.rowGap).toBe("0px");expect(packed.rows).toBe(true);
 });
 
 test("packed geometry: no overlaps, bounded avoidable holes and preserved order",async({page})=>{
@@ -763,7 +763,7 @@ for(const outcome of ["conflict","uncertain"])test("Side Sheet "+outcome+" block
  await page.locator("#side-sheet-demo-edit").click();await expect(page.locator("#sheet-record-name")).toHaveValue("Контрольный узел A");await expect(save).toBeEnabled();
 });
 
-test("Skyline typography and effective scale preserve packing bounds",async({page})=>{
+test("Adaptive Grid typography and effective scale preserve packing bounds",async({page})=>{
  test.setTimeout(240000);
  for(const typography of ["small","standard","large"]){
   await page.goto("/");
@@ -774,7 +774,7 @@ test("Skyline typography and effective scale preserve packing bounds",async({pag
    for(const scale of [.8,1,1.25,1.5,1.75,2,1]){
     await page.setViewportSize({width:Math.round(1920/scale),height:Math.round(1080/scale)});
     await page.evaluate(()=>document.fonts.ready);
-    const active=1920/scale>=(path==="/"?768:1440);
+    const active=1920/scale>=768;
     if(active)await expect(grid).toHaveAttribute("data-umds-packed","true");else await expect(grid).not.toHaveAttribute("data-umds-packed","true");
     await expect.poll(()=>grid.evaluate(el=>{
      const items=[...el.children].filter(c=>!c.classList.contains("umds-liquid-sheet")).flatMap(c=>c.classList.contains("umds-dashboard-chart-grid")?[...c.children]:[c]).filter(c=>c.getBoundingClientRect().height>0);
@@ -1018,5 +1018,30 @@ test("Canonical KPI typography and geometry match across Dashboard and Component
   const a=await read(".umds-compact-kpis>.chart-kpi");await page.goto("/components/");const b=await read(".chart-kpi-grid>.chart-kpi");
   expect(a.font).toEqual(Array(6).fill(true));expect(b.font).toEqual(a.font);
   expect(a.cards).toHaveLength(4);expect(b.cards).toEqual(a.cards);
+ }
+});
+
+test("Adaptive Grid fills three-track dashboard chart band and aligns catalog groups",async({page})=>{
+ await page.goto("/");
+ let found=false;
+ for(const width of [1440,1536,1600,1664,1728]){
+  await page.setViewportSize({width,height:900});
+  const grid=page.locator("#main-content");await expect(grid).toHaveAttribute("data-umds-packed","true");
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  const n=await grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
+  if(n!==3)continue;
+  await expect.poll(()=>grid.evaluate(el=>{
+   const a=el.querySelector("#chart-donut").closest(".content__card"),b=el.querySelector("#chart-bar").closest(".content__card"),t=el.querySelector("#tasks"),o=el.querySelector("#objects");
+   const style=e=>getComputedStyle(e);
+   return {sameRow:style(a).gridRowStart===style(b).gridRowStart&&style(b).gridRowStart===style(t).gridRowStart,third:style(t).gridColumnStart==="3",before:!!(t.compareDocumentPosition(o)&Node.DOCUMENT_POSITION_FOLLOWING)};
+  })).toEqual({sameRow:true,third:true,before:true});found=true;break;
+ }
+ expect(found).toBe(true);
+ await page.setViewportSize({width:1920,height:900});await page.goto("/components/");
+ await expect(page.locator(".page")).toHaveAttribute("data-umds-packed","true");
+ for(const id of ["foundations","buttons","essentials"]){
+  const group=page.locator("#"+id);await expect(group).toHaveCSS("column-gap","16px");
+  const subgrid=await group.evaluate(el=>!CSS.supports("grid-template-columns","subgrid")||getComputedStyle(el).gridTemplateColumns.startsWith("subgrid"));
+  expect(subgrid).toBe(true);
  }
 });
