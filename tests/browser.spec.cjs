@@ -894,7 +894,8 @@ test("Side Sheet canonical controls validate and preserve switch changes",async(
  await expect(sheet.locator("#sheet-name-error")).not.toBeEmpty();
  await name.fill("Canonical QA");
  await expect(name).not.toHaveAttribute("aria-invalid","true");
- await toggle.check();
+ await sheet.locator("label.umds-switch").click();
+ await expect(toggle).toBeChecked();
  await save.click();
  await expect(sheet.locator("form")).toHaveAttribute("aria-busy","true");
  await expect(toggle).toBeDisabled();
@@ -902,7 +903,9 @@ test("Side Sheet canonical controls validate and preserve switch changes",async(
  await edit.click();
  await expect(name).toHaveValue("Canonical QA");
  await expect(toggle).toBeChecked();
- await toggle.uncheck();
+ await toggle.focus();
+ await page.keyboard.press("Space");
+ await expect(toggle).not.toBeChecked();
  await page.keyboard.press("Escape");
  await expect(sheet.getByRole("group",{name:"Несохранённые изменения"})).toBeVisible();
  await sheet.getByRole("button",{name:"Отменить изменения",exact:true}).click();
