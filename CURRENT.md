@@ -1,5 +1,9 @@
 # CURRENT — UMDS-kit Responsive Analytical Edition
 
+## PR #56 — verified CI checkpoint
+
+Exact head `2a7a187d1eb67c53181a2d544d90b02c8a234804`: static PASS; [Core](https://github.com/eznzz/UMDS-kit/actions/runs/46927595059) 261/261; [Candidate](https://github.com/eznzz/UMDS-kit/actions/runs/46927596325) 78/78; [Published](https://github.com/eznzz/UMDS-kit/actions/runs/46927595158) 66/66 (production only). Switch correction confirmed. Node deprecation warnings non-blocking. Native zoom, manual visual review and comparative performance remain pending; see docs/PERFORMANCE_ACCEPTANCE.md. No merge or stable release.
+
 ## PR #56 — Side Sheet checkpoint (2026-12-02)
 
 Exact head `1b13f55f539f57ceaa3bb16e771134c9cabb5056`: static PASS; [Core](https://github.com/eznzz/UMDS-kit/actions/runs/46903855754) 258/261; [Candidate](https://github.com/eznzz/UMDS-kit/actions/runs/46903855296) 78/78; [Published](https://github.com/eznzz/UMDS-kit/actions/runs/46903855490) 66/66 (production only). All three failures are the new Switch test targeting a visually hidden native input instead of its visible label. Exit modality tests passed. Correction exercises visible label and keyboard Space with checked-state assertions; pending CI. Native browser zoom 80–200%, manual visual review and comparative performance remain open. No merge or notification implementation.
