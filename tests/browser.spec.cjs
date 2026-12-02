@@ -644,3 +644,71 @@ test("packed geometry: no overlaps, bounded avoidable holes and preserved order"
   }),{message:path+" "+width+" avoidable holes"}).toEqual([]);
  }
 });
+
+for(const width of [390,1440])test("right-side data sheet focus, dismissal and geometry "+width,async({page})=>{
+ await page.setViewportSize({width,height:844});
+ await page.goto("/components/");
+ const button=page.locator("#side-sheet-demo-open"),sheet=page.locator("#side-sheet-demo");
+ await button.click();
+ await expect(sheet).toHaveJSProperty("open",true);
+ await expect(button).toHaveAttribute("aria-expanded","true");
+ await expect(page.locator("#side-sheet-demo-title")).toBeFocused();
+ const rect=await sheet.boundingBox();
+ expect(Math.abs(rect.x+rect.width-width)).toBeLessThanOrEqual(1);
+ if(width<600)expect(Math.abs(rect.width-width)).toBeLessThanOrEqual(1);
+ else expect(rect.width).toBeLessThanOrEqual(560);
+ await page.keyboard.press("Escape");
+ await expect(sheet).toBeHidden();
+ await expect(button).toHaveAttribute("aria-expanded","false");
+ await expect(button).toBeFocused();
+ await button.click();
+ await sheet.locator("[data-umds-sheet-close]").first().click();
+ await expect(sheet).toBeHidden();
+ await expect(button).toBeFocused();
+ if(width>600){
+  await button.click();
+  await page.mouse.click(12,200);
+  await expect(sheet).toBeHidden();
+  await expect(button).toBeFocused();
+ }
+});
+test("mobile header and Burger use static Liquid Glass without backdrop filters",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/");
+ await page.evaluate(()=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:"light",appearance:"liquid",typography:"standard",wallpaper:"midnight"})));
+ await page.reload();
+ const body=page.locator("body");
+ if(await body.getAttribute("data-liquid-capable")!=="true")test.skip(true,"Liquid material unsupported");
+ const visual=await page.locator(".umds-mobile-header").evaluate(header=>{
+  const burger=header.querySelector(".umds-mobile-burger"),a=getComputedStyle(header),b=getComputedStyle(burger);
+  return {headerImage:a.backgroundImage,burgerImage:b.backgroundImage,burgerShadow:b.boxShadow,burgerBackdrop:b.backdropFilter||"none",height:Math.round(header.getBoundingClientRect().height)};
+ });
+ expect(visual.headerImage).not.toBe("none");
+ expect(visual.burgerImage).not.toBe("none");
+ expect(visual.burgerShadow).not.toBe("none");
+ expect(visual.burgerBackdrop).toBe("none");
+ expect(visual.height).toBe(56);
+ const burger=page.locator("#umdsMobileBurger");
+ await burger.click();
+ await expect(page.locator("#sidebar")).toBeVisible();
+ await page.keyboard.press("Escape");
+ await expect(burger).toBeFocused();
+});
+test("Side Sheet close guard prevents losing pending edits",async({page})=>{
+ await page.goto("/components/");
+ await page.evaluate(()=>{
+  const d=document.createElement("dialog");
+  d.className="umds-side-sheet";
+  d.innerHTML='<header class="umds-side-sheet__header"><h2 data-umds-sheet-title>Pending</h2><button data-umds-sheet-close type="button">Close</button></header>';
+  document.body.append(d);
+  window.__guardedSheet=window.UMDSSideSheet.bind(d,{onBeforeClose:()=>false});
+  window.__guardedSheet.open();
+ });
+ const sheet=page.locator("dialog.umds-side-sheet").last();
+ await page.keyboard.press("Escape");
+ await expect(sheet).toHaveJSProperty("open",true);
+ await sheet.locator("[data-umds-sheet-close]").click();
+ await expect(sheet).toHaveJSProperty("open",true);
+ await page.evaluate(()=>window.__guardedSheet.destroy());
+ await expect(sheet).toBeHidden();
+});
