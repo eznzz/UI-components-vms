@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Mobile Liquid Glass and right-side data sheet (candidate)
+- Make the mobile top header and Burger/menu controls explicit static Liquid surfaces with opaque accessibility fallback.
+- Add a reusable native right-side details Side Sheet (read-only catalog specimen, Light/Dark/Liquid styles, focus restoration, outside click and Escape).
+- Document the VDMS interaction reference (read-only research), API and regression/visual QA requirements. No VDMS or consumer repository changes.
+
 ## Unreleased — Browser regression fixes
 - Make Liquid detached-tile radius rules win over the Unified content-sheet radius declaration.
 - Set an explicit Large typography fixture for the canonical role-reference test and cover Small, Standard and Large preference scales independently.
