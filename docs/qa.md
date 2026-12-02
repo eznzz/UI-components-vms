@@ -1,5 +1,9 @@
 # Release candidate QA — Responsive Analytical Edition
 
+## Active acceptance contract
+
+Use [Continuous Workspace](CONTINUOUS_WORKSPACE.md) for all geometry assertions. Test Full/Half/Third actual track widths, 916/1382 content breakpoints, 12/16/24 region padding, 24/32 row gap, 16 column/component gap, 8 field/header gap, 24 group/action spacing. Check no duplicate margins, tall neighbors, wrapping, bounded/intrinsic/fluid widths, 3 local tile tracks and 3072 shell cap. Compare Solid/Liquid computed geometry; require exact main CI and deployment, native zoom and owner review. Earlier Skyline or universal 900px expectations are superseded.
+
 ## Version checkpoints and history policy
 
 Owner proposal: use immutable approved version checkpoints instead of accumulating intermediate development narratives in active documentation. Main remains the sole active canonical branch. Each separately owner-approved version must pin an exact main commit via a Git tag and GitHub Release, record the test/deployment/visual evidence and preserve a restorable source snapshot. Never move an approved tag; corrections receive a new version. Use semantic versioning (major incompatible, minor compatible feature, patch compatible fix). A release checkpoint is not a substitute for an independent backup of repository and any external data. Historical PR/commit evidence stays in Git; active documents can be condensed after recording the approved checkpoint. Do not rewrite Git history or delete tags/releases. Delete obsolete branches only after confirming their contents are retained and obtaining explicit approval for cleanup. The initial version number and checkpoint SHA require a separate owner decision; do not infer a stable release from component acceptance.
