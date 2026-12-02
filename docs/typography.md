@@ -1,10 +1,17 @@
-# Typography — Universal Monitoring Design System Kit (Unified candidate)
+# Typography — Universal Monitoring Design System Kit (Unified typography)
+## Global typography conformity — owner approved
+
+A correction to component X (font family, size, weight, line height, spacing, geometry, material or state) must propagate through the shared canonical implementation to every instance of the same semantic type and variant in Dashboard, Components and Compact. Inventory all occurrences, remove conflicting page-specific duplicates, and verify computed styles and actual Inter delivery for relevant scripts and weights. Document legitimate variant/device/state exceptions; a CSS font-family declaration alone is insufficient. Shared KPI summary uses charts.css and shared label/value/caption roles, 12px padding, 8px gap and 8px radius. Shared standalone Hint uses symmetric 16px margins; gap-managed groups own spacing (no double margins). Shared Patterns use 16px group gaps. Font Awesome is icon-only. CDN delivery remains a limitation until local licensed Inter is integrated.
+
+`main` is the sole active development, canonical implementation and documentation branch of UMDS Kit. Commit changes directly to main, run CI against the exact main revision, verify GitHub Pages deployment, then perform owner visual acceptance on the published revision. No separate canonical/candidate branch or parallel preview implementation is required. Historical branches, PRs and candidate reports are archival evidence, not current instructions. Stable release tags and consumer synchronization still require explicit approval.
+
+
 
 Inter (SIL Open Font License) is the only downloaded text family. Arial is the only named system fallback; do not distribute Arial. Generic sans-serif is the final browser fallback, not a third named font. Font Awesome Free 6.5.2 is a separate icon-only asset. All text including code/previews uses the same font stack. The deprecated font-mono token is a read alias of font-body, not a separate font. Supported weights are 400, 500, 600, 700. Use semantic role tokens in [tokens.css](../tokens/tokens.css), with rem-based sizing. The following values assume a 16px root; do not lock the root font size or disable browser zoom.
 
-## Unified Typography candidate
+## Unified Typography
 
-Standard ladder: 12 / 14 / 16 / 20 / 24 / 32 CSS px at a 16px root. Small and Large remap six semantic scale anchors; Small merges caption/body at 12px and Large reaches 40px for Display/KPI. Fixed identity, rail, mobile input and numeric badge roles are documented exceptions. All roles and weights are preserved; the root remains Large for legacy consumers. The table gives size / line height in CSS px. Candidate values require browser and owner acceptance.
+Standard ladder: 12 / 14 / 16 / 20 / 24 / 32 CSS px at a 16px root. Small and Large remap six semantic scale anchors; Small merges caption/body at 12px and Large reaches 40px for Display/KPI. Fixed identity, rail, mobile input and numeric badge roles are documented exceptions. All roles and weights are preserved; the root remains Large for legacy consumers. The table gives size / line height in CSS px. Values are the current main implementation; release-level browser and visual verification remains required.
 
 | Role | Small size / line | Standard size / line | Large size / line | Weight |
 | --- | ---: | ---: | ---: | ---: |
