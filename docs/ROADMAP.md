@@ -1,5 +1,7 @@
 # Universal Monitoring Design System Kit — roadmap
 
+- Side Sheet interaction contract adopted in the Constitution: contextual CRUD/history, permission gates, modal focus, guarded cancel and uncertain-write reconciliation. PR #55 demo and existing tests do not certify full application-level mutation workflows; expand QA before integration.
+
 ## Active increment — PR #55
 
 - Side Sheet: right-side modal reference inspired by read-only VDMS review; static Liquid Glass, mobile full width, focus and dismissal contract.
