@@ -143,7 +143,10 @@ print("Canonical Select, uniform dashboard KPI and notification Glass checks pas
 liquid_css=(root/"components/liquid-motion.css").read_text()
 assert "body[data-umds-appearance=liquid]" in liquid_css
 assert "prefers-reduced-transparency:reduce" in liquid_css and "prefers-reduced-motion:reduce" in liquid_css
-assert "grid-auto-flow:row" in liquid_css and "grid-auto-flow:dense" not in liquid_css
+responsive = (root / "components/responsive.css").read_text()
+assert "grid-auto-flow:row" in responsive and "grid-auto-flow:dense" not in responsive
+assert "grid-auto-rows:var(--umds-space-1)" not in liquid_css
+assert "UMDSAdaptiveGrid" not in (root / "components/composition.js").read_text()
 assert (root/"workspace.html").is_file()
 assert "location.replace" in (root/"workspace.html").read_text()
 for p in ("index.html","compact.html","components/index.html"):
@@ -207,3 +210,7 @@ assert ".umds-shell-compact .umds-compact-kpis small{" not in (root/"components/
 assert not re.search(r"(?:^|})\s*\.hint\s*\{[^}]*margin-block\s*:", (root/"components/catalog.css").read_text())
 assert "margin-block:var(--umds-space-4)" in (root/"components/conformity.css").read_text()
 print("Shared component conformity checks passed")
+
+for name in ("index.html","compact.html","components/index.html"):
+    assert "adaptive-grid.js" not in (root/name).read_text()
+assert ".umds-toast:not(" in liquid_css and ".umds-file-preview-body" in liquid_css and ".umds-track:before" in liquid_css
