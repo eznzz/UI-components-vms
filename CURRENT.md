@@ -1,5 +1,9 @@
 # CURRENT — UMDS-kit Responsive Analytical Edition
 
+## Post-merge visual refinement — candidate
+
+Owner visual review identified missing Pietra indicator, duplicate catalog theme controls, footer alignment, rail styling/profile inset, chart-family whitespace and Side Sheet control/motion issues. Candidate branch `fix/post-merge-visual-refinement` addresses these incrementally. Separate Sparkline into an independent source-ordered packing tile before considering generalized backfill; retain no-overlap/order checks. Native zoom, manual acceptance and performance remain open. Notification System remains future scope.
+
 ## Active baseline — PR #55 merged (2026-12-02)
 
 PR #55 merged into main at `cf49ab563b19f418ae358488f3261a9fb40041ba` on 2026-12-02 with owner approval. Exact pre-merge head `e4a35b54d8fb63c689018a23481481e4444e879e`: [Foundations/Core Browser](https://github.com/eznzz/UMDS-kit/actions/runs/46876413622) static PASS and 243/243; [Candidate Visual](https://github.com/eznzz/UMDS-kit/actions/runs/46876413653) 78/78; [Published Pages](https://github.com/eznzz/UMDS-kit/actions/runs/46876413879) 66/66 (pre-merge production only). Total 387/387. No stable release or consumer certification implied.
