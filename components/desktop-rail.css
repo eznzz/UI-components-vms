@@ -8,3 +8,13 @@
 .umds-shell-compact .sidebar__logo-mark,.toc .sidebar__logo-mark{background:var(--umds-color-text);color:var(--umds-color-canvas);font-size:var(--umds-type-brand-mark-size);font-weight:var(--umds-type-brand-mark-weight);line-height:var(--umds-type-brand-mark-line);}
 .toc .umds-catalog-nav a i,.umds-shell-compact .sidebar__nav a .icon{width:auto;flex:0 0 auto;font-size:var(--umds-icon-sm)}
 }
+
+.toc>.eyebrow{text-align:center;align-self:stretch;white-space:normal;overflow-wrap:anywhere}
+@media(min-width:768px){
+ .umds-shell-compact:not([data-rail-mode=collapsed]){--sidebar-w:var(--umds-rail-expanded)}
+ body:has(.layout>.page) .layout{grid-template-columns:var(--umds-rail-expanded) minmax(0,1fr)}
+ .toc .umds-catalog-nav a{white-space:normal;word-break:normal;overflow-wrap:anywhere;flex-shrink:0}
+ .umds-shell-compact .sidebar{transition:width var(--umds-motion-open) var(--umds-motion-ease),background-color .2s,color .2s}
+ .umds-shell-compact[data-rail-mode=collapsed] .sidebar{transition-duration:var(--umds-motion-close),.2s,.2s}
+}
+@media(prefers-reduced-motion:reduce){.umds-shell-compact .sidebar,.umds-shell-compact[data-rail-mode=collapsed] .sidebar{transition:none}}
