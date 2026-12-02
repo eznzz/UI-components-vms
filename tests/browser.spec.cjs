@@ -1002,3 +1002,21 @@ test("Unified Spacing preserves symmetric Hint and gap-owned Shared Patterns",as
   await expect(page.locator("#pattern-delete")).toBeFocused();
  }
 });
+
+test("Canonical KPI typography and geometry match across Dashboard and Components",async({page})=>{
+ await page.setViewportSize({width:1280,height:900});
+ for(const typography of ["small","standard","large"])for(const theme of ["light","dark"]){
+  await page.goto("/");
+  await page.evaluate(p=>localStorage.setItem("umds-preferences:demo",JSON.stringify(p)),{theme,typography,appearance:"solid",wallpaper:"midnight"});await page.reload();
+  const read=async(selector)=>page.locator(selector).evaluateAll(async cards=>{
+   await document.fonts.ready;
+   const props=["fontFamily","fontSize","fontWeight","lineHeight","letterSpacing","fontVariantNumeric"];
+   const style=(el,keys)=>Object.fromEntries(keys.map(k=>[k,getComputedStyle(el)[k]]));
+   const font=await Promise.all([400,500,600].flatMap(w=>["Объекты","128"].map(async sample=>(await document.fonts.load(w+' 16px Inter',sample)).some(f=>f.family.replace(/["']/g,"")==="Inter"&&f.status==="loaded"))));
+   return {font,cards:cards.map(el=>({box:style(el,["rowGap","paddingTop","paddingRight","paddingBottom","paddingLeft","borderTopLeftRadius","alignContent"]),text:[...el.querySelectorAll(":scope > .chart-kpi-label,:scope > .kpi-value,:scope > small")].map(e=>style(e,props))}))};
+  });
+  const a=await read(".umds-compact-kpis>.chart-kpi");await page.goto("/components/");const b=await read(".chart-kpi-grid>.chart-kpi");
+  expect(a.font).toEqual(Array(6).fill(true));expect(b.font).toEqual(a.font);
+  expect(a.cards).toHaveLength(4);expect(b.cards).toEqual(a.cards);
+ }
+});
