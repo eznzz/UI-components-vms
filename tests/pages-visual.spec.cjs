@@ -77,7 +77,8 @@ for(const theme of ["light","dark"]){
    await openPage(page,"/");
    await expect(page.locator("#main-content")).toBeVisible();
    await expect(page.locator("#main-content > .umds-liquid-sheet")).toHaveCount(1);
-   await expect(page.locator("#umdsPrimaryNav")).toBeVisible();
+   if(width<768)await expect(page.locator("#umdsMobileBurger")).toBeVisible();
+   else await expect(page.locator("#umdsPrimaryNav")).toBeVisible();
 
    const metrics=await auditViewport(page);
    expect(metrics.bodyTheme).toBe(theme);
