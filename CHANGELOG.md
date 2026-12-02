@@ -1,5 +1,7 @@
 # Changelog
 
+- Document Side Sheet as a contextual record workspace using read-only VDMS methodology research: create/edit/history entry points, write safety, focus and lifecycle acceptance. No changes to VDMS and no merge.
+
 ## PR #55 — candidate, unreleased
 
 - Add Pietra Noctis Light/Dark 4K vector wallpapers and three-way wallpaper navigation.
