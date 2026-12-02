@@ -66,7 +66,6 @@ body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=uni
 body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page)>.umds-liquid-sheet{
  display:block;position:absolute;inset:0;z-index:-1;border-radius:inherit;background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim);pointer-events:none
 }
-/* The Liquid material changes only color and surface paint; permanent layout stays atomic. */
 body[data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.content__card,.panel,.chart-kpi,.umds-compact-kpis>div,[data-umds-glass-surface=card],.umds-data-grid,.data-table,.umds-data-grid thead,.data-table thead,.umds-data-group):not(.umds-dialog,.umds-confirm,.umds-notification-panel,.umds-notification-popup,.umds-menu-list,.umds-picker-list,.umds-context-list,.user-menu__dropdown,[data-umds-glass-surface=overlay],.umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *, .umds-menu-list *, .umds-picker-list *, .umds-context-list *, .user-menu__dropdown *){transition-property:color}
 body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page){
  --liquid-child:color-mix(in srgb,var(--umds-color-surface) calc(var(--umds-glass-kpi-opacity) * 100%),transparent);
