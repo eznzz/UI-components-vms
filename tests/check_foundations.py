@@ -128,7 +128,7 @@ assert ".umds-compact-footer" in liquid_css
 assert ".umds-notification-popup" in liquid_css and "background-color:var(--liquid-overlay)" in liquid_css
 print("Canonical Select, uniform dashboard KPI and notification Glass checks passed")
 
-# Liquid is separate from the existing static Optical stylesheet.
+# Liquid is the unified static material layer; the legacy Optical renderer is retired.
 liquid_css=(root/"components/liquid-motion.css").read_text()
 assert "body[data-umds-appearance=liquid]" in liquid_css
 assert "prefers-reduced-transparency:reduce" in liquid_css and "prefers-reduced-motion:reduce" in liquid_css
