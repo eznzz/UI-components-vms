@@ -1,5 +1,12 @@
 # Universal Monitoring Design System Kit — development rules
 
+## Active branch policy — mandatory
+
+`main` is the sole active development, canonical implementation and documentation branch of UMDS Kit. Commit changes directly to main, run CI against the exact main revision, verify GitHub Pages deployment, then perform owner visual acceptance on the published revision. No separate canonical/candidate branch or parallel preview implementation is required. Historical branches, PRs and candidate reports are archival evidence, not current instructions. Stable release tags and consumer synchronization still require explicit approval.
+
+A correction to component X (font family, size, weight, line height, spacing, geometry, material or state) must propagate through the shared canonical implementation to every instance of the same semantic type and variant in Dashboard, Components and Compact. Inventory all occurrences, remove conflicting page-specific duplicates, and verify computed styles and actual Inter delivery for relevant scripts and weights. Document legitimate variant/device/state exceptions; a CSS font-family declaration alone is insufficient. Shared KPI summary uses charts.css and shared label/value/caption roles, 12px padding, 8px gap and 8px radius. Shared standalone Hint uses symmetric 16px margins; gap-managed groups own spacing (no double margins). Shared Patterns use 16px group gaps. Font Awesome is icon-only. CDN delivery remains a limitation until local licensed Inter is integrated.
+
+
 Read [the constitution](docs/DESIGN_SYSTEM_CONSTITUTION.md), [Foundations](docs/foundations.md), [Typography](docs/typography.md), [Component standards](docs/components.md) and [Roadmap](docs/ROADMAP.md) before editing UI.
 
 Use canonical tokens, existing components and native semantics; preserve Light/Dark, accessibility, responsive behavior, existing class names and demo paths. Keep business logic and domain formatting outside the library. Do not duplicate the shell or introduce a new framework. Do not write to consumer projects without explicit scope. Document exceptions, tests and limitations in PRs. Update documentation, examples and changelog together. Do not claim untested behavior or WCAG compliance.
