@@ -1,6 +1,6 @@
 # Component Standards — Universal Monitoring Design System Kit v1.1 RC
 
-## Side Sheet — contextual record workspace (candidate)
+## Side Sheet — contextual record workspace (merged reference, RC)
 
 **When:** prefer Side Sheet for contextual Create, Create child, Edit, Details and read-only History initiated from a grid/catalog entry. Keep the underlying source visible (modal inert) and restore its focus on close. Avoid using Side Sheet for ordinary navigation, tiny inline edits, brief confirmations or complex multi-step pages. See the [normative interaction contract](DESIGN_SYSTEM_CONSTITUTION.md#side-sheet--contextual-record-workspace-normative-candidate-pr-55).
 
@@ -10,7 +10,7 @@
 
 ## Skyline scale and wallpaper acceptance
 
-The shared skyline packer invalidates cached spans when fractional track geometry, typography, DPR or spacing changes. The effective viewport matrix covers 80–200% on Dashboard and Components; it does not emulate native browser zoom. Pietra Noctis adds a grayscale 3840×2160 SVG pair to Midnight Depth and Aurora Flow. Static Glass remains filter-free. Candidate visual acceptance and native zoom review are required before merge.
+The shared skyline packer invalidates cached spans on viewport/grid width, typography, DPR or spacing changes and clears stale placement before measuring tracks. The effective viewport matrix covers 80–200% on Dashboard and Components; it does not emulate native browser zoom. Pietra Noctis adds a grayscale 3840×2160 SVG pair to Midnight Depth and Aurora Flow. Static Glass remains filter-free. PR #55 merged after 243/243 Core Browser and 78/78 Candidate Visual automated checks. Manual visual acceptance, native zoom and performance measurements remain post-merge tasks.
 
 
 All interactive components must support visible keyboard focus, semantic HTML, and readable text in both themes. The demos are examples, not production-certified accessibility implementations.
