@@ -15,7 +15,7 @@
    const active=dialog.ownerDocument.activeElement;
    opener=source&&typeof source.focus==="function"?source:active;
    dialog.showModal();
-   trigger?.setAttribute("aria-expanded","true");
+   opener?.setAttribute("aria-expanded","true");
    if(heading){
     if(!heading.hasAttribute("tabindex"))heading.tabIndex=-1;
     heading.focus({preventScroll:true});
@@ -29,8 +29,8 @@
    return true;
   }
   function closed(){
-   trigger?.setAttribute("aria-expanded","false");
    const previous=opener;
+   previous?.setAttribute("aria-expanded","false");
    opener=null;
    if(previous?.isConnected&&typeof previous.focus==="function")previous.focus({preventScroll:true});
    onClose();
@@ -68,6 +68,8 @@
    dialog.removeEventListener("keydown",keydown);
    dialog.removeEventListener("pointerdown",backdrop);
    if(dialog.open)dialog.close();
+   opener?.setAttribute("aria-expanded","false");
+   opener=null;
    trigger?.setAttribute("aria-expanded","false");
   }};
  }
