@@ -62,7 +62,6 @@ body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-notificati
 body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.sidebar__footer,.chart-panel:not(.content__card):not(.panel),.umds-chart){background:transparent;box-shadow:none}
 body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-desktop-notifications,.umds-mobile-notifications,.umds-mobile-burger,.umds-notification-trigger,.umds-rail-toggle):active{transform:scale(.97)}
 body[data-umds-appearance=liquid][data-liquid-capable=true] [data-umds-glass-surface=solid]{background:var(--umds-color-surface);background-image:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-shell-compact .sidebar{border-start-end-radius:var(--umds-radius-card);border-end-end-radius:var(--umds-radius-card)}
 body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page){position:relative;isolation:isolate;border-radius:var(--umds-radius-card)}
 body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page)>.umds-liquid-sheet{
  display:block;position:absolute;inset:0;z-index:-1;border-radius:inherit;background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim);pointer-events:none
@@ -103,8 +102,9 @@ body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=uni
  body:has(.layout>.page) .layout+footer{margin-block-start:var(--umds-space-4)}
 }
 
-/* Detached Liquid Glass tiles use one consistent radius on every corner. */
-body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(
+/* Unified radius: geometry follows the surface role, not the material.
+   Keep the same computed corners in Solid, Liquid and opaque fallback. */
+body[data-umds-layout=unified] :is(
  .umds-shell-compact .sidebar,
  .umds-shell-compact .content,
  .umds-shell-compact .umds-compact-footer,
@@ -112,19 +112,21 @@ body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=uni
  .layout>.page,
  .content__card,
  .panel,
+ [data-umds-glass-surface=card],
+ .umds-dialog,
+ .umds-confirm
+){border-radius:var(--umds-radius-card)}
+body[data-umds-layout=unified] :is(
  .chart-kpi,
  .umds-compact-kpis>div,
- [data-umds-glass-surface=card],
  .umds-notification-popup,
  .umds-notification-panel,
  .user-menu__dropdown,
  .umds-picker-list,
  .umds-menu-list,
- .umds-context-list,
- .umds-dialog,
- .umds-confirm
-){border-radius:var(--umds-radius-liquid-tile)}
-body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] > .layout + footer{border-radius:var(--umds-radius-liquid-tile)}
+ .umds-context-list
+){border-radius:var(--umds-radius-panel)}
+body[data-umds-layout=unified] > .layout + footer{border-radius:var(--umds-radius-card)}
 
 /* Mobile glass is a distinct nav tile and a separate readable Burger control.
    Material is static: never add a live backdrop-filter or a filter probe. */
@@ -134,7 +136,7 @@ body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=uni
   background-image:var(--umds-liquid-highlight);
   box-shadow:var(--umds-liquid-rim);
  }
- body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-shell-compact .umds-mobile-header{
+ .umds-shell-compact .umds-mobile-header{
   border-radius:0 0 var(--umds-radius-card) var(--umds-radius-card);
  }
  body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-mobile-burger,.umds-catalog-menu){
@@ -186,4 +188,4 @@ body.dark[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-wallp
 .catalog-footer a{display:inline-flex;align-items:center;min-height:var(--umds-touch-target);color:var(--umds-color-muted)}
 .header-actions .button{gap:var(--umds-space-2)}
 @media(max-width:767px){.layout>.catalog-footer{margin:var(--umds-space-4);padding:var(--umds-space-3)}}
-body[data-umds-appearance=liquid][data-liquid-capable=true] .layout>.catalog-footer{background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim);border-radius:var(--umds-radius-liquid-tile)}
+body[data-umds-appearance=liquid][data-liquid-capable=true] .layout>.catalog-footer{background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim)}
