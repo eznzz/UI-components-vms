@@ -14,7 +14,7 @@
 
   --umds-layout-gap: var(--umds-space-4);
   --umds-layout-column-min: 20rem;
-  --umds-layout-workspace-max: 160rem;
+  --umds-layout-workspace-max: 3072px;
   --umds-chart-block-size: 14rem;
   --umds-chart-spark-block-size: 4rem;
   --umds-chart-max-inline: 40rem;
@@ -22,7 +22,7 @@
   --umds-chart-category-inline: 6rem;
   --umds-chart-axis-inline: 4rem;
   --umds-chart-donut-inline: 20rem;
-  --umds-form-field-max: 28rem;
+  --umds-form-field-max: 400px;
   --umds-floating-min: 20.625rem;
   --umds-floating-max: 30rem;
   --umds-floating-padding: var(--umds-space-5);
