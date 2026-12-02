@@ -187,7 +187,6 @@
   --umds-glass-wallpaper-wash: 25%;
   --umds-glass-muted-ratio: 65%;
   --umds-glass-rim: inset 0 1px 0 rgba(255,255,255,.92), inset 1px 0 0 rgba(255,255,255,.65), inset -1px -1px 0 rgba(48,71,109,.24);
-  --umds-glass-wallpaper-blur: 16px;
   --umds-color-disabled-text: #626B79;
   --umds-color-inactive-module: #78818F;
   --umds-color-overlay: rgba(18,20,24,.65);
