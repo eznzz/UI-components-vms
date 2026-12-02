@@ -1,20 +1,21 @@
-/* Unified Flat UI with optional Liquid Glass: canonical material, motion and composition. */
+/* Unified Flat UI with optional high-performance Liquid Glass. Static artwork only. */
 @media(min-width:768px){
  .umds-shell-compact .content[data-umds-packed=true],.page[data-umds-packed=true]{grid-auto-rows:var(--umds-space-1);row-gap:0;align-items:start;grid-auto-flow:row}
+ body:has(.layout>.page) .layout>.page[data-umds-packed=true]{column-gap:var(--umds-space-3);row-gap:0}
 }
 @media(min-width:90rem){.page[data-umds-packed=true]>footer{grid-column:1/-1}}
-body:has(.layout>.page) .toc{padding:var(--umds-space-3);gap:var(--umds-space-1);border:0;border-radius:var(--umds-radius-card)}
+body:has(.layout>.page) .toc{padding:var(--umds-space-3);gap:var(--umds-space-2);border:0;border-radius:var(--umds-radius-card)}
 .toc .umds-catalog-nav{display:flex;flex-direction:column;gap:var(--umds-space-1);min-inline-size:0}
-.toc .umds-catalog-nav a{display:flex;align-items:center;gap:var(--umds-space-2);min-height:var(--umds-control-lg);padding:var(--umds-space-2);color:var(--umds-color-text);border-radius:var(--umds-radius-control);font-size:var(--umds-type-navigation-size);font-weight:var(--umds-type-navigation-weight);line-height:var(--umds-type-navigation-line);white-space:normal;overflow-wrap:anywhere}
-.toc .umds-catalog-nav a i{font-size:var(--umds-icon-sm);color:var(--umds-color-muted);width:var(--umds-icon-sm);text-align:center;flex-shrink:0}
-.toc .umds-catalog-nav a[aria-current=location]{background:var(--umds-color-primary);color:var(--umds-color-on-primary);font-weight:var(--umds-type-navigation-active-weight)}
+.toc .umds-catalog-nav a{display:flex;align-items:center;gap:var(--umds-space-3);min-height:var(--umds-control-lg);padding:var(--umds-space-2) var(--umds-space-3);color:var(--umds-color-text);border-radius:var(--umds-radius-control);font-size:var(--umds-type-rail-size);font-weight:var(--umds-type-rail-weight);line-height:var(--umds-type-rail-line);white-space:normal;overflow-wrap:anywhere;text-decoration:none}
+.toc .umds-catalog-nav a i{font-size:var(--umds-icon-sm);color:var(--umds-color-muted);width:var(--umds-rail-count-slot);text-align:center;flex:0 0 var(--umds-rail-count-slot)}
+.toc .umds-catalog-nav a[aria-current=location]{background:var(--umds-color-primary);color:var(--umds-color-on-primary);font-size:var(--umds-type-rail-active-size);font-weight:var(--umds-type-rail-active-weight);line-height:var(--umds-type-rail-active-line)}
 .toc .umds-catalog-nav a[aria-current=location] i{color:inherit}
 .toc .umds-catalog-nav a[aria-current=location]:hover{background:var(--umds-color-primary-hover)}
 .toc .umds-catalog-nav a:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:-2px}
 .toc .umds-catalog-nav a[aria-current=location]:focus-visible{outline-color:var(--umds-color-on-primary)}
 .umds-catalog-menu{display:none}
 @media(max-width:767px){
- body:has(.layout>.page) .toc{display:flex;position:static;flex-direction:column;white-space:normal;max-height:none;overflow:visible;margin:var(--umds-space-2) var(--umds-space-4)}
+ body:has(.layout>.page) .toc{display:flex;position:static;flex-direction:column;white-space:normal;max-height:none;overflow:visible;margin:var(--umds-space-3) var(--umds-space-4)}
  .umds-catalog-menu{display:flex;align-items:center;gap:var(--umds-space-2);min-height:var(--umds-touch-target);width:100%;font:inherit;color:var(--umds-color-text);background:transparent;border:0;text-align:start}
  .toc .umds-catalog-nav{max-height:min(65dvh,32rem);overflow:auto}
  .toc .umds-catalog-menu[aria-expanded=false]+.umds-catalog-nav{display:none}
@@ -27,7 +28,6 @@ body:has(.layout>.page) .toc{padding:var(--umds-space-3);gap:var(--umds-space-1)
 @keyframes umds-overlay-in{from{opacity:0}to{opacity:1}}
 @keyframes umds-floating-in{from{opacity:0;translate:0 var(--umds-space-1)}to{opacity:1;translate:none}}
 .umds-notification-popup:not([hidden]),.umds-notification-panel:not([hidden]),.user-menu.open .user-menu__dropdown,.umds-menu-list:not([hidden]),.umds-picker-list:not([hidden]),.umds-dialog[open],.umds-confirm[open]{animation:umds-floating-in var(--umds-motion-popover) var(--umds-motion-ease) both}
-/* Keep anchored notification geometry stationary throughout its fade. */
 .umds-notification-popup:not([hidden]){animation-name:umds-overlay-in}
 .umds-shell-compact #umdsThemePanel:not([hidden]){animation:umds-floating-in var(--umds-motion-settings) var(--umds-motion-ease) both}
 @media(prefers-reduced-motion:reduce){
@@ -36,81 +36,72 @@ body:has(.layout>.page) .toc{padding:var(--umds-space-3);gap:var(--umds-space-1)
 }
 body[data-umds-layout=unified] .toc{background-color:var(--umds-color-surface-subtle)}
 .umds-liquid-sheet{display:none;pointer-events:none}
-/* Capability and concrete filter declarations are resolved by composition.js from canonical tokens.
-   Role markers preserve the original rule order, selectors and specificity. */
-  body[data-umds-appearance=liquid][data-liquid-capable=true]{
-   --liquid-wall:url("../assets/glass/midnight-depth-light.webp");
-   --liquid-nav:color-mix(in srgb,var(--umds-color-surface) var(--umds-liquid-nav-tint),transparent);
-   --liquid-card:color-mix(in srgb,var(--umds-color-surface) var(--umds-liquid-card-tint),transparent);
-   --liquid-overlay:color-mix(in srgb,var(--umds-color-surface) var(--umds-liquid-overlay-tint),transparent);
-   isolation:isolate;background-color:var(--umds-color-canvas);
-  }
-  body.dark[data-umds-appearance=liquid][data-liquid-capable=true]{--liquid-wall:url("../assets/glass/midnight-depth-dark.webp")}
-  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-wallpaper=prism]{--liquid-wall:url("../assets/glass/prism-glass-light.webp")}
-  body.dark[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-wallpaper=prism]{--liquid-wall:url("../assets/glass/prism-glass-dark.webp")}
-  body[data-umds-appearance=liquid][data-liquid-capable=true]>.umds-wallpaper-layer{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(color-mix(in srgb,var(--umds-color-canvas) var(--umds-glass-wallpaper-wash),transparent),color-mix(in srgb,var(--umds-color-canvas) var(--umds-glass-wallpaper-wash),transparent)),var(--liquid-wall);background-size:cover;background-position:center}
-  body[data-umds-appearance=liquid][data-liquid-capable=true] .app{background:transparent}
-  body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-wallpaper-preview{background-image:var(--liquid-wall);background-size:cover;background-position:center}
-  body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.sidebar,.toc,.umds-mobile-header,.topbar,.site-header,.umds-desktop-notifications,.umds-mobile-notifications){
-   background-color:var(--liquid-nav);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim);
-   --liquid-filter-role: navigation;
-  }
-  /* Keep fixed descendants viewport-relative: blur the chrome's pseudo layer, not its containing box. */
-  body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.sidebar,.umds-mobile-header,.site-header,.topbar){backdrop-filter:none;-webkit-backdrop-filter:none;isolation:isolate}
-  body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.sidebar,.umds-mobile-header,.site-header,.topbar)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;--liquid-filter-role: navigation}
-  body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.content__card,.panel,.umds-compact-footer){background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim)}
-  body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-notification-popup,.umds-notification-panel,.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,.umds-dialog,.umds-confirm):not([data-umds-glass-surface=solid]),
-  body[data-umds-appearance=liquid][data-liquid-capable=true] #umdsPopupActions.umds-menu-list:not([data-umds-glass-surface=solid]){
-   background-color:var(--liquid-overlay);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim),var(--umds-shadow-popover);
-   --liquid-filter-role: overlay;
-  }
-  body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-notification-popup,.umds-notification-center-popup) .umds-notification-grid{background:transparent}
-  body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.sidebar__footer,.chart-panel:not(.content__card):not(.panel),.umds-chart){background:transparent;box-shadow:none}
-  body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-desktop-notifications,.umds-mobile-notifications,.umds-mobile-burger,.umds-notification-trigger,.umds-rail-toggle):active{transform:scale(.97)}
-  body[data-umds-appearance=liquid][data-liquid-capable=true] [data-umds-glass-surface=solid]{background:var(--umds-color-surface);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-  body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-shell-compact .sidebar{border-start-end-radius:var(--umds-radius-card);border-end-end-radius:var(--umds-radius-card)}
-  /* One real decorative optical sheet (WebKit pseudo-element compatibility).
-     Absolute, noninteractive and outside grid flow; the parent is never filtered. */
-  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page){position:relative;isolation:isolate;border-radius:var(--umds-radius-card)}
-  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page)>.umds-liquid-sheet{
-   display:block;position:absolute;inset:0;z-index:-1;border-radius:inherit;background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim);
-   --liquid-filter-role: navigation;pointer-events:none
-  }
-  /* Material changes are atomic, including Solid islands and capability fallback.
-     Override the legacy card background transition without touching interactive controls
-     or temporary overlay motion. Keep permanent material changes atomic. */
-  body[data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.content__card,.panel,.chart-kpi,.umds-compact-kpis>div,[data-umds-glass-surface=card],.umds-data-grid,.data-table,.umds-data-grid thead,.data-table thead,.umds-data-group):not(.umds-dialog,.umds-confirm,.umds-notification-panel,.umds-notification-popup,.umds-menu-list,.umds-picker-list,.umds-context-list,.user-menu__dropdown,[data-umds-glass-surface=overlay],.umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *, .umds-menu-list *, .umds-picker-list *, .umds-context-list *, .user-menu__dropdown *, [data-umds-glass-surface=overlay] *){transition-property:color}
-  /* Owner-approved nested optical material: one live backdrop sheet only.
-     Reuse the canonical nested 32% tint and inset rim, never add a filter.
-     Keep plots, chart-only wrappers and popup feeds transparent. */
-  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page){
-   --liquid-child:color-mix(in srgb,var(--umds-color-surface) calc(var(--umds-glass-kpi-opacity) * 100%),transparent);
-   --liquid-child-kpi:color-mix(in srgb,var(--umds-color-surface-subtle) calc(var(--umds-glass-kpi-opacity) * 100%),transparent);
-  }
-  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.content__card,.panel,.chart-kpi,.umds-compact-kpis>div,[data-umds-glass-surface=card]):not([data-umds-glass-surface=solid], [data-umds-glass-surface=solid] *, [data-umds-glass-surface=overlay], [data-umds-glass-surface=overlay] *, .umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *, .umds-menu-list *, .umds-picker-list *, .umds-context-list *, .user-menu__dropdown *){
-   background-color:var(--liquid-child);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-glass-rim)
-  }
-  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.chart-kpi,.umds-compact-kpis>div):not([data-umds-glass-surface=solid], [data-umds-glass-surface=solid] *, [data-umds-glass-surface=overlay] *, .umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *){background-color:var(--liquid-child-kpi)}
-  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.umds-data-grid,.data-table):not([data-umds-glass-surface=solid], [data-umds-glass-surface=solid] *, [data-umds-glass-surface=overlay] *, .umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *){background-color:var(--liquid-child)}
-  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.umds-data-grid,.data-table):not([data-umds-glass-surface=solid], [data-umds-glass-surface=solid] *, [data-umds-glass-surface=overlay] *, .umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *) :is(thead,.umds-data-group){background-color:var(--liquid-child-kpi)}
-  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.umds-chart,.chart-panel:not(.content__card):not(.panel)):not([data-umds-glass-surface=solid], [data-umds-glass-surface=solid] *){background:transparent;box-shadow:none}
-  body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) [data-umds-glass-surface=solid] :is(.content__card,.panel,.chart-kpi,.umds-compact-kpis>div,.umds-data-grid,.data-table){background-color:var(--umds-color-surface);background-image:none;box-shadow:none}
+body[data-umds-appearance=liquid][data-liquid-capable=true]{
+ --liquid-wall:url("../assets/glass/midnight-depth-light.svg");
+ --liquid-nav:color-mix(in srgb,var(--umds-color-surface) var(--umds-liquid-nav-tint),transparent);
+ --liquid-card:color-mix(in srgb,var(--umds-color-surface) var(--umds-liquid-card-tint),transparent);
+ --liquid-overlay:color-mix(in srgb,var(--umds-color-surface) var(--umds-liquid-overlay-tint),transparent);
+ isolation:isolate;background-color:var(--umds-color-canvas)
+}
+body.dark[data-umds-appearance=liquid][data-liquid-capable=true]{--liquid-wall:url("../assets/glass/midnight-depth-dark.svg")}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-wallpaper=aurora]{--liquid-wall:url("../assets/glass/aurora-flow-light.svg")}
+body.dark[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-wallpaper=aurora]{--liquid-wall:url("../assets/glass/aurora-flow-dark.svg")}
+body[data-umds-appearance=liquid][data-liquid-capable=true]>.umds-wallpaper-layer{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(color-mix(in srgb,var(--umds-color-canvas) var(--umds-glass-wallpaper-wash),transparent),color-mix(in srgb,var(--umds-color-canvas) var(--umds-glass-wallpaper-wash),transparent)),var(--liquid-wall);background-size:cover;background-position:center}
+body[data-umds-appearance=liquid][data-liquid-capable=true] .app{background:transparent}
+body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-wallpaper-preview{background-image:var(--liquid-wall);background-size:cover;background-position:center}
+body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.sidebar,.toc,.umds-mobile-header,.topbar,.site-header,.umds-desktop-notifications,.umds-mobile-notifications){
+ background-color:var(--liquid-nav);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim)
+}
+body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.content__card,.panel,.umds-compact-footer){background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim)}
+body[data-umds-appearance=liquid][data-liquid-capable=true] > .layout + footer{background-color:var(--liquid-nav);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim)}
+body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-notification-popup,.umds-notification-panel,.user-menu__dropdown,.umds-picker-list,.umds-menu-list,.umds-context-list,.umds-dialog,.umds-confirm):not([data-umds-glass-surface=solid]),
+body[data-umds-appearance=liquid][data-liquid-capable=true] #umdsPopupActions.umds-menu-list:not([data-umds-glass-surface=solid]){
+ background-color:var(--liquid-overlay);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim),var(--umds-shadow-popover)
+}
+body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-notification-popup,.umds-notification-center-popup) .umds-notification-grid{background:transparent}
+body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.sidebar__footer,.chart-panel:not(.content__card):not(.panel),.umds-chart){background:transparent;box-shadow:none}
+body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-desktop-notifications,.umds-mobile-notifications,.umds-mobile-burger,.umds-notification-trigger,.umds-rail-toggle):active{transform:scale(.97)}
+body[data-umds-appearance=liquid][data-liquid-capable=true] [data-umds-glass-surface=solid]{background:var(--umds-color-surface);background-image:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-shell-compact .sidebar{border-start-end-radius:var(--umds-radius-card);border-end-end-radius:var(--umds-radius-card)}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page){position:relative;isolation:isolate;border-radius:var(--umds-radius-card)}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page)>.umds-liquid-sheet{
+ display:block;position:absolute;inset:0;z-index:-1;border-radius:inherit;background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim);pointer-events:none
+}
+body[data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.content__card,.panel,.chart-kpi,.umds-compact-kpis>div,[data-umds-glass-surface=card],.umds-data-grid,.data-table,.umds-data-grid thead,.data-table thead,.umds-data-group):not(.umds-dialog,.umds-confirm,.umds-notification-panel,.umds-notification-popup,.umds-menu-list,.umds-picker-list,.umds-context-list,.user-menu__dropdown,[data-umds-glass-surface=overlay],.umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *, .umds-menu-list *, .umds-picker-list *, .umds-context-list *, .user-menu__dropdown *){transition-property:color}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page){
+ --liquid-child:color-mix(in srgb,var(--umds-color-surface) calc(var(--umds-glass-kpi-opacity) * 100%),transparent);
+ --liquid-child-kpi:color-mix(in srgb,var(--umds-color-surface-subtle) calc(var(--umds-glass-kpi-opacity) * 100%),transparent)
+}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.content__card,.panel,.chart-kpi,.umds-compact-kpis>div,[data-umds-glass-surface=card]):not([data-umds-glass-surface=solid], [data-umds-glass-surface=solid] *, [data-umds-glass-surface=overlay], [data-umds-glass-surface=overlay] *, .umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *, .umds-menu-list *, .umds-picker-list *, .umds-context-list *, .user-menu__dropdown *){
+ background-color:var(--liquid-child);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-glass-rim)
+}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.chart-kpi,.umds-compact-kpis>div):not([data-umds-glass-surface=solid], [data-umds-glass-surface=solid] *, [data-umds-glass-surface=overlay] *, .umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *){background-color:var(--liquid-child-kpi)}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.umds-data-grid,.data-table):not([data-umds-glass-surface=solid], [data-umds-glass-surface=solid] *, [data-umds-glass-surface=overlay] *, .umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *){background-color:var(--liquid-child)}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.umds-data-grid,.data-table):not([data-umds-glass-surface=solid], [data-umds-glass-surface=solid] *, [data-umds-glass-surface=overlay] *, .umds-dialog *, .umds-confirm *, .umds-notification-panel *, .umds-notification-popup *) :is(thead,.umds-data-group){background-color:var(--liquid-child-kpi)}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) :is(.umds-chart,.chart-panel:not(.content__card):not(.panel)):not([data-umds-glass-surface=solid], [data-umds-glass-surface=solid] *){background:transparent;box-shadow:none}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.umds-shell-compact .content,.layout>.page) [data-umds-glass-surface=solid] :is(.content__card,.panel,.chart-kpi,.umds-compact-kpis>div,.umds-data-grid,.data-table){background-color:var(--umds-color-surface);background-image:none;box-shadow:none}
 @media(prefers-reduced-motion:reduce){body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-desktop-notifications,.umds-mobile-notifications,.umds-mobile-burger,.umds-notification-trigger,.umds-rail-toggle):active{transform:none}}
-
-@media (prefers-reduced-transparency:reduce){body[data-umds-appearance=liquid]>.umds-wallpaper-layer{display:none;background-image:none}}
-
-
-/* Opaque technical fallback: no wallpaper, filter, highlight or rim. */
+@media(prefers-reduced-transparency:reduce){body[data-umds-appearance=liquid]>.umds-wallpaper-layer{display:none;background-image:none}}
 body>.umds-wallpaper-layer{display:none;background-image:none}
 body[data-umds-appearance=liquid][data-liquid-capable=true]>.umds-wallpaper-layer{display:block}
 @media(prefers-reduced-transparency:reduce){body[data-umds-appearance=liquid][data-liquid-capable=true]>.umds-wallpaper-layer{display:none;background-image:none}}
-
-.site-header .header-actions>label{display:flex;align-items:center;gap:var(--umds-space-1)}
-@media(max-width:767px){.site-header .header-actions>label>span{display:none}.site-header .header-actions{gap:var(--umds-space-1)}.site-header .header-actions>#theme-toggle{display:none}}
-
-/* Catalog controls remain available on narrow screens. */
-.site-header .header-actions>.umds-switch{display:flex;align-items:center;gap:var(--umds-space-2);min-height:var(--umds-touch-target)}
-@media(max-width:767px){.site-header{height:auto;min-height:68px;flex-wrap:wrap;padding-block:var(--umds-space-2)}.site-header .header-actions{flex-wrap:wrap}}
+@media(min-width:768px){
+ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-shell-compact{gap:var(--umds-space-4)}
+ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-shell-compact .main{gap:var(--umds-space-4)}
+}
+@media(max-width:767px){
+ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-shell-compact{row-gap:var(--umds-space-3)}
+ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-shell-compact .main{gap:var(--umds-space-3)}
+}
+body:has(.layout>.page) .layout{gap:var(--umds-space-4);margin-block:var(--umds-space-4) var(--umds-space-6)}
+body:has(.layout>.page) .layout+footer{margin-block-start:var(--umds-space-4)}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(.layout>.toc,.layout>.page),body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] > .layout + footer{border-radius:var(--umds-radius-card)}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] .layout>.toc,body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] > .layout + footer{background-color:var(--liquid-nav);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim)}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] .layout>.page{background:transparent;box-shadow:none}
+@media(max-width:767px){
+ body:has(.layout>.page) .layout{display:block;margin-block:var(--umds-space-3) var(--umds-space-4)}
+ body:has(.layout>.page) .layout+footer{margin-block-start:var(--umds-space-4)}
+}
 
 /* Detached Liquid Glass tiles use one consistent radius on every corner. */
 body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] :is(
@@ -133,3 +124,4 @@ body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=uni
  .umds-dialog,
  .umds-confirm
 ){border-radius:var(--umds-radius-liquid-tile)}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] > .layout + footer{border-radius:var(--umds-radius-liquid-tile)}

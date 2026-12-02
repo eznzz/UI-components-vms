@@ -37,3 +37,6 @@
 .umds-chart:not(.sparkline){max-block-size:var(--umds-chart-block-size)}
 .chart-grid>.panel[data-chart-layout=compact],.umds-shell-compact .content__card[data-chart-layout=compact]{inline-size:100%;max-inline-size:var(--umds-chart-max-inline);justify-self:start}
 .chart-grid>.panel[data-chart-layout=full]{grid-column:1/-1}
+
+/* Numeric KPI values use the same canonical Inter stack as every other text role. */
+.chart-kpi .kpi-value{font-family:var(--umds-font-body)}

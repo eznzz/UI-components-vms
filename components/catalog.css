@@ -129,3 +129,31 @@ body{color-scheme:light;font-size:var(--umds-type-body-size);font-weight:var(--u
 :where(code,pre,kbd,samp){font-family:var(--umds-font-body)}
 .data-table [data-numeric],.chart-panel details [data-numeric]{font-variant-numeric:tabular-nums;text-align:end}
 .data-table .sort-control{font:inherit}
+
+/* Catalog navigation mirrors the Dashboard sidebar, including the brand rail and active item. */
+.toc{min-width:0;background:var(--umds-color-surface-subtle);border-radius:var(--umds-radius-card);padding:var(--umds-space-4);gap:var(--umds-space-3)}
+.toc .sidebar__logo{display:flex;align-items:center;justify-content:flex-start;gap:var(--umds-space-3);padding:var(--umds-space-2) var(--umds-space-1);margin:0 0 var(--umds-space-2);border:0}
+.toc .sidebar__logo-mark{display:grid;place-items:center;flex:0 0 var(--umds-control-lg);width:var(--umds-control-lg);height:var(--umds-control-lg);border-radius:var(--umds-radius-control);background:var(--umds-color-text);color:var(--umds-color-canvas);font-size:var(--umds-type-brand-mark-size);font-weight:var(--umds-type-brand-mark-weight);line-height:var(--umds-type-brand-mark-line)}
+.toc .sidebar__logo-text{color:var(--umds-color-text);font-size:var(--umds-type-brand-size);font-weight:var(--umds-type-brand-weight);line-height:var(--umds-type-brand-line);letter-spacing:0}
+.toc .umds-catalog-nav{display:flex;flex-direction:column;gap:var(--umds-space-1);min-inline-size:0}
+.toc .umds-catalog-nav a{display:flex;align-items:center;gap:var(--umds-space-3);min-height:var(--umds-control-lg);padding:var(--umds-space-2) var(--umds-space-3);color:var(--umds-color-text);border-radius:var(--umds-radius-control);font-size:var(--umds-type-rail-size);font-weight:var(--umds-type-rail-weight);line-height:var(--umds-type-rail-line);text-decoration:none;white-space:normal;overflow-wrap:anywhere;transition:background-color .12s ease,color .12s ease}
+.toc .umds-catalog-nav a i{width:var(--umds-rail-count-slot);flex:0 0 var(--umds-rail-count-slot);font-size:var(--umds-icon-sm);text-align:center;color:var(--umds-color-muted)}
+.toc .umds-catalog-nav a:hover{background:var(--umds-color-surface);color:var(--umds-color-text)}
+.toc .umds-catalog-nav a[aria-current=location],.toc .umds-catalog-nav a[aria-current=location]:hover{background:var(--umds-color-primary);color:var(--umds-color-on-primary);font-size:var(--umds-type-rail-active-size);font-weight:var(--umds-type-rail-active-weight);line-height:var(--umds-type-rail-active-line)}
+.toc .umds-catalog-nav a[aria-current=location] i{color:inherit}
+.toc .umds-catalog-nav a:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:-2px}
+.toc .umds-catalog-nav a[aria-current=location]:focus-visible{outline-color:var(--umds-color-on-primary)}
+.umds-catalog-menu{display:none}
+.layout{column-gap:var(--umds-layout-gap);row-gap:var(--umds-layout-gap)}
+.layout+footer{margin:var(--umds-space-4) auto var(--umds-space-8);padding:var(--umds-space-5) var(--umds-space-6);max-width:var(--umds-layout-workspace-max);width:100%;border-radius:var(--umds-radius-card)}
+@media(max-width:767px){
+ .toc{margin:var(--umds-space-3) var(--umds-space-4);padding:var(--umds-space-3);gap:var(--umds-space-2)}
+ .toc .sidebar__logo{margin:0}
+ .umds-catalog-menu{display:flex;align-items:center;gap:var(--umds-space-2);min-height:var(--umds-touch-target);width:100%;padding:0 var(--umds-space-2);font:inherit;color:var(--umds-color-text);background:transparent;border:0;text-align:start;border-radius:var(--umds-radius-control)}
+ .umds-catalog-menu:hover{background:var(--umds-color-surface)}
+ .toc .umds-catalog-nav{max-height:min(65dvh,32rem);overflow:auto}
+ .toc .umds-catalog-menu[aria-expanded=false]+.umds-catalog-nav{display:none}
+ .layout+footer{margin:var(--umds-space-4) var(--umds-space-4) var(--umds-space-6);width:auto;padding:var(--umds-space-4)}
+}
+
+.layout+footer{background:var(--umds-color-surface)}

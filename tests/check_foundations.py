@@ -80,14 +80,16 @@ assert '--umds-rail-collapsed: 56px;' in tokens
 assert '--umds-rail-label-width: var(--umds-rail-expanded);' in tokens
 assert aliases.get('--vms-rail-label-width') == '--umds-rail-label-width'
 
-# Glass wallpaper assets must exist and remain optimized; never accept a broken image URL.
-for name in ("midnight-depth-light", "midnight-depth-dark", "prism-glass-light", "prism-glass-dark"):
-    wallpaper = root / "assets/glass" / (name + ".webp")
+# Four self-contained 4K SVG wallpapers keep the Liquid background crisp without raster blur work.
+for name in ("midnight-depth-light", "midnight-depth-dark", "aurora-flow-light", "aurora-flow-dark"):
+    wallpaper = root / "assets/glass" / (name + ".svg")
     assert wallpaper.is_file(), f"Missing required wallpaper: {wallpaper}"
-    data = wallpaper.read_bytes()
-    assert 0 < len(data) <= 350000, (wallpaper, len(data))
-    assert data[:4] == b"RIFF" and data[8:12] == b"WEBP", wallpaper
-print("Glass wallpaper asset checks passed")
+    svg = wallpaper.read_text()
+    assert 'width="3840" height="2160" viewBox="0 0 3840 2160"' in svg, wallpaper
+    assert "<svg " in svg and "</svg>" in svg and "http://" not in svg.replace('xmlns="http://www.w3.org/2000/svg"', "")
+assert not list((root / "assets/glass").glob("prism-glass-*"))
+assert not list((root / "assets/glass").glob("*.webp"))
+print("4K Liquid wallpaper asset checks passed")
 
 # Retired Optical renderer and derivatives must not return.
 assert not (root / "components/glass.css").exists()
@@ -95,8 +97,9 @@ assert not (root / "scripts/prepare_glass_wallpapers.py").exists()
 assert not list((root / "assets/glass").glob("*-soft.webp"))
 liquid_css=(root/"components/liquid-motion.css").read_text()
 assert "border-radius:var(--umds-radius-liquid-tile)" in liquid_css
-for name in ("midnight-depth-light","midnight-depth-dark","prism-glass-light","prism-glass-dark"):
-    assert name + ".webp" in liquid_css
+for name in ("midnight-depth-light","midnight-depth-dark","aurora-flow-light","aurora-flow-dark"):
+    assert name + ".svg" in liquid_css
+assert "prism-glass" not in liquid_css
 for filename in ("index.html", "compact.html"):
     html = (root / filename).read_text()
     sidebar = html.split('<aside class="sidebar"', 1)[1].split("</aside>", 1)[0]
@@ -125,7 +128,7 @@ assert ".umds-compact-footer" in liquid_css
 assert ".umds-notification-popup" in liquid_css and "background-color:var(--liquid-overlay)" in liquid_css
 print("Canonical Select, uniform dashboard KPI and notification Glass checks passed")
 
-# Liquid is separate from the existing static Optical stylesheet.
+# Liquid is the unified static material layer; the legacy Optical renderer is retired.
 liquid_css=(root/"components/liquid-motion.css").read_text()
 assert "body[data-umds-appearance=liquid]" in liquid_css
 assert "prefers-reduced-transparency:reduce" in liquid_css and "prefers-reduced-motion:reduce" in liquid_css
@@ -139,12 +142,20 @@ for p in ("index.html","compact.html","components/index.html"):
     assert len(re.findall(r'id="(?:glass-toggle|umdsGlass)"',html)) == 1
 print("Liquid and Motion source checks passed")
 
-# Runtime resolves the exact canonical material values, never hardcodes an alternative tint.
-assert liquid_css.count("--liquid-filter-role: navigation") == 3
-assert liquid_css.count("--liquid-filter-role: overlay") == 1
-assert "--umds-liquid-blur: 20px;" in tokens and "--umds-liquid-overlay-blur: 24px;" in tokens
-assert "--umds-liquid-saturation: 150%;" in tokens
-print("Liquid concrete filter role and token contract checks passed")
+# Liquid Glass is statically composited; no runtime blur, filter probing or backdrop sampling.
+assert "--liquid-filter-role" not in liquid_css
+assert not re.search(r"backdrop-filter\s*:\s*blur", liquid_css)
+assert "--umds-liquid-blur:" not in tokens and "--umds-liquid-overlay-blur:" not in tokens
+assert "--umds-liquid-saturation:" not in tokens
+assert "--umds-glass-wallpaper-blur:" not in tokens
+composition = (root / "components/composition.js").read_text()
+assert "CSS.supports('background-color'" in composition
+assert "CSS.supports('backdrop-filter'" not in composition
+for p in ("index.html","compact.html","components/index.html","script.js","components/appearance.js","components/compact-shell.css","components/liquid-motion.css"):
+    source = (root / p).read_text()
+    assert "Prism Glass" not in source
+    assert "prism" not in source.lower()
+print("Static Liquid Glass performance contract checks passed")
 
 # Owner-approved unified nested material reuses the Optical tint, not new filters.
 assert "--umds-glass-kpi-opacity: 0.32;" in tokens

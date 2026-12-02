@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#061923"/><stop offset=".5" stop-color="#0B2C3D"/><stop offset="1" stop-color="#153A52"/></linearGradient>
+ <radialGradient id="glow" cx=".3" cy=".25" r=".8"><stop stop-color="#2B8391" stop-opacity=".32"/><stop offset=".58" stop-color="#0B4054" stop-opacity=".2"/><stop offset="1" stop-color="#04121C" stop-opacity="0"/></radialGradient>
+ <linearGradient id="waveA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2C9B9B" stop-opacity=".14"/><stop offset=".28" stop-color="#2FADB5" stop-opacity=".62"/><stop offset=".56" stop-color="#4D9FB7" stop-opacity=".44"/><stop offset=".82" stop-color="#9FD8E4" stop-opacity=".56"/><stop offset="1" stop-color="#1D668A" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="waveB" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0D4257" stop-opacity=".12"/><stop offset=".34" stop-color="#48B6C2" stop-opacity=".52"/><stop offset=".68" stop-color="#77B8D3" stop-opacity=".38"/><stop offset="1" stop-color="#D4F0F5" stop-opacity=".46"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#B5E9EC" stop-opacity="0"/><stop offset=".28" stop-color="#A9E8EA" stop-opacity=".88"/><stop offset=".7" stop-color="#55B9C9" stop-opacity=".66"/><stop offset="1" stop-color="#B5E9EC" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="3840" height="2160" fill="url(#bg)"/><rect width="3840" height="2160" fill="url(#glow)"/>
+<path d="M-160 1730C420 1390 930 1320 1440 1490S2310 1830 2820 1420 3510 930 4020 1010L4020 1380C3450 1280 3150 1620 2810 1850 2260 2230 1720 1930 1300 1780S440 1690-160 2070Z" fill="url(#waveA)" opacity=".78"/>
+<path d="M-160 1380C450 980 930 960 1430 1130S2320 1460 2860 990 3490 390 4020 420L4020 800C3440 780 3160 1190 2820 1440 2290 1830 1730 1520 1280 1370S430 1300-160 1740Z" fill="url(#waveB)" opacity=".54"/>
+<path d="M-140 1370C470 980 950 980 1450 1140S2320 1450 2860 980 3500 410 4010 430" fill="none" stroke="url(#edge)" stroke-width="12" opacity=".82"/>
+<path d="M-120 1730C470 1380 940 1350 1450 1510S2310 1820 2820 1410 3500 940 4010 1020" fill="none" stroke="#C9F0F2" stroke-width="7" opacity=".52"/>
+<path d="M580 2160C920 1790 1230 1620 1650 1610S2460 1760 2920 1300 3430 740 3840 650" fill="none" stroke="#8ED7E0" stroke-width="5" opacity=".48"/>
+</svg>

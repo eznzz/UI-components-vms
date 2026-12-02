@@ -9,9 +9,6 @@
   --umds-liquid-nav-tint: 70%;
   --umds-liquid-card-tint: 82%;
   --umds-liquid-overlay-tint: 88%;
-  --umds-liquid-blur: 20px;
-  --umds-liquid-overlay-blur: 24px;
-  --umds-liquid-saturation: 150%;
   --umds-liquid-rim: inset 0 1px 0 rgba(255,255,255,.92), inset 1px 0 0 rgba(255,255,255,.6), inset -1px -1px 0 rgba(48,71,109,.22), inset 0 -7px 16px rgba(48,71,109,.08);
   --umds-liquid-highlight: linear-gradient(145deg,rgba(255,255,255,.24),transparent 40%,rgba(255,255,255,.07));
 
@@ -28,8 +25,8 @@
   --umds-form-field-max: 28rem;
   --umds-floating-min: 20.625rem;
   --umds-floating-max: 30rem;
-  --umds-floating-padding: var(--umds-space-3);
-  --umds-floating-gap: var(--umds-space-2);
+  --umds-floating-padding: var(--umds-space-5);
+  --umds-floating-gap: var(--umds-space-3);
   --umds-rail-wide-max: 160px;
   --umds-font-body: 'Inter', Arial, sans-serif;
   --umds-font-mono: var(--umds-font-body); /* deprecated read alias; no third text family */
@@ -190,7 +187,6 @@
   --umds-glass-wallpaper-wash: 25%;
   --umds-glass-muted-ratio: 65%;
   --umds-glass-rim: inset 0 1px 0 rgba(255,255,255,.92), inset 1px 0 0 rgba(255,255,255,.65), inset -1px -1px 0 rgba(48,71,109,.24);
-  --umds-glass-wallpaper-blur: 16px;
   --umds-color-disabled-text: #626B79;
   --umds-color-inactive-module: #78818F;
   --umds-color-overlay: rgba(18,20,24,.65);
