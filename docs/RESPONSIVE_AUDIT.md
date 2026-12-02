@@ -1,5 +1,16 @@
 # Responsive audit — v1.1 RC candidate
 
+## PR #56 — native browser zoom acceptance protocol (pending)
+
+Use installed desktop Chrome/Chromium, Firefox and Safari where available; record actual browser version, OS, display resolution, device pixel ratio, window size, theme and exact candidate revision. Playwright WebKit is not desktop Safari. Serve the exact candidate locally, not production Pages. Use the browser's own page zoom menu, not CSS zoom, device emulation, pinch zoom or viewport resizing. Reset to 100% before each sequence.
+
+Target levels: 80, 90, 100, 110, 125, 133, 150, 175, 200 percent. Record actual supported browser menu levels; mark unavailable levels N/A rather than substituting simulated zoom. Include desktop windows at 1440 and 2560 physical pixels where available, and a narrow desktop window to exercise mobile reflow. Check Dashboard and Components, Light/Dark, Solid/Liquid, and standard typography; repeat boundary cases with large typography.
+
+For each case record actual zoom, innerWidth/innerHeight, devicePixelRatio, document scrollWidth/clientWidth, screenshots and PASS/FAIL/N/A. Inspect source-ordered Skyline tiles for overlap, clipped content and excess trailing height; check rail/profile, header/footer, chart labels and local table scrolling. Open Side Sheet, exercise keyboard focus, validation, Switch, dirty discard and close; verify modal bounds and internal scrolling. Check 100% restoration and reflow after zoom changes. No horizontal document overflow beyond 1 CSS px; intentional local scroll regions allowed. Do not waive inaccessible controls or overlapping tiles.
+
+Status: protocol only, no native zoom observations collected. Existing effective-viewport CI is complementary evidence, not native zoom certification. Manual screenshot review and comparative Liquid Glass performance remain separate gates.
+
+
 Baseline: PR #45, 18df1032a24df00f8d8e335a60efd468e9889a08. CI 46677698672 static pass, browser 148/162 pass; 11 old rail width assertions, one transient rail geometry failure, two WebKit pseudo-element filter assertions failed. None are waived. This revision addresses the causes, not a confirmed pass.
 
 ## Component inventory (31 catalog sections)
