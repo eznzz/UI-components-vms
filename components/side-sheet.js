@@ -1,0 +1,58 @@
+/* Framework-free right-side details sheet; inspired by a general native dialog pattern. */
+(function(root,factory){
+ const api=factory();
+ if(typeof module==="object"&&module.exports)module.exports=api;
+ else root.UMDSSideSheet=api;
+})(globalThis,function(){
+ "use strict";
+ function bind(dialog,{trigger=null,onOpen=()=>{},onClose=()=>{},onCancel=null}={}){
+  if(!dialog||dialog.tagName!=="DIALOG")throw new TypeError("UMDSSideSheet.bind requires a <dialog>");
+  const heading=dialog.querySelector("[data-umds-sheet-title]")||dialog.querySelector("h2,h3");
+  const dismiss=[...dialog.querySelectorAll("[data-umds-sheet-close]")];
+  let opener=null;
+  function open(source=trigger){
+   if(dialog.open)return false;
+   const active=dialog.ownerDocument.activeElement;
+   opener=source&&typeof source.focus==="function"?source:active;
+   dialog.showModal();
+   trigger?.setAttribute("aria-expanded","true");
+   if(heading){
+    if(!heading.hasAttribute("tabindex"))heading.tabIndex=-1;
+    heading.focus({preventScroll:true});
+   }
+   onOpen();
+   return true;
+  }
+  function close(){if(dialog.open)dialog.close();}
+  function closed(){
+   trigger?.setAttribute("aria-expanded","false");
+   const previous=opener;
+   opener=null;
+   if(previous?.isConnected&&typeof previous.focus==="function")previous.focus({preventScroll:true});
+   onClose();
+  }
+  function cancel(event){if(onCancel&&onCancel(event)===false)event.preventDefault();}
+  function backdrop(event){
+   if(event.target!==dialog)return;
+   const rect=dialog.getBoundingClientRect();
+   if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)close();
+  }
+  const activate=()=>open(trigger);
+  trigger?.addEventListener("click",activate);
+  trigger?.setAttribute("aria-expanded","false");
+  dismiss.forEach(button=>button.addEventListener("click",close));
+  dialog.addEventListener("close",closed);
+  dialog.addEventListener("cancel",cancel);
+  dialog.addEventListener("pointerdown",backdrop);
+  return {open,close,get isOpen(){return dialog.open;},destroy(){
+   trigger?.removeEventListener("click",activate);
+   dismiss.forEach(button=>button.removeEventListener("click",close));
+   dialog.removeEventListener("close",closed);
+   dialog.removeEventListener("cancel",cancel);
+   dialog.removeEventListener("pointerdown",backdrop);
+   if(dialog.open)dialog.close();
+   trigger?.setAttribute("aria-expanded","false");
+  }};
+ }
+ return {bind};
+});
