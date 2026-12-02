@@ -1,14 +1,14 @@
 # CURRENT — UMDS-kit Responsive Analytical Edition
 
-- Side Sheet governance: VDMS Drawer and object-type catalog reviewed read-only. Contextual create/edit/details/history usage and write safety documented in Constitution and Components; production mutation lifecycle, dirty-state close guard and candidate visual acceptance remain unverified.
+## Active baseline — PR #55 merged (2026-12-02)
 
-## Active stabilization checkpoint — PR #55 (2026-12-02)
+PR #55 merged into main at `cf49ab563b19f418ae358488f3261a9fb40041ba` on 2026-12-02 with owner approval. Exact pre-merge head `e4a35b54d8fb63c689018a23481481e4444e879e`: [Foundations/Core Browser](https://github.com/eznzz/UMDS-kit/actions/runs/46876413622) static PASS and 243/243; [Candidate Visual](https://github.com/eznzz/UMDS-kit/actions/runs/46876413653) 78/78; [Published Pages](https://github.com/eznzz/UMDS-kit/actions/runs/46876413879) 66/66 (pre-merge production only). Total 387/387. No stable release or consumer certification implied.
 
-Verified candidate `d5bfb858defdb99b1743ffe213d795986919b075`: [Foundations CI](https://github.com/eznzz/UMDS-kit/actions/runs/46869891286) static PASS, browser 242/243. Skyline effective viewport 80–200%, three typography scales, adaptive charts, mobile Glass and Pietra Noctis automated checks pass. Freeze Skyline implementation unless a new defect is demonstrated. Native browser zoom remains unverified.
+Merged scope: Skyline responsive cache correction, mobile header/Burger static Liquid Glass, contextual Side Sheet with guarded discard and simulated mutation states, Pietra Noctis Light/Dark 4K SVG pair, independent exact-head candidate visual workflow. WebKit Escape regression resolved in CI. VDMS reviewed read-only; no consumer changes.
 
-Remaining failure: WebKit Side Sheet dirty Escape does not expose the discard confirmation (browser.spec.cjs:747). Diagnose and fix universal dismissal without weakening tests. [Published Pages](https://github.com/eznzz/UMDS-kit/actions/runs/46869891419) 66/66 checks production only.
+Post-merge acceptance remains open: verify published deployment of the merged revision; manually inspect candidate/published screenshots; native browser zoom 80–200% (effective viewport tests are not native zoom); compare Liquid Glass performance against `7c627398d8738e28b700c721c14a1919f442f7a1`; verify original Midnight Depth upscale and physical-device rendering. Owner approved merge before these checks. Keep Skyline frozen unless a defect is demonstrated.
 
-Release gates, in order: Side Sheet fix; fresh exact-head full CI; native zoom; independent candidate visual acceptance; Liquid Glass performance comparison against main `7c627398d8738e28b700c721c14a1919f442f7a1`; final documentation and conflict review; explicit merge approval. HOLD MERGE. No consumer adoption or stable release yet.
+Future Notification System is approved for planning only; see [Roadmap](docs/ROADMAP.md).
 
 ## Historical checkpoints (superseded status)
 
