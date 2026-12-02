@@ -185,7 +185,7 @@
 .umds-wallpaper-preview{width:100%;aspect-ratio:16 / 9;background-color:var(--umds-color-surface-subtle);border-radius:var(--umds-radius-control);border:1px solid var(--umds-color-border)}
 .umds-wallpaper-indicators{display:flex;justify-content:center;gap:var(--umds-space-2)}
 .umds-wallpaper-indicators span{width:var(--umds-unseen-marker-size);height:var(--umds-unseen-marker-size);border-radius:50%;background:var(--umds-color-border)}
-body[data-umds-wallpaper=midnight] [data-wallpaper-indicator=midnight],body[data-umds-wallpaper=prism] [data-wallpaper-indicator=prism]{background:var(--umds-color-primary)}
+body[data-umds-wallpaper=midnight] [data-wallpaper-indicator=midnight],body[data-umds-wallpaper=aurora] [data-wallpaper-indicator=aurora]{background:var(--umds-color-primary)}
 
 /* Shared Switch & Radio inside the preference container. No button-like radio rows. */
 .umds-shell-compact #umdsThemePanel .umds-theme-controls{display:grid;gap:var(--umds-space-3);padding:0;border:0;border-radius:var(--umds-radius-panel);min-width:0}
