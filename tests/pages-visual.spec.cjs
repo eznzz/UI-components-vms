@@ -310,7 +310,7 @@ if(process.env.UMDS_CANDIDATE_VISUAL==="1"){
     await page.locator("#side-sheet-demo-open").click();
     const sheet=page.locator("#side-sheet-demo");
     await expect(sheet).toBeVisible();
-    const bounds=await sheet.boundingBox();
+    await sheet.evaluate(async el=>{await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})));});const bounds=await sheet.boundingBox();
     expect(Math.abs(bounds.x+bounds.width-width)).toBeLessThanOrEqual(2);
     if(width<600)expect(Math.abs(bounds.width-width)).toBeLessThanOrEqual(2);
     await info.attach("candidate-side-sheet-"+theme+"-"+width,{body:await page.screenshot({animations:"disabled"}),contentType:"image/png"});

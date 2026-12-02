@@ -1,0 +1,44 @@
+# Liquid Glass comparative performance acceptance
+
+Status: protocol, no measurements yet.
+Baseline: 7c627398d8738e28b700c721c14a1919f442f7a1.
+Verified candidate: 2a7a187d1eb67c53181a2d544d90b02c8a234804 (Core 261/261, Candidate 78/78, Published 66/66 production only).
+
+## Reproducible procedure
+Check out baseline and candidate in separate worktrees and serve each locally on separate ports. Use identical browser versions, hardware, power mode, display refresh rate, viewport, theme, wallpaper and typography. Disable extensions and unrelated workloads. Record OS, GPU, hardware acceleration and actual zoom. Warm each page before measurement; alternate baseline/candidate order and collect five repetitions per scenario. Do not compare CI runner timings with desktop traces.
+
+Scenarios: Dashboard and Components, Solid and Liquid where supported by both revisions, Light/Dark, 1440 and 2560 CSS px, idle 10s, continuous scroll 10s, resize/repack, repeated navigation. Record Side Sheet opening/closing separately as candidate-only if absent from baseline. Include reduced motion. Do not substitute unlike modes for missing baseline features.
+
+Capture browser performance traces with frame intervals (median/P95/P99), dropped frames, long tasks over 50ms, scripting/layout/paint duration and renderer CPU. Record process memory and GPU metrics only when the platform exposes comparable measurements; otherwise mark N/A. Retain raw traces and screenshots. Report median across repetitions and range, candidate minus baseline, and percentage delta when baseline is nonzero. Separate warm-up and measurement. Native zoom acceptance remains a distinct manual gate.
+
+## Decision
+Investigate repeatable regressions rather than changing Skyline or visual tokens speculatively. No numerical regression budget has been approved; report measured deltas for owner review before declaring performance acceptance. No stable release or consumer certification until outstanding acceptance is resolved.
+
+## Results
+| Revision | Browser / hardware | Scenario | Mode / viewport | Frame P95 | Long tasks | CPU | Memory | Trace |
+|---|---|---|---|---|---|---|---|---|
+| Pending | — | — | — | — | — | — | — | — |
+
+## Automated subset (experimental)
+
+Run the benchmark from the final candidate checkout on a desktop with a graphical session. Install the same Playwright dependency as Foundations CI (npm install --no-save @playwright/test@1.51.1; npx playwright install chromium).
+
+Use separate clean detached worktrees for the historical baseline and the candidate. Verify git status --porcelain is empty and record git rev-parse HEAD in each before creating the temporary marker. In each worktree create the marker:
+
+```sh
+git rev-parse HEAD > umds-benchmark-revision.txt
+```
+
+Serve the baseline and candidate worktrees on ports 8081 and 8082 respectively using python3 -m http.server bound to 127.0.0.1. From the candidate checkout run with full Git SHAs, substituting the final candidate SHA:
+
+```sh
+node tests/performance-compare.cjs http://127.0.0.1:8081/ http://127.0.0.1:8082/ performance-report.json 7c627398d8738e28b700c721c14a1919f442f7a1 CANDIDATE_FULL_SHA
+```
+
+Remove the temporary revision markers after the benchmark; never commit them. The marker is operator-provided evidence, not cryptographic verification of all served files. Do not edit the served files during measurement.
+
+The runner requires successful navigation, matching revision markers, expected visible page structure, and observed movement for scroll scenarios. These checks do not prove all application features initialized correctly. It records 80 samples, five repetitions per revision and scenario, and raw frame intervals, median/range/delta summaries and valid sample counts. It takes at least 16 minutes plus navigation overhead. It checkpoints the JSON after each sample; complete must be true and all 80 matrix entries must be valid and unique, with finite positive frame metrics. Partial reports are diagnostic only. Unsupported long-task metrics remain null; zero is a measured value, not missing data.
+
+Observed FPS is calculated from recorded inter-frame intervals, not total wall-clock duration. Probe percentiles use nearest rank; aggregation uses the lower middle sample for even counts (a complete group has five). Long tasks count only entries fully inside the measurement window. Report availability and sample counts for each metric; do not infer performance acceptance from completeness alone.
+
+The runner uses default app preferences, light OS preference, headed Chromium, idle and scripted scroll at 1440 and 2560 CSS px, height 900. It does not set UMDS material preferences, capture hardware traces, or perform native zoom. Verify equivalent default preferences and record hardware, display refresh rate, GPU/acceleration, power mode and actual zoom separately. Five repetitions use alternating order (three baseline-first, two candidate-first per group); note this imbalance when interpreting results. Complete the other manual scenarios separately. No regression budget has been approved. The automated subset has not yet been validated on a real browser.

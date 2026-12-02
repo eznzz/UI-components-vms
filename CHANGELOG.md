@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — PR #56 visual refinement (candidate)
+
+- Pietra wallpaper indicator, single catalog theme selector, canonical Dashboard link and content footer.
+- Independent Sparkline tile, dynamic Skyline repacking regression coverage, shared desktop rail geometry and profile inset symmetry.
+- Contextual Side Sheet trigger accessibility, reduced-motion-aware entrance/exit, native modality retained until exit completes.
+- Canonical form Switch, accessible field errors, busy state and simulated persistence; prevent submission during exit.
+- Exact head `1b13f55f539f57ceaa3bb16e771134c9cabb5056`: static PASS, Core 258/261, Candidate 78/78, Published 66/66 (production only). Switch interaction correction pending CI; no stable release or merge.
+
+
 ## PR #55 — merged 2026-12-02 (RC, no stable tag)
 
 - Mobile header and Burger static Liquid Glass; native contextual Side Sheet with guarded discard, simulated create/edit/history, conflict and uncertain-write handling; VDMS read-only methodology.

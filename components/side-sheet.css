@@ -53,3 +53,18 @@
  .umds-side-sheet__details dd{margin-block-end:var(--umds-space-3)}
 }
 @media(pointer:coarse){.umds-side-sheet__close{min-width:var(--umds-touch-target);min-height:var(--umds-touch-target)}}
+
+/* Enter from the right without changing layout or animating glass filters. */
+@keyframes umds-sheet-enter{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:no-preference){.umds-side-sheet[open]{animation:umds-sheet-enter 240ms cubic-bezier(.2,.75,.25,1)}}
+.umds-side-sheet__footer{flex-wrap:wrap;justify-content:flex-end;padding-block-end:max(var(--umds-space-4),env(safe-area-inset-bottom))}
+.umds-side-sheet__footer [hidden]{display:none!important}
+.umds-side-sheet__body form{display:grid;gap:var(--umds-space-4)}
+.umds-side-sheet__footer [data-discard-confirm]{display:flex;flex-wrap:wrap;gap:var(--umds-space-3);align-items:center}
+.umds-side-sheet__footer [data-discard-confirm] p{flex-basis:100%;margin:0}
+
+/* Keep the native top layer until the exit finishes. */
+@keyframes umds-sheet-exit{from{transform:translateX(0)}to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:no-preference){
+ .umds-side-sheet[open][data-umds-closing]{animation:umds-sheet-exit 240ms cubic-bezier(.4,0,.75,.25) both}
+}
