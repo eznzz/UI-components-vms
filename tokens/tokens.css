@@ -149,7 +149,7 @@
   --umds-radius-control: 6px;
   --umds-radius-panel: 8px;
   --umds-radius-card: 12px;
-  --umds-radius-liquid-tile: 24px;
+  --umds-radius-liquid-tile: var(--umds-radius-card); /* compatibility alias; material does not set geometry */
   --umds-radius-pill: 999px;
   --umds-icon-sm: 1rem;
   --umds-icon-md: 1.25rem;
