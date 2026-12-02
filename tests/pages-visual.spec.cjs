@@ -1,7 +1,8 @@
 const {test,expect}=require("@playwright/test");
 
-const ORIGIN="https://eznzz.github.io";
-const PREFIX="/UMDS-kit";
+const BASE=new URL(process.env.UMDS_PAGES_BASE_URL||"https://eznzz.github.io/UMDS-kit/");
+const ORIGIN=BASE.origin;
+const PREFIX=BASE.pathname.replace(/\/$/,"");
 const SITE=ORIGIN+PREFIX;
 
 async function openPage(page,path){
@@ -136,7 +137,7 @@ test.beforeEach(async({page})=>{
  page.on("pageerror",error=>page.__pagesDiagnostics.pageErrors.push(error.message));
  page.on("response",response=>{
   const url=new URL(response.url());
-  if(url.hostname==="eznzz.github.io"&&response.status()>=400){
+  if(url.origin===ORIGIN&&response.status()>=400){
    page.__pagesDiagnostics.badResponses.push({
     status:response.status(),
     url:response.url()
