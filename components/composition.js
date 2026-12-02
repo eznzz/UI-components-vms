@@ -36,9 +36,10 @@
     const packedCss=getComputedStyle(grid);
     const tracks=packedCss.gridTemplateColumns.trim().split(/\s+/).length;
     const step=parseFloat(packedCss.gridAutoRows)||4;
-    const packingGap=parseFloat(packedCss.columnGap)||12;
+    const rawGap=parseFloat(packedCss.columnGap);
+    const packingGap=Number.isFinite(rawGap)?rawGap:12;
     const previous=states.get(grid);
-    const signature=tracks+'|'+grid.clientWidth+'|'+candidates.map(el=>el.dataset.chartLayout||'').join('|');
+    const signature=[tracks,grid.getBoundingClientRect().width,packedCss.gridTemplateColumns,step,packingGap,devicePixelRatio,getComputedStyle(document.documentElement).fontSize,body.dataset.umdsTypography].join('|')+'|'+candidates.map(el=>el.dataset.chartLayout||'').join('|');
     let state=previous;
     if(!state||state.signature!==signature||state.items.length!==candidates.length||state.items.some((el,i)=>el!==candidates[i])){
      clear(candidates);
@@ -83,6 +84,8 @@
   }
   for(const grid of grids)observer.observe(grid);
   window.addEventListener('resize',schedule,{passive:true});
+  window.visualViewport?.addEventListener('resize',schedule,{passive:true});
+  new MutationObserver(schedule).observe(body,{attributes:true,attributeFilter:['data-umds-typography','data-umds-appearance','class']});
   document.fonts?.ready.then(schedule);
   schedule();
  }
