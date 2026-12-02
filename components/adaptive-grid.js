@@ -2,6 +2,7 @@
 (function(root){
 'use strict';
 function plan(tracks, specs) {
+ if(!Number.isInteger(tracks)||tracks<1)throw Error('Invalid track count');
  const levels=Array(tracks).fill(1),out=[];
  let row=1,col=0;
  for(let i=0;i<specs.length;i++){
@@ -36,7 +37,12 @@ function plan(tracks, specs) {
  }
  return out;
 }
-const api={plan};
+// Count complete tracks in the actual content box, not the physical display.
+function trackCount(width,gap,preferred){
+ if(!Number.isFinite(width)||!Number.isFinite(gap)||!Number.isFinite(preferred)||gap<0||preferred<=0)throw Error("Invalid track geometry");
+ return Math.max(1,Math.floor((Math.max(0,width)+gap)/(preferred+gap)));
+}
+const api={plan,trackCount};
 if(typeof module==='object'&&module.exports)module.exports=api;
 else root.UMDSAdaptiveGrid=api;
 })(typeof globalThis==='object'?globalThis:this);
