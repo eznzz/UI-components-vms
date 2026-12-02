@@ -1,8 +1,8 @@
 # Universal Monitoring Design System Kit — Design System Constitution
 
-## Continuous Workspace — owner-approved architecture
+## Bounded Continuous Workspace — owner-approved architecture
 
-The sole canonical page composition is a continuous source-ordered vertical flow within Sidebar + Content + Footer, with a centered App Shell maximum of 1920 CSS px. No page-level tile packing, masonry, Skyline, height-measured placement or Feed/Grid preference. Logical sections have natural height, shared spacing (32px between sections, 16px within), and functional dividers rather than independent decorative card surfaces. Local Tile Containers are permitted only when a distinct functional group has inherent tile logic (e.g. KPI group, file gallery or comparable charts). They are isolated, responsive, source-ordered, bounded to three columns and never determine placement outside their own container. Actual component surfaces and accessibility states remain intact. Solid and Liquid share geometry; shell, controls and floating overlays retain their respective material roles. This replaces earlier page-level grid proposals. Owner approved the architecture, not yet its implementation or release.
+[Continuous Workspace normative contract](CONTINUOUS_WORKSPACE.md) is authoritative for shell sizing, explicit Full/Half/Third rows, local Tile collections, Intrinsic/Bounded/Fluid width policy and container spacing. Shell max 3072 CSS px; centered 80% at QHD/UltraWide/4K, continuous transition from FHD; above 4K no growth. Semantic regions occupy equal tracks without component caps. Container padding 12/16/24px for mobile/tablet/desktop, row gap 24/32px, column and component gap 16px. No global packing, Skyline or Feed/Grid. This section and linked contract supersede every conflicting historical geometry statement below. Implementation and acceptance remain open.
 
 ## Version checkpoints and history policy
 
