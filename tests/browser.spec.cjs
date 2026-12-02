@@ -288,7 +288,7 @@ for(const dark of [false,true])test("Unified catalog and legacy URL migration "+
   await page.goto(path);const body=page.locator("body");await expect(body).toHaveAttribute("data-umds-layout","unified");await expect(body).toHaveAttribute("data-umds-appearance","liquid");await expect(body).toHaveAttribute("data-umds-wallpaper","aurora");await expect(body).toHaveAttribute("data-umds-typography","large");expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("umds-preferences:demo")).wallpaper)).toBe("aurora");
   expect(await body.evaluate(el=>el.classList.contains("dark"))).toBe(dark);await expect(page.locator(".umds-liquid-sheet")).toHaveCount(1);
   await expect(page.locator("#liquid-toggle,#umdsLiquid")).toHaveCount(0);await expect(page.locator("#glass-toggle,#umdsGlass")).toHaveCount(1);await expect(page.locator("#glass-toggle,#umdsGlass")).toBeChecked();
-  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("umds-preferences:demo")).appearance)).toBe("liquid");
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("umds-preferences:demo")).appearance)).toBe("liquid");expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("umds-preferences:demo")).wallpaper)).toBe("aurora");
  }
 });
 
