@@ -112,24 +112,24 @@ for(const dark of [false,true])test("Analytical Edition computed styles "+(dark?
 for(const dark of [false,true])test("Typography reference roles "+(dark?"dark":"light"),async({page})=>{
  await page.addInitScript(d=>{localStorage.setItem("umds-theme",d?"dark":"light");localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:d?"dark":"light",appearance:"solid",typography:"large",wallpaper:"midnight"}));},dark);
  await page.goto("/components/");await expect(page.locator("body")).toHaveAttribute("data-umds-typography","large");
- const roles=[["caption",12,400,16],["label",13,500,18],["body",14,400,20],["button",14,500,20],["input",14,400,20],["navigation",14,500,20],["data",14,400,20],["data-compact",13,400,18],["table-header",12,500,16],["badge",12,500,16],["section",15,500,22],["panel",17,600,24],["heading",20,600,28],["page-title",24,600,32],["display",32,700,40],["kpi",32,600,40],["chart-label",12,400,16],["mobile-input",16,400,24],["brand",14,700,20],["brand-compact",12,700,16],["brand-mark",20,600,24],["avatar",13,600,18],["avatar-large",16,600,24],["profile-name",14,600,20],["rail",12,500,16],["rail-active",12,600,16],["body-emphasis",14,600,20],["navigation-active",14,600,20],["nav-count",10,600,14]];
+ const roles=[["caption",14,400,20],["label",16,500,24],["body",16,400,24],["button",16,500,24],["input",16,400,24],["navigation",16,500,24],["data",16,400,24],["data-compact",14,400,20],["table-header",14,500,20],["badge",14,500,20],["section",20,500,28],["panel",20,600,28],["heading",24,600,32],["page-title",32,600,40],["display",40,700,48],["kpi",40,600,48],["chart-label",14,400,20],["mobile-input",16,400,24],["brand",14,700,20],["brand-compact",12,700,16],["brand-mark",20,600,24],["avatar",14,600,20],["avatar-large",16,600,24],["profile-name",16,600,24],["rail",12,500,16],["rail-active",12,600,16],["body-emphasis",16,600,24],["navigation-active",16,600,24],["nav-count",10,600,14]];
  const check=async(el,s,w,l)=>{
   await expect(el).toHaveCSS("font-size",s+"px");await expect(el).toHaveCSS("font-weight",String(w));await expect(el).toHaveCSS("line-height",l+"px");
   expect(await el.evaluate(e=>getComputedStyle(e).fontFamily.replace(/["']/g,"").replace(/\s+/g,""))).toBe("Inter,Arial,sans-serif");
  };
  for(const [r,s,w,l] of roles)await check(page.locator(".type-"+r).first(),s,w,l);
- await check(page.locator(".button.primary").first(),14,500,20);
- await check(page.locator(".field label").first(),13,500,18);
- await check(page.locator("#adv-combo-input"),14,400,20);
- await check(page.locator(".umds-textarea").first(),14,400,20);
- await check(page.locator(".data-table th").first(),12,500,16);
+ await check(page.locator(".button.primary").first(),16,500,24);
+ await check(page.locator(".field label").first(),16,500,24);
+ await check(page.locator("#adv-combo-input"),16,400,24);
+ await check(page.locator(".umds-textarea").first(),16,400,24);
+ await check(page.locator(".data-table th").first(),14,500,20);
  await page.goto("/");
  await check(page.locator(".sidebar__nav a.active"),12,600,16);
  await check(page.locator(".sidebar__nav a:not(.active)").first(),12,500,16);
- await check(page.locator("#userTrigger .avatar"),13,600,18);
- await check(page.locator(".umds-compact-kpis strong").first(),32,600,40);
+ await check(page.locator("#userTrigger .avatar"),14,600,20);
+ await check(page.locator(".umds-compact-kpis strong").first(),40,600,48);
 });
-for(const [mode,caption,body] of [["small",10,12],["standard",11,13],["large",12,14]])test("Typography preference scale "+mode,async({page})=>{
+for(const [mode,caption,body] of [["small",12,12],["standard",12,14],["large",14,16]])test("Typography preference scale "+mode,async({page})=>{
  await page.addInitScript(mode=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:"light",appearance:"solid",typography:mode,wallpaper:"midnight"})),mode);
  await page.goto("/components/");
  const root=page.locator("body");await expect(root).toHaveAttribute("data-umds-typography",mode);
@@ -244,7 +244,7 @@ for(const width of [390,1280])test("system theme panel order and canonical roles
  const panel=page.locator("#umdsThemePanel"),back=panel.locator("[data-umds-back]"),heading=panel.locator("h3");
  await expect(heading).toBeFocused();await expect(panel.locator(":scope > :last-child")).toHaveAttribute("data-umds-back","");
  await expect(panel.locator("#umdsAutoThemeNote")).toHaveText("По системной теме устройства");
- for(const [scale,size,line] of [["small",12,16],["standard",13,18],["large",14,20]]){
+ for(const [scale,size,line] of [["small",12,16],["standard",14,20],["large",16,24]]){
   await panel.locator('input[name=umds-type-choice][value='+scale+']').check();
   await expect(back).toHaveCSS("font-size",size+"px");await expect(back).toHaveCSS("line-height",line+"px");await expect(back).toHaveCSS("font-weight","500");
   await expect(panel.locator("label").first()).toHaveCSS("font-size",size+"px");
@@ -411,7 +411,7 @@ test("responsive workspace at 320 through 3840 CSS pixels",async({page})=>{
   await page.setViewportSize({width,height:900});await expect.poll(async()=>content.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(width<768?1:await main.evaluate(el=>el.clientWidth>=1600?4:el.clientWidth>=1152?3:el.clientWidth>=704?2:1));
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
   const c=await chart.boundingBox();expect(c.height).toBeLessThanOrEqual(225);expect(await chart.evaluate(el=>Math.abs(el.clientWidth-el.parentElement.clientWidth))).toBeLessThanOrEqual(2);
-  await expect(page.locator(".umds-compact-title")).toHaveCSS("font-size","22px");
+  await expect(page.locator(".umds-compact-title")).toHaveCSS("font-size","24px");
   if(width>=768){await expect(bell).toBeVisible();const first=await bell.boundingBox();await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));const last=await bell.boundingBox();expect(Math.abs(first.y-last.y)).toBeLessThanOrEqual(1);expect(last.x+last.width).toBeLessThanOrEqual(width);await page.evaluate(()=>window.scrollTo(0,0));}
  }
 });
@@ -960,5 +960,15 @@ test("Minimal Foundations semantic colors resolve in both themes",async({page})=
    expect([values.info,values.focus,values.unseen]).toEqual(Array(3).fill(values.primary));
    expect(values.infoBg).toBe(values.subtle);expect(values.destructive).toBe(values.error);expect(values.onDestructive).toBe(values.onPrimary);
   }
+ }
+});
+
+ test("Unified Typography resolves all role triples across preferences and themes",async({page})=>{
+ await page.goto("/components/");
+ const expected={"small":[["caption",12,400,16],["label",12,500,16],["body",12,400,16],["button",12,500,16],["input",12,400,16],["navigation",12,500,16],["data",12,400,16],["data-compact",12,400,16],["table-header",12,500,16],["badge",12,500,16],["section",14,500,20],["panel",14,600,20],["heading",16,600,24],["page-title",20,600,28],["display",24,700,32],["kpi",24,600,32],["chart-label",12,400,16],["mobile-input",16,400,24],["brand",14,700,20],["brand-compact",12,700,16],["brand-mark",20,600,24],["avatar",14,600,20],["avatar-large",16,600,24],["profile-name",12,600,16],["rail",12,500,16],["rail-active",12,600,16],["body-emphasis",12,600,16],["navigation-active",12,600,16],["nav-count",10,600,14]],"standard":[["caption",12,400,16],["label",14,500,20],["body",14,400,20],["button",14,500,20],["input",14,400,20],["navigation",14,500,20],["data",14,400,20],["data-compact",12,400,16],["table-header",12,500,16],["badge",12,500,16],["section",16,500,24],["panel",16,600,24],["heading",20,600,28],["page-title",24,600,32],["display",32,700,40],["kpi",32,600,40],["chart-label",12,400,16],["mobile-input",16,400,24],["brand",14,700,20],["brand-compact",12,700,16],["brand-mark",20,600,24],["avatar",14,600,20],["avatar-large",16,600,24],["profile-name",14,600,20],["rail",12,500,16],["rail-active",12,600,16],["body-emphasis",14,600,20],["navigation-active",14,600,20],["nav-count",10,600,14]],"large":[["caption",14,400,20],["label",16,500,24],["body",16,400,24],["button",16,500,24],["input",16,400,24],["navigation",16,500,24],["data",16,400,24],["data-compact",14,400,20],["table-header",14,500,20],["badge",14,500,20],["section",20,500,28],["panel",20,600,28],["heading",24,600,32],["page-title",32,600,40],["display",40,700,48],["kpi",40,600,48],["chart-label",14,400,20],["mobile-input",16,400,24],["brand",14,700,20],["brand-compact",12,700,16],["brand-mark",20,600,24],["avatar",14,600,20],["avatar-large",16,600,24],["profile-name",16,600,24],["rail",12,500,16],["rail-active",12,600,16],["body-emphasis",16,600,24],["navigation-active",16,600,24],["nav-count",10,600,14]]};
+ for(const [mode,roles] of Object.entries(expected))for(const dark of [false,true]){
+  await page.evaluate(({mode,dark})=>{document.body.dataset.umdsTypography=mode;document.body.classList.toggle("dark",dark);},{mode,dark});
+  const actual=await page.evaluate(roles=>roles.map(([role])=>{const s=getComputedStyle(document.querySelector(".type-"+role));return [role,parseFloat(s.fontSize),Number(s.fontWeight),parseFloat(s.lineHeight)];}),roles);
+  expect(actual).toEqual(roles);
  }
 });
