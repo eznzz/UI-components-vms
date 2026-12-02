@@ -9,7 +9,7 @@ Owner proposal: use immutable approved version checkpoints instead of accumulati
 
 `main` is the sole active development, canonical implementation and documentation branch of UMDS Kit. Commit changes directly to main, run CI against the exact main revision, verify GitHub Pages deployment, then perform owner visual acceptance on the published revision. No separate canonical/candidate branch or parallel preview implementation is required. Historical branches, PRs and candidate reports are archival evidence, not current instructions. Stable release tags and consumer synchronization still require explicit approval.
 
-Owner accepted Global Component Conformity. Minimal Foundations merged; next Adaptive Grid Engine, unified Sidebar, grid visual/zoom/performance acceptance, then Feed/Grid preference (Feed shell max 1920 CSS px). Historical milestones below are archival.
+Owner accepted Global Component Conformity and the [Bounded Continuous Workspace contract](CONTINUOUS_WORKSPACE.md). Current sequence: (1) integrate Third and spacing, (2) resolve cascade/formatting audit, (3) exact main CI and deployment, (4) owner visual and native zoom acceptance, (5) comparative performance/accessibility, (6) clean active documentation and verified repository cleanup, (7) separately approved initial stable release. Historical milestones below are archival; no Adaptive Grid/Skyline/Feed-Grid work remains normative.
 
 
 ## Active roadmap — post-merge acceptance (2026-12-02)
