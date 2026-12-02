@@ -21,31 +21,75 @@ async function openPage(page,path){
  await expect(page).toHaveURL(expected.href);
 }
 
-// Keep full visual evidence while respecting browser bitmap dimension limits.
-// Scroll each viewport-sized slice into view; record its document offset and extent.
+// Keep ordinary full-page images; for oversized documents capture actual
+// visible viewports. No off-screen clip coordinates or viewport resizing.
 async function capturePage(page,info,name){
- const dimensions=await page.evaluate(()=>({
-  width:Math.max(document.documentElement.scrollWidth,document.documentElement.clientWidth),
-  height:Math.max(document.documentElement.scrollHeight,document.body.scrollHeight),
-  viewport:innerHeight,dpr:devicePixelRatio,x:scrollX,y:scrollY
- }));
+ const dimensions=await page.evaluate(()=>{
+  const root=document.documentElement,body=document.body,grid=document.querySelector(".page,#main-content");
+  const rect=el=>{const r=el.getBoundingClientRect();return {top:r.top+scrollY,bottom:r.bottom+scrollY,height:r.height,width:r.width};};
+  const items=grid?[...grid.children].filter(el=>!el.classList.contains("umds-liquid-sheet")).flatMap(el=>el.classList.contains("umds-dashboard-chart-grid")?[...el.children]:[el]):[];
+  return {url:location.href,width:root.scrollWidth,height:root.scrollHeight,viewportWidth:root.clientWidth,viewportHeight:root.clientHeight,dpr:devicePixelRatio,x:scrollX,y:scrollY,grid:grid?{...rect(grid),rows:getComputedStyle(grid).gridTemplateRows.split(/\\s+/).length,items:items.map(el=>({id:el.id||el.className,...rect(el),rowStart:getComputedStyle(el).gridRowStart,rowEnd:getComputedStyle(el).gridRowEnd}))}:null};
+ });
  await info.attach(name+"-capture-geometry",{body:Buffer.from(JSON.stringify(dimensions,null,2)),contentType:"application/json"});
  const limit=30000/Math.max(1,dimensions.dpr);
  if(dimensions.width<=limit&&dimensions.height<=limit){
   await info.attach(name,{body:await page.screenshot({fullPage:true,animations:"disabled",scale:"css"}),contentType:"image/png"});
   return;
  }
- // Clip document coordinates, rather than requesting a full-height bitmap.
- const tileHeight=Math.min(8000,Math.floor(limit));
- const tileWidth=Math.min(8000,Math.floor(limit));
- let part=0;
- for(let y=0;y<dimensions.height;y+=tileHeight){
-  for(let x=0;x<dimensions.width;x+=tileWidth){
-   const clip={x,y,width:Math.min(tileWidth,dimensions.width-x),height:Math.min(tileHeight,dimensions.height-y)};
-   await info.attach(name+"-part-"+String(++part).padStart(3,"0")+"-x"+x+"-y"+y,{
-    body:await page.screenshot({clip,animations:"disabled",scale:"css"}),contentType:"image/png"
-   });
+ const original=await page.evaluate(()=>{
+  const root=document.documentElement;
+  const previous={value:root.style.getPropertyValue("scroll-behavior"),priority:root.style.getPropertyPriority("scroll-behavior"),x:scrollX,y:scrollY};
+  root.style.setProperty("scroll-behavior","auto","important");
+  return previous;
+ });
+ const segments=[];
+ const stepY=Math.max(1,dimensions.viewportHeight-160);
+ const stepX=Math.max(1,dimensions.viewportWidth-32);
+ const offsets=(extent,viewport,step)=>{
+  const last=Math.max(0,extent-viewport),out=[0];
+  for(let n=step;n<last;n+=step)out.push(n);
+  if(last>0)out.push(last);
+  return out;
+ };
+ const ys=offsets(dimensions.height,dimensions.viewportHeight,stepY);
+ const xs=offsets(dimensions.width,dimensions.viewportWidth,stepX);
+ try{
+  for(const y of ys){
+   for(const x of xs){
+    const actual=await page.evaluate(async({x,y})=>{
+     window.scrollTo({left:x,top:y,behavior:"instant"});
+     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+     const root=document.documentElement;
+     return {x:scrollX,y:scrollY,width:root.clientWidth,height:root.clientHeight,documentWidth:root.scrollWidth,documentHeight:root.scrollHeight};
+    },{x,y});
+    expect(Math.abs(actual.x-x),name+" horizontal scroll").toBeLessThanOrEqual(1);
+    expect(Math.abs(actual.y-y),name+" vertical scroll").toBeLessThanOrEqual(1);
+    expect(actual.documentHeight,name+" stable document height").toBe(dimensions.height);
+    expect(actual.documentWidth,name+" stable document width").toBe(dimensions.width);
+    const part=String(segments.length+1).padStart(3,"0");
+    const attachment=name+"-part-"+part+"-x"+actual.x+"-y"+actual.y;
+    await info.attach(attachment,{body:await page.screenshot({animations:"disabled",scale:"css"}),contentType:"image/png"});
+    segments.push({...actual,attachment});
+   }
   }
+  // Verify contiguous horizontal and vertical coverage including the last pixel.
+  for(const y of ys){
+   const row=segments.filter(s=>Math.abs(s.y-y)<=1).sort((a,b)=>a.x-b.x);
+   let right=0;
+   for(const s of row){expect(s.x,name+" horizontal coverage").toBeLessThanOrEqual(right+1);right=Math.max(right,s.x+s.width);}
+   expect(right,name+" right edge").toBeGreaterThanOrEqual(dimensions.width-1);
+  }
+  let bottom=0;
+  for(const y of ys){const s=segments.find(v=>Math.abs(v.y-y)<=1);expect(s.y,name+" vertical coverage").toBeLessThanOrEqual(bottom+1);bottom=Math.max(bottom,s.y+s.height);}
+  expect(bottom,name+" bottom edge").toBeGreaterThanOrEqual(dimensions.height-1);
+ }finally{
+  await info.attach(name+"-segments",{body:Buffer.from(JSON.stringify(segments,null,2)),contentType:"application/json"});
+  await page.evaluate(previous=>{
+   const root=document.documentElement;
+   window.scrollTo({left:previous.x,top:previous.y,behavior:"instant"});
+   if(previous.value)root.style.setProperty("scroll-behavior",previous.value,previous.priority);
+   else root.style.removeProperty("scroll-behavior");
+  },original);
  }
 }
 
@@ -221,6 +265,8 @@ test("Pages component overlays and interaction specimens",async({page},info)=>{
 
 for(const width of [320,360,390,428,600,768,1024,1280,1440,1920,3840]){
  test("Pages responsive matrix "+width+"px",async({page},info)=>{
+  // Oversized documents may need dozens of viewport captures.
+  test.setTimeout(240000);
   await page.setViewportSize({width,height:900});
 
   for(const [name,path] of [
