@@ -334,7 +334,7 @@ for(const dark of [false,true])test("dot-only novelty, borderless notifications 
  const row=page.locator('#objects tr[data-umds-event="object-horizon"]'),cell=row.locator("td").first(),normal=page.locator("#objects tbody tr").first().locator("td").first();
  expect(await color(cell)).toBe(await color(normal));expect(await color(row)).toBe(await color(page.locator("#objects tbody tr").first()));
  const button=row.locator("[data-umds-seen]"),x=(await button.boundingBox()).x;await button.click();await expect(cell.locator(".umds-unseen-marker")).toBeHidden();expect((await button.boundingBox()).x).toBe(x);
- for(const selector of ["#reports","#objects","#files","#notifications"]){for(const el of await page.locator(selector+" .umds-data-scroll").all())expect(await el.evaluate(node=>Math.abs(node.getBoundingClientRect().width-Math.min(900,node.parentElement.clientWidth-parseFloat(getComputedStyle(node.parentElement).paddingLeft)-parseFloat(getComputedStyle(node.parentElement).paddingRight))))).toBeLessThanOrEqual(2);}
+ for(const selector of ["#reports","#objects","#files","#notifications"]){for(const el of await page.locator(selector+" .umds-data-scroll").all())expect(await el.evaluate(node=>Math.abs(node.getBoundingClientRect().width-(node.parentElement.clientWidth-parseFloat(getComputedStyle(node.parentElement).paddingLeft)-parseFloat(getComputedStyle(node.parentElement).paddingRight))))).toBeLessThanOrEqual(2);}
  await page.setViewportSize({width:320,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
 });
 
@@ -449,12 +449,12 @@ test("data-aware compact and full-width charts preserve plot height and workspac
    for(const [plot,limit] of [[bar,352],[donut,320]]){
     const box=await plot.boundingBox();expect(box.width).toBeLessThanOrEqual(limit+1);expect(box.height).toBeLessThanOrEqual(225);
     const card=plot.locator("xpath=ancestor::*[contains(concat(' ',normalize-space(@class),' '),' content__card ') or contains(concat(' ',normalize-space(@class),' '),' panel ')][1]");
-    expect((await card.boundingBox()).width).toBeLessThanOrEqual(641);
+    const frame=await card.boundingBox();expect(box.width).toBeLessThanOrEqual(frame.width+1);if(!(await card.evaluate(el=>el.classList.contains("umds-container--half"))))expect(frame.width).toBeLessThanOrEqual(641);
     await expect(card).toHaveCSS("grid-column-start","auto");
    }
    await expect(area).toHaveCSS("height","224px");
    const geometry=await area.evaluate(el=>{const panel=el.closest(".content__card,.panel"),grid=panel.parentElement,css=getComputedStyle(grid),available=grid.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);return {plot:el.clientWidth,panel:panel.getBoundingClientRect().width,available,inner:panel.clientWidth-parseFloat(getComputedStyle(panel).paddingLeft)-parseFloat(getComputedStyle(panel).paddingRight)}});
-   expect(Math.abs(geometry.plot-Math.min(900,geometry.inner))).toBeLessThanOrEqual(2);expect(geometry.panel).toBeLessThanOrEqual(geometry.available+2);
+   expect(Math.abs(geometry.plot-geometry.inner)).toBeLessThanOrEqual(2);expect(Math.abs(geometry.panel-geometry.available)).toBeLessThanOrEqual(2);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
   }
  }
@@ -1058,7 +1058,12 @@ test("Bounded Workspace exact shell widths and explicit container geometry",asyn
       }
      }
      for(const n of el.querySelectorAll(":scope > .umds-container--full"))if(visible(n)&&Math.abs(n.getBoundingClientRect().width-available)>2)errors.push("full width "+n.id);
-     for(const n of el.querySelectorAll(".umds-chart,.umds-data-scroll,.table-scroll,.umds-file-preview,.umds-error-page,.umds-textarea,.umds-alert,.grid-form"))if(visible(n)&&n.getBoundingClientRect().width>901)errors.push("component cap "+(n.id||n.className));
+     for(const n of el.querySelectorAll(".umds-chart:not([data-chart-layout=full]),.umds-file-preview,.umds-error-page,.umds-textarea,.umds-alert,.grid-form,.umds-width-bounded"))if(visible(n)&&n.getBoundingClientRect().width>901)errors.push("bounded component cap "+(n.id||n.className));
+     for(const n of el.querySelectorAll(".umds-width-fluid,.umds-chart[data-chart-layout=full]")){
+      if(!visible(n)||n.closest(".umds-notification-panel,.umds-notification-popup,details"))continue;
+      const p=n.parentElement,c=getComputedStyle(p),inner=p.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);
+      if(Math.abs(n.getBoundingClientRect().width-inner)>2)errors.push("fluid width "+(n.id||n.className));
+     }
      for(const n of el.querySelectorAll(".umds-container--tiles")){if(!visible(n))continue;const count=getComputedStyle(n).gridTemplateColumns.split(/\s+/).length;if(count>3)errors.push("tile tracks "+count);}
      if(document.documentElement.scrollWidth>innerWidth+1)errors.push("document overflow");
      return errors;
