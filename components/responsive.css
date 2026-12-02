@@ -11,12 +11,14 @@ body:has(.layout>.page) .layout{grid-template-columns:var(--umds-rail-expanded) 
 .umds-shell-compact .content>.umds-container:last-child,.page>.umds-container:last-child{padding-block-end:0;border-bottom:0}
 .umds-container>:is(h2,h3,.section-header){margin:0}
 .page .umds-container>.panel:not(.chart-kpi){box-sizing:border-box;inline-size:100%;max-inline-size:900px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
-/* Only explicitly declared rows may use two columns. All other sections are full. */
+/* Explicit semantic rows: full, half and third. No automatic global packing. */
 .umds-container--full{grid-column:1/-1}
-.umds-container--half{grid-column:auto}
+.umds-container--half,.umds-container--third{grid-column:auto}
 .umds-shell-compact .content,body:has(.layout>.page) .page{container-type:inline-size}
 .umds-row{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--umds-layout-gap);align-items:start;inline-size:100%;min-inline-size:0}
 @container (min-width:916px){.umds-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:1382px){.umds-row.umds-row--thirds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (min-width:916px) and (max-width:1381.99px){.umds-row--thirds>.umds-container--third:last-child:nth-child(3){grid-column:1/-1}}
 .umds-row>.umds-container{padding:0;margin:0}
 .umds-row>.umds-container--full{grid-column:1/-1}
 .umds-container.umds-container--tiles{box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--_tile-preferred,200px)),1fr));gap:var(--umds-layout-gap);align-items:start;align-content:start;justify-content:start;max-inline-size:min(100%,calc(3 * var(--_tile-preferred,200px) + 2 * var(--umds-layout-gap)));inline-size:100%}
@@ -102,3 +104,13 @@ body[data-umds-layout=unified] .umds-shell-compact .main{gap:var(--umds-layout-g
 .umds-container .umds-width-bounded.umds-textarea{max-inline-size:min(100%,640px)}
 .umds-container .umds-width-bounded.umds-alert{max-inline-size:min(100%,640px)}
 /* Floating notification panels remain bounded by their own intrinsic policy. */
+
+/* Row geometry must never inherit a component's maximum width. */
+.umds-shell-compact .content>.umds-row,.page>.umds-row,.umds-shell-compact .content>.umds-dashboard-chart-grid,.page .umds-container>.chart-grid{box-sizing:border-box;inline-size:100%;max-inline-size:100%;justify-self:stretch}
+.umds-shell-compact .content .umds-row>:is(.umds-container--half,.umds-container--third),.page .umds-row>:is(.umds-container--half,.umds-container--third),.umds-shell-compact .content .umds-dashboard-chart-grid>.umds-container--half{box-sizing:border-box;inline-size:100%;max-inline-size:100%;min-inline-size:0;justify-self:stretch;align-self:start;margin:0}
+.umds-shell-compact .content .umds-row>.umds-container{padding:0;border:0;border-radius:0}
+.umds-shell-compact .content>.umds-row{padding-block-end:var(--umds-space-4);border-bottom:1px solid var(--umds-color-border)}
+.umds-shell-compact .content .umds-row .umds-dashboard-tasks{inline-size:100%;max-inline-size:640px}
+.umds-shell-compact .content .umds-row .umds-width-fluid{max-inline-size:100%}
+.umds-shell-compact .content .umds-row .umds-chart[data-chart-layout=compact]{max-inline-size:min(100%,var(--umds-chart-max-inline),calc(var(--chart-category-count,6)*var(--umds-chart-category-inline) + var(--umds-chart-axis-inline)))}
+.umds-shell-compact .content .umds-row .umds-chart[data-chart-kind=donut]{max-inline-size:min(100%,var(--umds-chart-donut-inline))}
