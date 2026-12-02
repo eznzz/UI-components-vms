@@ -174,3 +174,21 @@ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-side-sheet:not
 
 body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-wallpaper=pietra]{--liquid-wall:url('../assets/glass/pietra-noctis-light.svg')}
 body.dark[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-wallpaper=pietra]{--liquid-wall:url('../assets/glass/pietra-noctis-dark.svg')}
+
+/* Desktop catalog follows the canonical Dashboard rail visual vocabulary. */
+@media(min-width:768px){
+ body:has(.layout>.page) .toc{padding:var(--umds-space-2) var(--umds-space-1)}
+ .toc .sidebar__logo{flex-direction:column;justify-content:center;gap:var(--umds-space-1);padding:var(--umds-space-2) 0;margin:0 0 var(--umds-space-2)}
+ .toc .sidebar__logo-mark{width:var(--umds-control-sm);height:var(--umds-control-sm);flex:0 0 var(--umds-control-sm)}
+ .toc .sidebar__logo-text{font-size:var(--umds-type-brand-compact-size);font-weight:var(--umds-type-brand-compact-weight);line-height:var(--umds-type-brand-compact-line)}
+ .toc .umds-catalog-nav{padding:var(--umds-space-1)}
+ .toc .umds-catalog-nav a{flex-direction:column;justify-content:center;text-align:center;gap:var(--umds-space-1);min-height:var(--umds-space-16);padding:var(--umds-space-2) var(--umds-space-1)}
+ .toc .umds-catalog-nav a i{width:auto;flex:0 0 auto;font-size:var(--umds-icon-sm)}
+ .layout>.catalog-footer{grid-column:2;min-width:0}
+}
+.layout>.catalog-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--umds-space-3);padding:var(--umds-space-3) var(--umds-space-6);background:var(--umds-color-surface);color:var(--umds-color-muted);border:0;border-radius:var(--umds-radius-card);font-size:var(--umds-type-caption-size);font-weight:var(--umds-type-caption-weight);line-height:var(--umds-type-caption-line)}
+.catalog-footer nav{display:flex;flex-wrap:wrap;gap:var(--umds-space-2) var(--umds-space-4)}
+.catalog-footer a{display:inline-flex;align-items:center;min-height:var(--umds-touch-target);color:var(--umds-color-muted)}
+.header-actions .button{gap:var(--umds-space-2)}
+@media(max-width:767px){.layout>.catalog-footer{margin:var(--umds-space-4);padding:var(--umds-space-3)}}
+body[data-umds-appearance=liquid][data-liquid-capable=true] .layout>.catalog-footer{background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim);border-radius:var(--umds-radius-liquid-tile)}
