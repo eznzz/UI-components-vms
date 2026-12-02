@@ -429,7 +429,7 @@ for(const width of [320,1440,3840])test("all catalog sections and dashboard typo
   await page.goto("/");await page.evaluate(p=>localStorage.setItem("umds-preferences:demo",JSON.stringify(p)),{theme,typography,appearance:"solid",wallpaper:"midnight"});await page.reload();await expect(page.locator("body")).toHaveAttribute("data-umds-typography",typography);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
   await page.goto("/components/");await page.locator("body").evaluate((el,v)=>el.dataset.umdsTypography=v,typography);
-  const sections=page.locator(".page > .section");await expect(sections).toHaveCount(32);await expect(page.locator(".page > .section[id]")).toHaveCount(31);await expect(page.locator('.page > .section[aria-label="Data Grid width and novelty specimens"]')).toHaveCount(1);
+  const sections=page.locator(".page > .section");await expect(sections).toHaveCount(33);await expect(page.locator(".page > .section[id]")).toHaveCount(32);await expect(page.locator(".page > .section#side-sheet")).toHaveCount(1);await expect(page.locator('.page > .section[aria-label="Data Grid width and novelty specimens"]')).toHaveCount(1);
   const offenders=await sections.evaluateAll(els=>els.flatMap(el=>{const r=el.getBoundingClientRect();return r.left<-.5||r.right>innerWidth+1?[el.id]:[]}));expect(offenders).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
  }
@@ -571,7 +571,7 @@ test("packed composition and catalog sidebar retain canonical order",async({page
  await page.setViewportSize({width:1920,height:900});await page.goto("/");const content=page.locator("#main-content");await expect(content).toHaveAttribute("data-umds-packed","true");
  await expect.poll(()=>page.locator("#notifications").evaluate(el=>el.style.gridRowEnd)).toMatch(/^span /);
  expect(await content.evaluate(el=>getComputedStyle(el).gridAutoFlow)).toBe("row");
- await page.goto("/components/");await expect(page.locator(".page")).toHaveAttribute("data-umds-packed","true");await expect(page.locator(".umds-catalog-nav a")).toHaveCount(31);await expect(page.locator(".umds-catalog-nav a").first()).toHaveAttribute("aria-current","location");
+ await page.goto("/components/");await expect(page.locator(".page")).toHaveAttribute("data-umds-packed","true");await expect(page.locator(".umds-catalog-nav a")).toHaveCount(32);await expect(page.locator(".umds-catalog-nav a[href='#side-sheet']")).toHaveCount(1);await expect(page.locator(".umds-catalog-nav a").first()).toHaveAttribute("aria-current","location");
  await page.setViewportSize({width:390,height:844});const menu=page.locator(".umds-catalog-menu");await expect(menu).toBeVisible();await expect(page.locator(".umds-catalog-nav")).toBeHidden();await menu.click();await expect(page.locator(".umds-catalog-nav")).toBeVisible();
 });
 
