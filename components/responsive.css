@@ -5,12 +5,12 @@
 .umds-shell-compact .content>.content__card,.umds-shell-compact .content>.umds-compact-title,.umds-shell-compact .content>.umds-compact-description{margin:0}
 .umds-shell-compact .content>.umds-compact-title,.umds-shell-compact .content>.umds-compact-description,.umds-shell-compact .content>#overview,.umds-shell-compact .content>.umds-page-heading{grid-column:1 / -1}
 .umds-shell-compact .content>.umds-compact-description{margin-block-start:calc(-1 * var(--umds-space-2))}
-.umds-shell-compact .umds-dashboard-chart-grid{display:contents}
+
 .umds-shell-compact .umds-compact-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));max-inline-size:96rem;align-items:stretch}
 .umds-shell-compact .umds-compact-kpis>div{align-content:start;min-block-size:0}
 .umds-shell-compact .umds-dashboard-filters :is(input,select){max-inline-size:min(100%,var(--umds-form-field-max))}
 /* Catalog remains a readable specimen workspace; large monitors gain additional panels. */
-body:has(.layout>.page) .layout{max-inline-size:var(--umds-layout-workspace-max);grid-template-columns:13.5rem minmax(0,1fr)}
+body:has(.layout>.page) .layout{max-inline-size:var(--umds-layout-workspace-max);grid-template-columns:var(--umds-rail-expanded) minmax(0,1fr)}
 body:has(.layout>.page) .page{padding:var(--umds-space-6) var(--umds-space-6) var(--umds-space-12)}
 .page .hero p,.page .hint,.page .guidelines{max-inline-size:80ch}
 .page .grid-form{grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--umds-layout-column-min)),1fr))}
@@ -27,24 +27,29 @@ body:has(.layout>.page) .page{padding:var(--umds-space-6) var(--umds-space-6) va
 /* Keep a single reading column on mobile; overlays must remain viewport-relative. */
 @media(max-width:767px){.umds-shell-compact .content{grid-template-columns:minmax(0,1fr)}.umds-shell-compact .content>:is(#reports,#objects,#notifications,#tasks){grid-column:1}}
 
-/* Shared adaptive track contract. One-column fallback without JS.
-   Preserve catalog sections, their headings, and semantic DOM order. */
+/* Native, source-ordered layout: full-width families and bounded local grids.
+   No height-driven placement, no implicit micro-rows, no dense reorder. */
 @media(min-width:768px){
  .umds-shell-compact .content,body:has(.layout>.page) .page{
-  display:grid;grid-template-columns:repeat(var(--_umds-adaptive-tracks,1),minmax(0,1fr));
+  display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:row;
   gap:var(--umds-layout-gap);align-items:start;
  }
  .page>.section{margin:0;min-width:0}
  .page>.section>.panel{min-width:0}
- .page :is(#foundations,#buttons,#essentials){
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--umds-layout-column-min)),1fr));
-  gap:var(--umds-layout-gap);align-items:start;
- }
- .page :is(#foundations,#buttons,#essentials)>:not(.panel){grid-column:1/-1}
- .page :is(#foundations,#buttons,#essentials)>.panel,.page :is(#foundations,#buttons,#essentials)>.section-header{margin:0}
- @supports(grid-template-columns:subgrid){
-  .page[data-umds-packed=true] :is(#foundations,#buttons,#essentials){grid-template-columns:subgrid}
- }
+}
+.umds-shell-compact .umds-dashboard-chart-grid,.page :is(#foundations,#buttons,#essentials){
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(24rem,calc((100% - 2 * var(--umds-layout-gap))/3))),1fr));
+ gap:var(--umds-layout-gap);align-items:start;min-width:0
+}
+.page :is(#foundations,#buttons,#essentials)>:not(.panel){grid-column:1/-1}
+.page :is(#foundations,#buttons,#essentials)>.panel,.page :is(#foundations,#buttons,#essentials)>.section-header{margin:0}
+.umds-shell-compact .umds-dashboard-chart-grid>.content__card{margin:0;min-width:0}
+.umds-shell-compact .content>#tasks{grid-column:1/-1}
+.page .chart-grid,.page .grid-form{
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,max(var(--umds-layout-column-min),calc((100% - 2 * var(--umds-layout-gap))/3))),1fr))
+}
+@media(max-width:767px){
+ .umds-shell-compact .umds-dashboard-chart-grid,.page :is(#foundations,#buttons,#essentials,.chart-grid,.grid-form){grid-template-columns:minmax(0,1fr)}
 }
 /* Structural/control specimens use intrinsic geometry and bounded readable measures. */
 .page :is(.umds-accordion,.umds-tree,.umds-stepper,.umds-error-page,.umds-menu-wrap){max-inline-size:min(100%,40rem);min-inline-size:0}
