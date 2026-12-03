@@ -62,15 +62,19 @@ for p in [root / "style.css", *(root / "components").glob("*.css")]:
         assert value.strip() in ("inherit","var(--umds-font-body)","var(--font-body)"), (p,value)
     for value in re.findall(r"(?<![-\w])font\s*:\s*([^;}]+)", css):
         assert value.strip() == "inherit", (p,value)
-# KPI card specimens must use the canonical text stack and mirror Dashboard data.
+# Overview card specimens must use the canonical text stack and mirror Dashboard data.
 charts_css = (root / "components/charts.css").read_text()
 catalog_html = (root / "components/index.html").read_text()
 chart_section = catalog_html.split('<section id="charts"', 1)[1].split('<section id="breadcrumbs"', 1)[0]
-assert ":is(.chart-kpi-grid,.umds-compact-kpis)>.chart-kpi{" in charts_css
+assert ".umds-overview-grid>.umds-overview-card{" in charts_css
 assert "font-family:var(--umds-font-body)" in charts_css
-assert len(re.findall(r'<article class="chart-kpi" data-kpi=', chart_section)) == 4
+assert len(re.findall(r'<article class="umds-overview-card" data-overview=', chart_section)) == 4
 for value in ("128", "112", "11", "99,8%"):
-    assert re.search(r'<strong class="kpi-value">' + re.escape(value) + r'</strong>', chart_section)
+    assert re.search(r'<strong class="umds-overview-value">' + re.escape(value) + r'</strong>', chart_section)
+assert "repeat(auto-fit,minmax(min(100%,12.5rem),1fr))" in charts_css
+assert 'data-tile-kind="overview"' not in catalog_html
+assert 'class="eyebrow"' not in catalog_html
+assert 'id="component-register"' in catalog_html
 print("Typography reference static checks passed")
 
 # Disabled module remains distinguishable without relying on opacity.
@@ -134,10 +138,10 @@ for name in ("index.html", "compact.html", "components/index.html"):
     assert "select.css?v=" in html
 dashboard_html = (root / "index.html").read_text()
 assert 'id="chart-sparkline"' not in dashboard_html
-assert len(re.findall(r'class="chart-kpi"', dashboard_html)) == 4
+assert len(re.findall(r'class="umds-overview-card"', dashboard_html)) == 4
 assert ".umds-compact-footer" in liquid_css
 assert ".umds-notification-popup" in liquid_css and "background-color:var(--liquid-overlay)" in liquid_css
-print("Canonical Select, uniform dashboard KPI and notification Glass checks passed")
+print("Canonical Select, uniform dashboard Overview and notification Glass checks passed")
 
 # Liquid is the unified static material layer; the legacy Optical renderer is retired.
 liquid_css=(root/"components/liquid-motion.css").read_text()
@@ -172,10 +176,14 @@ for p in ("index.html","compact.html","components/index.html","script.js","compo
 print("Static Liquid Glass performance contract checks passed")
 
 # Owner-approved unified nested material reuses the Optical tint, not new filters.
-assert "--umds-glass-kpi-opacity: 0.32;" in tokens
-assert "--liquid-child:color-mix(in srgb,var(--umds-color-surface) calc(var(--umds-glass-kpi-opacity) * 100%),transparent)" in liquid_css
+assert "--umds-glass-nested-opacity: 0.32;" in tokens
+assert "--umds-glass-nested-opacity: 0.72;" in tokens
+assert "--umds-liquid-nav-tint: 88%;" in tokens
+assert "--umds-liquid-card-tint: 94%;" in tokens
+assert "--umds-liquid-overlay-tint: 96%;" in tokens
+assert "--liquid-child:color-mix(in srgb,var(--umds-color-surface) calc(var(--umds-glass-nested-opacity) * 100%),transparent)" in liquid_css
 assert "background-color:var(--liquid-child);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-glass-rim)" in liquid_css
-assert "background-color:var(--liquid-child-kpi)" in liquid_css
+assert "background-color:var(--liquid-child-subtle)" in liquid_css
 print("Unified nested Glass material source checks passed")
 
 # Nested material must not inherit the legacy background transition.
@@ -198,14 +206,14 @@ for density, size in (("compact","sm"),("default","md"),("comfortable","lg")):
     assert f"--umds-row-{density}: var(--umds-control-{size});" in tokens
 print("Minimal Foundations palette and geometry alias checks passed")
 
-# Shared KPI contract and identical imports for all canonical pages.
+# Shared Overview contract and identical imports for all canonical pages.
 for name in ("index.html","compact.html","components/index.html"):
     html=(root/name).read_text()
     assert "conformity.css?v=" in html
-    assert len(re.findall(r'class="chart-kpi-label"',html)) == 4
-    assert len(re.findall(r'<strong class="kpi-value"(?:\s[^>]*)?>',html)) == 4
-assert ".umds-compact-kpis strong{" not in (root/"components/compact-shell.css").read_text()
-assert ".umds-shell-compact .umds-compact-kpis small{" not in (root/"components/dashboard.css").read_text()
+    assert len(re.findall(r'class="umds-overview-label"',html)) == 4
+    assert len(re.findall(r'<strong class="umds-overview-value"(?:\s[^>]*)?>',html)) == 4
+assert ".umds-overview-grid strong{" not in (root/"components/compact-shell.css").read_text()
+assert ".umds-shell-compact .umds-overview-grid small{" not in (root/"components/dashboard.css").read_text()
 # Reject a competing standalone Hint rule, not scoped specimen exceptions.
 assert not re.search(r"(?:^|})\s*\.hint\s*\{[^}]*margin-block\s*:", (root/"components/catalog.css").read_text())
 assert "margin-block:var(--umds-space-4)" in (root/"components/conformity.css").read_text()

@@ -24,7 +24,7 @@ Intrinsic: controls with natural content (buttons, checkbox/radio/switch, badge/
 | Row gap | 24 | 32 | 32 |
 | Component gap | 16 | 16 | 16 |
 | Label gap | 8 | 8 | 8 |
-| Tile padding (KPI) | 12 | 12 | 12 |
+| Tile padding (Overview) | 12 | 12 | 12 |
 | Tile gap | 16 | 16 | 16 |
 
 All values CSS px; consume existing space tokens 4/8/12/16/24/32/48/64. Group heading + description gap 8; heading group to content 16; field label to control and control to field help 8; separate groups and content-to-actions 24; complex tile padding 16, tile internal gap 8. Standalone Hint retains symmetric 16px margins only outside gap-managed groups. Inside groups use zero margins and parent gap. Parent owns all inter-child distances, no extra section bottom padding added to row gap. Avoid collapsed margins, clipping, blanket resets of component internals and fixed-height content regions. Border-box and min-inline-size:0, readable wrapping and local data overflow. Same geometry Solid/Liquid, all typography preferences.
@@ -32,3 +32,7 @@ All values CSS px; consume existing space tokens 4/8/12/16/24/32/48/64. Group he
 ## Acceptance
 
 Exact main SHA: static and browser CI, deployed SHA, manual visual acceptance and comparative performance. Test widths 320/390/768/1024/1280/1920/2560/3440/3840/5120/7680; threshold boundaries, equal track width and total span, adaptive padding, gap ownership, long localized labels, tall neighbors, keyboard/focus, all themes/appearance/type preferences, actual native zoom 80–200%. Verify Fluid fills its immediate content box and Bounded caps its own component only; tile track count <=3. No stable release before owner approval. Implementation and test status tracked in CURRENT.md; source audit is not browser evidence.
+
+
+## Overview and readable Liquid Glass (2026-12-03)
+The former KPI component is replaced by the canonical Overview Card and fluid Overview Grid on Dashboard, Compact and Components. Overview uses shared label/value/caption roles, 12px padding, 8px internal gap and 8px radius; the grid uses 16px gap, minimum track 200px and equal flexible tracks, without the bounded Tiles cap. Sparkline remains a separate Overview variant. Light Liquid tints: navigation 88%, card/control 94%, overlay 96%, wallpaper wash 55%, nested surfaces 72%; Dark retains 70/82/88%, 25% wash and 32% nested tint. Apply static tint/highlight/rim to neutral controls; preserve Primary, selected, disabled, native select arrow, checked semantics, keyboard focus and opaque fallback. Rail width transition 180ms open/150ms close; mobile 200/160ms. Catalog includes the source-derived component/token register without eyebrow. Performance changes coalesce label measurements and input filtering per animation frame; comparative browser traces and published visual acceptance remain required. No stable release or consumer synchronization implied.

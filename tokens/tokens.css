@@ -1,7 +1,7 @@
 /* UMDS v1.1 RC — Analytical Edition — Graphite & Midnight Blue semantic tokens. */
 :root {
-  --umds-motion-open: 300ms;
-  --umds-motion-close: 220ms;
+  --umds-motion-open: 200ms;
+  --umds-motion-close: 160ms;
   --umds-motion-overlay: 200ms;
   --umds-motion-popover: 240ms;
   --umds-motion-settings: 260ms;
@@ -79,9 +79,9 @@
   --umds-type-display-size: 2.5rem;
   --umds-type-display-weight: var(--umds-weight-bold);
   --umds-type-display-line: 3rem;
-  --umds-type-kpi-size: var(--umds-type-display-size);
-  --umds-type-kpi-weight: var(--umds-weight-semibold);
-  --umds-type-kpi-line: var(--umds-type-display-line);
+  --umds-type-overview-size: var(--umds-type-display-size);
+  --umds-type-overview-weight: var(--umds-weight-semibold);
+  --umds-type-overview-line: var(--umds-type-display-line);
   --umds-type-chart-label-size: var(--umds-type-caption-size);
   --umds-type-chart-label-weight: var(--umds-weight-regular);
   --umds-type-chart-label-line: var(--umds-type-caption-line);
@@ -89,7 +89,7 @@
   --umds-type-mobile-input-weight: var(--umds-weight-regular);
   --umds-type-mobile-input-line: 1.5rem;
   --umds-type-display-tracking: -0.02em;
-  --umds-type-kpi-tracking: -0.02em;
+  --umds-type-overview-tracking: -0.02em;
   --umds-type-brand-size: 0.875rem;
   --umds-type-brand-weight: var(--umds-weight-bold);
   --umds-type-brand-line: 1.25rem;
@@ -183,7 +183,7 @@
   --umds-data-width-default: 64rem;
   --umds-glass-opacity: 0.78;
   --umds-glass-rail-opacity: 0.76;
-  --umds-glass-kpi-opacity: 0.32;
+  --umds-glass-nested-opacity: 0.32;
   --umds-glass-wallpaper-wash: 25%;
   --umds-glass-muted-ratio: 65%;
   --umds-glass-rim: inset 0 1px 0 rgba(255,255,255,.92), inset 1px 0 0 rgba(255,255,255,.65), inset -1px -1px 0 rgba(48,71,109,.24);
@@ -294,8 +294,8 @@ body[data-umds-typography="small"] {
   --umds-type-page-title-line: 1.75rem;
   --umds-type-display-size: 1.5rem;
   --umds-type-display-line: 2rem;
-  --umds-type-kpi-size: var(--umds-type-display-size);
-  --umds-type-kpi-line: var(--umds-type-display-line);
+  --umds-type-overview-size: var(--umds-type-display-size);
+  --umds-type-overview-line: var(--umds-type-display-line);
   --umds-type-chart-label-size: var(--umds-type-caption-size);
   --umds-type-chart-label-line: var(--umds-type-caption-line);
   --umds-type-profile-name-size: var(--umds-type-body-size);
@@ -338,8 +338,8 @@ body[data-umds-typography="standard"] {
   --umds-type-page-title-line: 2rem;
   --umds-type-display-size: 2rem;
   --umds-type-display-line: 2.5rem;
-  --umds-type-kpi-size: var(--umds-type-display-size);
-  --umds-type-kpi-line: var(--umds-type-display-line);
+  --umds-type-overview-size: var(--umds-type-display-size);
+  --umds-type-overview-line: var(--umds-type-display-line);
   --umds-type-chart-label-size: var(--umds-type-caption-size);
   --umds-type-chart-label-line: var(--umds-type-caption-line);
   --umds-type-profile-name-size: var(--umds-type-body-size);
@@ -349,4 +349,13 @@ body[data-umds-typography="standard"] {
   --umds-type-navigation-active-size: var(--umds-type-body-size);
   --umds-type-navigation-active-line: var(--umds-type-body-line);
   --umds-input-font-size: var(--umds-type-input-size);
+}
+
+/* Light Liquid: higher surface tint; dark material retains the existing values. */
+body:not(.dark){
+  --umds-liquid-nav-tint: 88%;
+  --umds-liquid-card-tint: 94%;
+  --umds-liquid-overlay-tint: 96%;
+  --umds-glass-wallpaper-wash: 55%;
+  --umds-glass-nested-opacity: 0.72;
 }

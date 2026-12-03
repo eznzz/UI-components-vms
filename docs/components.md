@@ -28,12 +28,12 @@ Normative geometry and spacing: [Continuous Workspace](CONTINUOUS_WORKSPACE.md).
 | Tooltip | essentials | Third specimen | B viewport | anchored overlay, preserve offset and focus |
 | Skeleton | essentials | Half | B parent | match represented component geometry |
 | Empty State | essentials | Half | B 640 | content group 16; recovery action 24 |
-| KPI Cards | charts / overview | Full + local Tile | B 240 tile max | 12 padding, 8 gap, <=3 tracks |
+| Overview Cards | charts / overview | Full + fluid Overview grid | min 200px / 1fr | 12 padding, 8 internal gap, 16 grid gap |
 | Line Chart | charts | Half | B 640 | data-aware plot, 224 height; details gap 16 |
 | Bar Chart | charts | Third/Half | B data-aware <=640 | same plot height, legend/details 8/16 |
 | Donut Chart | charts | Third/Half | B 320 | legend + accessible data, no stretching |
 | Area Chart | charts / reports | Full | F | fixed plot height; data details 16 |
-| Sparkline / KPI | sparkline | Third | B 240–640 per variant | shared KPI roles; plot not a separate surface |
+| Sparkline / Overview | sparkline | Third | B 240–640 per variant | shared Overview roles; plot not a separate surface |
 | Breadcrumbs | breadcrumbs | Half | I | wrap labels, gap 8 |
 | Textarea | textarea | Half | B 640 | label/help 8, counter alignment |
 | Tag / Chip | chips | Third | I | wrap collection gap 8 |
@@ -148,10 +148,10 @@ Component and browser smoke tests are implemented; coverage is not exhaustive. T
 - Tooltip: hover and keyboard focus support; use for supplementary explanation only.
 - Skeleton & Empty State: loading placeholder and explicit no-results explanation.
 
-More standalone patterns such as uploads, breadcrumbs and dedicated pagination will be addressed as v0.7 page needs are established. Data visualization components (Line, Bar, Donut, Area, KPI/Sparkline) are scheduled for v0.6.5.
+More standalone patterns such as uploads, breadcrumbs and dedicated pagination will be addressed as v0.7 page needs are established. Data visualization components (Line, Bar, Donut, Area, Overview/Sparkline) are scheduled for v0.6.5.
 
 ## Data Visualization — v0.6.5
-- **Line**: monthly trend; **Bar**: categorical comparison; **Donut**: part-to-whole; **Area**: accumulated/continuous trend; **KPI/Sparkline**: compact metric summary.
+- **Line**: monthly trend; **Bar**: categorical comparison; **Donut**: part-to-whole; **Area**: accumulated/continuous trend; **Overview/Sparkline**: compact metric summary.
 - Implemented with self-contained responsive SVG; no external chart library or network data feed.
 - All charts derive colors from shared semantic CSS tokens at render time and redraw when the light/dark theme changes.
 - Every chart has a descriptive accessible label; detailed chart values are provided as adjacent expandable HTML tables (sparkline uses a compact description).
@@ -214,7 +214,7 @@ Each available module has a separate unseen event count (Primary/on-primary; inv
 Universal New/Unseen: data-umds-unseen=true on a row/list/card/item, subtle selected-bg plus visible text marker “Новый” and Primary dot; not selected, active, warning or error. Preserve business status, selection/focus and accessibility; explicit viewed action or host-confirmed actual viewing clears only corresponding event, not whole module. Acknowledgment does not imply viewed. Demo grid and file card illustrate linked counts; no domain persistence in kit. Use canonical CSS and host-supplied state, not local visual alternatives.
 
 ## Composition and unified workspace candidate
-Reuse native Select for simple filters with explicit labels; keep platform option picker distinct from custom Dropdown Menu. Sidebar-style catalog navigation uses existing navigation roles and anchor order. Unified workspace uses canonical components and a single live backdrop sheet. Owner-approved nested 32% Glass surfaces distinguish cards, chart cards, KPIs and tables; directional highlights and inset rims do not change geometry. Plot-only wrappers and popup feeds remain transparent. Preserve controls, semantic states, table boundaries and Solid islands; no duplicate renderer or additional backdrop filter.
+Reuse native Select for simple filters with explicit labels; keep platform option picker distinct from custom Dropdown Menu. Sidebar-style catalog navigation uses existing navigation roles and anchor order. Unified workspace uses canonical components and a single live backdrop sheet. Owner-approved nested 32% Glass surfaces distinguish cards, chart cards, Overview cards and tables; directional highlights and inset rims do not change geometry. Plot-only wrappers and popup feeds remain transparent. Preserve controls, semantic states, table boundaries and Solid islands; no duplicate renderer or additional backdrop filter.
 
 ## Side Sheet — right-side data details (candidate)
 
@@ -223,3 +223,7 @@ Use `components/side-sheet.css` and `components/side-sheet.js` (global `UMDSSide
 Markup: a native `<dialog class="umds-side-sheet" aria-labelledby="...">` with `.umds-side-sheet__header`, a heading marked `data-umds-sheet-title`, `.umds-side-sheet__body`, optional `.umds-side-sheet__footer`, and any close buttons marked `data-umds-sheet-close`. The opener button uses `aria-haspopup="dialog"` and `aria-controls`. `bind` returns `open(source?)`, `close()`, `isOpen`, and `destroy()`. Opening focuses the heading; native `showModal()` makes the rest of the document inert and traps keyboard focus. Escape and outside backdrop dismiss a read-only sheet; close restores the opener's focus. The host must protect unsaved edits: return `false` from `onBeforeClose(reason,event)` to block any Escape, backdrop, close-button or API dismissal until the host confirms that closing is safe. `onCancel` can additionally veto Escape. Never save changes automatically on dismissal. Do not use this component to bypass permissions or render untrusted HTML.
 
 Geometry: right-aligned maximum 35rem / viewport width, full viewport height, independent body scroll, edge-to-edge under 600px, readable header/footer, semantic functional separators, 44px close touch target, Light/Dark/Auto and reduced-motion support. Solid is the default. Under capable Liquid, the sheet and header/footer use the **existing** static translucent Liquid tokens with highlights and inset rims; no runtime blur or backdrop-filter. Reduced Transparency and technical fallback remain opaque. Product hosts provide actual data, localization, permissions and persistence. Browser and real-device visual/performance acceptance are required before release or consumer synchronization.
+
+
+## Overview and readable Liquid Glass (2026-12-03)
+The former KPI component is replaced by the canonical Overview Card and fluid Overview Grid on Dashboard, Compact and Components. Overview uses shared label/value/caption roles, 12px padding, 8px internal gap and 8px radius; the grid uses 16px gap, minimum track 200px and equal flexible tracks, without the bounded Tiles cap. Sparkline remains a separate Overview variant. Light Liquid tints: navigation 88%, card/control 94%, overlay 96%, wallpaper wash 55%, nested surfaces 72%; Dark retains 70/82/88%, 25% wash and 32% nested tint. Apply static tint/highlight/rim to neutral controls; preserve Primary, selected, disabled, native select arrow, checked semantics, keyboard focus and opaque fallback. Rail width transition 180ms open/150ms close; mobile 200/160ms. Catalog includes the source-derived component/token register without eyebrow. Performance changes coalesce label measurements and input filtering per animation frame; comparative browser traces and published visual acceptance remain required. No stable release or consumer synchronization implied.

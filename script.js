@@ -89,7 +89,13 @@
     const key = () => 'umds-sidebar-mode:' + encodeURIComponent(root.dataset.umdsAccount || 'demo');
     let mode = 'expanded', opened = false;
     const load = () => { try { mode = localStorage.getItem(key()) === 'collapsed' ? 'collapsed' : 'expanded'; } catch (_) { mode = 'expanded'; } };
+    let labelFrame = 0;
     function measureLabels() {
+      if(labelFrame || mq.matches || mode === 'collapsed') return;
+      labelFrame = requestAnimationFrame(() => { labelFrame=0; measureLabelsNow(); });
+    }
+    function measureLabelsNow() {
+      if(mq.matches || mode === 'collapsed') return;
       const labels = [...nav.querySelectorAll('.umds-nav-label')];
       const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
       if (!ctx || !labels.length || mq.matches || mode === 'collapsed') return;
@@ -104,7 +110,8 @@
         return parseFloat(s.paddingLeft) + parseFloat(s.paddingRight);
       };
       const required = Math.ceil((width + horizontal(rail) + horizontal(nav) + (first ? horizontal(first) : 0) + 4) / 4) * 4;
-      root.style.setProperty('--umds-rail-label-width', required + 'px');
+      const next = required + 'px';
+      if(root.style.getPropertyValue('--umds-rail-label-width') !== next) root.style.setProperty('--umds-rail-label-width', next);
     }
     function setMode(value, persist = true) {
       mode = value === 'collapsed' ? 'collapsed' : 'expanded';

@@ -4,7 +4,7 @@
 
 `main` is the sole active development, canonical implementation and documentation branch of UMDS Kit. Commit changes directly to main, run CI against the exact main revision, verify GitHub Pages deployment, then perform owner visual acceptance on the published revision. No separate canonical/candidate branch or parallel preview implementation is required. Historical branches, PRs and candidate reports are archival evidence, not current instructions. Stable release tags and consumer synchronization still require explicit approval.
 
-A correction to component X (font family, size, weight, line height, spacing, geometry, material or state) must propagate through the shared canonical implementation to every instance of the same semantic type and variant in Dashboard, Components and Compact. Inventory all occurrences, remove conflicting page-specific duplicates, and verify computed styles and actual Inter delivery for relevant scripts and weights. Document legitimate variant/device/state exceptions; a CSS font-family declaration alone is insufficient. Shared KPI summary uses charts.css and shared label/value/caption roles, 12px padding, 8px gap and 8px radius. Shared standalone Hint uses symmetric 16px margins; gap-managed groups own spacing (no double margins). Shared Patterns use 16px group gaps. Font Awesome is icon-only. CDN delivery remains a limitation until local licensed Inter is integrated.
+A correction to component X (font family, size, weight, line height, spacing, geometry, material or state) must propagate through the shared canonical implementation to every instance of the same semantic type and variant in Dashboard, Components and Compact. Inventory all occurrences, remove conflicting page-specific duplicates, and verify computed styles and actual Inter delivery for relevant scripts and weights. Document legitimate variant/device/state exceptions; a CSS font-family declaration alone is insufficient. Shared Overview summary uses charts.css and shared label/value/caption roles, 12px padding, 8px gap and 8px radius. Shared standalone Hint uses symmetric 16px margins; gap-managed groups own spacing (no double margins). Shared Patterns use 16px group gaps. Font Awesome is icon-only. CDN delivery remains a limitation until local licensed Inter is integrated.
 
 
 A lightweight, framework-free dashboard template and a growing design system for enterprise interfaces.
@@ -40,7 +40,7 @@ Outlined input: 40px minimum height, 6px radius, 14px text. See the component st
 
 ## Data Visualization (v0.6.5)
 
-Responsive Line, Bar, Donut, Area and KPI/Sparkline examples are now included in the [catalog](components/index.html#charts). The charts use standalone SVG, shared light/dark tokens and accompanying accessible data summaries; all values are demo data.
+Responsive Line, Bar, Donut, Area and Overview/Sparkline examples are now included in the [catalog](components/index.html#charts). The charts use standalone SVG, shared light/dark tokens and accompanying accessible data summaries; all values are demo data.
 
 ## Essential Components (v0.6.4)
 
@@ -107,3 +107,7 @@ Inter (open font) + Arial (installed fallback), generic sans-serif last. Font Aw
 - Unified Flat UI is the default; optional Liquid Glass is the only glass effect; old appearance/layout choices migrate automatically. Opaque fallback is technical only. See the Constitution and QA gates.
 
 Owner-approved material correction: Unified is the only layout; default Auto/Solid/Standard. The canonical Glass switch enables only Liquid, preserving Light/Dark/Auto, wallpaper and typography. Legacy glass migrates to liquid; solid and liquid are preserved. No Optical renderer. Wallpaper selector is conditional; unsupported live material retains opaque fallback.
+
+
+## Overview and readable Liquid Glass (2026-12-03)
+The former KPI component is replaced by the canonical Overview Card and fluid Overview Grid on Dashboard, Compact and Components. Overview uses shared label/value/caption roles, 12px padding, 8px internal gap and 8px radius; the grid uses 16px gap, minimum track 200px and equal flexible tracks, without the bounded Tiles cap. Sparkline remains a separate Overview variant. Light Liquid tints: navigation 88%, card/control 94%, overlay 96%, wallpaper wash 55%, nested surfaces 72%; Dark retains 70/82/88%, 25% wash and 32% nested tint. Apply static tint/highlight/rim to neutral controls; preserve Primary, selected, disabled, native select arrow, checked semantics, keyboard focus and opaque fallback. Rail width transition 180ms open/150ms close; mobile 200/160ms. Catalog includes the source-derived component/token register without eyebrow. Performance changes coalesce label measurements and input filtering per animation frame; comparative browser traces and published visual acceptance remain required. No stable release or consumer synchronization implied.

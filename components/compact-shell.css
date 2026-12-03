@@ -20,7 +20,6 @@
 .umds-shell-compact .umds-compact-title{font-size:var(--umds-type-page-title-size);font-weight:var(--umds-type-page-title-weight);line-height:var(--umds-type-page-title-line);overflow-wrap:anywhere}
 .umds-shell-compact .umds-compact-description{margin:var(--umds-space-1) 0 var(--umds-space-6);color:var(--umds-color-muted)}
 .umds-shell-compact .content__card{padding:var(--umds-space-4);animation:none;box-shadow:none;border:0;scroll-margin-top:var(--umds-space-4)}
-.umds-compact-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:var(--umds-space-3)}
 .umds-shell-compact .umds-compact-note{margin-top:var(--umds-space-3)}
 .umds-compact-chart{display:block;width:100%;height:auto;max-height:12rem;margin-bottom:var(--umds-space-3);overflow:visible}
 .umds-compact-gridline{stroke:var(--umds-color-border);fill:none;vector-effect:non-scaling-stroke}

@@ -62,9 +62,9 @@
   --vms-type-display-size: var(--umds-type-display-size);
   --vms-type-display-weight: var(--umds-type-display-weight);
   --vms-type-display-line: var(--umds-type-display-line);
-  --vms-type-kpi-size: var(--umds-type-kpi-size);
-  --vms-type-kpi-weight: var(--umds-type-kpi-weight);
-  --vms-type-kpi-line: var(--umds-type-kpi-line);
+  --vms-type-overview-size: var(--umds-type-overview-size);
+  --vms-type-overview-weight: var(--umds-type-overview-weight);
+  --vms-type-overview-line: var(--umds-type-overview-line);
   --vms-type-chart-label-size: var(--umds-type-chart-label-size);
   --vms-type-chart-label-weight: var(--umds-type-chart-label-weight);
   --vms-type-chart-label-line: var(--umds-type-chart-label-line);
@@ -72,7 +72,7 @@
   --vms-type-mobile-input-weight: var(--umds-type-mobile-input-weight);
   --vms-type-mobile-input-line: var(--umds-type-mobile-input-line);
   --vms-type-display-tracking: var(--umds-type-display-tracking);
-  --vms-type-kpi-tracking: var(--umds-type-kpi-tracking);
+  --vms-type-overview-tracking: var(--umds-type-overview-tracking);
   --vms-type-brand-size: var(--umds-type-brand-size);
   --vms-type-brand-weight: var(--umds-type-brand-weight);
   --vms-type-brand-line: var(--umds-type-brand-line);
@@ -204,7 +204,7 @@
   --vms-floating-gap: var(--umds-floating-gap);
   --vms-rail-wide-max: var(--umds-rail-wide-max);
   --vms-glass-rail-opacity: var(--umds-glass-rail-opacity);
-  --vms-glass-kpi-opacity: var(--umds-glass-kpi-opacity);
+  --vms-glass-nested-opacity: var(--umds-glass-nested-opacity);
   --vms-glass-wallpaper-wash: var(--umds-glass-wallpaper-wash);
   --vms-glass-muted-ratio: var(--umds-glass-muted-ratio);
   --vms-glass-rim: var(--umds-glass-rim);
