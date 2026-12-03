@@ -1310,3 +1310,14 @@ test("Mobile drawer scrolls independently and keeps personal cabinet accessible"
   await page.setViewportSize({width:390,height:844});await burger.click();await expect(profile).toBeInViewport();await nav.locator("a[href^='#']").last().click();await expect(burger).toBeFocused();await expect(page.locator(".umds-shell-compact")).toHaveAttribute("data-drawer-open","false");
  }
 });
+
+
+test("Local icon font loads offline with every canonical demo glyph",async({page})=>{
+ const external=[];await page.route("**/*",route=>{const url=new URL(route.request().url());if(url.protocol.startsWith("http")&&!["127.0.0.1","localhost"].includes(url.hostname)){external.push(url.href);return route.abort();}return route.continue();});
+ for(const path of ["/","/compact.html","/components/"]){
+  await page.goto(path);await page.evaluate(()=>document.fonts.ready);
+  const result=await page.evaluate(()=>({loaded:document.fonts.check('900 16px "Font Awesome 6 Free"'),bad:[...document.querySelectorAll(".fa-solid")].filter(el=>{const s=getComputedStyle(el,"::before");return s.content==="none"||s.content==="normal"||s.content==='""'||!s.fontFamily.includes("Font Awesome 6 Free");}).map(el=>el.className),fonts:performance.getEntriesByType("resource").filter(e=>e.name.includes("fa-solid-900.woff2")).map(e=>new URL(e.name).origin)}));
+  expect(result.loaded).toBe(true);expect(result.bad).toEqual([]);expect(result.fonts.length).toBeGreaterThan(0);
+ }
+ expect(external).toEqual([]);
+});

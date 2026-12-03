@@ -378,3 +378,18 @@ shell_css=(root/"components/compact-shell.css").read_text()
 assert ".umds-mobile-header" not in shell_css and ".umds-mobile-header" not in liquid_css
 assert re.search(r"\.umds-shell-compact :is\(\.umds-mobile-burger,\.umds-mobile-notifications\)\{[^}]*position:fixed;[^}]*border:0;[^}]*background:var\(--umds-color-surface\)",shell_css)
 print("Independent borderless mobile controls source checks passed")
+
+
+# Self-hosted, exact-version Font Awesome inventory; dynamic script fragments are explicit.
+icon_css=(root/"assets/icons/fontawesome-6.5.2.css").read_text()
+assert (root/"assets/icons/fa-solid-900.woff2").read_bytes()[:4] == b"wOF2"
+assert (root/"assets/icons/LICENSE-Font-Awesome.txt").is_file()
+icon_map=set(re.findall(r"\.(fa-[a-z0-9-]+):before\{content:",icon_css))
+assert icon_map == set(["fa-align-left","fa-arrow-left","fa-bars","fa-bars-progress","fa-bell","fa-book","fa-calculator","fa-chart-line","fa-chart-simple","fa-check-double","fa-chevron-down","fa-chevron-left","fa-chevron-right","fa-comment","fa-desktop","fa-diagram-project","fa-ellipsis","fa-ellipsis-vertical","fa-file","fa-folder","fa-folder-open","fa-font","fa-gear","fa-house","fa-layer-group","fa-list","fa-list-ol","fa-list-ul","fa-magnifying-glass","fa-moon","fa-pen","fa-right-from-bracket","fa-route","fa-sitemap","fa-sliders","fa-square","fa-square-check","fa-sun","fa-table","fa-table-columns","fa-tags","fa-triangle-exclamation","fa-upload","fa-user","fa-users","fa-window-maximize","fa-xmark"])
+for p in [root/"index.html",root/"compact.html",root/"components/index.html",root/"script.js",*(root/"components").glob("*.js")]:
+    source=p.read_text()
+    used=set(re.findall(r"\bfa-[a-z0-9-]+",source))-{"fa-solid","fa-chevron-","fa-"}
+    assert used <= icon_map, (str(p),used-icon_map)
+    if p.suffix==".html":
+        assert "assets/icons/fontawesome-6.5.2.css" in source and "cdnjs.cloudflare.com" not in source
+print("Local Font Awesome inventory and license checks passed")

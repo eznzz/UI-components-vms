@@ -282,3 +282,7 @@ Mobile Notification Center shares the Burger's static Liquid material and hover 
 
 ### Independent mobile controls and browser stabilization
 Remove mobile header markup entirely; position Burger and bell independently, borderless in both materials with equal Solid surface and Liquid tint. Correct stale tests for approved light Glass opacity, exact Select inventory, canonical motion token, Foundations spacing and grouped selectors; preserve native wheel reachability checks across engines. Align catalog footer grid and active navigation icon/text color. Full CI and device review remain pending.
+
+
+### Performance phase 2: local icon delivery and diagnostics
+Vendor the unchanged Font Awesome Free 6.5.2 Solid font with only used glyph mappings and its upstream license. Eliminate runtime icon CDN on all three entry pages; preserve appearance and semantics. Add offline browser/source checks, exact-revision markers, external-resource counts and four-repeat CI comparisons. No Inter subsetting, bundling or lazy rendering shipped yet.

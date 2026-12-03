@@ -1,6 +1,17 @@
 name: Performance comparison
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/performance.yml'
+      - 'tests/performance-smoke.cjs'
+      - 'assets/**'
+      - 'index.html'
+      - 'compact.html'
+      - 'components/**'
+      - 'tokens/**'
+      - 'script.js'
+      - 'style.css'
   push:
     branches: [main]
     paths:
@@ -22,9 +33,10 @@ concurrency:
 jobs:
   compare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     env:
       BASELINE: 6ccc572618b87bb3afcb5619b054c0766293e7c9
+      UMDS_PERF_REPEATS: 4
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,6 +50,8 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/umds-baseline" "$BASELINE"
           test "$(git -C "$RUNNER_TEMP/umds-baseline" rev-parse HEAD)" = "$BASELINE"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf '%s\n' "$BASELINE" > "$RUNNER_TEMP/umds-baseline/.umds-revision"
+          printf '%s\n' "$GITHUB_SHA" > "$GITHUB_WORKSPACE/.umds-revision"
           python3 -m http.server 8081 --bind 127.0.0.1 --directory "$RUNNER_TEMP/umds-baseline" >"$RUNNER_TEMP/baseline.log" 2>&1 &
           p1=$!
           python3 -m http.server 8082 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE" >"$RUNNER_TEMP/candidate.log" 2>&1 &
