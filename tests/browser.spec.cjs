@@ -601,7 +601,11 @@ test("Liquid shell, catalog and floating surfaces have deliberate spacing",async
  await page.goto("/components/");await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","liquid");
  const layout=page.locator(".layout"),toc=page.locator("#sidebar"),catalogPage=page.locator(".page"),catalogFooter=page.locator(".layout>.catalog-footer");
  expect(parseFloat(await layout.evaluate(el=>getComputedStyle(el).columnGap))).toBeGreaterThanOrEqual(16);
- const tb=await toc.boundingBox(),pb=await catalogPage.boundingBox(),lb=await layout.boundingBox(),fb2=await catalogFooter.boundingBox();
+ await page.evaluate(()=>document.fonts.ready);
+ // Measure all three boxes in the same layout snapshot; keep the exact 2px tolerance.
+ const boxes=()=>layout.evaluate(el=>{const box=s=>{const r=el.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};};return {rail:box(":scope > #sidebar"),content:box(":scope > .page"),footer:box(":scope > .catalog-footer")};});
+ await expect.poll(async()=>{const {content,footer}=await boxes();return Math.max(Math.abs(footer.x-content.x),Math.abs(footer.width-content.width));}).toBeLessThanOrEqual(2);
+ const {rail:tb,content:pb,footer:fb2}=await boxes();
  expect(pb.x-tb.x-tb.width).toBeGreaterThanOrEqual(15);
  expect(fb2.y-pb.y-pb.height).toBeGreaterThanOrEqual(15);expect(Math.abs(fb2.x-pb.x)).toBeLessThanOrEqual(2);expect(Math.abs(fb2.width-pb.width)).toBeLessThanOrEqual(2);
  await expect(toc.locator(".sidebar__logo")).toBeVisible();
@@ -1092,8 +1096,8 @@ test("Bounded Workspace exact shell widths and explicit container geometry",asyn
       });
      }
      for(const n of el.querySelectorAll(":scope > .umds-container--full"))if(visible(n)&&Math.abs(n.getBoundingClientRect().width-available)>2)errors.push("full width "+n.id);
-     for(const n of el.querySelectorAll(".umds-chart:not([data-chart-layout=full]),.umds-file-preview,.umds-error-page,.umds-textarea,.umds-alert,.grid-form,.umds-width-bounded"))if(visible(n)&&n.getBoundingClientRect().width>901)errors.push("bounded component cap "+(n.id||n.className));
-     for(const n of el.querySelectorAll(".umds-width-fluid,.umds-chart[data-chart-layout=full]")){
+     for(const n of el.querySelectorAll(".umds-chart:not([data-chart-layout=full]),.umds-file-preview,.umds-error-page,.umds-textarea,.umds-alert,.grid-form,.umds-width-bounded"))if(visible(n)&&!n.matches("#sparkline #chart-sparkline[data-chart-layout=spark]")&&n.getBoundingClientRect().width>901)errors.push("bounded component cap "+(n.id||n.className));
+     for(const n of el.querySelectorAll(".umds-width-fluid,.umds-chart[data-chart-layout=full],#sparkline #chart-sparkline[data-chart-layout=spark]")){
       if(!visible(n)||n.closest(".umds-notification-panel,.umds-notification-popup,details"))continue;
       const p=n.parentElement,c=getComputedStyle(p),inner=p.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);
       if(Math.abs(n.getBoundingClientRect().width-inner)>2)errors.push("fluid width "+(n.id||n.className));
