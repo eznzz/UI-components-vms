@@ -278,3 +278,29 @@ Remove the shared mobile header surface and wordmark in Solid and Liquid, includ
 
 ### Unified mobile control Glass
 Mobile Notification Center shares the Burger's static Liquid material and hover tint. Make the bell's extra 1px border transparent to retain its exact dimensions without a second visible rim. Keep Solid, fallback, desktop, catalog and badge styling unchanged. Verify material parity in browser and candidate visual suites.
+
+
+### Independent mobile controls and browser stabilization
+Remove mobile header markup entirely; position Burger and bell independently, borderless in both materials with equal Solid surface and Liquid tint. Correct stale tests for approved light Glass opacity, exact Select inventory, canonical motion token, Foundations spacing and grouped selectors; preserve native wheel reachability checks across engines. Align catalog footer grid and active navigation icon/text color. Full CI and device review remain pending.
+
+
+### Performance phase 2: local icon delivery and diagnostics
+Vendor the unchanged Font Awesome Free 6.5.2 Solid font with only used glyph mappings and its upstream license. Eliminate runtime icon CDN on all three entry pages; preserve appearance and semantics. Add offline browser/source checks, exact-revision markers, external-resource counts and four-repeat CI comparisons. No Inter subsetting, bundling or lazy rendering shipped yet.
+
+Generate experimental font subset artifacts with coverage/metrics verification; do not activate them until visual/performance comparison. Add optional synthetic mobile network/CPU diagnostic and custom baseline selection, and pin PR benchmarks to their exact head SHA.
+
+
+### Immediate semantic rail selection
+Remove transitions on selected rail entries so the canonical primary fill and on-primary icon/text are painted together, including WebKit during initial navigation and fragment changes. Retain hover transitions for unselected entries. Add exact token/state checks without relaxing geometry or accessibility assertions.
+
+Activate the CI-generated 47-glyph icon subset (4,732 bytes, original retained only as a reference). Verify its hash, no full-font runtime request, and exact glyph rendering/metrics in all engines. Inter remains unmodified.
+
+
+### Integrated font optimization release candidate (not released)
+- Replace rejected 4,732-byte icon subset with the 8,388-byte rasterizer-compatible subset, with 47 unchanged demo mappings and 82 support codepoints. Strict three-engine parity passed in [Font candidates #4](https://github.com/eznzz/UMDS-kit/actions/runs/47031843884).
+- Activate the 249,640-byte Inter subset with complementary Unicode ranges, original 352,240-byte fallback and subset-only preload on Dashboard, Compact and Components. The identical Inter asset passed [78 visual comparisons and 64 synthetic mobile samples](https://github.com/eznzz/UMDS-kit/actions/runs/47028533150). Cache keys updated. The exact integrated candidate still requires full CI, current-main comparison and target-device approval.
+- Include mobile fixes from #63 and Inter tooling from #65 in the integrated #64 candidate; no main merge or stable tag. Remove temporary base64 CI transport, retain artifacts and byte-for-byte regeneration checks. No new layout or API changes.
+
+
+### Release stabilization — font identity and performance record
+Preserve the accepted runtime assets and visual design. Update Chromium Overview font identity assertions for the renamed Inter subset, requiring actual custom subset glyphs rather than a CSS alias or fallback; retain exact visual checks. Record integrated-candidate performance evidence and unresolved Components localhost LCP regression in [Performance acceptance](docs/PERFORMANCE_ACCEPTANCE.md). Full exact-head CI and manual release gates still required; no stable version published.

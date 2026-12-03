@@ -226,7 +226,7 @@ assert (root/"assets/fonts/OFL-Inter.txt").is_file()
 assert 'font-family:Inter;' in tokens
 for name in ("index.html","compact.html","components/index.html"):
     html=(root/name).read_text()
-    assert "fonts.googleapis.com" not in html and "InterVariable.woff2" in html
+    assert "fonts.googleapis.com" not in html and "UMDS-Text-Candidate.woff2" in html and "InterVariable.woff2" not in html
     assert "interaction.css?v=" in html and "notification-center.css?v=" in html
     assert "umds-notification-trigger" in html and "umds-notification-panel umds-notification-center-popup" in html
     assert "data-notification-more" in html and "data-notification-close" in html and "data-mark-all" in html
@@ -368,3 +368,43 @@ mobile_shell=(root/"components/compact-shell.css").read_text().split("/* Mobile 
 assert "min-block-size:0;min-inline-size:0;overflow-y:auto" in mobile_shell
 assert "overscroll-behavior-y:contain;touch-action:pan-y pinch-zoom" in mobile_shell
 assert "html:has(.umds-shell-compact[data-drawer-open=true]){overflow:hidden" in mobile_shell
+
+
+# Mobile controls have no shared painted header or wordmark.
+for p in ("index.html","compact.html","components/index.html"):
+    html=(root/p).read_text()
+    assert "umds-mobile-header" not in html and "umds-mobile-brand" not in html
+shell_css=(root/"components/compact-shell.css").read_text()
+assert ".umds-mobile-header" not in shell_css and ".umds-mobile-header" not in liquid_css
+assert re.search(r"\.umds-shell-compact :is\(\.umds-mobile-burger,\.umds-mobile-notifications\)\{[^}]*position:fixed;[^}]*border:0;[^}]*background:var\(--umds-color-surface\)",shell_css)
+print("Independent borderless mobile controls source checks passed")
+
+
+# Self-hosted, exact-version Font Awesome inventory; dynamic script fragments are explicit.
+icon_css=(root/"assets/icons/fontawesome-6.5.2.css").read_text()
+assert (root/"assets/icons/fa-solid-900.woff2").read_bytes()[:4] == b"wOF2"
+assert (root/"assets/icons/LICENSE-Font-Awesome.txt").is_file()
+icon_map=set(re.findall(r"\.(fa-[a-z0-9-]+):before\{content:",icon_css))
+assert icon_map == set(["fa-align-left","fa-arrow-left","fa-bars","fa-bars-progress","fa-bell","fa-book","fa-calculator","fa-chart-line","fa-chart-simple","fa-check-double","fa-chevron-down","fa-chevron-left","fa-chevron-right","fa-comment","fa-desktop","fa-diagram-project","fa-ellipsis","fa-ellipsis-vertical","fa-file","fa-folder","fa-folder-open","fa-font","fa-gear","fa-house","fa-layer-group","fa-list","fa-list-ol","fa-list-ul","fa-magnifying-glass","fa-moon","fa-pen","fa-right-from-bracket","fa-route","fa-sitemap","fa-sliders","fa-square","fa-square-check","fa-sun","fa-table","fa-table-columns","fa-tags","fa-triangle-exclamation","fa-upload","fa-user","fa-users","fa-window-maximize","fa-xmark"])
+for p in [root/"index.html",root/"compact.html",root/"components/index.html",root/"script.js",*(root/"components").glob("*.js")]:
+    source=p.read_text()
+    used=set(re.findall(r"\bfa-[a-z0-9-]+",source))-{"fa-solid","fa-chevron-","fa-"}
+    assert used <= icon_map, (str(p),used-icon_map)
+    if p.suffix==".html":
+        assert "assets/icons/fontawesome-6.5.2.css" in source and "cdnjs.cloudflare.com" not in source
+print("Local Font Awesome inventory and license checks passed")
+
+import hashlib
+subset_font=(root/"assets/icons/umds-icons-47-v2.woff2").read_bytes()
+assert subset_font[:4] == b"wOF2" and len(subset_font)==8388
+assert hashlib.sha256(subset_font).hexdigest()=="033abd9e8cf02ef09a72ad96ac2125eb4f643fdbe9b7d1bc2665f2d2bfc15839"
+assert "url(./umds-icons-47-v2.woff2)" in icon_css and "url(./fa-solid-900.woff2)" not in icon_css
+print("Verified exact CI-generated 47-glyph icon subset")
+
+# Freeze the exact accepted Inter binary and complementary CSS font faces.
+inter_subset=(root/"assets/fonts/UMDS-Text-Candidate.woff2").read_bytes()
+assert inter_subset[:4] == b"wOF2" and len(inter_subset)==249640
+assert hashlib.sha256(inter_subset).hexdigest()=="89c6e068f2c21b72c2618079317837ca46dc4ea22f32aad2521236c544775576"
+assert hashlib.sha256((root/"assets/fonts/InterVariable.woff2").read_bytes()).hexdigest()=="693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+assert re.findall(r"@font-face\s*\{\s*font-family:Inter;[^}]*unicode-range:[^}]*\}",tokens) and tokens.count("unicode-range:")==2
+print("Verified exact accepted Inter subset and original fallback")

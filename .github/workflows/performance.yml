@@ -1,6 +1,27 @@
 name: Performance comparison
 on:
   workflow_dispatch:
+    inputs:
+      profile:
+        description: Measurement profile (synthetic mobile network or localhost)
+        type: choice
+        options: [local, mobile-4g]
+        default: local
+      baseline_sha:
+        description: Optional full baseline commit SHA (default historical baseline)
+        type: string
+        required: false
+  pull_request:
+    paths:
+      - '.github/workflows/performance.yml'
+      - 'tests/performance-smoke.cjs'
+      - 'assets/**'
+      - 'index.html'
+      - 'compact.html'
+      - 'components/**'
+      - 'tokens/**'
+      - 'script.js'
+      - 'style.css'
   push:
     branches: [main]
     paths:
@@ -22,22 +43,30 @@ concurrency:
 jobs:
   compare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 50
     env:
-      BASELINE: 6ccc572618b87bb3afcb5619b054c0766293e7c9
+      BASELINE: ${{ inputs.baseline_sha || github.event.pull_request.base.sha || '6ccc572618b87bb3afcb5619b054c0766293e7c9' }}
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      UMDS_PERF_REPEATS: 4
+      UMDS_PERF_PROFILE: ${{ inputs.profile || 'local' }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - run: npm install --no-save --no-package-lock @playwright/test@1.51.1
       - run: npx playwright install --with-deps chromium
       - name: Serve pinned revisions and compare
         shell: bash
         run: |
           set -euo pipefail
+          [[ "$BASELINE" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
           git worktree add --detach "$RUNNER_TEMP/umds-baseline" "$BASELINE"
           test "$(git -C "$RUNNER_TEMP/umds-baseline" rev-parse HEAD)" = "$BASELINE"
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          printf '%s\n' "$BASELINE" > "$RUNNER_TEMP/umds-baseline/.umds-revision"
+          printf '%s\n' "$CANDIDATE_SHA" > "$GITHUB_WORKSPACE/.umds-revision"
           python3 -m http.server 8081 --bind 127.0.0.1 --directory "$RUNNER_TEMP/umds-baseline" >"$RUNNER_TEMP/baseline.log" 2>&1 &
           p1=$!
           python3 -m http.server 8082 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE" >"$RUNNER_TEMP/candidate.log" 2>&1 &
@@ -47,10 +76,15 @@ jobs:
             if curl -fsS http://127.0.0.1:8081/ >/dev/null && curl -fsS http://127.0.0.1:8082/ >/dev/null; then break; fi
             sleep 1
           done
-          node tests/performance-smoke.cjs http://127.0.0.1:8081/ http://127.0.0.1:8082/ "$BASELINE" "$GITHUB_SHA" performance-smoke.json
+          node tests/performance-smoke.cjs http://127.0.0.1:8081/ http://127.0.0.1:8082/ "$BASELINE" "$CANDIDATE_SHA" performance-smoke.json
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$UMDS_PERF_PROFILE" == local ]]; then
+            UMDS_PERF_PROFILE=mobile-4g node tests/performance-smoke.cjs http://127.0.0.1:8081/ http://127.0.0.1:8082/ "$BASELINE" "$CANDIDATE_SHA" performance-mobile-smoke.json
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: umds-performance-${{ github.run_id }}
-          path: performance-smoke.json
+          path: |
+            performance-smoke.json
+            performance-mobile-smoke.json
           retention-days: 30
