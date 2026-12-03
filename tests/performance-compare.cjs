@@ -35,7 +35,7 @@ async function run(){
       if(!marker.ok()||!revisionMatches(await marker.text(),expectedSha))throw new Error(`Revision marker mismatch: ${revision}`);
       await page.bringToFront();
       await page.locator(route==="components/"?"#foundations":"#umdsPrimaryNav").waitFor({state:"attached"});
-      await page.locator(route==="components/"?".site-header":".app").waitFor({state:"visible"});
+      await page.locator(route==="components/"?".umds-catalog-shell":".app").waitFor({state:"visible"});
       await page.evaluate(()=>document.fonts.ready);
       await page.waitForTimeout(2000);
       await page.addScriptTag({path:path.join(__dirname,"performance-probe.js")});

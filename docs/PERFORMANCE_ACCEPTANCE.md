@@ -50,3 +50,7 @@ Components is the normative visual reference. Every change to a component requir
 
 ## Final gate status
 Open: comparative measurements have not been recorded for the exact release revision. Collect complete baseline/candidate measurements and manual Solid/Liquid, theme/wallpaper, rail, scroll, notification, chart resize and catalog interaction traces on target hardware. Owner approves a regression budget before sign-off. Source optimizations and CI tooling checks are not measured performance acceptance. See [final readiness](FINAL_READINESS.md).
+
+
+## Performance optimization phase 1
+Baseline frozen at 6ccc572618b87bb3afcb5619b054c0766293e7c9 (not a release tag). All external application scripts are discovered in head and deferred in dependency order; identical shared URLs permit cross-page cache reuse. Early account preference bootstrap precedes visible markup; the live controller remains authoritative. Charts inherit theme tokens through SVG CSS values and only rebuild on actual geometry changes. Removed obsolete Canvas rail-label measurements because 112/56px widths are fixed; animation geometry and material unchanged. Repair retired catalog selector in manual benchmark. No visual tokens, typography, icon shapes, layout endpoints or Liquid material changed. Source-level reduction is verified by static checks; measured LCP, frame intervals and device performance remain pending. Font/icon subset, bundles, lazy rendering and FLIP require controlled comparison and visual verification before activation.

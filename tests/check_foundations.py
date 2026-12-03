@@ -351,3 +351,14 @@ for p in [*root.glob("*.js"),*root.glob("*.html"),*root.glob("*.css"),*(root/"co
         assert src.count("'vms-theme'")==1
         src=src.replace("'vms-theme'","'retired-theme'")
     assert not re.search(r"(?i)\b vms[-_a-z0-9]".replace(" ",""),src),p
+
+# First-paint preferences and script ordering are shared across the live hosts.
+boot_scripts=[]
+for name in ("index.html","compact.html","components/index.html"):
+    html=(root/name).read_text()
+    boot_scripts.append(re.search(r'<script data-umds-early-preferences>([\s\S]*?)</script>',html).group(1))
+    assert all(" defer" in tag for tag in re.findall(r'<script src="[^"]+"[^>]*>',html))
+assert len(set(boot_scripts))==1
+assert "measureText(" not in (root/"script.js").read_text()
+assert "var(--umds-color-primary)" in (root/"components/charts.js").read_text()
+assert "themeChanged" not in (root/"components/charts.js").read_text()

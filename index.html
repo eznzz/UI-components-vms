@@ -12,21 +12,31 @@
   <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="tokens/tokens.css?v=final-checkbox1">
 <link rel="stylesheet" href="components/conformity.css?v=final-layout3">
-  <link rel="stylesheet" href="style.css?v=conformity1">
+  <link rel="stylesheet" href="style.css?v=perf1">
   <link rel="stylesheet" href="components/patterns.css?v=final-checkbox1">
   <link rel="stylesheet" href="components/charts.css?v=palette9">
   <link rel="stylesheet" href="components/essentials.css?v=flow1">
-  <link rel="stylesheet" href="components/basic.css?v=48">
+  <link rel="stylesheet" href="components/basic.css?v=perf1">
   <link rel="stylesheet" href="components/interaction.css?v=reference7">
   <link rel="stylesheet" href="components/notification-center.css?v=finalprep1">
   <link rel="stylesheet" href="components/dashboard.css?v=reference7">
   <link rel="stylesheet" href="components/badge.css?v=reference7">
-  <link rel="stylesheet" href="components/compact-shell.css?v=reference7">
+  <link rel="stylesheet" href="components/compact-shell.css?v=perf1">
 <link rel="stylesheet" href="components/forms.css?v=final-checkbox1"><link rel="stylesheet" href="components/responsive.css?v=clean1"><link rel="stylesheet" href="components/select.css?v=56"><link rel="stylesheet" href="components/liquid-motion.css?v=final-layout3"><link rel="stylesheet" href="components/desktop-rail.css?v=shared-rail2">
+<script src="components/interaction.js?v=clean1" defer></script>
+<script src="script.js?v=perf1" defer></script>
+<script src="components/compact-shell-demo.js?v=notification4" defer></script>
+<script src="components/charts.js?v=perf1" defer></script>
+<script src="components/dashboard.js?v=overview2" defer></script>
+<script src="components/composition.js?v=flow1" defer></script>
 </head>
 <body>
 <div class="umds-wallpaper-layer" aria-hidden="true"></div>
-<div class="app umds-shell-compact" data-umds-account="demo" data-umds-unread="2" data-umds-activity='{"overview":0,"reports":3,"objects":2,"settings":1,"files":5}'> 
+<div class="app umds-shell-compact" data-umds-account="demo" data-umds-unread="2" data-umds-activity='{"overview":0,"reports":3,"objects":2,"settings":1,"files":5}'>
+<script data-umds-early-preferences>
+/* Apply demo account preferences before parsing its visible content; script.js owns the live controller. */
+(()=>{const root=document.currentScript.parentElement,b=document.body,account=root.dataset.umdsAccount||'demo';let p=null,theme=null,rail=null;try{p=JSON.parse(localStorage.getItem('umds-preferences:'+encodeURIComponent(account)));theme=account==='demo'?localStorage.getItem('umds-theme'):null;rail=localStorage.getItem('umds-sidebar-mode:'+encodeURIComponent(account));}catch(_){}const valid=(v,a,f)=>a.includes(v)?v:f,t=valid(p?.theme,['light','dark','auto'],valid(theme,['light','dark'],'auto'));b.classList.toggle('dark',t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches));b.dataset.umdsAppearance=['glass','liquid'].includes(p?.appearance)?'liquid':'solid';b.dataset.umdsWallpaper=valid(p?.wallpaper,['midnight','aurora','pietra'],p?.wallpaper?'aurora':'midnight');b.dataset.umdsTypography=valid(p?.typography,['small','standard','large'],theme?'large':'standard');b.dataset.umdsLayout='unified';b.dataset.liquidCapable=String(CSS.supports('background-color','color-mix(in srgb,white 70%,transparent)')&&!matchMedia('(prefers-reduced-transparency: reduce)').matches);root.dataset.railMode=rail==='collapsed'?'collapsed':'expanded';})();
+</script> 
   <header class="umds-mobile-header"><button type="button" class="burger umds-mobile-burger" id="umdsMobileBurger" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button><span class="umds-mobile-brand">UMDS</span><button type="button" class="umds-mobile-notifications umds-notification-trigger" data-umds-center aria-haspopup="dialog" aria-controls="umdsNotificationPopup" aria-expanded="false"  aria-label="Центр уведомлений, требуют внимания: 2"><i class="fa-solid fa-bell icon" aria-hidden="true"></i> <span class="umds-notification-count" data-umds-count="attention" data-count-kind="attention" aria-hidden="true">2</span></button></header>
   <div class="umds-mobile-overlay" hidden></div>
   <aside class="sidebar" id="sidebar">
@@ -93,11 +103,11 @@
     <footer class="umds-compact-footer"><nav aria-label="Дополнительная навигация"><a href="components/index.html">Компоненты</a><a href="docs/DESIGN_SYSTEM_CONSTITUTION.md">Документация</a><a href="https://github.com/eznzz/UMDS-kit/issues">Поддержка</a></nav><span>© 2026 UMDS · v1.1 RC</span></footer>
   </div>
 </div>
-<script src="components/interaction.js?v=clean1"></script>
-<script src="script.js?v=clean1"></script>
-<script src="components/compact-shell-demo.js?v=notification4"></script>
-<script src="components/charts.js?v=shared-rail2"></script>
-<script src="components/dashboard.js?v=overview2"></script>
 
-<script src="components/composition.js?v=flow1" defer></script></body>
+
+
+
+
+
+</body>
 </html>

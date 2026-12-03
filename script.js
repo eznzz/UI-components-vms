@@ -91,30 +91,7 @@
     const key = () => 'umds-sidebar-mode:' + encodeURIComponent(root.dataset.umdsAccount || 'demo');
     let mode = 'expanded', opened = false;
     const load = () => { try { mode = localStorage.getItem(key()) === 'collapsed' ? 'collapsed' : 'expanded'; } catch (_) { mode = 'expanded'; } };
-    let labelFrame = 0;
-    function measureLabels() {
-      if(labelFrame || mq.matches || mode === 'collapsed') return;
-      labelFrame = requestAnimationFrame(() => { labelFrame=0; measureLabelsNow(); });
-    }
-    function measureLabelsNow() {
-      if(mq.matches || mode === 'collapsed') return;
-      const labels = [...nav.querySelectorAll('.umds-nav-label')];
-      const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
-      if (!ctx || !labels.length || mq.matches || mode === 'collapsed') return;
-      let width = 0;
-      for (const label of labels) {
-        const style = getComputedStyle(label);
-        ctx.font = '600 ' + style.fontSize + ' ' + style.fontFamily;
-        width = Math.max(width,ctx.measureText(label.textContent.trim()).width);
-      }
-      const first = nav.querySelector('a[href]'), horizontal = el => {
-        const s = getComputedStyle(el);
-        return parseFloat(s.paddingLeft) + parseFloat(s.paddingRight);
-      };
-      const required = Math.ceil((width + horizontal(rail) + horizontal(nav) + (first ? horizontal(first) : 0) + 4) / 4) * 4;
-      const next = required + 'px';
-      if(root.style.getPropertyValue('--umds-rail-label-width') !== next) root.style.setProperty('--umds-rail-label-width', next);
-    }
+    // Rail widths are canonical fixed tokens; measuring every label cannot change geometry.
     let railTimer=0;
     function setMode(value, persist = true) {
       const next=value === 'collapsed' ? 'collapsed' : 'expanded';
@@ -125,7 +102,6 @@
       }
       mode=next;
       root.dataset.railMode = mode;
-      measureLabels();
       toggle.setAttribute('aria-expanded', String(mode === 'expanded'));
       toggle.setAttribute('aria-label', mode === 'expanded' ? 'Свернуть меню' : 'Развернуть меню');
       toggle.querySelector('i').className = 'fa-solid fa-chevron-' + (mode === 'expanded' ? 'left' : 'right');
@@ -195,12 +171,7 @@
         else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
       }
     });
-    mq.addEventListener('change',()=>{drawer(false);measureLabels();});
-    window.addEventListener('resize',measureLabels);
-    root.addEventListener('umds:preferences-change',measureLabels);
-    document.fonts?.ready.then(measureLabels);
-    document.fonts?.addEventListener('loadingdone',measureLabels);
-    new MutationObserver(measureLabels).observe(nav,{childList:true,subtree:true,characterData:true});
+    mq.addEventListener('change',()=>drawer(false));
     window.addEventListener('storage',e=>{if(e.key===key()){load();setMode(mode,false);}});
     new MutationObserver(records=>{
       if(records.some(r=>r.attributeName==='data-umds-account')){load();setMode(mode,false);drawer(false);}
@@ -269,7 +240,7 @@
     root.querySelector('.umds-mobile-burger').addEventListener('click',()=>closePopup());
     load();apply();
   }
-  function init() { migrateThemePreference(); initTheme(); initSidebar(); initUserMenu(); initCompactShell(); initPersonalization(); }
+  function init() { migrateThemePreference(); if(!document.querySelector('.umds-shell-compact')||!document.getElementById('umdsThemePanel'))initTheme(); initSidebar(); initUserMenu(); initCompactShell(); initPersonalization(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.addEventListener('storage', e => { if (!document.querySelector('.umds-shell-compact') && e.key === STORAGE_KEY) applyTheme(e.newValue === 'dark'); });
 })();

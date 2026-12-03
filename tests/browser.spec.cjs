@@ -926,7 +926,8 @@ test("catalog chart resize redraws only changed SVG and retains theme updates",a
  await expect.poll(()=>page.evaluate(()=>document.querySelector("#chart-sparkline svg").getAttribute("viewBox").split(" ")[2])).toBe("120");
  expect(await page.evaluate(()=>window.__catalogChartRefs.filter(x=>x.p.id!=="chart-sparkline").every(x=>x.p.querySelector("svg")===x.svg))).toBe(true);
  await setCatalogTheme(page,"dark");
- await expect.poll(()=>page.evaluate(()=>window.__catalogChartRefs.every(x=>x.p.querySelector("svg")!==x.svg))).toBe(true);
+ await expect.poll(()=>page.evaluate(()=>window.__catalogChartRefs.filter(x=>x.p.id!=="chart-sparkline").every(x=>x.p.querySelector("svg")===x.svg))).toBe(true);
+ await expect(page.locator("#chart-line polyline")).toHaveCSS("stroke","rgb(160, 183, 224)");
 });
 
 test("Minimal Foundations semantic colors resolve in both themes",async({page})=>{
@@ -1267,4 +1268,10 @@ test("Catalog order, canonical Hint margins and viewport-centered dialogs",async
   for(const hint of await page.locator(".hint.umds-hint--grouped").all()){await expect(hint).toHaveCSS("margin-top","16px");await expect(hint).toHaveCSS("margin-bottom","16px");}
   for(const [trigger,modal] of [["#open-demo-modal","#demo-modal"],["#pattern-delete","#pattern-confirm"]]){await page.locator(trigger).click();const dialog=page.locator(modal);await expect(dialog).toBeVisible();const p=await dialog.evaluate(e=>{const r=e.getBoundingClientRect();return {x:r.x+r.width/2-innerWidth/2,y:r.y+r.height/2-innerHeight/2};});expect(Math.abs(p.x)).toBeLessThanOrEqual(1);expect(Math.abs(p.y)).toBeLessThanOrEqual(1);await page.keyboard.press("Escape");await expect(dialog).toBeHidden();}
  }
+});
+
+
+test("Early preferences and deferred resources keep the first workspace geometry",async({page})=>{
+ await page.addInitScript(()=>{localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:"dark",appearance:"liquid",typography:"standard",wallpaper:"pietra"}));localStorage.setItem("umds-sidebar-mode:demo","collapsed");});
+ for(const path of ["/","/compact.html","/components/"]){await page.goto(path);await expect(page.locator("body")).toHaveClass(/dark/);await expect(page.locator("body")).toHaveAttribute("data-umds-wallpaper","pietra");await expect(page.locator(".umds-shell-compact")).toHaveAttribute("data-rail-mode","collapsed");expect(await page.evaluate(()=>[...document.querySelectorAll("script[src]")].every(s=>s.defer))).toBe(true);const line=page.locator("#chart-area polyline");await expect(line).toHaveCSS("stroke","rgb(220, 220, 220)");}
 });
