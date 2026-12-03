@@ -1167,7 +1167,7 @@ test("Wallpaper palette and Overview font/spacing contract across entry points",
  test.setTimeout(180000);
  for(const width of [390,1440]){
   await page.setViewportSize({width,height:900});
-  for(const [wallpaper,theme,primary] of [["aurora","dark","#74BAB1"],["aurora","light","#27675F"],["pietra","dark","#D2D2D2"],["pietra","light","#555555"]]){
+  for(const [wallpaper,theme,primary] of [["aurora","dark","#74BAB1"],["aurora","light","#27675F"],["pietra","dark","#DCDCDC"],["pietra","light","#454545"]]){
    for(const path of ["/","/compact.html","/components/"]){
     await page.goto(path);await page.evaluate(p=>localStorage.setItem("umds-preferences:demo",JSON.stringify(p)),{theme,appearance:"liquid",typography:"standard",wallpaper});await page.reload();await page.evaluate(()=>document.fonts.ready);
     expect(await page.evaluate(()=>getComputedStyle(document.body).getPropertyValue("--umds-color-primary").trim().toUpperCase())).toBe(primary.toUpperCase());

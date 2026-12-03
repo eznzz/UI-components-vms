@@ -228,3 +228,7 @@ Wallpaper variants must not override Canvas, Surface, Surface subtle, selected, 
 
 ### Pietra Noctis — achromatic palette
 Owner requests removal of lilac undertones. Primary Dark changes from #D2D2DF to #D2D2D2; Primary Light is #555555. All Pietra-specific foreground, interactive state, border and focus colors use equal RGB channels. Shared background tokens, semantic colors, Aurora and Midnight palettes, wallpaper assets and Liquid material remain unchanged.
+
+
+### Pietra Noctis — neutral tonal refinement
+Primary Light #454545 (was #555555); Primary Dark #DCDCDC (was #D2D2D2). Foreground text, muted, neutral borders, controls and interaction states move darker in Light and lighter in Dark. On-primary retains opposite polarity for legibility. All Pietra-specific neutral colors remain achromatic; common backgrounds, wallpaper assets, Liquid material and functional semantic colors are unchanged. Retain distinction between primary, hover and active; use the existing contrast and background-invariance tests.

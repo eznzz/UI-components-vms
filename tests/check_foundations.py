@@ -266,7 +266,7 @@ assert "Mandatory cross-page component conformity" in (root/"AGENTS.md").read_te
 base_roles = re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}", tokens)
 base_roles = [b for b in base_roles if "--umds-color-primary:" in b]
 assert len(base_roles) == 2
-for name, dark_primary in (("aurora", "#74BAB1"), ("pietra", "#D2D2D2")):
+for name, dark_primary in (("aurora", "#74BAB1"), ("pietra", "#DCDCDC")):
     for dark, suffix in ((False, ":not(.dark)"), (True, ".dark")):
         selector = f"body[data-umds-appearance=liquid][data-umds-wallpaper={name}]" + suffix
         block = tokens.split(selector+"{",1)[1].split("}",1)[0]
