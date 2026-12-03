@@ -405,27 +405,27 @@ body[data-umds-appearance=liquid][data-umds-wallpaper=aurora].dark{
   --umds-color-focus-ring: rgba(116,186,177,.22);
 }
 body[data-umds-appearance=liquid][data-umds-wallpaper=pietra]:not(.dark){
-  --umds-color-primary: #55566E;
-  --umds-color-primary-hover: #46475D;
-  --umds-color-primary-active: #38394E;
+  --umds-color-primary: #555555;
+  --umds-color-primary-hover: #464646;
+  --umds-color-primary-active: #383838;
   --umds-color-on-primary: #FFFFFF;
-  --umds-color-text: #292A38;
-  --umds-color-muted: #626477;
-  --umds-color-border: #D0D0DC;
-  --umds-color-control-border: #818396;
-  --umds-color-disabled-text: #626477;
-  --umds-color-inactive-module: #838597;
-  --umds-color-focus-ring: rgba(85,86,110,.18);
+  --umds-color-text: #292929;
+  --umds-color-muted: #626262;
+  --umds-color-border: #D0D0D0;
+  --umds-color-control-border: #818181;
+  --umds-color-disabled-text: #626262;
+  --umds-color-inactive-module: #858585;
+  --umds-color-focus-ring: rgba(85,85,85,.18);
 }
 body[data-umds-appearance=liquid][data-umds-wallpaper=pietra].dark{
-  --umds-color-primary: #D2D2DF;
-  --umds-color-primary-hover: #E1E1EA;
-  --umds-color-primary-active: #EEEEF4;
-  --umds-color-on-primary: #22232D;
-  --umds-color-text: #ECECF3;
-  --umds-color-muted: #B4B5C6;
-  --umds-color-border: #4A4B5B;
-  --umds-color-control-border: #8A8D9F;
-  --umds-color-inactive-module: #858698;
-  --umds-color-focus-ring: rgba(210,210,223,.22);
+  --umds-color-primary: #D2D2D2;
+  --umds-color-primary-hover: #E1E1E1;
+  --umds-color-primary-active: #EEEEEE;
+  --umds-color-on-primary: #222222;
+  --umds-color-text: #ECECEC;
+  --umds-color-muted: #B5B5B5;
+  --umds-color-border: #4B4B4B;
+  --umds-color-control-border: #929292;
+  --umds-color-inactive-module: #858585;
+  --umds-color-focus-ring: rgba(210,210,210,.22);
 }

@@ -266,7 +266,7 @@ assert "Mandatory cross-page component conformity" in (root/"AGENTS.md").read_te
 base_roles = re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}", tokens)
 base_roles = [b for b in base_roles if "--umds-color-primary:" in b]
 assert len(base_roles) == 2
-for name, dark_primary in (("aurora", "#74BAB1"), ("pietra", "#D2D2DF")):
+for name, dark_primary in (("aurora", "#74BAB1"), ("pietra", "#D2D2D2")):
     for dark, suffix in ((False, ":not(.dark)"), (True, ".dark")):
         selector = f"body[data-umds-appearance=liquid][data-umds-wallpaper={name}]" + suffix
         block = tokens.split(selector+"{",1)[1].split("}",1)[0]
@@ -299,3 +299,11 @@ for name in ("aurora","pietra"):
         for role in ["canvas","surface","surface-subtle","selected-bg","input-disabled-bg","input-bg","unseen-bg","info-bg","warning-bg","error-bg","success-bg","overlay"]:
             assert f"--umds-color-{role}:" not in block,(name,suffix,role)
         assert "--umds-liquid-highlight:" not in block and "--umds-glass-rim:" not in block
+
+# Pietra is achromatic; shared backgrounds and functional state colors are inherited.
+for suffix in (":not(.dark)", ".dark"):
+    block=tokens.split("body[data-umds-appearance=liquid][data-umds-wallpaper=pietra]"+suffix+"{",1)[1].split("}",1)[0]
+    for value in re.findall(r"#[0-9A-Fa-f]{6}",block):
+        assert value[1:3].lower()==value[3:5].lower()==value[5:7].lower(),value
+    for r,g,b in re.findall(r"rgba\((\d+),(\d+),(\d+),",block):
+        assert r==g==b,(r,g,b)
