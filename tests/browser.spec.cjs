@@ -1178,3 +1178,18 @@ test("Wallpaper palette and Overview font/spacing contract across entry points",
   }
  }
 });
+
+
+test("Wallpaper variants preserve original background and glass tokens across pages",async({page})=>{
+ test.setTimeout(120000);
+ const roles=["canvas","surface","surface-subtle","selected-bg","input-bg","input-disabled-bg","unseen-bg","info-bg","warning-bg","success-bg","error-bg","overlay"].map(s=>"--umds-color-"+s).concat(["--umds-liquid-highlight","--umds-glass-rim","--umds-liquid-nav-tint","--umds-liquid-card-tint","--umds-liquid-overlay-tint","--umds-glass-wallpaper-wash"]);
+ await page.setViewportSize({width:1280,height:900});
+ for(const path of ["/","/compact.html","/components/"])for(const theme of ["light","dark"]){
+  let baseline;
+  for(const wallpaper of ["midnight","aurora","pietra"]){
+   await page.goto(path);await page.evaluate(p=>localStorage.setItem("umds-preferences:demo",JSON.stringify(p)),{theme,appearance:"liquid",typography:"standard",wallpaper});await page.reload();
+   const tokens=await page.evaluate(roles=>{const s=getComputedStyle(document.body);return Object.fromEntries(roles.map(k=>[k,s.getPropertyValue(k).trim()]));},roles);
+   if(wallpaper==="midnight")baseline=tokens;else expect(tokens).toEqual(baseline);
+  }
+ }
+});

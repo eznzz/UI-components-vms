@@ -290,3 +290,12 @@ print("Wallpaper palette and Overview geometry source checks passed")
 assert 'Aurora Breeze / Light &amp; Dark' in catalog_html
 assert 'Pietra Noctis / Light &amp; Dark' in catalog_html
 assert '.swatches .swatch{grid-column:1;grid-row:1 / span 2' in (root/'components/catalog.css').read_text()
+
+# Owner invariant: wallpaper-specific palettes cannot redefine any background or glass material.
+for name in ("aurora","pietra"):
+    for suffix in (":not(.dark)",".dark"):
+        selector=f"body[data-umds-appearance=liquid][data-umds-wallpaper={name}]"+suffix
+        block=tokens.split(selector+"{",1)[1].split("}",1)[0]
+        for role in ["canvas","surface","surface-subtle","selected-bg","input-disabled-bg","input-bg","unseen-bg","info-bg","warning-bg","error-bg","success-bg","overlay"]:
+            assert f"--umds-color-{role}:" not in block,(name,suffix,role)
+        assert "--umds-liquid-highlight:" not in block and "--umds-glass-rim:" not in block

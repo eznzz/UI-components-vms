@@ -378,80 +378,54 @@ body:not(.dark){
 }
 
 
-/* Wallpaper palettes — shared semantic roles, active only in Liquid appearance. */
+/* Wallpaper palettes — foregrounds, interactive accents and borders only. Base backgrounds and Liquid material remain invariant. */
 body[data-umds-appearance=liquid][data-umds-wallpaper=aurora]:not(.dark){
   --umds-color-primary: #27675F;
   --umds-color-primary-hover: #20594F;
   --umds-color-primary-active: #194B43;
   --umds-color-on-primary: #FFFFFF;
-  --umds-color-canvas: #F1F7F5;
-  --umds-color-surface: #FFFFFF;
-  --umds-color-surface-subtle: #E5F0ED;
-  --umds-color-selected-bg: #D4E8E3;
   --umds-color-text: #203531;
   --umds-color-muted: #526B65;
   --umds-color-border: #C5D8D2;
-  --umds-color-control-border: #748B85;
+  --umds-color-control-border: #70877F;
   --umds-color-disabled-text: #526B65;
   --umds-color-inactive-module: #788C86;
-  --umds-color-input-disabled-bg: #E0EAE7;
   --umds-color-focus-ring: rgba(39,103,95,.18);
-  --umds-liquid-highlight: linear-gradient(145deg,rgba(255,255,255,.24),transparent 40%,color-mix(in srgb,var(--umds-color-primary) 7%,transparent));
-  --umds-glass-rim: inset 0 1px 0 rgba(255,255,255,.92), inset 1px 0 0 rgba(255,255,255,.65), inset -1px -1px 0 color-mix(in srgb,var(--umds-color-primary) 24%,transparent);
 }
 body[data-umds-appearance=liquid][data-umds-wallpaper=aurora].dark{
   --umds-color-primary: #74BAB1;
   --umds-color-primary-hover: #91CCC3;
   --umds-color-primary-active: #A9DAD2;
   --umds-color-on-primary: #102420;
-  --umds-color-canvas: #101C1B;
-  --umds-color-surface: #192927;
-  --umds-color-surface-subtle: #223431;
-  --umds-color-selected-bg: #293E39;
   --umds-color-text: #E0EFEC;
   --umds-color-muted: #A5BDB6;
   --umds-color-border: #3E5751;
-  --umds-color-control-border: #748F88;
+  --umds-color-control-border: #7B968E;
   --umds-color-inactive-module: #788F88;
   --umds-color-focus-ring: rgba(116,186,177,.22);
-  --umds-liquid-highlight: linear-gradient(145deg,rgba(255,255,255,.10),transparent 40%,color-mix(in srgb,var(--umds-color-primary) 7%,transparent));
-  --umds-glass-rim: inset 0 1px 0 rgba(255,255,255,.36), inset 1px 0 0 rgba(255,255,255,.20), inset -1px -1px 0 color-mix(in srgb,var(--umds-color-primary) 24%,transparent);
 }
 body[data-umds-appearance=liquid][data-umds-wallpaper=pietra]:not(.dark){
   --umds-color-primary: #55566E;
   --umds-color-primary-hover: #46475D;
   --umds-color-primary-active: #38394E;
   --umds-color-on-primary: #FFFFFF;
-  --umds-color-canvas: #F5F5F8;
-  --umds-color-surface: #FFFFFF;
-  --umds-color-surface-subtle: #ECECF2;
-  --umds-color-selected-bg: #E1E1EA;
   --umds-color-text: #292A38;
   --umds-color-muted: #626477;
   --umds-color-border: #D0D0DC;
   --umds-color-control-border: #818396;
   --umds-color-disabled-text: #626477;
   --umds-color-inactive-module: #838597;
-  --umds-color-input-disabled-bg: #E5E5ED;
   --umds-color-focus-ring: rgba(85,86,110,.18);
-  --umds-liquid-highlight: linear-gradient(145deg,rgba(255,255,255,.24),transparent 40%,color-mix(in srgb,var(--umds-color-primary) 7%,transparent));
-  --umds-glass-rim: inset 0 1px 0 rgba(255,255,255,.92), inset 1px 0 0 rgba(255,255,255,.65), inset -1px -1px 0 color-mix(in srgb,var(--umds-color-primary) 24%,transparent);
 }
 body[data-umds-appearance=liquid][data-umds-wallpaper=pietra].dark{
   --umds-color-primary: #D2D2DF;
   --umds-color-primary-hover: #E1E1EA;
   --umds-color-primary-active: #EEEEF4;
   --umds-color-on-primary: #22232D;
-  --umds-color-canvas: #17171E;
-  --umds-color-surface: #21212B;
-  --umds-color-surface-subtle: #2B2C37;
-  --umds-color-selected-bg: #3C3D4D;
   --umds-color-text: #ECECF3;
   --umds-color-muted: #B4B5C6;
   --umds-color-border: #4A4B5B;
-  --umds-color-control-border: #818496;
+  --umds-color-control-border: #8A8D9F;
   --umds-color-inactive-module: #858698;
   --umds-color-focus-ring: rgba(210,210,223,.22);
-  --umds-liquid-highlight: linear-gradient(145deg,rgba(255,255,255,.10),transparent 40%,color-mix(in srgb,var(--umds-color-primary) 7%,transparent));
-  --umds-glass-rim: inset 0 1px 0 rgba(255,255,255,.36), inset 1px 0 0 rgba(255,255,255,.20), inset -1px -1px 0 color-mix(in srgb,var(--umds-color-primary) 24%,transparent);
 }
