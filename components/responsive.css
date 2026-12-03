@@ -150,3 +150,8 @@ body[data-umds-layout=unified] .umds-shell-compact .main{gap:var(--umds-layout-g
 .page .umds-foundations-row .typography-specimen{inline-size:100%;max-inline-size:100%}
 .page .umds-container>.panel.chart-panel.umds-overview-card{box-sizing:border-box;inline-size:100%;max-inline-size:100%;min-inline-size:0;align-self:stretch}
 .page .umds-container>.panel.chart-panel.umds-overview-card .umds-chart.sparkline{inline-size:100%;max-inline-size:100%;margin-inline:0}
+
+/* Register remains inside its container at mobile widths. */
+.page #component-register .panel>details{box-sizing:border-box;inline-size:100%;max-inline-size:100%;min-inline-size:0;overflow-wrap:anywhere}
+.page #component-register .table-scroll{inline-size:100%;max-inline-size:100%;min-inline-size:0;overflow-x:auto}
+.page #component-register :is(th,td,code){overflow-wrap:anywhere;white-space:normal}

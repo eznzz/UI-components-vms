@@ -50,7 +50,8 @@ render();
  const plots=[...document.querySelectorAll('.umds-chart')].filter(p=>draws.has(p.id));
  const sizes=new WeakMap(),pending=new Set();
  const size=p=>p.clientWidth+'x'+p.clientHeight;
- let frame=0,settleTimer=0,dark=document.body.classList.contains('dark'),themeChanged=false;
+ const paletteKey=()=>[document.body.classList.contains('dark'),document.body.dataset.umdsAppearance,document.body.dataset.umdsWallpaper].join(':');
+ let frame=0,settleTimer=0,currentPalette=paletteKey(),themeChanged=false;
  for(const p of plots)sizes.set(p,size(p));
  function schedule(){
   if(frame)return;
@@ -75,7 +76,7 @@ render();
   plots.forEach(p=>observer.observe(p));
  }
  new MutationObserver(()=>{
-  const next=document.body.classList.contains('dark');
-  if(next!==dark){dark=next;themeChanged=true;schedule();}
- }).observe(document.body,{attributes:true,attributeFilter:['class']});
+  const next=paletteKey();
+  if(next!==currentPalette){currentPalette=next;themeChanged=true;schedule();}
+ }).observe(document.body,{attributes:true,attributeFilter:['class','data-umds-appearance','data-umds-wallpaper']});
 })();

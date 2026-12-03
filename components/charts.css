@@ -16,9 +16,9 @@
 .umds-overview-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--umds-layout-gap);inline-size:100%;max-inline-size:none;min-inline-size:0;align-items:stretch;margin-block:var(--umds-space-4)}
 @container (min-width:432px){.umds-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container (min-width:896px){.umds-overview-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.umds-overview-grid>.umds-overview-card{display:grid;align-content:start;gap:var(--umds-space-2);min-width:0;padding:var(--umds-space-3);border:0;border-radius:var(--umds-radius-panel);background:var(--umds-color-surface-subtle);color:var(--umds-color-text);font-family:var(--umds-font-body);font-size:var(--umds-type-body-size);font-weight:var(--umds-type-body-weight);line-height:var(--umds-type-body-line)}
+.umds-overview-grid>.umds-overview-card{display:grid;align-content:start;gap:var(--umds-overview-content-gap);min-width:0;padding:var(--umds-overview-padding);border:0;border-radius:var(--umds-radius-panel);background:var(--umds-color-surface-subtle);color:var(--umds-color-text);font-family:var(--umds-font-body);font-size:var(--umds-type-body-size);font-weight:var(--umds-type-body-weight);line-height:var(--umds-type-body-line)}
 .umds-overview-card>.umds-overview-label{font-size:var(--umds-type-label-size);font-weight:var(--umds-type-label-weight);line-height:var(--umds-type-label-line)}
-.umds-overview-card>.umds-overview-value{display:block;margin:0;font-size:var(--umds-type-overview-size);font-weight:var(--umds-type-overview-weight);line-height:var(--umds-type-overview-line);letter-spacing:var(--umds-type-overview-tracking);font-variant-numeric:tabular-nums}
+.umds-overview-card>.umds-overview-value{display:block;margin:0;font-size:var(--umds-type-overview-size);font-weight:var(--umds-type-overview-weight);line-height:var(--umds-type-overview-line);letter-spacing:var(--umds-type-overview-tracking);font-variant-numeric:lining-nums proportional-nums}
 .umds-overview-card>small{color:var(--umds-color-muted);font-size:var(--umds-type-caption-size);font-weight:var(--umds-type-caption-weight);line-height:var(--umds-type-caption-line)}
 .umds-overview-change{color:var(--umds-color-success);letter-spacing:0;font-size:var(--umds-type-button-size);font-weight:var(--umds-type-button-weight);line-height:var(--umds-type-button-line);}
 .umds-chart.sparkline{min-height:0;block-size:var(--umds-chart-spark-block-size);max-inline-size:100%;margin-inline:0}
@@ -41,10 +41,18 @@
 .chart-grid>.panel[data-chart-layout=full]{grid-column:1/-1}
 
 /* Numeric Overview values use the same canonical Inter stack as every other text role. */
-.umds-overview-card .umds-overview-value{font-family:var(--umds-font-body);font-style:normal;font-synthesis:none;font-optical-sizing:none;font-variant-numeric:lining-nums tabular-nums}
+.umds-overview-card .umds-overview-value{font-family:var(--umds-font-body);font-style:normal;font-synthesis:none;font-optical-sizing:auto;font-variant-numeric:lining-nums proportional-nums}
 
 /* Overview summary and Sparkline share the text roles; the plot is a distinct variant. */
 .umds-overview-card{font-family:var(--umds-font-body)}
-.umds-overview-card .umds-overview-value{font-variant-numeric:lining-nums tabular-nums;color:var(--umds-color-text)}
-.umds-overview-card[data-chart-variant=sparkline]{display:grid;gap:var(--umds-space-2);align-content:start;box-sizing:border-box;inline-size:100%;max-inline-size:100%;min-inline-size:0;padding:var(--umds-space-3);border:0;border-radius:var(--umds-radius-panel);background:var(--umds-color-surface-subtle);color:var(--umds-color-text)}
+.umds-overview-card .umds-overview-value{font-variant-numeric:lining-nums proportional-nums;color:var(--umds-color-text)}
+.umds-overview-card[data-chart-variant=sparkline]{display:grid;gap:var(--umds-overview-content-gap);align-content:start;box-sizing:border-box;inline-size:100%;max-inline-size:100%;min-inline-size:0;padding:var(--umds-overview-padding);border:0;border-radius:var(--umds-radius-panel);background:var(--umds-color-surface-subtle);color:var(--umds-color-text)}
 .umds-overview-card[data-chart-variant=sparkline]>h3{margin:0}
+
+/* Overview display typography: real Inter, natural proportional digit shapes, no condensed features. */
+.umds-overview-card :is(strong.umds-overview-value,.umds-overview-value),.umds-overview-card>strong,.type-overview{font-family:var(--umds-font-body);font-size:var(--umds-type-overview-size);font-weight:var(--umds-type-overview-weight);line-height:var(--umds-type-overview-line);font-style:normal;font-synthesis:none;font-stretch:normal;font-optical-sizing:auto;font-feature-settings:normal;font-variation-settings:normal;font-variant-numeric:lining-nums proportional-nums;letter-spacing:var(--umds-type-overview-tracking)}
+
+/* Match the Summary and Sparkline in both hosts. Compact spacing on narrow viewports. */
+.umds-overview-grid>.umds-overview-card,.umds-overview-card[data-chart-variant=sparkline]{box-sizing:border-box;min-inline-size:0;overflow-wrap:anywhere}
+@media(max-width:767px){.umds-overview-grid>.umds-overview-card,.umds-overview-card[data-chart-variant=sparkline]{padding:var(--umds-overview-padding-compact)}}
+@container (max-width:431px){.umds-overview-grid>.umds-overview-card,.umds-overview-card[data-chart-variant=sparkline]{padding:var(--umds-overview-padding-compact)}}

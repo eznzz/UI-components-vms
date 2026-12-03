@@ -261,3 +261,32 @@ assert 'new win.ResizeObserver(queuePosition)' in (root/"components/interaction.
 assert (root/"index.html").read_bytes() == (root/"compact.html").read_bytes()
 assert "data-umds-reference" in catalog_html
 assert "Mandatory cross-page component conformity" in (root/"AGENTS.md").read_text()
+
+# Wallpaper palettes are layered on the base Light/Dark semantic roles.
+base_roles = re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}", tokens)
+base_roles = [b for b in base_roles if "--umds-color-primary:" in b]
+assert len(base_roles) == 2
+for name, dark_primary in (("aurora", "#74BAB1"), ("pietra", "#D2D2DF")):
+    for dark, suffix in ((False, ":not(.dark)"), (True, ".dark")):
+        selector = f"body[data-umds-appearance=liquid][data-umds-wallpaper={name}]" + suffix
+        block = tokens.split(selector+"{",1)[1].split("}",1)[0]
+        colors = resolve_color_roles(base_roles[int(dark)] + block)
+        if dark: assert colors["primary"] == dark_primary
+        def ratio(a,b):
+            x,y=sorted((luminance(colors[a]),luminance(colors[b])))
+            return (y+.05)/(x+.05)
+        for surface in ("canvas","surface","surface-subtle","input-bg"):
+            for fg in ("text","muted","primary","focus"):
+                assert ratio(fg,surface)>=4.5,(name,dark,fg,surface)
+            assert ratio("control-border",surface)>=3,(name,dark,surface)
+        for role in ("primary","primary-hover","primary-active"):
+            assert ratio(role,"on-primary")>=4.5,(name,dark,role)
+        assert ratio("primary","selected-bg")>=4.5,(name,dark,"selected")
+assert "--umds-overview-padding: var(--umds-space-6)" in tokens
+assert "padding:var(--umds-overview-padding)" in charts_css
+assert "font-variant-numeric:lining-nums proportional-nums" in charts_css
+print("Wallpaper palette and Overview geometry source checks passed")
+
+assert 'Aurora Breeze / Light &amp; Dark' in catalog_html
+assert 'Pietra Noctis / Light &amp; Dark' in catalog_html
+assert '.swatches .swatch{grid-column:1;grid-row:1 / span 2' in (root/'components/catalog.css').read_text()

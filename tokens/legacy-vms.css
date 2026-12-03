@@ -212,4 +212,11 @@
   --vms-chart-category-inline: var(--umds-chart-category-inline);
   --vms-chart-axis-inline: var(--umds-chart-axis-inline);
   --vms-chart-donut-inline: var(--umds-chart-donut-inline);
+  --vms-type-notification-count-size: var(--umds-type-notification-count-size);
+  --vms-type-notification-count-weight: var(--umds-type-notification-count-weight);
+  --vms-type-notification-count-line: var(--umds-type-notification-count-line);
+  --vms-notification-count-min: var(--umds-notification-count-min);
+  --vms-overview-padding: var(--umds-overview-padding);
+  --vms-overview-padding-compact: var(--umds-overview-padding-compact);
+  --vms-overview-content-gap: var(--umds-overview-content-gap);
 }

@@ -182,3 +182,12 @@ body{color-scheme:light;font-size:var(--umds-type-body-size);font-weight:var(--u
 #patterns>.panel{display:grid;gap:var(--umds-space-4)}
 #patterns #pattern-result{margin:0}
 #patterns #pattern-result:empty{margin:0;block-size:0;position:absolute;inline-size:1px;overflow:hidden}
+
+/* Compact Foundations color specimen; label and HEX stay visible at every width. */
+.page .umds-foundations-row .swatches.umds-foundation-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:var(--umds-space-2)}
+.page .umds-foundations-row .swatches>div{display:grid;grid-template-columns:var(--umds-space-8) minmax(0,1fr);grid-template-rows:auto auto;column-gap:var(--umds-space-2);row-gap:0;align-items:center;padding:var(--umds-space-1);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-control)}
+.page .umds-foundations-row .swatches .swatch{grid-column:1;grid-row:1 / span 2;inline-size:100%;block-size:var(--umds-space-8);height:var(--umds-space-8);border-radius:var(--umds-radius-control)}
+.page .umds-foundations-row .swatches b{grid-column:2;grid-row:1;overflow-wrap:anywhere;font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line)}
+.page .umds-foundations-row .swatches code{grid-column:2;grid-row:2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.page .umds-foundations-row .foundation-grid:not(.swatches){gap:var(--umds-space-2)}
+.page .umds-foundations-row .foundation-grid:not(.swatches)>*{padding:var(--umds-space-2)}

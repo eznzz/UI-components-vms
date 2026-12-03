@@ -1161,3 +1161,20 @@ test("Canonical Hint and Notification Center counter match every page",async({pa
   }
  }
 });
+
+
+test("Wallpaper palette and Overview font/spacing contract across entry points",async({page,browserName})=>{
+ test.setTimeout(180000);
+ for(const width of [390,1440]){
+  await page.setViewportSize({width,height:900});
+  for(const [wallpaper,theme,primary] of [["aurora","dark","#74BAB1"],["aurora","light","#27675F"],["pietra","dark","#D2D2DF"],["pietra","light","#55566E"]]){
+   for(const path of ["/","/compact.html","/components/"]){
+    await page.goto(path);await page.evaluate(p=>localStorage.setItem("umds-preferences:demo",JSON.stringify(p)),{theme,appearance:"liquid",typography:"standard",wallpaper});await page.reload();await page.evaluate(()=>document.fonts.ready);
+    expect(await page.evaluate(()=>getComputedStyle(document.body).getPropertyValue("--umds-color-primary").trim().toUpperCase())).toBe(primary.toUpperCase());
+    const cards=page.locator(".umds-overview-grid>.umds-overview-card,.umds-overview-card[data-chart-variant=sparkline]");expect(await cards.count()).toBeGreaterThan(0);
+    for(const card of await cards.all()){await expect(card).toHaveCSS("padding-top",width===390?"16px":"24px");await expect(card).toHaveCSS("row-gap","12px");const value=card.locator(".umds-overview-value");await expect(value).toHaveCSS("font-family",/Inter.*Arial/);await expect(value).toHaveCSS("font-variant-numeric","lining-nums proportional-nums");}
+    if(browserName==="chromium"){const session=await page.context().newCDPSession(page);await session.send("DOM.enable");await session.send("CSS.enable");const {root}=await session.send("DOM.getDocument");const {nodeIds}=await session.send("DOM.querySelectorAll",{nodeId:root.nodeId,selector:".umds-overview-card .umds-overview-value"});for(const nodeId of nodeIds){const {fonts}=await session.send("CSS.getPlatformFontsForNode",{nodeId});expect(fonts.some(f=>f.isCustomFont&&/Inter/i.test(f.familyName)&&f.glyphCount>0)).toBe(true);}await session.detach();}
+   }
+  }
+ }
+});

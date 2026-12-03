@@ -228,7 +228,7 @@
       root.querySelectorAll('input[name=umds-type-choice]').forEach(el=>el.checked=el.value===prefs.typography);
       $('umdsGlass').checked=prefs.appearance==='liquid';
       $('umdsWallpaperPicker').hidden=prefs.appearance!=='liquid';
-      $('umdsWallpaperName').textContent=({aurora:'Aurora Flow',midnight:'Midnight Depth',pietra:'Pietra Noctis'})[prefs.wallpaper];
+      $('umdsWallpaperName').textContent=({aurora:'Aurora Breeze',midnight:'Midnight Depth',pietra:'Pietra Noctis'})[prefs.wallpaper];
       root.dispatchEvent(new CustomEvent('umds:preferences-change',{detail:{...prefs},bubbles:true}));
     }
     function save(){try{localStorage.setItem(key(),JSON.stringify(prefs));}catch(_){} apply();}
