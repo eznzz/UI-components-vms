@@ -56,7 +56,7 @@ body{color-scheme:light;font-size:var(--umds-type-body-size);font-weight:var(--u
 .umds-dialog::backdrop{background:var(--umds-color-overlay)}
 .umds-dialog-content{padding:var(--umds-space-6)}
 .umds-dialog-content h3{margin:0 0 var(--umds-space-4);font-size:var(--umds-type-heading-size);font-weight:var(--umds-type-heading-weight);line-height:var(--umds-type-heading-line);}
-.umds-dialog-content p{color:var(--muted);margin:0 0 var(--umds-space-6)}
+.umds-dialog-content p:not(.hint){color:var(--muted);margin:0 0 var(--umds-space-6)}
 .dialog-actions{justify-content:flex-end}
 .umds-toast-region{position:fixed;bottom:24px;right:24px;z-index:var(--umds-z-toast);display:grid;gap:var(--umds-space-3);width:min(380px,calc(100vw - 32px));pointer-events:none}
 .umds-toast{pointer-events:auto;display:flex;align-items:start;justify-content:space-between;gap:var(--umds-space-3);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:var(--umds-radius-panel);padding:var(--umds-space-4);background:var(--surface);color:var(--text);box-shadow:var(--umds-shadow-popover)}
@@ -70,7 +70,7 @@ body{color-scheme:light;font-size:var(--umds-type-body-size);font-weight:var(--u
 .typography-specimen{border-bottom:1px solid var(--line);padding-bottom:var(--umds-space-3);min-width:0;overflow-wrap:anywhere}
 .typography-specimen:last-child{border-bottom:0;padding-bottom:0}
 .typography-specimen{display:grid;gap:var(--umds-space-2)}
-.typography-specimen p{margin:0}
+.typography-specimen p:not(.hint){margin:0}
 .type-caption{font-size:var(--umds-type-caption-size);font-weight:var(--umds-type-caption-weight);line-height:var(--umds-type-caption-line);}
 .type-label{font-size:var(--umds-type-label-size);font-weight:var(--umds-type-label-weight);line-height:var(--umds-type-label-line);}
 .type-body{font-size:var(--umds-type-body-size);font-weight:var(--umds-type-body-weight);line-height:var(--umds-type-body-line);}

@@ -959,12 +959,12 @@ test("Unified Spacing preserves symmetric Hint and gap-owned Shared Patterns",as
  for(const width of [320,1280,2560]){
   await page.setViewportSize({width,height:900});await page.goto("/components/");
   const hint=page.locator("#side-sheet .panel > .hint").first();
-  await expect(hint).toHaveCSS("margin-top","0px");await expect(hint).toHaveCSS("margin-bottom","0px");await expect(hint.locator("..")).toHaveCSS("row-gap","16px");
+  await expect(hint).toHaveCSS("margin-top","16px");await expect(hint).toHaveCSS("margin-bottom","16px");await expect(hint.locator("..")).toHaveCSS("row-gap","16px");
   const standalone=await page.evaluate(()=>{const p=document.createElement("p");p.className="hint umds-hint--standalone";p.textContent="Standalone hint probe";document.querySelector("#side-sheet").append(p);const css=getComputedStyle(p),result=[css.marginTop,css.marginBottom];p.remove();return result;});expect(standalone).toEqual(["16px","16px"]);
   const sample=page.locator(".typography-specimen").first();
   await expect(sample).toHaveCSS("row-gap","8px");
-  await expect(sample.locator(".hint")).toHaveCSS("margin-top","0px");
-  await expect(sample.locator(".hint")).toHaveCSS("margin-bottom","0px");
+  await expect(sample.locator(".hint")).toHaveCSS("margin-top","16px");
+  await expect(sample.locator(".hint")).toHaveCSS("margin-bottom","16px");
   const group=page.locator("#patterns .umds-page-header > div").first();
   await expect(group).toHaveCSS("row-gap","16px");
   await expect(group.locator("p")).toHaveCSS("margin-top","0px");
@@ -1252,4 +1252,16 @@ test("Canonical Dashboard rail and personal cabinet shared by Components",async(
  const reference=await capture();await page.goto("/components/");expect(await capture()).toEqual(reference);await expect(page.locator(".umds-rail-toggle")).toBeVisible();await page.locator(".umds-rail-toggle").click();await expect(page.locator("#sidebar")).toHaveCSS("width","56px");await expect(page.locator(".umds-nav-label").first()).toBeHidden();await page.goto("/");await expect(page.locator(".umds-shell-compact")).toHaveAttribute("data-rail-mode","collapsed");await page.goto("/components/");await expect(page.locator("#sidebar")).toHaveCSS("width","56px");await page.locator(".umds-rail-toggle").click();await expect(page.locator("#sidebar")).toHaveCSS("width","112px");
  await page.locator("#userTrigger").click();await page.locator("#umdsProfileOpen").click();await expect(page.locator("#umdsProfilePanel")).toBeVisible();await page.keyboard.press("Escape");await page.keyboard.press("Escape");await setCatalogTheme(page,"dark");await page.goto("/");await expect(page.locator("body")).toHaveClass(/dark/);
  await page.goto("/components/");await page.setViewportSize({width:390,height:844});await expect(page.locator(".umds-mobile-burger")).toBeVisible();await page.locator(".umds-mobile-burger").click();await expect(page.locator("#sidebar")).toBeVisible();await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();await expect(page.locator("#umdsThemePanel")).toBeVisible();await page.keyboard.press("Escape");await page.keyboard.press("Escape");await page.locator(".umds-catalog-nav a[href='#buttons']").click();await expect(page.locator(".umds-mobile-burger")).toBeFocused();await expect(page.locator("#sidebar")).toBeHidden();
+});
+
+
+test("Catalog order, canonical Hint margins and viewport-centered dialogs",async({page})=>{
+ test.setTimeout(120000);await page.emulateMedia({reducedMotion:"reduce"});
+ for(const width of [390,1440,2560])for(const appearance of ["solid","liquid"]){
+  await page.setViewportSize({width,height:900});await page.goto("/components/");await page.evaluate(appearance=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:"light",appearance,typography:"standard",wallpaper:"pietra"})),appearance);await page.reload();
+  const sequence=await page.evaluate(()=>({nav:[...document.querySelectorAll("#umdsCatalogNav a")].map(a=>a.hash.slice(1)),sections:[...document.querySelectorAll(".page section[id]")].map(s=>s.id)}));expect(sequence.nav).toEqual(sequence.sections);
+  expect(await page.locator("#buttons").evaluate(e=>e.nextElementSibling?.id)).toBe("checkboxes");
+  for(const hint of await page.locator(".hint.umds-hint--grouped").all()){await expect(hint).toHaveCSS("margin-top","16px");await expect(hint).toHaveCSS("margin-bottom","16px");}
+  for(const [trigger,modal] of [["#open-demo-modal","#demo-modal"],["#pattern-delete","#pattern-confirm"]]){await page.locator(trigger).click();const dialog=page.locator(modal);await expect(dialog).toBeVisible();const p=await dialog.evaluate(e=>{const r=e.getBoundingClientRect();return {x:r.x+r.width/2-innerWidth/2,y:r.y+r.height/2-innerHeight/2};});expect(Math.abs(p.x)).toBeLessThanOrEqual(1);expect(Math.abs(p.y)).toBeLessThanOrEqual(1);await page.keyboard.press("Escape");await expect(dialog).toBeHidden();}
+ }
 });

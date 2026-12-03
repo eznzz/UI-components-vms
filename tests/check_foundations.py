@@ -253,7 +253,7 @@ assert 'role","combobox"' in (root/"components/advanced.js").read_text() # ARIA 
 print("Approved reference source checks passed")
 
 assert 'umds-type-notification-count-size:.875rem' in tokens
-assert '.hint.umds-hint--grouped{margin-block:0}' in (root/"components/conformity.css").read_text()
+assert '.hint.umds-hint--grouped{margin-block:var(--umds-space-4)}' in (root/"components/conformity.css").read_text()
 assert 'data-umds-reference="hint"' in catalog_html
 assert 'contain:strict' in liquid_css
 assert 'new win.ResizeObserver(queuePosition)' in (root/"components/interaction.js").read_text()
@@ -324,7 +324,7 @@ count_rule=notification_css.split(".umds-notification-count{",1)[1].split("}",1)
 assert "background:var(--umds-color-primary)" in count_rule and "color:var(--umds-color-on-primary)" in count_rule
 
 # Buttons follows Spacing inside the Foundations column, before Typography.
-assert re.search(r'data-palette-group="spacing"[\s\S]*?<section id="buttons"[^>]*>[\s\S]*?</section>\s*</section>\s*<section id="typography"',catalog_html)
+assert re.search(r'data-palette-group="spacing"[\s\S]*?<section id="buttons"[^>]*>[\s\S]*?</section>\s*<section id="checkboxes"[^>]*>[\s\S]*?</section>\s*</section>\s*<section id="typography"',catalog_html)
 assert catalog_html.count('id="buttons"') == 1
 assert re.search(r'<a href="#foundations"[^>]*>[\s\S]*?</a></li><li><a href="#buttons"[^>]*>',catalog_html)
 
@@ -343,3 +343,8 @@ for name in ("index.html","compact.html","components/index.html"):
         assert marker in html,(name,marker)
 assert 'umds-catalog-shell' in catalog_html
 assert 'id="umdsCatalogTheme"' not in catalog_html and 'id="glass-toggle"' not in catalog_html
+
+# Catalog navigation exactly follows section source order.
+nav_markup=catalog_html.split('id="umdsCatalogNav"',1)[1].split('</nav>',1)[0]
+assert re.findall(r'href="#([^"]+)"',nav_markup)==re.findall(r'<section\b[^>]*id="([^"]+)"',catalog_html)
+assert 'dialog:is(.umds-dialog,.umds-confirm){position:fixed;inset:0;margin:auto' in (root/'components/conformity.css').read_text()

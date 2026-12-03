@@ -3,7 +3,7 @@ body{font-family:var(--umds-font-body)}
 :where(button,input,select,textarea,optgroup,option,code,pre,kbd,samp){font-family:var(--umds-font-body)}
 :is(.hint,.umds-alert){font-family:var(--umds-font-body);font-size:var(--umds-type-caption-size);font-weight:var(--umds-type-caption-weight);line-height:var(--umds-type-caption-line);}
 .hint{color:var(--umds-color-muted);margin-block:var(--umds-space-4);margin-inline:0}
-.hint.umds-hint--grouped{margin-block:0}
+.hint.umds-hint--grouped{margin-block:var(--umds-space-4)}
 .hint.umds-hint--standalone{margin-block:var(--umds-space-4)}
 .umds-alert>strong{font-weight:var(--umds-type-caption-weight)}
 
@@ -14,3 +14,6 @@ body{font-family:var(--umds-font-body)}
 /* Only the two approved text families. Icon assets are never text. */
 html,body{font-family:var(--umds-font-body)}
 :where(button,input,select,textarea,optgroup,option,code,pre,kbd,samp,svg text){font-family:var(--umds-font-body)}
+
+/* Native centered modal dialogs: the global reset must not remove automatic centering. Side Sheet is deliberately excluded. */
+dialog:is(.umds-dialog,.umds-confirm){position:fixed;inset:0;margin:auto;block-size:fit-content;max-block-size:calc(100dvh - var(--umds-space-8));max-inline-size:calc(100vw - var(--umds-space-8));overflow:auto}

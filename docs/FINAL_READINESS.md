@@ -10,7 +10,7 @@ Date: 2026-12-03. Main is the canonical implementation and documentation branch.
 - Theme / appearance / typography preferences: Light/Dark/Auto, Solid/Liquid, Small/Standard/Large; Liquid wallpaper-specific Midnight Depth, Aurora Breeze and Pietra Noctis palettes; shared base backgrounds and material unchanged.
 - Pietra Light Primary #3B3B3B, Dark #DCDCDC. Exact neutral overrides frozen for both modes. Aurora Primary #27675F / #74BAB1; Midnight #30476D / #A0B7E0. Semantic status colors and shared backgrounds remain independent.
 - Foundations: three theme groups, semantic colors, then Spacing / Radius; 24px group separation and compact swatches. Notification Center count: Primary/on-primary, 14/600/20, minimum 20px, distinct attention semantics; actual alert severity remains semantic. Module badges unchanged.
-- Overview/Sparkline: 24px padding, 16px narrow, 12px gap, 8px radius, Inter proportional lining numerals; 1/2/4 Summary grid tracks. Standalone Hint 16px symmetric spacing, grouped Hint zero margin. Standalone Combobox retired; native/ARIA semantics retained in applicable controls.
+- Overview/Sparkline: 24px padding, 16px narrow, 12px gap, 8px radius, Inter proportional lining numerals; 1/2/4 Summary grid tracks. Standalone and grouped Hint use 16px symmetric margins. Standalone Combobox retired; native/ARIA semantics retained in applicable controls.
 - Detailed contracts: [Constitution](DESIGN_SYSTEM_CONSTITUTION.md), [Foundations](foundations.md), [Typography](typography.md), [Components](components.md), [Workspace](CONTINUOUS_WORKSPACE.md), [Compact Shell](compact-shell.md), [Integration](integration.md), [Namespace](namespace-migration.md), [Responsive audit](RESPONSIVE_AUDIT.md), [Performance](PERFORMANCE_ACCEPTANCE.md), [QA](qa.md). [CURRENT](../CURRENT.md) records current evidence; prior PR/RC references in the older sections are historical, not certification. [Roadmap](ROADMAP.md) tracks deferred work.
 
 ## Evidence available before this preparation commit
@@ -62,3 +62,7 @@ Data Grid row and select-all Checkbox reuse the canonical native Checkbox indica
 
 
 Dashboard is the canonical shell/rail and Personal Cabinet reference for Dashboard, Compact and Components. Components uses the same markup roles, shared style.css / compact-shell.css / desktop-rail.css and script.js controller; catalog-specific links remain. Expanded 112px, collapsed 56px, shared account-scoped storage, mobile Burger/drawer, profile, System Theme, Light/Dark/Auto, Liquid/Wallpaper and typography are unified. The catalog header preference shortcuts are retired to avoid duplicate controls; Dashboard link remains in the catalog hero. Notification Center specimen remains independent in Components, not an additional shell notification feed. Exact browser parity and owner review are required; no release authorization inferred.
+
+
+## Final refinement — modal, Checkbox order and Hint
+All Hint variants, including grouped, retain symmetric 16px block margins; parent gaps remain independent. Native Modal Dialog and Confirmation Dialog use fixed viewport inset and auto margins (Side Sheet remains right-aligned). Catalog order is Foundations → Buttons → Checkbox → Typography → remaining sections in DOM order; navigation follows the exact source sequence.

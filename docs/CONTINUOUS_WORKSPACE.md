@@ -27,7 +27,7 @@ Intrinsic: controls with natural content (buttons, checkbox/radio/switch, badge/
 | Tile padding (Overview) | 12 | 12 | 12 |
 | Tile gap | 16 | 16 | 16 |
 
-All values CSS px; consume existing space tokens 4/8/12/16/24/32/48/64. Group heading + description gap 8; heading group to content 16; field label to control and control to field help 8; separate groups and content-to-actions 24; complex tile padding 16, tile internal gap 8. Standalone Hint retains symmetric 16px margins only outside gap-managed groups. Inside groups use zero margins and parent gap. Parent owns all inter-child distances, no extra section bottom padding added to row gap. Avoid collapsed margins, clipping, blanket resets of component internals and fixed-height content regions. Border-box and min-inline-size:0, readable wrapping and local data overflow. Same geometry Solid/Liquid, all typography preferences.
+All values CSS px; consume existing space tokens 4/8/12/16/24/32/48/64. Group heading + description gap 8; heading group to content 16; field label to control and control to field help 8; separate groups and content-to-actions 24; complex tile padding 16, tile internal gap 8. All Hint variants retain symmetric 16px margins, including inside groups. Parent gaps remain independent. Parent owns all inter-child distances, no extra section bottom padding added to row gap. Avoid collapsed margins, clipping, blanket resets of component internals and fixed-height content regions. Border-box and min-inline-size:0, readable wrapping and local data overflow. Same geometry Solid/Liquid, all typography preferences.
 
 ## Acceptance
 
@@ -44,3 +44,7 @@ The current Components catalog, canonical tokens and component CSS/JS are the ap
 
 ## Final preparation — current normative update (2026-12-03)
 Pietra Noctis Light and Dark are owner-approved: Primary #3B3B3B / #DCDCDC. Both complete neutral override sets are frozen pending explicit owner direction; static regression checks enforce exact equality. All palettes inherit identical base Light/Dark backgrounds and Liquid material; functional semantic colors remain unchanged. Foundations displays Midnight Depth, Aurora Breeze, Pietra Noctis, Semantic states, then Spacing / Radius, with 24px between groups and 8px compact color specimen gap. Notification Center counter uses theme Primary/on-primary on all pages, mobile and desktop, including attention counts; retain accessible exact counts, 0/1–9/9+ behavior and event severity, and unchanged module activity badges. Notification counter typography 14/600/20, 20px minimum; no changes to message typography. Overview uses shared 24px/16px padding, 12px internal gap, 8px radius, Inter proportional lining numerals, zero tracking. See [final readiness dossier](FINAL_READINESS.md) for gates; approval of a palette does not approve the whole system or authorize release tagging or consumer synchronization.
+
+
+## Final refinement — modal, Checkbox order and Hint
+All Hint variants, including grouped, retain symmetric 16px block margins; parent gaps remain independent. Native Modal Dialog and Confirmation Dialog use fixed viewport inset and auto margins (Side Sheet remains right-aligned). Catalog order is Foundations → Buttons → Checkbox → Typography → remaining sections in DOM order; navigation follows the exact source sequence.
