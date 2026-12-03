@@ -673,6 +673,7 @@ for(const path of ["/","/compact.html","/components/"])test("Mobile controls sta
   await page.goto(path);
   await page.evaluate(({theme,appearance})=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme,appearance,typography:"standard",wallpaper:"midnight"})),{theme,appearance});
   await page.reload();
+  await page.mouse.move(195,120);
   const header=page.locator(".umds-mobile-header"),burger=page.locator("#umdsMobileBurger"),bell=page.locator(".umds-mobile-notifications");
   await expect(header).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
   await expect(header).toHaveCSS("background-image","none");
@@ -704,6 +705,7 @@ for(const path of ["/","/compact.html","/components/"])test("Mobile controls sta
    expect(geometry.bellHeight).toBeGreaterThanOrEqual(44);
    if(appearance==="liquid"&&await page.locator("body").getAttribute("data-liquid-capable")==="true"){
     const material=el=>{const s=getComputedStyle(el);return {background:s.backgroundColor,image:s.backgroundImage,rim:s.boxShadow,radius:s.borderTopLeftRadius,backdrop:s.backdropFilter||s.webkitBackdropFilter||"none"};};
+    await burger.evaluate(async el=>{await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})));});
     const normal=await burger.evaluate(material);
     expect(await bell.evaluate(material)).toEqual(normal);
     await expect(bell).toHaveCSS("border-top-color","rgba(0, 0, 0, 0)");
