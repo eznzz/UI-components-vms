@@ -274,3 +274,7 @@ At mobile widths the shared rail remains viewport-bounded; the navigation list i
 
 ### Mobile controls without a bar
 Remove the shared mobile header surface and wordmark in Solid and Liquid, including reduced-transparency fallback. Preserve the sticky 56px layout reservation, existing Burger and Notification Center positions, individual button styling, drawer scrolling, focus and notification counts. Components retains its independent notification specimen. Add browser checks for transparent header, control geometry and interactions in light/dark and Solid/Liquid on the three canonical pages; desktop remains unchanged.
+
+
+### Unified mobile control Glass
+Mobile Notification Center shares the Burger's static Liquid material and hover tint. Make the bell's extra 1px border transparent to retain its exact dimensions without a second visible rim. Keep Solid, fallback, desktop, catalog and badge styling unchanged. Verify material parity in browser and candidate visual suites.

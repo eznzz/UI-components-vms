@@ -302,6 +302,13 @@ if(process.env.UMDS_CANDIDATE_VISUAL==="1"){
     await expect(page.locator("body")).toHaveAttribute("data-umds-appearance","liquid");
     await capturePage(page,info,"candidate-pietra-dashboard-"+theme+"-"+width);
     if(width<768){
+     if(await page.locator("body").getAttribute("data-liquid-capable")==="true"){
+      const burger=page.locator("#umdsMobileBurger"),bell=page.locator(".umds-mobile-notifications");
+      const material=el=>{const s=getComputedStyle(el);return {background:s.backgroundColor,image:s.backgroundImage,rim:s.boxShadow,radius:s.borderTopLeftRadius};};
+      expect(await bell.evaluate(material)).toEqual(await burger.evaluate(material));
+      await expect(bell).toHaveCSS("border-top-color","rgba(0, 0, 0, 0)");
+      await expect(bell.locator("[data-umds-count]")).toBeVisible();
+     }
      await page.locator("#umdsMobileBurger").click();
      await info.attach("candidate-mobile-menu-"+theme,{body:await page.screenshot({animations:"disabled"}),contentType:"image/png"});
      await page.keyboard.press("Escape");
