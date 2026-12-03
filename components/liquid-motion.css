@@ -122,7 +122,7 @@ body[data-umds-layout=unified] :is(
 ){border-radius:var(--umds-radius-panel)}
 body[data-umds-layout=unified] > .layout + footer{border-radius:var(--umds-radius-card)}
 
-/* Mobile shell has no continuous bar; the Burger keeps its own readable static Glass.
+/* Mobile shell has no continuous bar; Burger and bell share one readable static Glass material.
    Material is static: never add a live backdrop-filter or a filter probe. */
 @media(max-width:767px){
  body[data-umds-appearance=liquid][data-liquid-capable=true] .site-header{
@@ -130,14 +130,16 @@ body[data-umds-layout=unified] > .layout + footer{border-radius:var(--umds-radiu
   background-image:var(--umds-liquid-highlight);
   box-shadow:var(--umds-liquid-rim);
  }
- body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-mobile-burger,.umds-catalog-menu){
+ body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-mobile-burger,.umds-mobile-notifications,.umds-catalog-menu){
   background-color:var(--liquid-card);
   background-image:var(--umds-liquid-highlight);
   box-shadow:var(--umds-glass-rim);
   border-radius:var(--umds-radius-control);
   color:var(--umds-color-text);
  }
- body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-mobile-burger,.umds-catalog-menu):hover{
+ /* Preserve the bell box and count geometry, but use only the shared inset Glass rim. */
+ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-mobile-notifications{border-color:transparent}
+ body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-mobile-burger,.umds-mobile-notifications,.umds-catalog-menu):hover{
   background-color:var(--liquid-overlay);
  }
 }
@@ -152,7 +154,7 @@ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-side-sheet:not
  background-image:var(--umds-liquid-highlight);
 }
 @media(prefers-reduced-transparency:reduce){
- body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.site-header,.umds-mobile-burger,.umds-catalog-menu){
+ body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.site-header,.umds-mobile-burger,.umds-mobile-notifications,.umds-catalog-menu){
   background-color:var(--umds-color-surface);
   background-image:none;
   box-shadow:none;
@@ -206,7 +208,7 @@ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-switch .umds-t
 @media(forced-colors:active){body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.field input,.umds-picker input,.umds-textarea){appearance:auto;-webkit-appearance:auto}}
 
 /* Static control glass: one material vocabulary, no per-control live backdrop. */
-body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.button.secondary:not(:disabled),.umds-chip:not([aria-pressed=true]):not(:disabled),.umds-pagination button:not([aria-current]):not(:disabled),.umds-accordion summary,.umds-stepper li:not([aria-current=step]):not([data-complete]) .umds-stepper-mark,.umds-file-list li,.umds-file-upload button:not(:disabled),.umds-notification-trigger:not(:disabled),.umds-context-trigger:not(:disabled),.umds-menu-trigger:not(:disabled),.umds-notification-center,.umds-file-preview-body):not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *){background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-glass-rim)}
+body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.button.secondary:not(:disabled),.umds-chip:not([aria-pressed=true]):not(:disabled),.umds-pagination button:not([aria-current]):not(:disabled),.umds-accordion summary,.umds-stepper li:not([aria-current=step]):not([data-complete]) .umds-stepper-mark,.umds-file-list li,.umds-file-upload button:not(:disabled),.umds-notification-trigger:not(:disabled,.umds-mobile-notifications),.umds-context-trigger:not(:disabled),.umds-menu-trigger:not(:disabled),.umds-notification-center,.umds-file-preview-body):not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *){background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-glass-rim)}
 body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.button.secondary:not(:disabled):hover,.umds-file-drop[data-drag]):not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *){background-color:var(--umds-color-selected-bg)}
 body[data-umds-appearance=liquid][data-liquid-capable=true] input[type=checkbox]:not([role=switch]):not(:checked):not(:indeterminate):not(:disabled):not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *){appearance:none;-webkit-appearance:none;border:1px solid var(--umds-color-control-border);border-radius:var(--umds-radius-sm);background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-glass-rim)}
 body[data-umds-appearance=liquid][data-liquid-capable=true] input[type=checkbox]:not([role=switch]):focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}

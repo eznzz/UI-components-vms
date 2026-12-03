@@ -702,6 +702,17 @@ for(const path of ["/","/compact.html","/components/"])test("Mobile controls sta
    expect(geometry.bellRight).toBeCloseTo(geometry.paddingRight,0);
    expect(geometry.bellCenter).toBeCloseTo(28,0);
    expect(geometry.bellHeight).toBeGreaterThanOrEqual(44);
+   if(appearance==="liquid"&&await page.locator("body").getAttribute("data-liquid-capable")==="true"){
+    const material=el=>{const s=getComputedStyle(el);return {background:s.backgroundColor,image:s.backgroundImage,rim:s.boxShadow,radius:s.borderTopLeftRadius,backdrop:s.backdropFilter||s.webkitBackdropFilter||"none"};};
+    const normal=await burger.evaluate(material);
+    expect(await bell.evaluate(material)).toEqual(normal);
+    await expect(bell).toHaveCSS("border-top-color","rgba(0, 0, 0, 0)");
+    await expect(bell).toHaveCSS("border-top-width","1px");
+    await burger.hover();await burger.evaluate(async el=>{await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})));});
+    const hover=await burger.evaluate(material);expect(hover.background).not.toBe(normal.background);
+    await bell.hover();await expect.poll(()=>bell.evaluate(material)).toEqual(hover);
+    await page.mouse.move(195,120);
+   }
    await bell.click();await expect(page.locator("#umdsNotificationPopup")).toBeVisible();
    await page.keyboard.press("Escape");await expect(page.locator("#umdsNotificationPopup")).toBeHidden();await expect(bell).toBeFocused();
   }else await expect(bell).toHaveCount(0);
