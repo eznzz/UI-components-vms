@@ -1,0 +1,44 @@
+name: Font subset candidates
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/font-subsets.py'
+      - '.github/workflows/font-candidates.yml'
+      - 'assets/fonts/**'
+      - 'assets/icons/**'
+      - 'index.html'
+      - 'compact.html'
+      - 'components/**'
+      - 'script.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: font-candidates-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  candidates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install pinned offline-build dependency
+        run: |
+          python3 -m venv "$RUNNER_TEMP/umds-font-venv"
+          "$RUNNER_TEMP/umds-font-venv/bin/python" -m pip install 'fonttools[woff]==4.55.3'
+      - name: Generate and verify experimental subset assets
+        run: |
+          git rev-parse HEAD | tee candidate-sha.txt
+          "$RUNNER_TEMP/umds-font-venv/bin/python" tools/font-subsets.py --out "$RUNNER_TEMP/umds-font-candidates"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: umds-font-candidates-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/umds-font-candidates/
+            candidate-sha.txt
+          retention-days: 30
