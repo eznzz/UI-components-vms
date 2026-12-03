@@ -3,7 +3,8 @@
 /* Shared Notification Center popup controller; records and counters belong to the host. */
 function notificationPopup(root,{triggers=[...root.querySelectorAll(".umds-notification-trigger")],panel=root.querySelector(".umds-notification-panel"),onBeforeOpen=()=>{},onMarkAll=()=>{},closeOnResize=false}={}){
  const doc=root.ownerDocument,win=doc.defaultView,more=panel.querySelector("[data-notification-more]"),dismiss=panel.querySelector("[data-notification-close]"),mark=panel.querySelector("[data-mark-all]"),actions=panel.querySelector(".umds-notification-context");
- let anchor=null;
+ let anchor=null,positionFrame=0;
+ function queuePosition(){if(panel.hidden||positionFrame)return;positionFrame=win.requestAnimationFrame(()=>{positionFrame=0;position();});}
  function closeMenu(restore=false){actions.hidden=true;more.setAttribute("aria-expanded","false");if(restore)more.focus();}
  function close(restore=false){const previous=anchor;panel.hidden=true;triggers.forEach(t=>t.setAttribute("aria-expanded","false"));closeMenu();anchor=null;if(restore)previous?.focus();}
  function position(){if(panel.hidden||!anchor)return;const a=anchor.getBoundingClientRect(),viewport=doc.documentElement.clientWidth,below=Math.max(0,win.innerHeight-a.bottom-16),above=Math.max(0,a.top-16),up=below<240&&above>below;
@@ -18,9 +19,9 @@ function notificationPopup(root,{triggers=[...root.querySelectorAll(".umds-notif
  const closeClick=()=>close(true),outside=e=>{if(panel.hidden)return;if(!panel.contains(e.target)&&!triggers.some(t=>t.contains(e.target)))close();else if(!actions.hidden&&!actions.contains(e.target)&&!more.contains(e.target))closeMenu();};
  const key=e=>{if(e.key==="Escape"&&!panel.hidden){e.preventDefault();e.stopPropagation();if(!actions.hidden)closeMenu(true);else close(true);}};
  const resize=()=>closeOnResize?close():position();
- const observer=typeof win.ResizeObserver==="function"?new win.ResizeObserver(position):null;observer?.observe(panel);
- triggers.forEach(t=>t.addEventListener("click",toggle));more.addEventListener("click",menu);dismiss.addEventListener("click",closeClick);mark.addEventListener("click",all);doc.addEventListener("pointerdown",outside);doc.addEventListener("keydown",key,true);win.addEventListener("resize",resize);win.addEventListener("scroll",position,true);close();
- return {close,position,closeMenu,destroy(){close();observer?.disconnect();triggers.forEach(t=>t.removeEventListener("click",toggle));more.removeEventListener("click",menu);dismiss.removeEventListener("click",closeClick);mark.removeEventListener("click",all);doc.removeEventListener("pointerdown",outside);doc.removeEventListener("keydown",key,true);win.removeEventListener("resize",resize);win.removeEventListener("scroll",position,true);}};
+ const observer=typeof win.ResizeObserver==="function"?new win.ResizeObserver(queuePosition):null;observer?.observe(panel);
+ triggers.forEach(t=>t.addEventListener("click",toggle));more.addEventListener("click",menu);dismiss.addEventListener("click",closeClick);mark.addEventListener("click",all);doc.addEventListener("pointerdown",outside);doc.addEventListener("keydown",key,true);win.addEventListener("resize",resize);win.addEventListener("scroll",queuePosition,{capture:true,passive:true});close();
+ return {close,position,closeMenu,destroy(){close();observer?.disconnect();triggers.forEach(t=>t.removeEventListener("click",toggle));more.removeEventListener("click",menu);dismiss.removeEventListener("click",closeClick);mark.removeEventListener("click",all);doc.removeEventListener("pointerdown",outside);doc.removeEventListener("keydown",key,true);win.removeEventListener("resize",resize);win.removeEventListener("scroll",queuePosition,true);win.cancelAnimationFrame(positionFrame);}};
 }
 function notifications(root,{items=[],labels={},onChange=()=>{},onOpen=()=>{}}={}){
  const doc=root.ownerDocument,win=doc.defaultView,trigger=root.querySelector(".umds-notification-trigger"),panel=root.querySelector(".umds-notification-panel"),list=root.querySelector(".umds-notification-list"),count=root.querySelector(".umds-notification-count"),mark=root.querySelector("[data-mark-all]"),more=root.querySelector("[data-notification-more]"),dismiss=root.querySelector("[data-notification-close]"),actions=root.querySelector(".umds-notification-context");

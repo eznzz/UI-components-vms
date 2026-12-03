@@ -53,7 +53,7 @@ print("Namespace and token alias checks passed")
 assert (root / "index.html").read_bytes() == (root / "compact.html").read_bytes(), "Canonical dashboard and compatibility demo must match"
 
 # Canonical typography guard: exactly two named text families; no raw text sizes/weights.
-assert re.search(r"--umds-font-body:\s*'Inter', Arial, sans-serif;", tokens)
+assert re.search(r"--umds-font-body:\s*'Inter', Arial;", tokens)
 assert re.search(r"--umds-font-mono:\s*var\(--umds-font-body\);", tokens)
 for p in [root / "style.css", *(root / "components").glob("*.css")]:
     css = re.sub(r"/\*.*?\*/", "", p.read_text(), flags=re.S)
@@ -240,3 +240,24 @@ print("Local Inter and canonical notification source checks passed")
 
 assert 'notificationPopup(root' in (root/"script.js").read_text()
 assert 'function notificationPopup(' in (root/"components/interaction.js").read_text()
+
+# Canonical foundations and form imports, no retired product component.
+for name in ("index.html","compact.html","components/index.html"):
+    html=(root/name).read_text()
+    assert "forms.css?v=" in html
+    assert 'id="combobox"' not in html and "adv-combo" not in html
+assert 'umds-foundations-row' in catalog_html
+assert 'umds-foundation-grid' in catalog_html
+assert 'mode="combo"' not in (root/"components/advanced.js").read_text()
+assert 'role","combobox"' in (root/"components/advanced.js").read_text() # ARIA role for retained autocomplete/multiselect
+print("Approved reference source checks passed")
+
+assert 'umds-type-notification-count-size:.875rem' in tokens
+assert '.hint.umds-hint--grouped{margin-block:0}' in (root/"components/conformity.css").read_text()
+assert 'data-umds-reference="hint"' in catalog_html
+assert 'contain:strict' in liquid_css
+assert 'new win.ResizeObserver(queuePosition)' in (root/"components/interaction.js").read_text()
+
+assert (root/"index.html").read_bytes() == (root/"compact.html").read_bytes()
+assert "data-umds-reference" in catalog_html
+assert "Mandatory cross-page component conformity" in (root/"AGENTS.md").read_text()

@@ -3,9 +3,14 @@ body{font-family:var(--umds-font-body)}
 :where(button,input,select,textarea,optgroup,option,code,pre,kbd,samp){font-family:var(--umds-font-body)}
 :is(.hint,.umds-alert){font-family:var(--umds-font-body);font-size:var(--umds-type-caption-size);font-weight:var(--umds-type-caption-weight);line-height:var(--umds-type-caption-line);}
 .hint{color:var(--umds-color-muted);margin-block:var(--umds-space-4);margin-inline:0}
+.hint.umds-hint--grouped{margin-block:0}
+.hint.umds-hint--standalone{margin-block:var(--umds-space-4)}
 .umds-alert>strong{font-weight:var(--umds-type-caption-weight)}
-:is(.foundation-sample,.typography-specimen,.typography-specimens,.grid-form,.field,.essential-controls,.umds-side-sheet__body form)>.hint{margin-block:0}
 
 
 /* Numeric text uses the same Inter/Arial stack; Font Awesome remains icon-only. */
 :is(.umds-overview-value,.umds-overview-change,.type-overview,.umds-nav-count,.umds-notification-count,[data-numeric],time,.umds-data-grid td,.data-table td,.umds-pagination button,.umds-stepper-mark,.umds-chart svg text){font-family:var(--umds-font-body);font-style:normal;font-synthesis:none}
+
+/* Only the two approved text families. Icon assets are never text. */
+html,body{font-family:var(--umds-font-body)}
+:where(button,input,select,textarea,optgroup,option,code,pre,kbd,samp,svg text){font-family:var(--umds-font-body)}

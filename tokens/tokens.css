@@ -36,7 +36,7 @@
   --umds-floating-padding: var(--umds-space-5);
   --umds-floating-gap: var(--umds-space-3);
   --umds-rail-wide-max: 160px;
-  --umds-font-body: 'Inter', Arial, sans-serif;
+  --umds-font-body: 'Inter', Arial;
   --umds-font-mono: var(--umds-font-body); /* deprecated read alias; no third text family */
   --umds-weight-regular: 400;
   --umds-weight-medium: 500;
@@ -366,4 +366,12 @@ body:not(.dark){
   --umds-liquid-overlay-tint: 96%;
   --umds-glass-wallpaper-wash: 55%;
   --umds-glass-nested-opacity: 0.72;
+}
+
+/* Notification counter only: independent of the smaller sidebar badge. */
+:root{
+ --umds-type-notification-count-size:.875rem;
+ --umds-type-notification-count-weight:var(--umds-weight-semibold);
+ --umds-type-notification-count-line:1.25rem;
+ --umds-notification-count-min:1.25rem;
 }

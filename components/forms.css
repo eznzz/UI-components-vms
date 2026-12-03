@@ -1,0 +1,12 @@
+/* Canonical field presentation — the Components specimen is authoritative. */
+.field,.umds-filter-field{display:flex;flex-direction:column;gap:var(--umds-space-2);min-inline-size:0}
+:is(.field,.umds-filter-field) label{font-family:var(--umds-font-body);font-size:var(--umds-type-label-size);font-weight:var(--umds-type-label-weight);line-height:var(--umds-type-label-line)}
+:is(.field,.umds-filter-field) input:not([type=checkbox],[type=radio],[type=file],[type=range],[type=hidden]){box-sizing:border-box;min-inline-size:0;inline-size:100%;min-block-size:var(--umds-input-height);border:1px solid var(--umds-color-control-border);background:var(--umds-color-input-bg);color:var(--umds-color-text);border-radius:var(--umds-input-radius);padding:0 var(--umds-input-padding-x);font-family:var(--umds-font-body);font-size:var(--umds-type-input-size);font-weight:var(--umds-type-input-weight);line-height:var(--umds-type-input-line)}
+:is(.field,.umds-filter-field) input::placeholder{color:var(--umds-color-muted);opacity:1}
+:is(.field,.umds-filter-field) input:disabled{background:var(--umds-color-input-disabled-bg);color:var(--umds-color-disabled-text);cursor:not-allowed}
+:is(.field,.umds-filter-field) input[readonly]{background:var(--umds-color-surface-subtle)}
+:is(.field,.umds-filter-field) input[aria-invalid=true]{border-color:var(--umds-color-error)}
+:is(.field,.umds-filter-field) input.success{border-color:var(--umds-color-success)}
+:is(.field,.umds-filter-field) input:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}
+:is(.field,.umds-filter-field) input:not([aria-invalid=true]):not(.success):focus-visible{border-color:var(--umds-color-focus)}
+@media(max-width:767px),(pointer:coarse){:is(.field,.umds-filter-field) input:not([type=checkbox],[type=radio],[type=file],[type=range],[type=hidden]){min-block-size:var(--umds-touch-target);font-size:var(--umds-type-mobile-input-size);font-weight:var(--umds-type-mobile-input-weight);line-height:var(--umds-type-mobile-input-line)}}

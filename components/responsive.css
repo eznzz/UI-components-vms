@@ -115,15 +115,15 @@ body[data-umds-layout=unified] .umds-shell-compact .main{gap:var(--umds-layout-g
 @media(max-width:767px){.umds-shell-compact .content,body:has(.layout>.page) .page{--_region-padding:var(--umds-space-3);--_row-gap:var(--umds-space-6);padding:var(--umds-space-4)}}
 .umds-shell-compact .content .umds-container:is(.umds-container--full,.umds-container--half,.umds-container--third),.page .umds-container:is(.umds-container--full,.umds-container--half,.umds-container--third){box-sizing:border-box;inline-size:100%;max-inline-size:100%;min-inline-size:0;padding:var(--_region-padding);margin:0;gap:var(--umds-space-4);align-self:start;justify-self:stretch}
 .umds-shell-compact .content>.umds-row,.page>.umds-row,.umds-shell-compact .content>.umds-dashboard-chart-grid{padding:0;margin:0;border:0;column-gap:var(--umds-layout-gap);row-gap:var(--_row-gap)}
-.umds-shell-compact .content .umds-container>:is(h2,h3,p,.hint,.section-header,.panel,details),.page .umds-container>:is(h2,h3,p,.hint,.section-header,.panel,details){margin:0;min-inline-size:0}
+.umds-shell-compact .content .umds-container>:is(h2,h3,p:not(.hint),.section-header,.panel,details),.page .umds-container>:is(h2,h3,p:not(.hint),.section-header,.panel,details){margin:0;min-inline-size:0}
 .umds-container :is(h2,h3,p,label,summary){overflow-wrap:anywhere}
 .page .umds-container>.panel:not(.umds-overview-card){display:flex;flex-direction:column;align-items:start;gap:var(--umds-space-4)}
 .page .umds-container>.panel.grid-form{display:grid;gap:var(--umds-space-4)}
-.page .umds-container>.panel>:is(h3,p,.hint,.umds-alert,.demo-row,.table-toolbar,.table-footer){margin-block:0}
+.page .umds-container>.panel>:is(h3,p:not(.hint),.umds-alert,.demo-row,.table-toolbar,.table-footer){margin-block:0}
 .umds-container .section-header>div{display:grid;gap:var(--umds-space-2)}
 .umds-container .section-header :is(h2,p){margin:0}
 .umds-container :is(.field,.umds-filter-field,.umds-picker){gap:var(--umds-space-2)}
-.umds-container .field>:is(p,.hint,small){margin:0}
+.umds-container .field>:is(p:not(.hint),small){margin:0}
 .umds-container :is(.umds-error-actions,.umds-pattern-actions){margin-block-start:var(--umds-space-6);flex-wrap:wrap}
 .umds-container .chart-panel details{margin-block:0}
 .umds-container .chart-panel details[open]{display:block}
@@ -141,4 +141,12 @@ body[data-umds-layout=unified] .umds-shell-compact .main{gap:var(--umds-layout-g
 @container (min-width:916px){.umds-shell-compact .content .umds-dashboard-chart-grid.umds-row--thirds{grid-template-columns:repeat(2,minmax(0,1fr))}.umds-shell-compact .content .umds-dashboard-chart-grid.umds-row--thirds>.umds-container--third:last-child{grid-column:1/-1}}
 @container (min-width:1382px){.umds-shell-compact .content .umds-dashboard-chart-grid.umds-row--thirds{grid-template-columns:repeat(3,minmax(0,1fr))}.umds-shell-compact .content .umds-dashboard-chart-grid.umds-row--thirds>.umds-container--third:last-child{grid-column:auto}}
 /* Grouped hints inherit the parent gap; standalone hints retain their semantic margins. */
-.umds-container .hint.umds-hint--standalone{margin-block:var(--umds-space-4)}
+
+/* Owner-approved full-width specimens within their semantic regions. */
+.page .umds-foundations-row > .umds-container > .panel{inline-size:100%;max-inline-size:100%;min-inline-size:0}
+.page .umds-foundations-row .umds-foundation-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:var(--umds-layout-gap);inline-size:100%;max-inline-size:100%;align-items:stretch}
+.page .umds-foundation-grid>*{min-inline-size:0;max-inline-size:none;inline-size:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.page .umds-foundations-row .typography-specimens{inline-size:100%;max-inline-size:100%;align-items:stretch}
+.page .umds-foundations-row .typography-specimen{inline-size:100%;max-inline-size:100%}
+.page .umds-container>.panel.chart-panel.umds-overview-card{box-sizing:border-box;inline-size:100%;max-inline-size:100%;min-inline-size:0;align-self:stretch}
+.page .umds-container>.panel.chart-panel.umds-overview-card .umds-chart.sparkline{inline-size:100%;max-inline-size:100%;margin-inline:0}

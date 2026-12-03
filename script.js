@@ -113,8 +113,15 @@
       const next = required + 'px';
       if(root.style.getPropertyValue('--umds-rail-label-width') !== next) root.style.setProperty('--umds-rail-label-width', next);
     }
+    let railTimer=0;
     function setMode(value, persist = true) {
-      mode = value === 'collapsed' ? 'collapsed' : 'expanded';
+      const next=value === 'collapsed' ? 'collapsed' : 'expanded';
+      if(root.dataset.railMode && root.dataset.railMode!==next && !mq.matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+        root.dataset.umdsRailMoving='true';
+        clearTimeout(railTimer);
+        railTimer=setTimeout(()=>{delete root.dataset.umdsRailMoving;},210);
+      }
+      mode=next;
       root.dataset.railMode = mode;
       measureLabels();
       toggle.setAttribute('aria-expanded', String(mode === 'expanded'));

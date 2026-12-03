@@ -176,7 +176,7 @@ for(const theme of ["light","dark"]){
    await expect(page.locator(".page")).toBeVisible();
    await expect(page.locator(".page > .umds-liquid-sheet")).toHaveCount(1);
    await expect(page.locator("#foundations")).toBeVisible();
-   await expect(page.locator("#adv-combo-input")).toBeVisible();
+   await expect(page.locator("#adv-auto-input")).toBeVisible();
 
    const metrics=await auditViewport(page);
    expect(metrics.bodyTheme).toBe(theme);
@@ -238,11 +238,11 @@ test("Pages component overlays and interaction specimens",async({page},info)=>{
  await page.setViewportSize({width:1280,height:900});
  await openPage(page,"/components/?layout=unified");
 
- const combo=page.locator("#adv-combo .umds-picker-toggle");
- await combo.click();
- await expect(combo).toHaveAttribute("aria-expanded","true");
+ const auto=page.locator("#adv-auto-input");
+ await auto.fill("Aur");
+ await expect(auto).toHaveAttribute("aria-expanded","true");
  await capturePage(page,info,"pages-picker-open");
- await page.locator("#adv-combo-input").press("Escape");
+ await page.locator("#adv-auto-input").press("Escape");
 
  const accordion=page.locator("#struct-accordion details").nth(1);
  await accordion.locator("summary").click();

@@ -41,12 +41,6 @@ svg.append(el('text',{x:cx,y:cy-4,'text-anchor':'middle',class:'umds-chart-total
 svg.append(el('text',{x:cx,y:cy+18,'text-anchor':'middle',fill:theme.getPropertyValue('--umds-color-muted').trim()},'всего'));p.append(svg);}
 function render(){drawLine('chart-line',vals.line);drawLine('chart-area',vals.area,true);drawLine('chart-sparkline',vals.line,false,true);bar();donut();}
 render();
-if(dashboard){
- // Preserve the existing Dashboard rendering path.
- if(typeof ResizeObserver==='function'){const sizes=new WeakMap();const observer=new ResizeObserver(entries=>{let changed=false;for(const e of entries){const size=e.target.clientWidth+'x'+e.target.clientHeight;if(sizes.get(e.target)!==size){sizes.set(e.target,size);changed=true;}}if(changed)render();});document.querySelectorAll('.umds-chart').forEach(el=>observer.observe(el));}
-new MutationObserver(m=>{if(m.some(x=>x.attributeName==='class'))render();}).observe(document.body,{attributes:true,attributeFilter:['class']});
-}else{
- // Catalog only: coalesce resize notifications and redraw changed plots, not the entire catalog.
  const draws=new Map([
   ['chart-line',()=>drawLine('chart-line',vals.line)],
   ['chart-area',()=>drawLine('chart-area',vals.area,true)],
@@ -56,7 +50,7 @@ new MutationObserver(m=>{if(m.some(x=>x.attributeName==='class'))render();}).obs
  const plots=[...document.querySelectorAll('.umds-chart')].filter(p=>draws.has(p.id));
  const sizes=new WeakMap(),pending=new Set();
  const size=p=>p.clientWidth+'x'+p.clientHeight;
- let frame=0,dark=document.body.classList.contains('dark'),themeChanged=false;
+ let frame=0,settleTimer=0,dark=document.body.classList.contains('dark'),themeChanged=false;
  for(const p of plots)sizes.set(p,size(p));
  function schedule(){
   if(frame)return;
@@ -73,7 +67,10 @@ new MutationObserver(m=>{if(m.some(x=>x.attributeName==='class'))render();}).obs
  if(typeof ResizeObserver==='function'){
   const observer=new ResizeObserver(entries=>{
    for(const {target} of entries)if(sizes.get(target)!==size(target))pending.add(target);
-   if(pending.size)schedule();
+   if(pending.size){
+    // During rail width transitions, scale the existing SVG; redraw once the layout settles.
+    if(document.querySelector('.umds-shell-compact[data-umds-rail-moving=true]')){clearTimeout(settleTimer);settleTimer=setTimeout(schedule,220);}else schedule();
+   }
   });
   plots.forEach(p=>observer.observe(p));
  }
@@ -81,5 +78,4 @@ new MutationObserver(m=>{if(m.some(x=>x.attributeName==='class'))render();}).obs
   const next=document.body.classList.contains('dark');
   if(next!==dark){dark=next;themeChanged=true;schedule();}
  }).observe(document.body,{attributes:true,attributeFilter:['class']});
-}
 })();

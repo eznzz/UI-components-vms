@@ -21,15 +21,17 @@
 .umds-picker-field input{min-width:0;flex:1;font-size:var(--umds-type-input-size);font-weight:var(--umds-type-input-weight);line-height:var(--umds-type-input-line);}
 .umds-picker-field[data-mode=auto] input{padding-inline-start:var(--umds-space-10)}
 .umds-picker-field[data-mode=auto]>i{position:absolute;inset-inline-start:var(--umds-space-3);color:var(--umds-color-muted);font-size:var(--umds-icon-sm);pointer-events:none}
-.umds-picker-field[data-mode=combo] input{padding-inline-end:var(--umds-space-12)}
-.umds-picker-toggle{position:absolute;inset-inline-end:0;top:0;bottom:0;width:var(--umds-control-md);border:0;border-inline-start:1px solid var(--umds-color-control-border);border-radius:0 var(--umds-radius-control) var(--umds-radius-control) 0;background:var(--umds-color-surface);cursor:pointer}
-.umds-picker-toggle i{font-size:var(--umds-icon-sm)}
-@media(pointer:coarse){.umds-picker-field input{min-height:var(--umds-touch-target);font-size:var(--umds-type-mobile-input-size);font-weight:var(--umds-type-mobile-input-weight);line-height:var(--umds-type-mobile-input-line);}.umds-picker-toggle{width:var(--umds-touch-target)}}
+@media(pointer:coarse){.umds-picker-field input{min-height:var(--umds-touch-target);font-size:var(--umds-type-mobile-input-size);font-weight:var(--umds-type-mobile-input-weight);line-height:var(--umds-type-mobile-input-line);}}
 
-.umds-picker-toggle i{color:var(--umds-color-muted);pointer-events:none}
 
 .umds-picker-trigger,.umds-menu-trigger{;font-size:var(--umds-type-button-size);font-weight:var(--umds-type-button-weight);line-height:var(--umds-type-button-line);}
 .umds-picker input::placeholder{color:var(--umds-color-muted);opacity:1}
 
 .umds-picker-list [role=option],.umds-menu-list button{font-size:var(--umds-type-body-size);font-weight:var(--umds-type-body-weight);line-height:var(--umds-type-body-line);}
 .umds-picker-list [aria-selected=true]{font-size:var(--umds-type-body-emphasis-size);font-weight:var(--umds-type-body-emphasis-weight);line-height:var(--umds-type-body-emphasis-line);}
+
+/* Intrinsic trigger, readable menu, bounded only by its host and viewport. */
+.umds-menu-wrap{inline-size:max-content;max-inline-size:100%}
+.umds-menu-wrap>.umds-menu-trigger{inline-size:auto;min-inline-size:var(--umds-control-md);max-inline-size:100%;white-space:normal}
+.umds-menu-wrap>.umds-menu-list{inset-inline-start:0;inset-inline-end:auto;inline-size:max-content;min-inline-size:100%;max-inline-size:min(20rem,calc(100vw - 2 * var(--umds-space-4)));overflow-wrap:anywhere}
+.umds-menu-wrap>.umds-menu-list button{white-space:normal}

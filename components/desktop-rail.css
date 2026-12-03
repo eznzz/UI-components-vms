@@ -17,3 +17,6 @@
  .umds-shell-compact[data-rail-mode=collapsed] .sidebar{transition-duration:150ms}
 }
 @media(prefers-reduced-motion:reduce){.umds-shell-compact .sidebar,.umds-shell-compact[data-rail-mode=collapsed] .sidebar{transition:none}}
+
+/* Width animation is isolated to the rail; avoid animating its material. */
+@media(min-width:768px){.umds-shell-compact .sidebar{transition-property:width}}
