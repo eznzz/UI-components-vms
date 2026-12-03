@@ -121,8 +121,8 @@ for filename in ("index.html", "compact.html"):
     assert 'data-umds-center' not in sidebar
     assert 'href="#notifications"' not in sidebar
     assert 'data-count-kind="attention"' not in sidebar
-    assert html.count('class="umds-desktop-notifications"') == 1
-    assert html.count('class="umds-mobile-notifications"') == 1
+    assert html.count('class="umds-desktop-notifications umds-notification-trigger"') == 1
+    assert html.count('class="umds-mobile-notifications umds-notification-trigger"') == 1
 print("Static Glass and notification placement checks passed")
 
 # Canonical material parameters remain unchanged.
@@ -224,3 +224,19 @@ print("Shared component conformity checks passed")
 for name in ("index.html","compact.html","components/index.html"):
     assert "adaptive-grid.js" not in (root/name).read_text()
 assert ".umds-toast:not(" in liquid_css and ".umds-file-preview-body" in liquid_css and ".umds-track:before" in liquid_css
+
+
+# Self-hosted font and canonical Notification Center markup.
+assert (root/"assets/fonts/InterVariable.woff2").read_bytes()[:4] == b"wOF2"
+assert (root/"assets/fonts/OFL-Inter.txt").is_file()
+assert 'font-family:Inter;' in tokens
+for name in ("index.html","compact.html","components/index.html"):
+    html=(root/name).read_text()
+    assert "fonts.googleapis.com" not in html and "InterVariable.woff2" in html
+    assert "interaction.css?v=" in html and "notification-center.css?v=" in html
+    assert "umds-notification-trigger" in html and "umds-notification-panel umds-notification-center-popup" in html
+    assert "data-notification-more" in html and "data-notification-close" in html and "data-mark-all" in html
+print("Local Inter and canonical notification source checks passed")
+
+assert 'notificationPopup(root' in (root/"script.js").read_text()
+assert 'function notificationPopup(' in (root/"components/interaction.js").read_text()

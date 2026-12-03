@@ -1103,3 +1103,20 @@ test("Overview spans the available container and uses the same canonical grid on
   }
  }
 });
+
+
+test("Overview numerals are rendered with local Inter and Notification Center shares visual roles",async({page,browserName})=>{
+ await page.setViewportSize({width:1280,height:900});
+ const styles=async(selector,keys)=>page.locator(selector).first().evaluate((el,keys)=>Object.fromEntries(keys.map(k=>[k,getComputedStyle(el)[k]])),keys);
+ const buttonKeys=["fontFamily","fontSize","fontWeight","lineHeight","paddingTop","paddingRight","paddingBottom","paddingLeft","borderTopLeftRadius","borderTopWidth","backgroundColor","color","columnGap"];
+ const panelKeys=["fontFamily","borderTopLeftRadius","borderTopWidth","backgroundColor","paddingTop","paddingRight","rowGap","boxShadow"];
+ for(const theme of ["light","dark"])for(const appearance of ["solid","liquid"]){
+  await page.goto("/");await page.evaluate(p=>localStorage.setItem("umds-preferences:demo",JSON.stringify(p)),{theme,appearance,typography:"standard",wallpaper:"midnight"});await page.reload();
+  const local=await page.evaluate(async()=>{await document.fonts.ready;const faces=await document.fonts.load('600 32px Inter','128 99,8% Объекты');return faces.some(f=>f.family.replace(/["']/g,"")==="Inter"&&f.status==="loaded");});expect(local).toBe(true);
+  const values=page.locator(".umds-overview-value");for(const value of await values.all())await expect(value).toHaveCSS("font-family",/Inter.*Arial/);
+  if(browserName==="chromium"){const session=await page.context().newCDPSession(page);await session.send("DOM.enable");await session.send("CSS.enable");const {root}=await session.send("DOM.getDocument");const {nodeId}=await session.send("DOM.querySelector",{nodeId:root.nodeId,selector:".umds-overview-value"});const {fonts}=await session.send("CSS.getPlatformFontsForNode",{nodeId});expect(fonts.some(f=>f.isCustomFont&&/Inter/i.test(f.familyName)&&f.glyphCount>0)).toBe(true);await session.detach();}
+  const trigger=await styles(".umds-desktop-notifications",buttonKeys);await page.locator(".umds-desktop-notifications").click();const panel=await styles("#umdsNotificationPopup",panelKeys);
+  await page.goto("/components/");await page.evaluate(()=>document.fonts.ready);
+  const catalog=page.locator("#notification-demo .umds-notification-trigger");await catalog.scrollIntoViewIfNeeded();expect(await styles("#notification-demo .umds-notification-trigger",buttonKeys)).toEqual(trigger);await catalog.click();expect(await styles("#notification-panel",panelKeys)).toEqual(panel);
+ }
+});

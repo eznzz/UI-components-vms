@@ -56,3 +56,7 @@ The canonical tokens, reusable component implementation, and matching catalog sp
 
 
 The 10px nav-count role remains a numeric badge-only exception to the 12px meaningful text minimum; exact counts are exposed in accessible labels and normal-size content. Never use it for other text.
+
+
+## Local Inter and canonical Notification Center
+Inter Variable is served from the repository under SIL OFL 1.1, with Arial fallback; no Google Fonts request is required. Numeric overview roles explicitly use normal Inter, lining/tabular numerals, and no synthesized weight. The Dashboard corner and mobile header use the Components Notification Center trigger, count, panel, actions and list classes; shell CSS supplies placement only. Attention counters retain destructive colors; catalog unread counters use Primary. Dashboard event/Seen and acknowledgment logic remains host-specific. Actual rendered font and shared component style parity are browser-test gates.

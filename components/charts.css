@@ -41,10 +41,10 @@
 .chart-grid>.panel[data-chart-layout=full]{grid-column:1/-1}
 
 /* Numeric Overview values use the same canonical Inter stack as every other text role. */
-.umds-overview-card .umds-overview-value{font-family:var(--umds-font-body)}
+.umds-overview-card .umds-overview-value{font-family:var(--umds-font-body);font-style:normal;font-synthesis:none;font-optical-sizing:none;font-variant-numeric:lining-nums tabular-nums}
 
 /* Overview summary and Sparkline share the text roles; the plot is a distinct variant. */
 .umds-overview-card{font-family:var(--umds-font-body)}
-.umds-overview-card .umds-overview-value{font-variant-numeric:tabular-nums;color:var(--umds-color-text)}
+.umds-overview-card .umds-overview-value{font-variant-numeric:lining-nums tabular-nums;color:var(--umds-color-text)}
 .umds-overview-card[data-chart-variant=sparkline]{display:grid;gap:var(--umds-space-2);align-content:start}
 .umds-overview-card[data-chart-variant=sparkline]>h3{margin:0}

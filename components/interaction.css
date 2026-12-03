@@ -11,7 +11,6 @@
 
 .umds-notification-trigger,.umds-context-trigger{display:inline-flex;align-items:center;justify-content:center;gap:var(--umds-space-2);min-width:var(--umds-control-md);font-size:var(--umds-type-button-size);font-weight:var(--umds-type-button-weight);line-height:var(--umds-type-button-line);}
 .umds-notification-trigger i,.umds-context-trigger i{font-size:var(--umds-icon-md)}
-.umds-notification-count{font-size:var(--umds-type-badge-size);font-weight:var(--umds-type-badge-weight);line-height:var(--umds-type-badge-line);background:var(--umds-color-primary);color:var(--umds-color-on-primary);border-radius:var(--umds-radius-pill);padding:0 var(--umds-space-2)}
 @media(pointer:coarse){.umds-notification-trigger,.umds-context-trigger{min-width:var(--umds-touch-target);font-size:var(--umds-type-button-size);font-weight:var(--umds-type-button-weight);line-height:var(--umds-type-button-line);}}
 
 .umds-notification-actions button{;font-size:var(--umds-type-button-size);font-weight:var(--umds-type-button-weight);line-height:var(--umds-type-button-line);}
