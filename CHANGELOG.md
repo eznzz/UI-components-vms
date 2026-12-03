@@ -270,3 +270,7 @@ Performance comparison CI now pins the pre-optimization baseline 6ccc572618b87bb
 
 ### Mobile drawer scrolling correction
 At mobile widths the shared rail remains viewport-bounded; the navigation list is an independently scrolling flex child (min-block-size 0, overflow-y auto, native vertical touch pan, overscroll containment). Personal Cabinet footer is nonshrinking and stays accessible, including safe-area bottom padding. Lock document scrolling only while the mobile drawer is open; unlock before fragment navigation, preserving keyboard focus. Desktop widths, menu styling, palettes and material are unchanged. Test actual wheel scrolling, reachable final item, fixed footer, background scroll isolation and close/navigation across Dashboard, Compact and Components in Solid/Liquid, short and normal viewports; physical touch-device verification remains a manual gate.
+
+
+### Mobile controls without a bar
+Remove the shared mobile header surface and wordmark in Solid and Liquid, including reduced-transparency fallback. Preserve the sticky 56px layout reservation, existing Burger and Notification Center positions, individual button styling, drawer scrolling, focus and notification counts. Components retains its independent notification specimen. Add browser checks for transparent header, control geometry and interactions in light/dark and Solid/Liquid on the three canonical pages; desktop remains unchanged.

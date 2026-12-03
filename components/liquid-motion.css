@@ -43,7 +43,7 @@ body.dark[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-wallp
 body[data-umds-appearance=liquid][data-liquid-capable=true]>.umds-wallpaper-layer{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(color-mix(in srgb,var(--umds-color-canvas) var(--umds-glass-wallpaper-wash),transparent),color-mix(in srgb,var(--umds-color-canvas) var(--umds-glass-wallpaper-wash),transparent)),var(--liquid-wall);background-size:cover;background-position:center}
 body[data-umds-appearance=liquid][data-liquid-capable=true] .app{background:transparent}
 body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-wallpaper-preview{background-image:var(--liquid-wall);background-size:cover;background-position:center}
-body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.sidebar,.toc,.umds-mobile-header,.topbar,.site-header){
+body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.sidebar,.toc,.topbar,.site-header){
  background-color:var(--liquid-nav);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim)
 }
 body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.content__card,.panel,.umds-compact-footer){background-color:var(--liquid-card);background-image:var(--umds-liquid-highlight);box-shadow:var(--umds-liquid-rim)}
@@ -122,16 +122,13 @@ body[data-umds-layout=unified] :is(
 ){border-radius:var(--umds-radius-panel)}
 body[data-umds-layout=unified] > .layout + footer{border-radius:var(--umds-radius-card)}
 
-/* Mobile glass is a distinct nav tile and a separate readable Burger control.
+/* Mobile shell has no continuous bar; the Burger keeps its own readable static Glass.
    Material is static: never add a live backdrop-filter or a filter probe. */
 @media(max-width:767px){
- body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-shell-compact .umds-mobile-header,.site-header){
+ body[data-umds-appearance=liquid][data-liquid-capable=true] .site-header{
   background-color:var(--liquid-nav);
   background-image:var(--umds-liquid-highlight);
   box-shadow:var(--umds-liquid-rim);
- }
- .umds-shell-compact .umds-mobile-header{
-  border-radius:0 0 var(--umds-radius-card) var(--umds-radius-card);
  }
  body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-mobile-burger,.umds-catalog-menu){
   background-color:var(--liquid-card);
@@ -155,7 +152,7 @@ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-side-sheet:not
  background-image:var(--umds-liquid-highlight);
 }
 @media(prefers-reduced-transparency:reduce){
- body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-shell-compact .umds-mobile-header,.site-header,.umds-mobile-burger,.umds-catalog-menu){
+ body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.site-header,.umds-mobile-burger,.umds-catalog-menu){
   background-color:var(--umds-color-surface);
   background-image:none;
   box-shadow:none;
