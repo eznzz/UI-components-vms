@@ -71,7 +71,7 @@ assert "font-family:var(--umds-font-body)" in charts_css
 assert len(re.findall(r'<article class="umds-overview-card" data-overview=', chart_section)) == 4
 for value in ("128", "112", "11", "99,8%"):
     assert re.search(r'<strong class="umds-overview-value">' + re.escape(value) + r'</strong>', chart_section)
-assert "repeat(auto-fit,minmax(min(100%,12.5rem),1fr))" in charts_css
+assert "repeat(2,minmax(0,1fr))" in charts_css and "repeat(4,minmax(0,1fr))" in charts_css
 assert 'data-tile-kind="overview"' not in catalog_html
 assert 'class="eyebrow"' not in catalog_html
 assert 'id="component-register"' in catalog_html
@@ -210,8 +210,10 @@ print("Minimal Foundations palette and geometry alias checks passed")
 for name in ("index.html","compact.html","components/index.html"):
     html=(root/name).read_text()
     assert "conformity.css?v=" in html
-    assert len(re.findall(r'class="umds-overview-label"',html)) == 4
-    assert len(re.findall(r'<strong class="umds-overview-value"(?:\s[^>]*)?>',html)) == 4
+    summary=html.split('class="umds-overview-grid"',1)[1].split('data-chart-variant="summary">',1)[1]
+    summary=summary.split('<section',1)[0].split('<div class="chart-grid">',1)[0]
+    assert len(re.findall(r'class="umds-overview-label"',summary)) == 4
+    assert len(re.findall(r'<strong class="umds-overview-value"(?:\s[^>]*)?>',summary)) == 4
 assert ".umds-overview-grid strong{" not in (root/"components/compact-shell.css").read_text()
 assert ".umds-shell-compact .umds-overview-grid small{" not in (root/"components/dashboard.css").read_text()
 # Reject a competing standalone Hint rule, not scoped specimen exceptions.

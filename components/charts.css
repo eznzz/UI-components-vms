@@ -13,7 +13,9 @@
 .dot.transit{background:var(--umds-status-in-transit)}.dot.port{background:var(--umds-status-in-port)}.dot.maintenance{background:var(--umds-status-maintenance)}
 .umds-overview-card .umds-overview-value{letter-spacing:var(--umds-type-overview-tracking);margin:0;font-size:var(--umds-type-overview-size);font-weight:var(--umds-type-overview-weight);line-height:var(--umds-type-overview-line);}
 /* Dashboard Overview card specimen: use the canonical manifest font and Overview role. */
-.umds-overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12.5rem),1fr));gap:var(--umds-layout-gap);inline-size:100%;max-inline-size:none;min-inline-size:0;align-items:stretch;margin-block:var(--umds-space-4)}
+.umds-overview-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--umds-layout-gap);inline-size:100%;max-inline-size:none;min-inline-size:0;align-items:stretch;margin-block:var(--umds-space-4)}
+@container (min-width:432px){.umds-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:896px){.umds-overview-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .umds-overview-grid>.umds-overview-card{display:grid;align-content:start;gap:var(--umds-space-2);min-width:0;padding:var(--umds-space-3);border:0;border-radius:var(--umds-radius-panel);background:var(--umds-color-surface-subtle);color:var(--umds-color-text);font-family:var(--umds-font-body);font-size:var(--umds-type-body-size);font-weight:var(--umds-type-body-weight);line-height:var(--umds-type-body-line)}
 .umds-overview-card>.umds-overview-label{font-size:var(--umds-type-label-size);font-weight:var(--umds-type-label-weight);line-height:var(--umds-type-label-line)}
 .umds-overview-card>.umds-overview-value{display:block;margin:0;font-size:var(--umds-type-overview-size);font-weight:var(--umds-type-overview-weight);line-height:var(--umds-type-overview-line);letter-spacing:var(--umds-type-overview-tracking);font-variant-numeric:tabular-nums}

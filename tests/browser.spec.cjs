@@ -1098,8 +1098,8 @@ test("Overview spans the available container and uses the same canonical grid on
   for(const width of [390,768,1440,2560]){
    await page.setViewportSize({width,height:900});await page.goto(path);
    const grid=page.locator(".umds-overview-grid");await expect(grid).toHaveCount(1);await expect(grid.locator(".umds-overview-card")).toHaveCount(4);
-   const geometry=await grid.evaluate(e=>{const r=e.getBoundingClientRect(),p=e.parentElement,s=getComputedStyle(p),pr=p.getBoundingClientRect();const cards=[...e.children].map(c=>c.getBoundingClientRect());return {w:r.width,available:pr.width-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)-parseFloat(s.borderLeftWidth)-parseFloat(s.borderRightWidth),right:Math.max(...cards.map(c=>c.right)),edge:r.right,left:Math.min(...cards.map(c=>c.left)),start:r.left}});
-   expect(Math.abs(geometry.w-geometry.available)).toBeLessThan(2);expect(Math.abs(geometry.right-geometry.edge)).toBeLessThan(2);expect(Math.abs(geometry.left-geometry.start)).toBeLessThan(2);
+   const geometry=await grid.evaluate(e=>{const r=e.getBoundingClientRect(),p=e.parentElement,s=getComputedStyle(p),pr=p.getBoundingClientRect();const cards=[...e.children].map(c=>c.getBoundingClientRect());return {w:r.width,available:pr.width-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)-parseFloat(s.borderLeftWidth)-parseFloat(s.borderRightWidth),right:Math.max(...cards.map(c=>c.right)),edge:r.right,left:Math.min(...cards.map(c=>c.left)),start:r.left,rows:[...new Set(cards.map(c=>c.top))].map(y=>Math.max(...cards.filter(c=>c.top===y).map(c=>c.right)))}});
+   expect(Math.abs(geometry.w-geometry.available)).toBeLessThan(2);expect(Math.abs(geometry.right-geometry.edge)).toBeLessThan(2);expect(Math.abs(geometry.left-geometry.start)).toBeLessThan(2);for(const right of geometry.rows)expect(Math.abs(right-geometry.edge)).toBeLessThan(2);
   }
  }
 });
