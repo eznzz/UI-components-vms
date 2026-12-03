@@ -449,7 +449,7 @@ test("data-aware compact and full-width charts preserve plot height and workspac
    for(const [plot,limit] of [[bar,352],[donut,320]]){
     const box=await plot.boundingBox();expect(box.width).toBeLessThanOrEqual(limit+1);expect(box.height).toBeLessThanOrEqual(225);
     const card=plot.locator("xpath=ancestor::*[contains(concat(' ',normalize-space(@class),' '),' content__card ') or contains(concat(' ',normalize-space(@class),' '),' panel ')][1]");
-    const frame=await card.boundingBox();expect(box.width).toBeLessThanOrEqual(frame.width+1);if(!(await card.evaluate(el=>el.classList.contains("umds-container--half"))))expect(frame.width).toBeLessThanOrEqual(641);
+    const frame=await card.boundingBox();expect(box.width).toBeLessThanOrEqual(frame.width+1);if(!(await card.evaluate(el=>el.matches(".umds-container--half,.umds-container--third"))))expect(frame.width).toBeLessThanOrEqual(641);
     await expect(card).toHaveCSS("grid-column-start","auto");
    }
    await expect(area).toHaveCSS("height","224px");
@@ -961,7 +961,8 @@ test("Unified Spacing preserves symmetric Hint and gap-owned Shared Patterns",as
  for(const width of [320,1280,2560]){
   await page.setViewportSize({width,height:900});await page.goto("/components/");
   const hint=page.locator("#side-sheet .panel > .hint").first();
-  await expect(hint).toHaveCSS("margin-top","16px");await expect(hint).toHaveCSS("margin-bottom","16px");
+  await expect(hint).toHaveCSS("margin-top","0px");await expect(hint).toHaveCSS("margin-bottom","0px");await expect(hint.locator("..")).toHaveCSS("row-gap","16px");
+  const standalone=await page.evaluate(()=>{const p=document.createElement("p");p.className="hint umds-hint--standalone";p.textContent="Standalone hint probe";document.querySelector("#side-sheet").append(p);const css=getComputedStyle(p),result=[css.marginTop,css.marginBottom];p.remove();return result;});expect(standalone).toEqual(["16px","16px"]);
   const sample=page.locator(".typography-specimen").first();
   await expect(sample).toHaveCSS("row-gap","8px");
   await expect(sample.locator(".hint")).toHaveCSS("margin-top","0px");
@@ -1038,7 +1039,7 @@ test("Bounded Workspace exact shell widths and explicit container geometry",asyn
   await page.goto(path);
   for(const appearance of ["solid","liquid"]){
    await page.evaluate(a=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:"light",appearance:a,typography:"standard",wallpaper:"midnight"})),appearance);await page.reload();
-   for(const [width,expected] of [[390,390],[1024,1024],[1920,1920],[2560,2048],[3440,2752],[3840,3072],[5120,3072],[7680,3072]]){
+   for(const [width,expected] of [[320,320],[390,390],[768,768],[1024,1024],[1280,1280],[1440,1440],[1920,1920],[2560,2048],[3440,2752],[3840,3072],[5120,3072],[7680,3072]]){
     await page.setViewportSize({width,height:900});
     const shell=page.locator(path==="/"?".umds-shell-compact":".layout");
     const dimensions=await shell.evaluate(el=>{const r=el.getBoundingClientRect();return {width:r.width,left:r.left,right:document.documentElement.clientWidth-r.right,viewport:document.documentElement.clientWidth}});
@@ -1048,14 +1049,32 @@ test("Bounded Workspace exact shell widths and explicit container geometry",asyn
     const errors=await root.evaluate(el=>{
      const errors=[],c=getComputedStyle(el),available=el.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);
      const visible=n=>n.getBoundingClientRect().width>0&&n.getBoundingClientRect().height>0;
-     for(const row of el.querySelectorAll(".umds-row,.umds-dashboard-chart-grid")){
-      const children=[...row.children].filter(n=>n.matches(".umds-container--half")&&visible(n));
-      if(children.length===2){
-       const [a,b]=children.map(n=>n.getBoundingClientRect());const tracks=getComputedStyle(row).gridTemplateColumns.split(/\s+/).length;
-       if(tracks!==(available>=916?2:1))errors.push("row tracks "+tracks);
-       if(tracks===2&&(Math.abs(a.top-b.top)>2||Math.abs(a.width-b.width)>2))errors.push("half alignment");
-       if(tracks===1&&b.top<a.bottom-1)errors.push("half overlap");
-      }
+     const expectedPadding=innerWidth<768?12:innerWidth<1280?16:24,expectedRowGap=innerWidth<768?24:32;
+     const near=(a,b)=>Math.abs(a-b)<=2;
+     if(!near(parseFloat(c.rowGap),expectedRowGap))errors.push("workspace row gap");
+     if(!near(parseFloat(c.paddingLeft),innerWidth<768?16:24))errors.push("workspace padding");
+     for(const n of el.querySelectorAll(".umds-container--full,.umds-container--half,.umds-container--third")){
+      if(!visible(n))continue;const css=getComputedStyle(n);
+      for(const side of ["paddingTop","paddingRight","paddingBottom","paddingLeft"])if(!near(parseFloat(css[side]),expectedPadding))errors.push("region "+side+" "+(n.id||n.className));
+      if(!near(parseFloat(css.rowGap),16))errors.push("component gap "+(n.id||n.className));
+     }
+     const rows=[...el.querySelectorAll(".umds-row")];
+     if(!rows.some(n=>n.classList.contains("umds-row--thirds")))errors.push("missing real thirds");
+     if(el.matches(".page")&&!rows.some(n=>!n.classList.contains("umds-row--thirds")))errors.push("missing real halves");
+     for(const row of rows){
+      const third=row.classList.contains("umds-row--thirds"),children=[...row.children].filter(n=>n.matches(third?".umds-container--third":".umds-container--half")&&visible(n)),css=getComputedStyle(row),r=row.getBoundingClientRect(),tracks=css.gridTemplateColumns.trim().split(/\s+/).length;
+      const expected=available<916?1:third&&available>=1382?3:2;
+      if(children.length!==(third?3:2))errors.push("row region count");
+      if(tracks!==expected)errors.push("row tracks "+tracks+" expected "+expected);
+      if(!near(r.width,available))errors.push("row width");
+      if(!near(parseFloat(css.columnGap),16)||!near(parseFloat(css.rowGap),expectedRowGap))errors.push("row gaps");
+      const boxes=children.map(n=>n.getBoundingClientRect()),trackWidth=(r.width-(expected-1)*16)/expected;
+      boxes.forEach((box,i)=>{
+       const full=third&&expected===2&&i===2,slot=full?0:i%expected,w=full?r.width:trackWidth;
+       if(!near(box.width,w)||!near(box.left,r.left+slot*(trackWidth+16)))errors.push("region track "+i+" "+box.width+" expected "+w);
+       if(i&&slot>0&&!near(box.top,boxes[i-1].top))errors.push("region top alignment");
+       if(i&&slot===0){const prev=boxes.slice(Math.max(0,i-expected),i);if(!near(box.top,Math.max(...prev.map(b=>b.bottom))+expectedRowGap))errors.push("region row gap/overlap");}
+      });
      }
      for(const n of el.querySelectorAll(":scope > .umds-container--full"))if(visible(n)&&Math.abs(n.getBoundingClientRect().width-available)>2)errors.push("full width "+n.id);
      for(const n of el.querySelectorAll(".umds-chart:not([data-chart-layout=full]),.umds-file-preview,.umds-error-page,.umds-textarea,.umds-alert,.grid-form,.umds-width-bounded"))if(visible(n)&&n.getBoundingClientRect().width>901)errors.push("bounded component cap "+(n.id||n.className));
