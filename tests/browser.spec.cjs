@@ -1,4 +1,14 @@
 const {test,expect}=require("@playwright/test");
+// CDP reports the binary's internal family/PostScript name, not the CSS alias.
+// Overview numerals belong to the subset; the full Inter fallback or Arial is
+// not an acceptable substitute here. Report actual names/glyph counts on error.
+function assertOverviewSubsetFont(fonts){
+ const active=fonts.filter(f=>f.glyphCount>0);
+ const isSubset=f=>f.isCustomFont&&(f.familyName==="UMDS Text Candidate"||f.postScriptName==="UMDSTextCandidate");
+ expect(active.length,JSON.stringify(fonts)).toBeGreaterThan(0);
+ expect(active.every(isSubset),JSON.stringify(fonts)).toBe(true);
+}
+
 test("catalog interactions and keyboard",async({page})=>{
  const errors=[];page.on("pageerror",e=>errors.push(e.message));await page.goto("/components/");
  const row=page.locator("#table-body input").first();await row.focus();await row.press("Space");await expect(row).toBeFocused();await expect(row).toBeChecked();
@@ -1136,7 +1146,7 @@ test("Overview numerals are rendered with local Inter and Notification Center sh
   await page.goto("/");await page.evaluate(p=>localStorage.setItem("umds-preferences:demo",JSON.stringify(p)),{theme,appearance,typography:"standard",wallpaper:"midnight"});await page.reload();
   const local=await page.evaluate(async()=>{await document.fonts.ready;const faces=await document.fonts.load('600 32px Inter','128 99,8% Объекты');return faces.some(f=>f.family.replace(/["']/g,"")==="Inter"&&f.status==="loaded");});expect(local).toBe(true);
   const values=page.locator(".umds-overview-value");for(const value of await values.all())await expect(value).toHaveCSS("font-family",/Inter.*Arial/);
-  if(browserName==="chromium"){const session=await page.context().newCDPSession(page);await session.send("DOM.enable");await session.send("CSS.enable");const {root}=await session.send("DOM.getDocument");const {nodeId}=await session.send("DOM.querySelector",{nodeId:root.nodeId,selector:".umds-overview-value"});const {fonts}=await session.send("CSS.getPlatformFontsForNode",{nodeId});expect(fonts.some(f=>f.isCustomFont&&/Inter/i.test(f.familyName)&&f.glyphCount>0)).toBe(true);await session.detach();}
+  if(browserName==="chromium"){const session=await page.context().newCDPSession(page);await session.send("DOM.enable");await session.send("CSS.enable");const {root}=await session.send("DOM.getDocument");const {nodeId}=await session.send("DOM.querySelector",{nodeId:root.nodeId,selector:".umds-overview-value"});const {fonts}=await session.send("CSS.getPlatformFontsForNode",{nodeId});assertOverviewSubsetFont(fonts);await session.detach();}
   const trigger=await styles(".umds-desktop-notifications",buttonKeys);await page.locator(".umds-desktop-notifications").click();const panel=await styles("#umdsNotificationPopup",panelKeys);
   await page.goto("/components/");await page.evaluate(()=>document.fonts.ready);
   const catalog=page.locator("#notification-demo .umds-notification-trigger");await catalog.scrollIntoViewIfNeeded();expect(await styles("#notification-demo .umds-notification-trigger",buttonKeys)).toEqual(trigger);await catalog.click();expect(await styles("#notification-panel",panelKeys)).toEqual(panel);
@@ -1196,7 +1206,7 @@ test("Wallpaper palette and Overview font/spacing contract across entry points",
     expect(await page.evaluate(()=>getComputedStyle(document.body).getPropertyValue("--umds-color-primary").trim().toUpperCase())).toBe(primary.toUpperCase());
     const cards=page.locator(".umds-overview-grid>.umds-overview-card,.umds-overview-card[data-chart-variant=sparkline]");expect(await cards.count()).toBeGreaterThan(0);
     for(const card of await cards.all()){await expect(card).toHaveCSS("padding-top",width===390?"16px":"24px");await expect(card).toHaveCSS("row-gap","12px");const value=card.locator(".umds-overview-value");await expect(value).toHaveCSS("font-family",/Inter.*Arial/);await expect(value).toHaveCSS("font-variant-numeric","lining-nums proportional-nums");}
-    if(browserName==="chromium"){const session=await page.context().newCDPSession(page);await session.send("DOM.enable");await session.send("CSS.enable");const {root}=await session.send("DOM.getDocument");const {nodeIds}=await session.send("DOM.querySelectorAll",{nodeId:root.nodeId,selector:".umds-overview-card .umds-overview-value"});for(const nodeId of nodeIds){const {fonts}=await session.send("CSS.getPlatformFontsForNode",{nodeId});expect(fonts.some(f=>f.isCustomFont&&/Inter/i.test(f.familyName)&&f.glyphCount>0)).toBe(true);}await session.detach();}
+    if(browserName==="chromium"){const session=await page.context().newCDPSession(page);await session.send("DOM.enable");await session.send("CSS.enable");const {root}=await session.send("DOM.getDocument");const {nodeIds}=await session.send("DOM.querySelectorAll",{nodeId:root.nodeId,selector:".umds-overview-card .umds-overview-value"});for(const nodeId of nodeIds){const {fonts}=await session.send("CSS.getPlatformFontsForNode",{nodeId});assertOverviewSubsetFont(fonts);}await session.detach();}
    }
   }
  }
