@@ -1,4 +1,4 @@
-(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else {root.UMDSInteraction=api;root.VMSInteraction=api;}})(globalThis,function(){
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else {root.UMDSInteraction=api;}})(globalThis,function(){
 "use strict";
 /* Shared Notification Center popup controller; records and counters belong to the host. */
 function notificationPopup(root,{triggers=[...root.querySelectorAll(".umds-notification-trigger")],panel=root.querySelector(".umds-notification-panel"),onBeforeOpen=()=>{},onMarkAll=()=>{},closeOnResize=false}={}){

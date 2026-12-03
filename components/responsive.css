@@ -160,6 +160,7 @@ body[data-umds-layout=unified] .umds-shell-compact .main{gap:var(--umds-layout-g
 .page .umds-foundations-row #foundations{gap:var(--umds-space-6)}
 .page .umds-foundations-row #foundations>.umds-palette-group{gap:var(--umds-space-3)}
 
-/* Buttons belongs to the left Foundations column directly after Spacing / Radius. */
-.page .umds-foundations-row #foundations>:is(#buttons,#checkboxes){inline-size:100%;min-inline-size:0;max-inline-size:100%;margin:0;padding:0;gap:var(--umds-space-4)}
-.page .umds-foundations-row :is(#buttons,#checkboxes)>.panel{inline-size:100%;max-inline-size:100%;min-inline-size:0}
+
+
+/* Buttons and Checkbox are independent Half regions, following Foundations/Typography. */
+.page .umds-controls-row>.umds-container>.panel{inline-size:100%;max-inline-size:100%;min-inline-size:0}

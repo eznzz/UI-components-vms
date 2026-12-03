@@ -1,4 +1,4 @@
-(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else {root.UMDSFiles=api;root.VMSFiles=api;}})(globalThis,function(){
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else {root.UMDSFiles=api;}})(globalThis,function(){
 "use strict";
 function validate(file,{maxBytes=10*1024*1024,accept=[]}={}){if(file.size>maxBytes)return "size";if(accept.length&&!accept.some(t=>t.startsWith(".")?file.name.toLowerCase().endsWith(t.toLowerCase()):t.endsWith("/*")?file.type.startsWith(t.slice(0,-1)):file.type===t))return "type";return null;}
 function upload(root,{maxBytes,accept=[],maxFiles=5,labels={},onChange=()=>{},onPreview=()=>{}}={}){

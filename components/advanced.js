@@ -1,5 +1,5 @@
 /* Reusable advanced controls. Host supplies localized labels and callbacks. */
-(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else {root.UMDSAdvanced=api;root.VMSAdvanced=api;}})(globalThis,function(){
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else {root.UMDSAdvanced=api;}})(globalThis,function(){
 "use strict";
 function filterOptions(options,query){const q=String(query).trim().toLocaleLowerCase();return options.filter(o=>!o.disabled&&String(o.label).toLocaleLowerCase().includes(q));}
 function picker(container,{options=[],mode="auto",value=null,labels={},onChange=()=>{}}={}){

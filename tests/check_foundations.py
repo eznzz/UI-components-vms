@@ -40,12 +40,7 @@ for block in re.findall(r"(?:\:root|body\.dark)\s*\{([^{}]+)\}",tokens):
         assert (y+.05)/(x+.05)>=3,(state,"surface-subtle")
 print("Foundation static checks passed")
 
-legacy = (root / "tokens/legacy-vms.css").read_text()
 assert "--umds-radius-liquid-tile: var(--umds-radius-card);" in tokens
-assert "--vms-radius-liquid-tile: var(--umds-radius-liquid-tile);" in legacy
-aliases = dict(re.findall(r"(--vms-[\w-]+):\s*var\((--umds-[\w-]+)\)", legacy))
-assert set(aliases.values()) == defined
-assert all(old.replace("--vms-", "--umds-") == new for old,new in aliases.items())
 for p in [root / "style.css", root / "tokens/tokens.css", * (root / "components").glob("*.css"), root / "index.html", root / "components/index.html", root / "compact.html", root / "classic.html"]:
     assert not re.search(r"\bvms-|\bVMS\b", p.read_text()), p
 print("Namespace and token alias checks passed")
@@ -91,7 +86,6 @@ assert '--umds-rail-expanded: 112px;' in tokens
 assert '--umds-rail-collapsed: 56px;' in tokens
 
 assert '--umds-rail-label-width: var(--umds-rail-expanded);' in tokens
-assert aliases.get('--vms-rail-label-width') == '--umds-rail-label-width'
 
 # Four self-contained 4K SVG wallpapers keep the Liquid background crisp without raster blur work.
 for name in ("midnight-depth-light", "midnight-depth-dark", "aurora-flow-light", "aurora-flow-dark"):
@@ -323,10 +317,8 @@ assert ".umds-notification-count[data-count-kind=attention]" not in notification
 count_rule=notification_css.split(".umds-notification-count{",1)[1].split("}",1)[0]
 assert "background:var(--umds-color-primary)" in count_rule and "color:var(--umds-color-on-primary)" in count_rule
 
-# Buttons follows Spacing inside the Foundations column, before Typography.
-assert re.search(r'data-palette-group="spacing"[\s\S]*?<section id="buttons"[^>]*>[\s\S]*?</section>\s*<section id="checkboxes"[^>]*>[\s\S]*?</section>\s*</section>\s*<section id="typography"',catalog_html)
+# Typography/Foundations and independent Buttons/Checkbox rows precede Text Fields/Select.
 assert catalog_html.count('id="buttons"') == 1
-assert re.search(r'<a href="#foundations"[^>]*>[\s\S]*?</a></li><li><a href="#buttons"[^>]*>',catalog_html)
 
 # Checkbox and Data Grid share a single indicator size; input editor rules exclude checkbox.
 assert "--umds-checkbox-size: 1.0625rem" in tokens
@@ -348,3 +340,14 @@ assert 'id="umdsCatalogTheme"' not in catalog_html and 'id="glass-toggle"' not i
 nav_markup=catalog_html.split('id="umdsCatalogNav"',1)[1].split('</nav>',1)[0]
 assert re.findall(r'href="#([^"]+)"',nav_markup)==re.findall(r'<section\b[^>]*id="([^"]+)"',catalog_html)
 assert 'dialog:is(.umds-dialog,.umds-confirm){position:fixed;inset:0;margin:auto' in (root/'components/conformity.css').read_text()
+
+assert not (root/"tokens/legacy-vms.css").exists()
+assert re.findall(r'<section\b[^>]*id="([^"]+)"',catalog_html)[:6]==["typography","foundations","buttons","checkboxes","inputs","selects"]
+assert re.search(r'<div class="umds-row umds-controls-row">\s*<section id="buttons"[^>]*>[\s\S]*?</section>\s*<section id="checkboxes"[^>]*>[\s\S]*?</section>\s*</div>',catalog_html)
+# Only the isolated one-time storage migration may mention the retired namespace in runtime source.
+for p in [*root.glob("*.js"),*root.glob("*.html"),*root.glob("*.css"),*(root/"components").glob("*.js"),*(root/"components").glob("*.css"),*(root/"components").glob("*.html"),*(root/"tokens").glob("*.css")]:
+    src=p.read_text()
+    if p==root/"script.js":
+        assert src.count("'vms-theme'")==1
+        src=src.replace("'vms-theme'","'retired-theme'")
+    assert not re.search(r"(?i)\b vms[-_a-z0-9]".replace(" ",""),src),p

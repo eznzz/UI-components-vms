@@ -1,5 +1,5 @@
 /* v0.7.0 — reusable, no catalog IDs or application data. */
-(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else {root.UMDSBasic=api;root.VMSBasic=api;}})(typeof globalThis!=="undefined"?globalThis:this,function(){
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else {root.UMDSBasic=api;}})(typeof globalThis!=="undefined"?globalThis:this,function(){
 "use strict";
 function pageItems(page,count){if(count<=7)return Array.from({length:count},(_,i)=>i+1);if(page<=4)return [1,2,3,4,5,"…",count];if(page>=count-3)return [1,"…",count-4,count-3,count-2,count-1,count];return [1,"…",page-1,page,page+1,"…",count];}
 function pagination(container,{total=0,pageSize=20,page=1,labels,onChange=()=>{}}={}){

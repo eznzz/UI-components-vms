@@ -28,11 +28,13 @@ for(const width of [320,360,375,390,428,600,768,1024,1280,1440,1920])test("respo
 });
 test("classic mobile shell",async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto("/classic.html");await expect(page.locator("#sidebar")).toHaveJSProperty("inert",true);await page.locator("#umdsMobileBurger").click();await expect(page.locator("#sidebar")).toHaveJSProperty("inert",false);await page.keyboard.press("Escape");await expect(page.locator("#umdsMobileBurger")).toBeFocused();});
 
-test("namespace and legacy theme migration",async({page})=>{
- await page.addInitScript(()=>{if(!localStorage.getItem("umds-theme"))localStorage.setItem("vms-theme","dark");});await page.goto("/components/");await expect(page.locator("body")).toHaveClass(/dark/);expect(await page.evaluate(()=>localStorage.getItem("umds-theme"))).toBe("dark");
- expect(await page.evaluate(()=>["Basic","Advanced","Structural","Files","Interaction","Patterns"].every(n=>window["UMDS"+n]&&window["UMDS"+n]===window["VMS"+n]))).toBe(true);
- await page.addStyleTag({url:"/tokens/legacy-vms.css"});expect(await page.evaluate(()=>{const s=getComputedStyle(document.body);return s.getPropertyValue("--vms-color-primary").trim()===s.getPropertyValue("--umds-color-primary").trim()&&s.getPropertyValue("--umds-color-primary").trim()==="#A0B7E0";})).toBe(true);
- await setCatalogTheme(page,"light");expect(await page.evaluate(()=>[localStorage.getItem("umds-theme"),localStorage.getItem("vms-theme")])).toEqual(["light","light"]);
+test("UMDS-only namespace and one-time retired theme migration",async({page})=>{
+ await page.addInitScript(()=>{if(!localStorage.getItem("umds-theme"))localStorage.setItem("vms-theme","dark");});await page.goto("/components/");await expect(page.locator("body")).toHaveClass(/dark/);expect(await page.evaluate(()=>[localStorage.getItem("umds-theme"),localStorage.getItem("vms-theme")])).toEqual(["dark",null]);
+ expect(await page.evaluate(()=>["Basic","Advanced","Structural","Files","Interaction","Patterns"].every(n=>window["UMDS"+n]&&typeof window["VMS"+n]==="undefined"))).toBe(true);
+ expect(await page.evaluate(()=>getComputedStyle(document.body).getPropertyValue("--vms-color-primary").trim())).toBe("");
+ expect((await page.request.get("/tokens/legacy-vms.css")).status()).toBe(404);
+ await setCatalogTheme(page,"light");expect(await page.evaluate(()=>[localStorage.getItem("umds-theme"),localStorage.getItem("vms-theme")])).toEqual(["light",null]);
+ await page.reload();await expect(page.locator("body")).not.toHaveClass(/dark/);
 });
 
 test("picker semantics, multi-open accordion and free icons",async({page})=>{await page.goto("/components/");const auto=page.locator("#adv-auto-input");await auto.fill("Custom station");await auto.press("Tab");await expect(auto).toHaveValue("Custom station");await expect(page.locator("#adv-auto-status")).toContainText("Custom station");await auto.fill("Aur");await auto.press("Enter");await expect(auto).toHaveValue("Aurora");const items=page.locator("#struct-accordion details");await items.nth(1).locator("summary").click();await items.nth(2).locator("summary").click();await expect(page.locator("#struct-accordion details[open]")).toHaveCount(3);await expect(page.locator("#notification-demo .fa-bell")).toHaveCount(1);await expect(page.locator("#context-trigger .fa-ellipsis-vertical")).toHaveCount(1);await expect(page.locator("#pattern-editable")).toHaveCount(0);});
@@ -1209,16 +1211,17 @@ test("Final preparation: Foundations group order and theme-primary Notification 
 });
 
 
-test("Buttons directly follows Spacing in the Foundations column",async({page})=>{
+test("Typography and Foundations precede independent Buttons and Checkbox row",async({page})=>{
  await page.goto("/components/");
  for(const width of [390,1440,2560]){
   await page.setViewportSize({width,height:900});
-  const spacing=page.locator('#foundations > [data-palette-group="spacing"]'),buttons=page.locator("#foundations > #buttons");
-  await expect(buttons).toHaveCount(1);
-  expect(await spacing.evaluate(e=>e.nextElementSibling?.id)).toBe("buttons");
-  const a=await spacing.boundingBox(),b=await buttons.boundingBox();
-  expect(Math.abs(a.x-b.x)).toBeLessThanOrEqual(2);expect(Math.abs(a.width-b.width)).toBeLessThanOrEqual(2);expect(Math.abs(b.y-a.y-a.height-24)).toBeLessThanOrEqual(2);
-  await expect(page.locator('#buttons #save-btn')).toBeEnabled();
+  const foundations=page.locator(".umds-foundations-row"),controls=page.locator(".umds-controls-row");
+  expect(await foundations.evaluate(e=>[...e.children].map(c=>c.id))).toEqual(["typography","foundations"]);
+  expect(await controls.evaluate(e=>[...e.children].map(c=>c.id))).toEqual(["buttons","checkboxes"]);
+  expect(await foundations.evaluate(e=>e.nextElementSibling?.classList.contains("umds-controls-row"))).toBe(true);
+  expect(await controls.evaluate(e=>e.nextElementSibling?.querySelector("section")?.id)).toBe("inputs");
+  const a=await foundations.boundingBox(),b=await controls.boundingBox();expect(b.y).toBeGreaterThanOrEqual(a.y+a.height-1);
+  await expect(page.locator("#buttons #save-btn")).toBeEnabled();
  }
 });
 

@@ -2,8 +2,10 @@
 (function () {
   'use strict';
   const STORAGE_KEY = 'umds-theme';
-  function getStoredTheme() { try { return localStorage.getItem(STORAGE_KEY) || localStorage.getItem('vms-theme'); } catch (_) { return null; } }
-  function setStoredTheme(theme) { try { localStorage.setItem(STORAGE_KEY, theme); localStorage.setItem('vms-theme', theme); } catch (_) {} }
+  // One-time preference migration only; old storage is never written or read by the active theme API.
+  function migrateThemePreference() { try { const retiredKey='vms-theme'; const old=localStorage.getItem(retiredKey); if(old===null)return; if(!localStorage.getItem(STORAGE_KEY)&&['light','dark'].includes(old))localStorage.setItem(STORAGE_KEY,old); localStorage.removeItem(retiredKey); } catch (_) {} }
+  function getStoredTheme() { try { return localStorage.getItem(STORAGE_KEY); } catch (_) { return null; } }
+  function setStoredTheme(theme) { try { localStorage.setItem(STORAGE_KEY, theme); } catch (_) {} }
   function applyTheme(dark) {
     document.body.classList.toggle('dark', dark);
     const icon = document.getElementById('themeIcon');
@@ -164,7 +166,7 @@
       else if (restore && mq.matches) burger.focus({preventScroll:true});
     }
     load(); setMode(mode,false); drawer(false);
-    if(nav.classList.contains('umds-catalog-nav')){const current=()=>{const id=location.hash||'#foundations';for(const a of nav.querySelectorAll('a[href^="#"]')){const active=a.getAttribute('href')===id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}};window.addEventListener('hashchange',current);current();}
+    if(nav.classList.contains('umds-catalog-nav')){const current=()=>{const id=location.hash||'#typography';for(const a of nav.querySelectorAll('a[href^="#"]')){const active=a.getAttribute('href')===id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}};window.addEventListener('hashchange',current);current();}
     toggle.addEventListener('click',()=>setMode(mode==='collapsed'?'expanded':'collapsed'));
     burger.addEventListener('click',()=>drawer(!opened,opened));
     overlay.addEventListener('click',()=>drawer(false,true));
@@ -267,7 +269,7 @@
     root.querySelector('.umds-mobile-burger').addEventListener('click',()=>closePopup());
     load();apply();
   }
-  function init() { initTheme(); initSidebar(); initUserMenu(); initCompactShell(); initPersonalization(); }
+  function init() { migrateThemePreference(); initTheme(); initSidebar(); initUserMenu(); initCompactShell(); initPersonalization(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  window.addEventListener('storage', e => { if (!document.querySelector('.umds-shell-compact') && (e.key === STORAGE_KEY || e.key === 'vms-theme')) applyTheme(e.newValue === 'dark'); });
+  window.addEventListener('storage', e => { if (!document.querySelector('.umds-shell-compact') && e.key === STORAGE_KEY) applyTheme(e.newValue === 'dark'); });
 })();
