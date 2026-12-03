@@ -20,3 +20,10 @@
 
 /* Width animation is isolated to the rail; avoid animating its material. */
 @media(min-width:768px){.umds-shell-compact .sidebar{transition-property:width}}
+
+/* Catalog uses the same shell and rail; only its content/footer grid placement differs. */
+body:has(.layout>.page) .layout.umds-catalog-shell{margin-block:0;gap:var(--umds-layout-gap);min-block-size:100dvh}
+@media(min-width:768px){body:has(.layout>.page) .layout.umds-catalog-shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);grid-template-rows:1fr auto;align-items:start;transition:grid-template-columns 180ms cubic-bezier(.22,.61,.36,1)}body:has(.layout>.page) .layout.umds-catalog-shell[data-rail-mode=collapsed]{transition-duration:150ms}.umds-catalog-shell>.sidebar{grid-column:1;grid-row:1 / span 2}.umds-catalog-shell>.page{grid-column:2;grid-row:1}.umds-catalog-shell>.catalog-footer{grid-column:2;grid-row:2}}
+@media(max-width:767px){body:has(.layout>.page) .layout.umds-catalog-shell{display:flex;flex-direction:column;gap:var(--umds-space-3)}.umds-catalog-shell>.page{flex:1 1 auto}.umds-catalog-shell>.catalog-footer{margin:0;inline-size:100%}.umds-catalog-shell .page :is(section[id],#buttons){scroll-margin-top:calc(var(--umds-rail-mobile-header) + var(--umds-space-4))}}
+.umds-catalog-shell .sidebar__nav ul{margin:0;padding:0;list-style:none}.umds-catalog-shell .user-menu__list{margin:0;padding:0;list-style:none}.umds-catalog-shell .umds-catalog-dashboard-link{float:inline-end;margin-inline-start:var(--umds-space-3)}
+@media(prefers-reduced-motion:reduce){body:has(.layout>.page) .layout.umds-catalog-shell{transition:none}}

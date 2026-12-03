@@ -326,7 +326,7 @@ assert "background:var(--umds-color-primary)" in count_rule and "color:var(--umd
 # Buttons follows Spacing inside the Foundations column, before Typography.
 assert re.search(r'data-palette-group="spacing"[\s\S]*?<section id="buttons"[^>]*>[\s\S]*?</section>\s*</section>\s*<section id="typography"',catalog_html)
 assert catalog_html.count('id="buttons"') == 1
-assert re.search(r'<a href="#foundations">[\s\S]*?</a><a href="#buttons">',catalog_html)
+assert re.search(r'<a href="#foundations"[^>]*>[\s\S]*?</a></li><li><a href="#buttons"[^>]*>',catalog_html)
 
 # Checkbox and Data Grid share a single indicator size; input editor rules exclude checkbox.
 assert "--umds-checkbox-size: 1.0625rem" in tokens
@@ -335,3 +335,11 @@ assert ".umds-data-grid input:not([type=checkbox]" in (root/"components/patterns
 assert ".data-table input[type=checkbox]" not in (root/"components/catalog.css").read_text()
 assert 'class="umds-checkbox-target"><input id="table-select-all"' in catalog_html
 assert "target.append(checkbox)" in (root/"components/catalog.js").read_text()
+
+# All hosts use the actual shared shell controller and account menu markup.
+for name in ("index.html","compact.html","components/index.html"):
+    html=(root/name).read_text()
+    for marker in ('class="umds-rail-toggle"','id="userMenu"','id="umdsThemePanel"','id="umdsProfilePanel"','class="burger umds-mobile-burger"'):
+        assert marker in html,(name,marker)
+assert 'umds-catalog-shell' in catalog_html
+assert 'id="umdsCatalogTheme"' not in catalog_html and 'id="glass-toggle"' not in catalog_html

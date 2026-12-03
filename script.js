@@ -150,6 +150,7 @@
       root.dataset.drawerOpen = String(opened);
       rail.inert = mq.matches && !opened;
       main.inert = opened;
+      const catalogFooter=root.querySelector('.catalog-footer');if(catalogFooter)catalogFooter.inert=opened;
       overlay.hidden = !opened;
       burger.setAttribute('aria-expanded',String(opened));
       burger.querySelector('i').className = 'fa-solid fa-' + (opened?'xmark':'bars');
@@ -163,6 +164,7 @@
       else if (restore && mq.matches) burger.focus({preventScroll:true});
     }
     load(); setMode(mode,false); drawer(false);
+    if(nav.classList.contains('umds-catalog-nav')){const current=()=>{const id=location.hash||'#foundations';for(const a of nav.querySelectorAll('a[href^="#"]')){const active=a.getAttribute('href')===id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}};window.addEventListener('hashchange',current);current();}
     toggle.addEventListener('click',()=>setMode(mode==='collapsed'?'expanded':'collapsed'));
     burger.addEventListener('click',()=>drawer(!opened,opened));
     overlay.addEventListener('click',()=>drawer(false,true));
@@ -224,6 +226,7 @@
       document.body.dataset.umdsAppearance=prefs.appearance;
       document.body.dataset.umdsWallpaper=prefs.wallpaper;
       document.body.dataset.umdsTypography=prefs.typography;
+      if(root.classList.contains('umds-catalog-shell'))setStoredTheme(document.body.classList.contains('dark')?'dark':'light');
       root.querySelectorAll('input[name=umds-theme-choice]').forEach(el=>el.checked=el.value===prefs.theme);
       root.querySelectorAll('input[name=umds-type-choice]').forEach(el=>el.checked=el.value===prefs.typography);
       $('umdsGlass').checked=prefs.appearance==='liquid';
@@ -237,13 +240,13 @@
       for(const name of ['umdsThemePanel','umdsProfilePanel'])$(name).hidden=name!==id;
       if(focus)(id==='umdsThemePanel'?$(id).querySelector('h3'):id?$(id).querySelector('button'):$('umdsThemeOpen')).focus();
     }
-    const notification=window.UMDSInteraction.notificationPopup(root,{triggers:bells,panel:popup,closeOnResize:true,onBeforeOpen:()=>{menu.classList.remove('open');trigger.setAttribute('aria-expanded','false');panel(null,false);}});
-    const closePopup=notification.close;
+    const notification=popup&&bells.length?window.UMDSInteraction.notificationPopup(root,{triggers:bells,panel:popup,closeOnResize:true,onBeforeOpen:()=>{menu.classList.remove('open');trigger.setAttribute('aria-expanded','false');panel(null,false);}}):null;
+    const closePopup=()=>notification?.close();
     trigger.addEventListener('click',()=>{closePopup();panel(null,false);});
     $('umdsThemeOpen').addEventListener('click',()=>panel('umdsThemePanel'));
     $('umdsProfileOpen').addEventListener('click',()=>panel('umdsProfilePanel'));
     root.querySelectorAll('[data-umds-back]').forEach(b=>b.addEventListener('click',()=>{const previous=nested;panel(null,false);$(previous==='umdsProfilePanel'?'umdsProfileOpen':'umdsThemeOpen').focus();}));
-    $('umdsAllNotifications').addEventListener('click',()=>closePopup());
+    $('umdsAllNotifications')?.addEventListener('click',()=>closePopup());
     root.addEventListener('umds:notification-opened',()=>closePopup());
     document.addEventListener('keydown',e=>{
       if(e.key!=='Escape')return;

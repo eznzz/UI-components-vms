@@ -71,3 +71,6 @@ Under 768 CSS px, the existing 56px sticky mobile upper bar and its 44px Burger 
 
 ## Current final-preparation override
 The bell counter uses the shared Notification Center Primary/on-primary CSS on desktop and mobile, 14/600/20, minimum 20px; module activity counts retain their separate geometry and semantics. Both Pietra modes are approved. Shared backgrounds and Liquid material remain fixed. Overview summary/sparkline use 24px/16px padding and 12px gap. See [final readiness](FINAL_READINESS.md).
+
+
+Dashboard is the canonical shell/rail and Personal Cabinet reference for Dashboard, Compact and Components. Components uses the same markup roles, shared style.css / compact-shell.css / desktop-rail.css and script.js controller; catalog-specific links remain. Expanded 112px, collapsed 56px, shared account-scoped storage, mobile Burger/drawer, profile, System Theme, Light/Dark/Auto, Liquid/Wallpaper and typography are unified. The catalog header preference shortcuts are retired to avoid duplicate controls; Dashboard link remains in the catalog hero. Notification Center specimen remains independent in Components, not an additional shell notification feed. Exact browser parity and owner review are required; no release authorization inferred.
