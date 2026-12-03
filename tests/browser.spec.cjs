@@ -692,6 +692,7 @@ for(const path of ["/","/compact.html","/components/"])test("Mobile controls sta
   }else await expect(bell).toHaveCount(0);
   // Real theme preference change while the drawer is open, without reloading.
   await burger.click();await expect(page.locator("#sidebar")).toBeVisible();await page.locator("#userTrigger").click();await page.locator("#umdsThemeOpen").click();
+  const nextTheme=theme==="light"?"dark":"light";await page.locator(`input[name="umds-theme-choice"][value="${nextTheme}"]`).check();await expect.poll(()=>body.evaluate(el=>el.classList.contains("dark"))).toBe(nextTheme==="dark");
   await page.locator("#umdsGlass").locator("..").click();await expect(body).toHaveAttribute("data-umds-appearance",appearance==="solid"?"liquid":"solid");
   await page.keyboard.press("Escape");await page.keyboard.press("Escape");await page.keyboard.press("Escape");
   await expect(root.locator(".umds-mobile-header,.umds-mobile-brand")).toHaveCount(0);
