@@ -1275,3 +1275,20 @@ test("Early preferences and deferred resources keep the first workspace geometry
  await page.addInitScript(()=>{localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:"dark",appearance:"liquid",typography:"standard",wallpaper:"pietra"}));localStorage.setItem("umds-sidebar-mode:demo","collapsed");});
  for(const path of ["/","/compact.html","/components/"]){await page.goto(path);await expect(page.locator("body")).toHaveClass(/dark/);await expect(page.locator("body")).toHaveAttribute("data-umds-wallpaper","pietra");await expect(page.locator(".umds-shell-compact")).toHaveAttribute("data-rail-mode","collapsed");expect(await page.evaluate(()=>[...document.querySelectorAll("script[src]")].every(s=>s.defer))).toBe(true);const line=page.locator("#chart-area polyline");await expect(line).toHaveCSS("stroke","rgb(220, 220, 220)");}
 });
+
+
+test("Mobile drawer scrolls independently and keeps personal cabinet accessible",async({page})=>{
+ test.setTimeout(120000);await page.emulateMedia({reducedMotion:"reduce"});
+ for(const path of ["/","/compact.html","/components/"])for(const appearance of ["solid","liquid"]){
+  await page.setViewportSize({width:390,height:320});await page.goto(path);
+  await page.evaluate(appearance=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:"light",appearance,typography:"standard",wallpaper:"pietra"})),appearance);await page.reload();
+  const burger=page.locator("#umdsMobileBurger"),nav=page.locator("#sidebar .sidebar__nav"),footer=page.locator("#sidebar .sidebar__footer"),profile=page.locator("#userTrigger");
+  await burger.click();await expect(nav).toHaveCSS("overflow-y","auto");await expect(profile).toBeInViewport();
+  const geometry=await nav.evaluate(n=>({client:n.clientHeight,scroll:n.scrollHeight}));expect(geometry.client).toBeGreaterThan(0);expect(geometry.scroll).toBeGreaterThan(geometry.client);
+  const y=await page.evaluate(()=>window.scrollY),before=await footer.boundingBox(),box=await nav.boundingBox();
+  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.wheel(0,4000);await expect.poll(()=>nav.evaluate(n=>n.scrollTop)).toBeGreaterThan(0);
+  const last=nav.locator("a[href]").last();await expect(last).toBeInViewport();await expect(profile).toBeInViewport();const after=await footer.boundingBox();expect(Math.abs(after.y-before.y)).toBeLessThanOrEqual(1);expect(await page.evaluate(()=>window.scrollY)).toBe(y);
+  await profile.click();await expect(page.locator("#userDropdown")).toBeVisible();await page.keyboard.press("Escape");await burger.click();await expect(page.locator("html")).not.toHaveCSS("overflow-y","hidden");await expect(burger).toBeFocused();
+  await page.setViewportSize({width:390,height:844});await burger.click();await expect(profile).toBeInViewport();await nav.locator("a[href^='#']").last().click();await expect(burger).toBeFocused();await expect(page.locator(".umds-shell-compact")).toHaveAttribute("data-drawer-open","false");
+ }
+});

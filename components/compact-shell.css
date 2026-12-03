@@ -191,3 +191,13 @@ body[data-umds-wallpaper=midnight] [data-wallpaper-indicator=midnight],body[data
 
 /* Match the logo's inner top inset at the profile control's outer bottom edge. */
 @media(min-width:768px){.umds-shell-compact .sidebar__footer{padding-block-end:var(--umds-space-2)}}
+
+/* Mobile drawer: the navigation list owns scrolling, while Personal Cabinet stays reachable. */
+@media(max-width:767px){
+ .umds-shell-compact .sidebar{flex-direction:column;min-block-size:0;max-block-size:calc(100dvh - var(--umds-rail-mobile-header));overflow:visible}
+ .umds-shell-compact .sidebar__nav{flex:1 1 0%;min-block-size:0;min-inline-size:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch;scrollbar-width:auto}
+ .umds-shell-compact .sidebar__nav::-webkit-scrollbar{display:initial}
+ .umds-shell-compact .sidebar__footer{flex:0 0 auto;margin-block-start:0;padding-block-end:env(safe-area-inset-bottom,0px)}
+ html:has(.umds-shell-compact[data-drawer-open=true]){overflow:hidden;overscroll-behavior:none}
+ .umds-shell-compact[data-drawer-open=true] .umds-mobile-overlay{touch-action:none}
+}

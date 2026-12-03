@@ -362,3 +362,9 @@ assert len(set(boot_scripts))==1
 assert "measureText(" not in (root/"script.js").read_text()
 assert "var(--umds-color-primary)" in (root/"components/charts.js").read_text()
 assert "themeChanged" not in (root/"components/charts.js").read_text()
+
+# Mobile navigation owns scroll; footer stays outside the scrolling region.
+mobile_shell=(root/"components/compact-shell.css").read_text().split("/* Mobile drawer: the navigation list owns scrolling",1)[1]
+assert "min-block-size:0;min-inline-size:0;overflow-y:auto" in mobile_shell
+assert "overscroll-behavior-y:contain;touch-action:pan-y pinch-zoom" in mobile_shell
+assert "html:has(.umds-shell-compact[data-drawer-open=true]){overflow:hidden" in mobile_shell

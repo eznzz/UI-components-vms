@@ -156,8 +156,9 @@
       if(link.hash && link.origin===location.origin && link.pathname===location.pathname && link.search===location.search && !link.target){
         e.preventDefault();
         const hash=link.hash;
-        if(location.hash!==hash) location.hash=hash;
         drawer(false,true);
+        if(location.hash!==hash) location.hash=hash;
+        else document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({block:'start'});
         requestAnimationFrame(()=>{if(mq.matches&&!opened)burger.focus({preventScroll:true});});
       }else drawer(false,true);
     });
