@@ -611,8 +611,11 @@ test("Liquid shell, catalog and floating surfaces have deliberate spacing",async
  await expect(toc.locator(".sidebar__logo")).toBeVisible();
  const active=toc.locator(".umds-catalog-nav a[aria-current=location]");
  await expect(active).toHaveCount(1);
- const navStyle=await active.evaluate(el=>({background:getComputedStyle(el).backgroundColor,color:getComputedStyle(el).color,icon:getComputedStyle(el.querySelector("i")).color,font:getComputedStyle(el).fontFamily}));
- expect(navStyle.background).not.toBe("rgba(0, 0, 0, 0)");expect(navStyle.icon).toBe(navStyle.color);expect(navStyle.font).toContain("Inter");
+ const readSelection=el=>{const s=getComputedStyle(el),probe=document.createElement("span");probe.style.color="var(--umds-color-primary)";el.append(probe);const primary=getComputedStyle(probe).color;probe.style.color="var(--umds-color-primary-hover)";const hover=getComputedStyle(probe).color;probe.style.color="var(--umds-color-on-primary)";const foreground=getComputedStyle(probe).color;probe.remove();return {background:s.backgroundColor,color:s.color,icon:getComputedStyle(el.querySelector("i")).color,font:s.fontFamily,duration:s.transitionDuration,primary,hover,foreground};};
+ const assertSelection=async()=>{const navStyle=await active.evaluate(readSelection);expect([navStyle.primary,navStyle.hover]).toContain(navStyle.background);expect(navStyle.color).toBe(navStyle.foreground);expect(navStyle.icon).toBe(navStyle.color);expect(navStyle.font).toContain("Inter");expect(navStyle.duration.split(",").every(x=>parseFloat(x)===0)).toBe(true);};
+ await assertSelection();
+ await page.evaluate(()=>location.hash="#foundations");await expect(active).toHaveAttribute("href","#foundations");await assertSelection();
+ await page.evaluate(()=>location.hash="#typography");await expect(active).toHaveAttribute("href","#typography");await assertSelection();
  const overview=page.locator("#charts .umds-overview-grid .umds-overview-card .umds-overview-value").first();
  await expect(overview).toBeVisible();expect(await overview.evaluate(el=>getComputedStyle(el).fontFamily)).toContain("Inter");
 
