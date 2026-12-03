@@ -137,8 +137,6 @@ body[data-umds-layout=unified] > .layout + footer{border-radius:var(--umds-radiu
   border-radius:var(--umds-radius-control);
   color:var(--umds-color-text);
  }
- /* Preserve the bell box and count geometry, but use only the shared inset Glass rim. */
- body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-mobile-notifications{border-color:transparent}
  body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-mobile-burger,.umds-mobile-notifications,.umds-catalog-menu):hover{
   background-color:var(--liquid-overlay);
  }
