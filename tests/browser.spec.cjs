@@ -574,7 +574,7 @@ test("packed composition and catalog sidebar retain canonical order",async({page
  await expect(page.locator("#notifications")).toHaveCSS("grid-row-end","auto");
  expect(await content.evaluate(el=>getComputedStyle(el).gridAutoFlow)).toBe("row");
  await page.goto("/components/");await expect(page.locator(".page")).not.toHaveAttribute("data-umds-packed","true");await expect(page.locator(".umds-catalog-nav a")).toHaveCount(33);await expect(page.locator(".umds-catalog-nav a[href='#side-sheet']")).toHaveCount(1);await expect(page.locator(".umds-catalog-nav a").first()).toHaveAttribute("aria-current","location");
- await page.setViewportSize({width:390,height:844});const menu=page.locator(".umds-mobile-burger");await expect(menu).toBeVisible();await expect(page.locator(".umds-catalog-nav")).toBeHidden();await menu.click();await expect(page.locator(".umds-catalog-nav")).toBeVisible();
+ await page.setViewportSize({width:390,height:844});const menu=page.locator(".umds-mobile-burger");await expect(menu).toBeVisible();await expect(page.locator("#sidebar")).toBeHidden();await menu.click();await expect(page.locator("#sidebar")).toBeVisible();
 });
 
 

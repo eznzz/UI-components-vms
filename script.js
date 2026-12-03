@@ -83,7 +83,7 @@
     root.dataset.umdsShellReady = 'true';
     const rail = root.querySelector('.sidebar'), toggle = root.querySelector('.umds-rail-toggle');
     const burger = root.querySelector('.umds-mobile-burger'), overlay = root.querySelector('.umds-mobile-overlay');
-    const main = root.querySelector('.main'), nav = root.querySelector('.sidebar__nav');
+    const main = root.querySelector('.main,.page'), nav = root.querySelector('.sidebar__nav');
     if (!rail || !toggle || !burger || !overlay || !main || !nav) return;
     const mq = matchMedia('(max-width: 767px)');
     const key = () => 'umds-sidebar-mode:' + encodeURIComponent(root.dataset.umdsAccount || 'demo');

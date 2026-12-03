@@ -3,7 +3,7 @@
 const NS='http://www.w3.org/2000/svg', months=['Май','Июн','Июл','Авг','Сен','Окт'];
 const $=(id)=>document.getElementById(id);
 function el(name,attrs={},txt){const n=document.createElementNS(NS,name);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));if(txt!==undefined)n.textContent=txt;return n;}
-const dashboard=!!document.querySelector('.umds-shell-compact');
+const dashboard=!!document.querySelector('.umds-shell-compact:not(.umds-catalog-shell)');
 const vals={line:[42,51,47,63,59,72],area:dashboard?[42,51,47,63,59,72]:[28,33,30,45,49,56]};
 /* Layout belongs to actual data, not viewport aspect ratio.
    Explicit data-chart-width="full" is available for a deliberate wide trend.

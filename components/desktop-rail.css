@@ -27,3 +27,8 @@ body:has(.layout>.page) .layout.umds-catalog-shell{margin-block:0;gap:var(--umds
 @media(max-width:767px){body:has(.layout>.page) .layout.umds-catalog-shell{display:flex;flex-direction:column;gap:var(--umds-space-3)}.umds-catalog-shell>.page{flex:1 1 auto}.umds-catalog-shell>.catalog-footer{margin:0;inline-size:100%}.umds-catalog-shell .page :is(section[id],#buttons){scroll-margin-top:calc(var(--umds-rail-mobile-header) + var(--umds-space-4))}}
 .umds-catalog-shell .sidebar__nav ul{margin:0;padding:0;list-style:none}.umds-catalog-shell .user-menu__list{margin:0;padding:0;list-style:none}.umds-catalog-shell .umds-catalog-dashboard-link{float:inline-end;margin-inline-start:var(--umds-space-3)}
 @media(prefers-reduced-motion:reduce){body:has(.layout>.page) .layout.umds-catalog-shell{transition:none}}
+
+/* Catalog links are not underlined; preserve the Dashboard nav's focus and material rules. */
+.umds-catalog-shell .sidebar__nav a{text-decoration:none}
+.umds-catalog-shell .umds-catalog-dashboard-link{min-block-size:var(--umds-input-height)}
+@media(max-width:767px),(pointer:coarse){.umds-catalog-shell .umds-catalog-dashboard-link{min-block-size:var(--umds-touch-target)}}
