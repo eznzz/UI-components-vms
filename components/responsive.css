@@ -155,3 +155,7 @@ body[data-umds-layout=unified] .umds-shell-compact .main{gap:var(--umds-layout-g
 .page #component-register .panel>details{box-sizing:border-box;inline-size:100%;max-inline-size:100%;min-inline-size:0;overflow-wrap:anywhere}
 .page #component-register .table-scroll{inline-size:100%;max-inline-size:100%;min-inline-size:0;overflow-x:auto}
 .page #component-register :is(th,td,code){overflow-wrap:anywhere;white-space:normal}
+
+/* Foundations group separation: keep compact samples, increase vertical rhythm between groups only. */
+.page .umds-foundations-row #foundations{gap:var(--umds-space-6)}
+.page .umds-foundations-row #foundations>.umds-palette-group{gap:var(--umds-space-3)}

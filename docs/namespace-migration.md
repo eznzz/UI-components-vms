@@ -18,3 +18,7 @@ Check the namespace tests and browser tests before merging. Keep legacy referenc
 The new canonical --umds-color-control-border token has the corresponding read-only --vms-color-control-border alias. Existing separator token is unchanged; consumers must migrate functional control references explicitly.
 
 Legacy font-mono aliases remain readable but now resolve to the approved Inter/Arial text stack; no monospaced family is provided. New typography role tokens have matching legacy read aliases.
+
+
+## Final preparation
+UMDS namespace remains canonical; legacy compatibility aliases and documented redirects remain until explicitly retired. Verify aliases, imports, and asset paths on the exact release revision. No consumer changes or compatibility removal authorized. See [final readiness](FINAL_READINESS.md).

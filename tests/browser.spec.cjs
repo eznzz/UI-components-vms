@@ -1152,7 +1152,7 @@ test("Canonical Hint and Notification Center counter match every page",async({pa
  for(const theme of ["light","dark"])for(const appearance of ["solid","liquid"]){
   await page.goto("/components/");await page.evaluate(p=>localStorage.setItem("umds-preferences:demo",JSON.stringify(p)),{theme,appearance,typography:"standard",wallpaper:"midnight"});await page.reload();
   const hint=await read("[data-umds-reference=hint] .hint",keys);expect(hint.marginTop).toBe("16px");expect(hint.marginBottom).toBe("16px");
-  const countKeys=["fontFamily","fontSize","fontWeight","lineHeight","minHeight","minWidth","borderTopLeftRadius"];
+  const countKeys=["fontFamily","fontSize","fontWeight","lineHeight","minHeight","minWidth","borderTopLeftRadius","backgroundColor","color"];
   const count=await read("#notification-demo .umds-notification-count",countKeys);expect(count.fontSize).toBe("14px");
   for(const path of ["/","/compact.html"]){
    await page.goto(path);expect(await read(".umds-compact-note",keys)).toEqual(hint);expect(await read(".umds-desktop-notifications .umds-notification-count",countKeys)).toEqual(count);
@@ -1190,6 +1190,22 @@ test("Wallpaper variants preserve original background and glass tokens across pa
    await page.goto(path);await page.evaluate(p=>localStorage.setItem("umds-preferences:demo",JSON.stringify(p)),{theme,appearance:"liquid",typography:"standard",wallpaper});await page.reload();
    const tokens=await page.evaluate(roles=>{const s=getComputedStyle(document.body);return Object.fromEntries(roles.map(k=>[k,s.getPropertyValue(k).trim()]));},roles);
    if(wallpaper==="midnight")baseline=tokens;else expect(tokens).toEqual(baseline);
+  }
+ }
+});
+
+
+test("Final preparation: Foundations group order and theme-primary Notification Center counts",async({page})=>{
+ test.setTimeout(180000);
+ for(const width of [390,1440]){
+  await page.setViewportSize({width,height:900});
+  for(const wallpaper of ["midnight","aurora","pietra"])for(const theme of ["light","dark"]){
+   for(const path of ["/components/","/","/compact.html"]){
+    await page.goto(path);await page.evaluate(p=>localStorage.setItem("umds-preferences:demo",JSON.stringify(p)),{theme,appearance:"liquid",typography:"standard",wallpaper});await page.reload();
+    const result=await page.evaluate(()=>{const s=getComputedStyle(document.body),node=document.createElement("span");document.body.append(node);node.style.color=s.getPropertyValue("--umds-color-primary").trim();const primary=getComputedStyle(node).color;node.style.color=s.getPropertyValue("--umds-color-on-primary").trim();const onPrimary=getComputedStyle(node).color;node.remove();return {primary,onPrimary,counts:[...document.querySelectorAll(".umds-notification-count")].map(e=>{const c=getComputedStyle(e);return {background:c.backgroundColor,color:c.color};})};});
+    expect(result.counts.length).toBeGreaterThan(0);for(const count of result.counts){expect(count.background).toBe(result.primary);expect(count.color).toBe(result.onPrimary);}
+    if(path==="/components/"){const groups=page.locator("#foundations > [data-palette-group]");expect(await groups.evaluateAll(es=>es.map(e=>e.dataset.paletteGroup))).toEqual(["theme","theme","theme","semantic","spacing"]);await expect(page.locator("#foundations")).toHaveCSS("row-gap","24px");}
+   }
   }
  }
 });

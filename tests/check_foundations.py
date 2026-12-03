@@ -311,3 +311,14 @@ for suffix in (":not(.dark)", ".dark"):
 # Owner-approved Pietra Dark is frozen pending explicit owner direction.
 pietra_dark_block = tokens.split("body[data-umds-appearance=liquid][data-umds-wallpaper=pietra].dark{",1)[1].split("}",1)[0]
 assert dict(re.findall(r"--umds-color-([\w-]+):\s*([^;]+);",pietra_dark_block)) == {"primary":"#DCDCDC","primary-hover":"#E7E7E7","primary-active":"#F2F2F2","on-primary":"#1C1C1C","text":"#F0F0F0","muted":"#C0C0C0","border":"#575757","control-border":"#9C9C9C","inactive-module":"#909090","focus-ring":"rgba(220,220,220,.22)"}
+
+# Both Pietra palettes are owner-approved; protect all individual neutral roles.
+pietra_light_block = tokens.split("body[data-umds-appearance=liquid][data-umds-wallpaper=pietra]:not(.dark){",1)[1].split("}",1)[0]
+assert dict(re.findall(r"--umds-color-([\w-]+):\s*([^;]+);",pietra_light_block)) == {"primary":"#3B3B3B","primary-hover":"#2D2D2D","primary-active":"#222222","on-primary":"#FFFFFF","text":"#1E1E1E","muted":"#505050","border":"#B8B8B8","control-border":"#6E6E6E","disabled-text":"#535353","inactive-module":"#737373","focus-ring":"rgba(59,59,59,.18)"}
+foundations_section = catalog_html.split('id="foundations"',1)[1].split("</section>",1)[0]
+assert re.findall(r'data-palette-group="([^"]+)"',foundations_section) == ["theme","theme","theme","semantic","spacing"]
+assert '#foundations{gap:var(--umds-space-6)}' in (root/"components/responsive.css").read_text()
+notification_css=(root/"components/notification-center.css").read_text()
+assert ".umds-notification-count[data-count-kind=attention]" not in notification_css
+count_rule=notification_css.split(".umds-notification-count{",1)[1].split("}",1)[0]
+assert "background:var(--umds-color-primary)" in count_rule and "color:var(--umds-color-on-primary)" in count_rule

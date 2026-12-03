@@ -89,3 +89,7 @@ Owner-approved canonical palette and Solid Active Compact navigation, monochrome
 Follow the Constitution: expanded rail is content-measured within 96–112px at 768–1199px and 112–160px at 1200px and wider; collapsed remains 56px. The muted, transparent 36px-high toggle is permanently visible inside the rail after navigation and before the profile. Mobile Burger and notification badge are unchanged. See docs/compact-shell.md for the canonical contract.
 
 Unified is the sole layout; Solid is the default material and Liquid Glass is optional. Preserve technical opaque fallback, Light/Dark/Auto, accessibility and old URLs. No consumer sync before manual acceptance.
+
+
+## Active roadmap — Final preparation
+1. Complete exact-main static and all browser tests, published smoke and actual rendered visual acceptance; resolve all failures. 2. Complete accessibility, responsive/zoom/device and comparative performance evidence. 3. Reconcile documentation and scope/version labels; confirm remaining roadmap work is deferred rather than falsely marked implemented. 4. Owner approves exact SHA and semantic version; only then create immutable tag and release with evidence and rollback record. 5. Consumer sync is a separate approved task. See [final readiness](FINAL_READINESS.md). No stable release yet.

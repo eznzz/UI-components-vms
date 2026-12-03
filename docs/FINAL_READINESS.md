@@ -1,0 +1,55 @@
+# Universal Monitoring Design System Kit — Final readiness and acceptance dossier
+
+Status: **release candidate / preparation for Final**, not a stable release.
+Date: 2026-12-03. Main is the canonical implementation and documentation branch. The owner has approved Pietra Noctis Light and Dark; that approval is specific to the palette, not the entire system.
+
+## Current release scope and authoritative contracts
+
+- Canonical demo: Dashboard / Compact (byte-identical); Components is the visual and interaction reference; Classic is compatibility redirect.
+- Framework-free tokens, shared CSS/JS and accessible native semantics. Local Inter / Arial fallback; Font Awesome icon-only. No consumer repository changes.
+- Theme / appearance / typography preferences: Light/Dark/Auto, Solid/Liquid, Small/Standard/Large; Liquid wallpaper-specific Midnight Depth, Aurora Breeze and Pietra Noctis palettes; shared base backgrounds and material unchanged.
+- Pietra Light Primary #3B3B3B, Dark #DCDCDC. Exact neutral overrides frozen for both modes. Aurora Primary #27675F / #74BAB1; Midnight #30476D / #A0B7E0. Semantic status colors and shared backgrounds remain independent.
+- Foundations: three theme groups, semantic colors, then Spacing / Radius; 24px group separation and compact swatches. Notification Center count: Primary/on-primary, 14/600/20, minimum 20px, distinct attention semantics; actual alert severity remains semantic. Module badges unchanged.
+- Overview/Sparkline: 24px padding, 16px narrow, 12px gap, 8px radius, Inter proportional lining numerals; 1/2/4 Summary grid tracks. Standalone Hint 16px symmetric spacing, grouped Hint zero margin. Standalone Combobox retired; native/ARIA semantics retained in applicable controls.
+- Detailed contracts: [Constitution](DESIGN_SYSTEM_CONSTITUTION.md), [Foundations](foundations.md), [Typography](typography.md), [Components](components.md), [Workspace](CONTINUOUS_WORKSPACE.md), [Compact Shell](compact-shell.md), [Integration](integration.md), [Namespace](namespace-migration.md), [Responsive audit](RESPONSIVE_AUDIT.md), [Performance](PERFORMANCE_ACCEPTANCE.md), [QA](qa.md). [CURRENT](../CURRENT.md) records current evidence; prior PR/RC references in the older sections are historical, not certification. [Roadmap](ROADMAP.md) tracks deferred work.
+
+## Evidence available before this preparation commit
+
+| Gate | Evidence | Status |
+| --- | --- | --- |
+| Palette approval | Owner approved Pietra Light/Dark; exact token locks added | Approved (palette only) |
+| Prior deployment | SHA 02c36fe9d1ea10a6aab60481685949321f8a79d7, [Pages run 47011015566](https://github.com/eznzz/UMDS-kit/actions/runs/47011015566) | Success for prior revision |
+| Prior static | [Foundations run 47011017573](https://github.com/eznzz/UMDS-kit/actions/runs/47011017573) static job 143928698619 | Success for prior revision |
+| Prior browser | Same run still in progress at inspection; several rapid intermediate runs canceled | Not certified |
+| Known regression history | [5c435350 run 47006895177](https://github.com/eznzz/UMDS-kit/actions/runs/47006895177): 258 passed / 45 failed; mobile overflow and other assertions. Later changes address some issues; no full current result yet. | Open until verified |
+| Final source revision | Record exact main SHA after this commit, CI, deployment and visual artifacts | Pending |
+| Published visual, accessibility and performance | No complete exact-revision evidence recorded | Pending |
+
+## Mandatory release decision gates
+
+| Gate | Required evidence | Status |
+| --- | --- | --- |
+| G1 Source integrity | Exact main SHA; no unreviewed changes; static token/namespace/JS/unit checks; confirm API/export and licensed assets; docs and live examples aligned | Pending exact SHA |
+| G2 Browser and parity | Full existing Playwright Chromium/Firefox/WebKit suite green; every changed component matched in all hosts, modes, variants and viewports; actual Inter font rendered; no suppressed failures | Pending |
+| G3 Deployment | Exact SHA successfully deployed to Pages; public smoke and screenshot artifacts of exact revision; no cache mismatch | Pending |
+| G4 Manual visual | Owner reviews published Dashboard/Compact/Components, all palettes, focus and open overlays; confirm palette grouping, count, Overview, responsive rail, Side Sheet, independent Sparkline, data grid and charts | Pending overall |
+| G5 Accessibility / responsiveness | Existing QA matrix, native zoom 80–200%, keyboard, screen reader, reduced motion/transparency, mobile iOS/Android, long strings and actual composited Liquid contrast; no claim of WCAG certification | Pending |
+| G6 Performance | Complete valid comparative report (80 automated samples for specified subset) and manual target-hardware scenarios, frame-time/long tasks/CPU/memory, Liquid on/off and each relevant interaction, owner-reviewed regression thresholds | Pending |
+| G7 Release scope | Resolve or explicitly defer roadmap gaps; reconcile RC labels; choose initial semantic version, pin exact reviewed SHA and record owner approval | Pending |
+| G8 Checkpoint | Only after explicit authorization: immutable tag and GitHub Release, release notes, evidence links, restorable snapshot and rollback procedure; verify independent backup as applicable | Not authorized |
+
+Any failing required gate blocks stable release. Do not equate palette/style approval, static pass, historical browser pass, deployment or incomplete measurements with release approval. No stable tag, version claim, or consumer synchronization without explicit owner approval.
+
+## Release record — fill after verification
+
+- Exact main SHA: pending.
+- Version/tag: pending owner decision (1.0.0 may be considered only after reviewing existing version history and compatibility).
+- Static/browser run and published deployment/smoke URLs: pending exact revision.
+- Manual screenshots, device/browser/zoom evidence and performance report: pending.
+- Scope, known limitations and approved exceptions: pending review.
+- Owner final approval and date: pending.
+- Release URL / snapshot / rollback SHA: pending.
+
+## Operational notes
+
+Freeze changes during exact-revision acceptance; new changes invalidate affected evidence. Preserve prior Git history and approved tags. The kit is a UI reference, not a notification backend, monitoring domain engine, or guarantee of production consumer integration. Host applications own event permissions, business data, persistence and security. A stable release is possible after all gates pass; current state is not ready to certify.

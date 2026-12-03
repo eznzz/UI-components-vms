@@ -1,4 +1,11 @@
-# CURRENT — UMDS-kit Responsive Analytical Edition
+# CURRENT — UMDS Kit / Final preparation
+
+**Status: release candidate; Final not yet authorized or certified.**
+
+Owner has approved Pietra Noctis Light and Dark, with all individual neutral tokens frozen. The Components catalog is the visual reference; shared implementations are mandatory across Dashboard, Compact and Components. The current changes separate palette groups, move spacing after color groups and unify Notification Center counter colors. See [Final readiness dossier](docs/FINAL_READINESS.md) for exact evidence requirements and remaining blockers. Prior revision `02c36fe9d1ea10a6aab60481685949321f8a79d7` had successful Pages deployment and static job when inspected; browser job was still running. No prior result certifies a new revision. History follows below as archival context, superseded by current contracts and verified evidence.
+
+---
+
 
 ## Current architecture checkpoint — 2026-12-03
 
@@ -13,7 +20,7 @@ Owner proposal: use immutable approved version checkpoints instead of accumulati
 
 `main` is the sole active development, canonical implementation and documentation branch of UMDS Kit. Commit changes directly to main, run CI against the exact main revision, verify GitHub Pages deployment, then perform owner visual acceptance on the published revision. No separate canonical/candidate branch or parallel preview implementation is required. Historical branches, PRs and candidate reports are archival evidence, not current instructions. Stable release tags and consumer synchronization still require explicit approval.
 
-A correction to component X (font family, size, weight, line height, spacing, geometry, material or state) must propagate through the shared canonical implementation to every instance of the same semantic type and variant in Dashboard, Components and Compact. Inventory all occurrences, remove conflicting page-specific duplicates, and verify computed styles and actual Inter delivery for relevant scripts and weights. Document legitimate variant/device/state exceptions; a CSS font-family declaration alone is insufficient. Shared KPI summary uses charts.css and shared label/value/caption roles, 12px padding, 8px gap and 8px radius. Shared standalone Hint uses symmetric 16px margins; gap-managed groups own spacing (no double margins). Shared Patterns use 16px group gaps. Font Awesome is icon-only. CDN delivery remains a limitation until local licensed Inter is integrated.
+A correction to component X (font family, size, weight, line height, spacing, geometry, material or state) must propagate through the shared canonical implementation to every instance of the same semantic type and variant in Dashboard, Components and Compact. Inventory all occurrences, remove conflicting page-specific duplicates, and verify computed styles and actual Inter delivery for relevant scripts and weights. Document legitimate variant/device/state exceptions; a CSS font-family declaration alone is insufficient. Shared Overview summary uses charts.css and shared label/value/caption roles, 24px padding (16px on narrow screens), 12px gap and 8px radius. Shared standalone Hint uses symmetric 16px margins; gap-managed groups own spacing (no double margins). Shared Patterns use 16px group gaps. Font Awesome is icon-only. Inter is served locally under SIL OFL 1.1; verify actual rendered glyphs.
 
 Minimal Foundations PR #60 merged at `40b64de8382f7d5e7e191d4f1f203d9a162c39a2` (identical tree to tested head; 372 candidate/integration checks and 66 published checks passed). Global Conformity implementation `48463ce632767a573b9dc2b7ea69a90ba0517598` accepted by owner on 2026-12-03; published deployment workflow 46975876539 succeeded, Foundations 46975879058 was still running when inspected. No new stable tag. Next: Adaptive Grid Engine and shared Sidebar; Feed/Grid only after grid approval. Earlier entries below are historical.
 
