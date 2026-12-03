@@ -31,7 +31,7 @@ body:has(.layout>.page) .layout{grid-template-columns:var(--umds-rail-expanded) 
 .umds-shell-compact .content .umds-dashboard-chart-grid,.page .chart-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--umds-layout-gap);align-items:start;inline-size:100%}
 @container (min-width:916px){.umds-shell-compact .content .umds-dashboard-chart-grid,.page .chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .umds-shell-compact .content .umds-dashboard-chart-grid>.content__card,.page .chart-grid>.panel{inline-size:100%;max-inline-size:640px;margin:0;padding:0;border:0;border-radius:0}
-.umds-shell-compact .content .umds-dashboard-chart-grid>#tasks,.page .chart-grid>.panel[data-chart-layout=full]{grid-column:1/-1;max-inline-size:900px}
+.page .chart-grid>.panel[data-chart-layout=full]{grid-column:1/-1;max-inline-size:100%}
 .umds-container :is(.umds-file-preview,.umds-file-preview-body,.umds-tabs,.typography-specimens){max-inline-size:min(100%,900px);min-inline-size:0}
 
 .umds-container .umds-chart[data-chart-layout=compact]{max-inline-size:min(100%,var(--umds-chart-max-inline),calc(var(--chart-category-count,6) * var(--umds-chart-category-inline) + var(--umds-chart-axis-inline)))}
@@ -136,3 +136,11 @@ body[data-umds-layout=unified] .umds-shell-compact .main{gap:var(--umds-layout-g
 .umds-shell-compact .content .umds-container details{max-inline-size:100%;inline-size:100%}
 .page .umds-container .chart-grid>.panel[data-chart-layout=full]{max-inline-size:100%;inline-size:100%;grid-column:1/-1}
 .umds-container .umds-dashboard-tasks{inline-size:100%;max-inline-size:640px}
+
+/* Explicit dashboard thirds take precedence over the legacy analytical two-track grid. */
+.umds-shell-compact .content .umds-dashboard-chart-grid.umds-row--thirds{grid-template-columns:minmax(0,1fr)}
+.umds-shell-compact .content .umds-dashboard-chart-grid.umds-row--thirds>.umds-container--third{grid-column:auto}
+@container (min-width:916px){.umds-shell-compact .content .umds-dashboard-chart-grid.umds-row--thirds{grid-template-columns:repeat(2,minmax(0,1fr))}.umds-shell-compact .content .umds-dashboard-chart-grid.umds-row--thirds>.umds-container--third:last-child{grid-column:1/-1}}
+@container (min-width:1382px){.umds-shell-compact .content .umds-dashboard-chart-grid.umds-row--thirds{grid-template-columns:repeat(3,minmax(0,1fr))}.umds-shell-compact .content .umds-dashboard-chart-grid.umds-row--thirds>.umds-container--third:last-child{grid-column:auto}}
+/* Grouped hints inherit the parent gap; standalone hints retain their semantic margins. */
+.umds-container .hint.umds-hint--standalone{margin-block:var(--umds-space-4)}
