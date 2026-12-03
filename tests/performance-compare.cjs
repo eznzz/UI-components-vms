@@ -12,9 +12,11 @@ async function run(){
  const {chromium}=require("@playwright/test");
  const browser=await chromium.launch({headless:false});
  const samples=[];
+ const appearance=process.env.UMDS_BENCHMARK_APPEARANCE||"solid",theme=process.env.UMDS_BENCHMARK_THEME||"light",wallpaper=process.env.UMDS_BENCHMARK_WALLPAPER||"midnight";
+ if(!["solid","liquid"].includes(appearance)||!["light","dark"].includes(theme)||!["midnight","aurora","pietra"].includes(wallpaper))throw new Error("Invalid benchmark preferences");
  const startedAt=new Date().toISOString();
  function saveReport(complete,error=null){
-  const report={complete,error,expectedSamples:80,recordedSamples:samples.length,baseline,candidate,baselineSha,candidateSha,revisionEvidence:"served revision marker; operator must verify clean worktrees",browser:browser.version(),startedAt,updatedAt:new Date().toISOString(),environment:{platform:process.platform,arch:process.arch,node:process.version},scope:"headed Chromium, default app preferences, light OS preference, idle and scripted scroll; not native zoom or GPU profiling",samples,comparisons:aggregate(samples)};
+  const report={complete,error,expectedSamples:80,recordedSamples:samples.length,baseline,candidate,baselineSha,candidateSha,revisionEvidence:"served revision marker; operator must verify clean worktrees",browser:browser.version(),startedAt,updatedAt:new Date().toISOString(),environment:{platform:process.platform,arch:process.arch,node:process.version},preferences:{appearance,theme,wallpaper},scope:"headed Chromium, explicit app preferences, idle and scripted scroll; not native zoom or GPU profiling",samples,comparisons:aggregate(samples)};
   writeReport(output,report);
  }
  try{
@@ -23,7 +25,8 @@ async function run(){
    for(let repeat=0;repeat<5;repeat++){
     const order=repeat%2?["candidate","baseline"]:["baseline","candidate"];
     for(const revision of order){
-     const context=await browser.newContext({viewport:{width,height:900},colorScheme:"light"});
+     const context=await browser.newContext({viewport:{width,height:900},colorScheme:theme});
+     await context.addInitScript(p=>{localStorage.setItem("umds-preferences:demo",JSON.stringify(p));localStorage.setItem("umds-theme",p.theme);},{theme,appearance,wallpaper,typography:"standard"});
      try{
       const page=await context.newPage();
       const base=revision==="baseline"?baseline:candidate;
@@ -37,6 +40,7 @@ async function run(){
       await page.locator(route==="components/"?"#foundations":"#umdsPrimaryNav").waitFor({state:"attached"});
       await page.locator(route==="components/"?".umds-catalog-shell":".app").waitFor({state:"visible"});
       await page.evaluate(()=>document.fonts.ready);
+      if(!await page.evaluate(p=>document.body.dataset.umdsAppearance===p.appearance&&document.body.dataset.umdsWallpaper===p.wallpaper&&document.body.classList.contains("dark")===(p.theme==="dark"),{appearance,theme,wallpaper}))throw new Error("Requested preferences not applied");
       await page.waitForTimeout(2000);
       await page.addScriptTag({path:path.join(__dirname,"performance-probe.js")});
       const result=await page.evaluate(async scenario=>{

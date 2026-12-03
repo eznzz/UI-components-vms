@@ -1,0 +1,56 @@
+name: Performance comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/performance.yml'
+      - 'tests/performance-smoke.cjs'
+      - 'tests/performance-probe.js'
+      - 'index.html'
+      - 'compact.html'
+      - 'components/**'
+      - 'tokens/**'
+      - 'script.js'
+      - 'style.css'
+      - 'assets/**'
+permissions:
+  contents: read
+concurrency:
+  group: performance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BASELINE: 6ccc572618b87bb3afcb5619b054c0766293e7c9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: npm install --no-save --no-package-lock @playwright/test@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Serve pinned revisions and compare
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/umds-baseline" "$BASELINE"
+          test "$(git -C "$RUNNER_TEMP/umds-baseline" rev-parse HEAD)" = "$BASELINE"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -m http.server 8081 --bind 127.0.0.1 --directory "$RUNNER_TEMP/umds-baseline" >"$RUNNER_TEMP/baseline.log" 2>&1 &
+          p1=$!
+          python3 -m http.server 8082 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE" >"$RUNNER_TEMP/candidate.log" 2>&1 &
+          p2=$!
+          trap 'kill "$p1" "$p2" || true' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:8081/ >/dev/null && curl -fsS http://127.0.0.1:8082/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node tests/performance-smoke.cjs http://127.0.0.1:8081/ http://127.0.0.1:8082/ "$BASELINE" "$GITHUB_SHA" performance-smoke.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: umds-performance-${{ github.run_id }}
+          path: performance-smoke.json
+          retention-days: 30
