@@ -1,0 +1,89 @@
+name: Inter subset acceptance
+on:
+  pull_request:
+    branches: [perf/phase2-local-assets, main]
+    paths:
+      - 'tools/inter-experiment.py'
+      - 'tests/inter-parity.cjs'
+      - '.github/workflows/inter-acceptance.yml'
+      - 'assets/fonts/**'
+      - 'tokens/**'
+      - 'index.html'
+      - 'compact.html'
+      - 'components/**'
+      - 'tools/font-subsets.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: inter-acceptance-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/inter-venv"
+          "$RUNNER_TEMP/inter-venv/bin/python" -m pip install 'fonttools[woff]==4.55.3'
+          npm install --no-save --no-package-lock @playwright/test@1.51.1 pngjs@7.0.0
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Generate isolated A/B variants and verify browser parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          rev="$(git rev-parse HEAD)"
+          test "$rev" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          orig="$RUNNER_TEMP/inter-original"
+          variant="$RUNNER_TEMP/inter-variant"
+          output="$RUNNER_TEMP/inter-results"
+          mkdir -p "$orig" "$variant" "$output"
+          git archive HEAD | tar -x -C "$orig"
+          git archive HEAD | tar -x -C "$variant"
+          "$RUNNER_TEMP/inter-venv/bin/python" tools/font-subsets.py --out "$RUNNER_TEMP/inter-fonts"
+          "$RUNNER_TEMP/inter-venv/bin/python" tools/inter-experiment.py --original "$orig" --variant "$variant" --fonts "$RUNNER_TEMP/inter-fonts" --revision "$rev" --manifest "$output/variant-manifest.json"
+          python3 -m http.server 8081 --bind 127.0.0.1 --directory "$orig" >"$output/original-server.log" 2>&1 &
+          p1=$!
+          python3 -m http.server 8082 --bind 127.0.0.1 --directory "$variant" >"$output/variant-server.log" 2>&1 &
+          p2=$!
+          trap 'kill "$p1" "$p2" || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8081/ >/dev/null && curl -fsS http://127.0.0.1:8082/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node tests/inter-parity.cjs http://127.0.0.1:8081/ http://127.0.0.1:8082/ "$output/variant-manifest.json" "$output"
+          echo "Synthetic mobile benchmark of same-revision font variants (asset hashes in variant-manifest.json)"
+          # Same source revision, deliberately different temporary font assets.
+          # Do not interpret this as the usual two-Git-revision comparison.
+          set +e
+          UMDS_PERF_PROFILE=mobile-4g UMDS_PERF_REPEATS=4 node tests/performance-smoke.cjs http://127.0.0.1:8081/ http://127.0.0.1:8082/ "$rev" "$rev" "$output/inter-mobile-diagnostic.json"
+          code=$?
+          set -e
+          python3 - "$output" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          report=p/"inter-mobile-diagnostic.json"
+          if report.is_file():
+              data=json.loads(report.read_text())
+              data["experiment"]=json.loads((p/"variant-manifest.json").read_text())
+              data["scope"]="Derived original/subset asset variants from the same source SHA; synthetic mobile CDP profile; not a release or field benchmark."
+              report.write_text(json.dumps(data,indent=2)+"\n")
+          PY
+          test "$code" -eq 0
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: umds-inter-acceptance-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/inter-results/
+            ${{ runner.temp }}/inter-fonts/font-candidates.json
+          retention-days: 30

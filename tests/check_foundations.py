@@ -226,7 +226,7 @@ assert (root/"assets/fonts/OFL-Inter.txt").is_file()
 assert 'font-family:Inter;' in tokens
 for name in ("index.html","compact.html","components/index.html"):
     html=(root/name).read_text()
-    assert "fonts.googleapis.com" not in html and "InterVariable.woff2" in html
+    assert "fonts.googleapis.com" not in html and "UMDS-Text-Candidate.woff2" in html and "InterVariable.woff2" not in html
     assert "interaction.css?v=" in html and "notification-center.css?v=" in html
     assert "umds-notification-trigger" in html and "umds-notification-panel umds-notification-center-popup" in html
     assert "data-notification-more" in html and "data-notification-close" in html and "data-mark-all" in html
@@ -395,8 +395,16 @@ for p in [root/"index.html",root/"compact.html",root/"components/index.html",roo
 print("Local Font Awesome inventory and license checks passed")
 
 import hashlib
-subset_font=(root/"assets/icons/umds-icons-47.woff2").read_bytes()
-assert subset_font[:4] == b"wOF2" and len(subset_font)==4732
-assert hashlib.sha256(subset_font).hexdigest()=="4bed0943ddf24fbb61a0cf6632a3d4e7a67e3d0cb9831eadd0a12d4ea3ff0f07"
-assert "url(./umds-icons-47.woff2)" in icon_css and "url(./fa-solid-900.woff2)" not in icon_css
+subset_font=(root/"assets/icons/umds-icons-47-v2.woff2").read_bytes()
+assert subset_font[:4] == b"wOF2" and len(subset_font)==8388
+assert hashlib.sha256(subset_font).hexdigest()=="033abd9e8cf02ef09a72ad96ac2125eb4f643fdbe9b7d1bc2665f2d2bfc15839"
+assert "url(./umds-icons-47-v2.woff2)" in icon_css and "url(./fa-solid-900.woff2)" not in icon_css
 print("Verified exact CI-generated 47-glyph icon subset")
+
+# Freeze the exact accepted Inter binary and complementary CSS font faces.
+inter_subset=(root/"assets/fonts/UMDS-Text-Candidate.woff2").read_bytes()
+assert inter_subset[:4] == b"wOF2" and len(inter_subset)==249640
+assert hashlib.sha256(inter_subset).hexdigest()=="89c6e068f2c21b72c2618079317837ca46dc4ea22f32aad2521236c544775576"
+assert hashlib.sha256((root/"assets/fonts/InterVariable.woff2").read_bytes()).hexdigest()=="693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+assert re.findall(r"@font-face\s*\{\s*font-family:Inter;[^}]*unicode-range:[^}]*\}",tokens) and tokens.count("unicode-range:")==2
+print("Verified exact accepted Inter subset and original fallback")

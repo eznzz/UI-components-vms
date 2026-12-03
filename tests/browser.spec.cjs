@@ -1323,7 +1323,7 @@ test("Local icon font loads offline with every canonical demo glyph",async({page
  const external=[];await page.route("**/*",route=>{const url=new URL(route.request().url());if(url.protocol.startsWith("http")&&!["127.0.0.1","localhost"].includes(url.hostname)){external.push(url.href);return route.abort();}return route.continue();});
  for(const path of ["/","/compact.html","/components/"]){
   await page.goto(path);await page.evaluate(()=>document.fonts.ready);
-  const result=await page.evaluate(()=>({loaded:document.fonts.check('900 16px "Font Awesome 6 Free"'),bad:[...document.querySelectorAll(".fa-solid")].filter(el=>{const s=getComputedStyle(el,"::before");return s.content==="none"||s.content==="normal"||s.content==='""'||!s.fontFamily.includes("Font Awesome 6 Free");}).map(el=>el.className),fonts:performance.getEntriesByType("resource").filter(e=>e.name.includes("umds-icons-47.woff2")).map(e=>new URL(e.name).origin)}));
+  const result=await page.evaluate(()=>({loaded:document.fonts.check('900 16px "Font Awesome 6 Free"'),bad:[...document.querySelectorAll(".fa-solid")].filter(el=>{const s=getComputedStyle(el,"::before");return s.content==="none"||s.content==="normal"||s.content==='""'||!s.fontFamily.includes("Font Awesome 6 Free");}).map(el=>el.className),fonts:performance.getEntriesByType("resource").filter(e=>e.name.includes("umds-icons-47-v2.woff2")).map(e=>new URL(e.name).origin)}));
   expect(result.loaded).toBe(true);expect(result.bad).toEqual([]);expect(result.fonts.length).toBeGreaterThan(0);expect(await page.evaluate(()=>performance.getEntriesByType("resource").some(e=>e.name.includes("fa-solid-900.woff2")))).toBe(false);
  }
  expect(external).toEqual([]);
@@ -1334,7 +1334,7 @@ test("All 47 optimized icon glyphs match original Font Awesome pixels and metric
  await page.goto("/");
  const result=await page.evaluate(async()=>{
   const original=await new FontFace("UMDSOriginalIcons","url(/assets/icons/fa-solid-900.woff2)",{weight:"900"}).load();
-  const reduced=await new FontFace("UMDSReducedIcons","url(/assets/icons/umds-icons-47.woff2)",{weight:"900"}).load();document.fonts.add(original);document.fonts.add(reduced);
+  const reduced=await new FontFace("UMDSReducedIcons","url(/assets/icons/umds-icons-47-v2.woff2)",{weight:"900"}).load();document.fonts.add(original);document.fonts.add(reduced);
   const css=await (await fetch("/assets/icons/fontawesome-6.5.2.css")).text();const glyphs=[...css.matchAll(/\.fa-[a-z0-9-]+:before\{content:"\\([0-9a-f]+)"\}/gi)].map(m=>String.fromCodePoint(parseInt(m[1],16)));
   const canvas=document.createElement("canvas");canvas.width=160;canvas.height=120;const ctx=canvas.getContext("2d",{willReadFrequently:true});const errors=[];
   const paint=(glyph,family,size)=>{ctx.clearRect(0,0,160,120);ctx.font='900 '+size+'px "'+family+'"';ctx.fillStyle="#000";ctx.textBaseline="alphabetic";ctx.fillText(glyph,40,80);const m=ctx.measureText(glyph);return {pixels:ctx.getImageData(0,0,160,120).data,metrics:[m.width,m.actualBoundingBoxLeft,m.actualBoundingBoxRight,m.actualBoundingBoxAscent,m.actualBoundingBoxDescent]};};

@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     env:
-      BASELINE: ${{ inputs.baseline_sha || '6ccc572618b87bb3afcb5619b054c0766293e7c9' }}
+      BASELINE: ${{ inputs.baseline_sha || github.event.pull_request.base.sha || '6ccc572618b87bb3afcb5619b054c0766293e7c9' }}
       CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       UMDS_PERF_REPEATS: 4
       UMDS_PERF_PROFILE: ${{ inputs.profile || 'local' }}
@@ -77,9 +77,14 @@ jobs:
             sleep 1
           done
           node tests/performance-smoke.cjs http://127.0.0.1:8081/ http://127.0.0.1:8082/ "$BASELINE" "$CANDIDATE_SHA" performance-smoke.json
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$UMDS_PERF_PROFILE" == local ]]; then
+            UMDS_PERF_PROFILE=mobile-4g node tests/performance-smoke.cjs http://127.0.0.1:8081/ http://127.0.0.1:8082/ "$BASELINE" "$CANDIDATE_SHA" performance-mobile-smoke.json
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: umds-performance-${{ github.run_id }}
-          path: performance-smoke.json
+          path: |
+            performance-smoke.json
+            performance-mobile-smoke.json
           retention-days: 30

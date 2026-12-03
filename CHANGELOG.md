@@ -294,3 +294,9 @@ Generate experimental font subset artifacts with coverage/metrics verification; 
 Remove transitions on selected rail entries so the canonical primary fill and on-primary icon/text are painted together, including WebKit during initial navigation and fragment changes. Retain hover transitions for unselected entries. Add exact token/state checks without relaxing geometry or accessibility assertions.
 
 Activate the CI-generated 47-glyph icon subset (4,732 bytes, original retained only as a reference). Verify its hash, no full-font runtime request, and exact glyph rendering/metrics in all engines. Inter remains unmodified.
+
+
+### Integrated font optimization release candidate (not released)
+- Replace rejected 4,732-byte icon subset with the 8,388-byte rasterizer-compatible subset, with 47 unchanged demo mappings and 82 support codepoints. Strict three-engine parity passed in [Font candidates #4](https://github.com/eznzz/UMDS-kit/actions/runs/47031843884).
+- Activate the 249,640-byte Inter subset with complementary Unicode ranges, original 352,240-byte fallback and subset-only preload on Dashboard, Compact and Components. The identical Inter asset passed [78 visual comparisons and 64 synthetic mobile samples](https://github.com/eznzz/UMDS-kit/actions/runs/47028533150). Cache keys updated. The exact integrated candidate still requires full CI, current-main comparison and target-device approval.
+- Include mobile fixes from #63 and Inter tooling from #65 in the integrated #64 candidate; no main merge or stable tag. Remove temporary base64 CI transport, retain artifacts and byte-for-byte regeneration checks. No new layout or API changes.
