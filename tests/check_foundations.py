@@ -368,3 +368,13 @@ mobile_shell=(root/"components/compact-shell.css").read_text().split("/* Mobile 
 assert "min-block-size:0;min-inline-size:0;overflow-y:auto" in mobile_shell
 assert "overscroll-behavior-y:contain;touch-action:pan-y pinch-zoom" in mobile_shell
 assert "html:has(.umds-shell-compact[data-drawer-open=true]){overflow:hidden" in mobile_shell
+
+
+# Mobile controls have no shared painted header or wordmark.
+for p in ("index.html","compact.html","components/index.html"):
+    html=(root/p).read_text()
+    assert "umds-mobile-header" not in html and "umds-mobile-brand" not in html
+shell_css=(root/"components/compact-shell.css").read_text()
+assert ".umds-mobile-header" not in shell_css and ".umds-mobile-header" not in liquid_css
+assert re.search(r"\.umds-shell-compact :is\(\.umds-mobile-burger,\.umds-mobile-notifications\)\{[^}]*position:fixed;[^}]*border:0;[^}]*background:var\(--umds-color-surface\)",shell_css)
+print("Independent borderless mobile controls source checks passed")
