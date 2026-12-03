@@ -232,3 +232,7 @@ Owner requests removal of lilac undertones. Primary Dark changes from #D2D2DF to
 
 ### Pietra Noctis — neutral tonal refinement
 Primary Light #454545 (was #555555); Primary Dark #DCDCDC (was #D2D2D2). Foreground text, muted, neutral borders, controls and interaction states move darker in Light and lighter in Dark. On-primary retains opposite polarity for legibility. All Pietra-specific neutral colors remain achromatic; common backgrounds, wallpaper assets, Liquid material and functional semantic colors are unchanged. Retain distinction between primary, hover and active; use the existing contrast and background-invariance tests.
+
+
+### Pietra Noctis — Dark approved, Light fine tuning
+Owner approves the Dark palette as of revision 7052dc6c79de2233d444ae807ad289fdcf02b43d. Freeze its complete set of neutral overrides until explicit owner direction; static test enforces exact equality. Light only: Primary #3B3B3B (was #454545), hover #2D2D2D, active #222222; slightly deepen neutral text and borders. Shared backgrounds, wallpaper assets, Liquid material and other palettes stay unchanged. Dark palette approval is not whole-system release or browser QA acceptance.

@@ -116,7 +116,7 @@ The current Components catalog, canonical tokens and component CSS/JS are the ap
 
 
 ### Wallpaper palettes and compact color specimens
-Midnight Depth preserves Graphite & Midnight Blue. Aurora Breeze uses #74BAB1 (Dark) and #27675F (Light); Pietra Noctis uses #DCDCDC (Dark) and #454545 (Light). In Liquid appearance the selected wallpaper also selects the semantic palette on all entry points; Solid retains the base palette. All color cards in Foundations use a 32px swatch, 4px inset and 8px grid gap, with the role, mode and HEX visible. Semantic success, warning and error roles retain their meaning. Opaque contrast is tested separately from translucent visual acceptance.
+Midnight Depth preserves Graphite & Midnight Blue. Aurora Breeze uses #74BAB1 (Dark) and #27675F (Light); Pietra Noctis uses #DCDCDC (Dark, owner-approved) and #3B3B3B (Light). In Liquid appearance the selected wallpaper also selects the semantic palette on all entry points; Solid retains the base palette. All color cards in Foundations use a 32px swatch, 4px inset and 8px grid gap, with the role, mode and HEX visible. Semantic success, warning and error roles retain their meaning. Opaque contrast is tested separately from translucent visual acceptance.
 
 
 ### Palette invariants and all-day work (owner instruction)
@@ -129,3 +129,7 @@ Owner requests removal of lilac undertones. Primary Dark changes from #D2D2DF to
 
 ### Pietra Noctis — neutral tonal refinement
 Primary Light #454545 (was #555555); Primary Dark #DCDCDC (was #D2D2D2). Foreground text, muted, neutral borders, controls and interaction states move darker in Light and lighter in Dark. On-primary retains opposite polarity for legibility. All Pietra-specific neutral colors remain achromatic; common backgrounds, wallpaper assets, Liquid material and functional semantic colors are unchanged. Retain distinction between primary, hover and active; use the existing contrast and background-invariance tests.
+
+
+### Pietra Noctis — Dark approved, Light fine tuning
+Owner approves the Dark palette as of revision 7052dc6c79de2233d444ae807ad289fdcf02b43d. Freeze its complete set of neutral overrides until explicit owner direction; static test enforces exact equality. Light only: Primary #3B3B3B (was #454545), hover #2D2D2D, active #222222; slightly deepen neutral text and borders. Shared backgrounds, wallpaper assets, Liquid material and other palettes stay unchanged. Dark palette approval is not whole-system release or browser QA acceptance.

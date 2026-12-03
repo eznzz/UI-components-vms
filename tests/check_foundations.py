@@ -307,3 +307,7 @@ for suffix in (":not(.dark)", ".dark"):
         assert value[1:3].lower()==value[3:5].lower()==value[5:7].lower(),value
     for r,g,b in re.findall(r"rgba\((\d+),(\d+),(\d+),",block):
         assert r==g==b,(r,g,b)
+
+# Owner-approved Pietra Dark is frozen pending explicit owner direction.
+pietra_dark_block = tokens.split("body[data-umds-appearance=liquid][data-umds-wallpaper=pietra].dark{",1)[1].split("}",1)[0]
+assert dict(re.findall(r"--umds-color-([\w-]+):\s*([^;]+);",pietra_dark_block)) == {"primary":"#DCDCDC","primary-hover":"#E7E7E7","primary-active":"#F2F2F2","on-primary":"#1C1C1C","text":"#F0F0F0","muted":"#C0C0C0","border":"#575757","control-border":"#9C9C9C","inactive-module":"#909090","focus-ring":"rgba(220,220,220,.22)"}
