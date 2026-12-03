@@ -219,4 +219,5 @@
   --vms-overview-padding: var(--umds-overview-padding);
   --vms-overview-padding-compact: var(--umds-overview-padding-compact);
   --vms-overview-content-gap: var(--umds-overview-content-gap);
+  --vms-checkbox-size: var(--umds-checkbox-size);
 }

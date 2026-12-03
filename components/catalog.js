@@ -32,7 +32,7 @@ function render(fromPager=false){
  const selection=document.createElement('td');const checkbox=document.createElement('input');
  checkbox.type='checkbox';checkbox.checked=selected.has(row.id);checkbox.setAttribute('aria-label','Выбрать объект '+row.name);
  checkbox.addEventListener('change',()=>{checkbox.checked?selected.add(row.id):selected.delete(row.id);syncSelection(visible);});
- selection.append(checkbox);tr.append(selection);
+ const target=document.createElement('label');target.className='umds-checkbox-target';target.append(checkbox);selection.append(target);tr.append(selection);
  for(const key of ['name','id','status','updated']){
   const td=document.createElement('td');
   if(key==='status'){const span=document.createElement('span');span.className='table-status-pill';span.dataset.status=row[key];span.textContent=row[key];td.append(span);}

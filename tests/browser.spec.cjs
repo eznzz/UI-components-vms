@@ -1223,3 +1223,23 @@ test("Buttons directly follows Spacing in the Foundations column",async({page})=
   await expect(page.locator('#buttons #save-btn')).toBeEnabled();
  }
 });
+
+
+test("Data Grid Checkbox matches the canonical native Checkbox in all states",async({page})=>{
+ test.setTimeout(120000);
+ for(const width of [390,1440]){
+  await page.setViewportSize({width,height:900});
+  for(const [wallpaper,theme,appearance] of [["midnight","light","solid"],["midnight","dark","solid"],["aurora","light","liquid"],["aurora","dark","liquid"],["pietra","light","liquid"],["pietra","dark","liquid"]]){
+   await page.goto("/components/");await page.evaluate(p=>localStorage.setItem("umds-preferences:demo",JSON.stringify(p)),{theme,appearance,wallpaper,typography:"standard"});await page.reload();
+   const reference=page.locator("#reports"),header=page.locator("#table-select-all"),row=page.locator("#table-body input[type=checkbox]").first();
+   await expect(row).toBeVisible();
+   for(const state of ["unchecked","checked","indeterminate","disabled"]){
+    const result=await page.evaluate(state=>{const ref=document.querySelector("#checkboxes #reports"),nodes=[ref,document.querySelector("#table-select-all"),document.querySelector("#table-body input[type=checkbox]")];for(const n of nodes){n.checked=state==="checked";n.indeterminate=state==="indeterminate";n.disabled=state==="disabled";}return nodes.map(n=>{const c=getComputedStyle(n),r=n.getBoundingClientRect();return [r.width,r.height,c.accentColor,c.appearance,c.padding,c.borderRadius,c.borderWidth,c.backgroundColor,c.backgroundImage,c.cursor];});},state);
+    expect(result[0].slice(0,2)).toEqual([17,17]);expect(result[1]).toEqual(result[0]);expect(result[2]).toEqual(result[0]);
+   }
+   await page.evaluate(()=>{for(const n of document.querySelectorAll("#checkboxes #reports,#table-select-all,#table-body input[type=checkbox]")){n.checked=false;n.indeterminate=false;n.disabled=false;}});
+   if(width===390){const label=await header.locator("..").boundingBox();expect(label.width).toBeGreaterThanOrEqual(44);expect(label.height).toBeGreaterThanOrEqual(44);}
+   await row.check();await expect(header).toHaveJSProperty("indeterminate",true);await header.check();await expect(row).toBeChecked();
+  }
+ }
+});

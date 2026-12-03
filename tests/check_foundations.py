@@ -327,3 +327,11 @@ assert "background:var(--umds-color-primary)" in count_rule and "color:var(--umd
 assert re.search(r'data-palette-group="spacing"[\s\S]*?<section id="buttons"[^>]*>[\s\S]*?</section>\s*</section>\s*<section id="typography"',catalog_html)
 assert catalog_html.count('id="buttons"') == 1
 assert re.search(r'<a href="#foundations">[\s\S]*?</a><a href="#buttons">',catalog_html)
+
+# Checkbox and Data Grid share a single indicator size; input editor rules exclude checkbox.
+assert "--umds-checkbox-size: 1.0625rem" in tokens
+assert "input[type=checkbox]:not([role=switch])" in (root/"components/forms.css").read_text()
+assert ".umds-data-grid input:not([type=checkbox]" in (root/"components/patterns.css").read_text()
+assert ".data-table input[type=checkbox]" not in (root/"components/catalog.css").read_text()
+assert 'class="umds-checkbox-target"><input id="table-select-all"' in catalog_html
+assert "target.append(checkbox)" in (root/"components/catalog.js").read_text()

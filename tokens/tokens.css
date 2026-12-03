@@ -8,6 +8,8 @@
 }
 /* UMDS v1.1 RC — Analytical Edition — Graphite & Midnight Blue semantic tokens. */
 :root {
+  --umds-checkbox-size: 1.0625rem; /* approved 17px checkbox indicator */
+
   --umds-overview-padding: var(--umds-space-6);
   --umds-overview-padding-compact: var(--umds-space-4);
   --umds-overview-content-gap: var(--umds-space-3);

@@ -8,7 +8,7 @@
 .umds-pattern-button[data-primary]{background:var(--umds-color-primary);color:var(--umds-color-on-primary);border-color:var(--umds-color-primary)}
 .umds-pattern-button[data-destructive]{background:var(--umds-color-destructive);color:var(--umds-color-on-destructive);border-color:var(--umds-color-destructive)}
 .umds-pattern-button:disabled{opacity:.65;cursor:not-allowed}
-.umds-pattern-button:focus-visible,.umds-data-scroll:focus-visible,.umds-data-grid input:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}
+.umds-pattern-button:focus-visible,.umds-data-scroll:focus-visible,.umds-data-grid input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden],[type=button],[type=submit],[type=reset],[type=image]):focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}
 .umds-confirm{box-sizing:border-box;width:min(28rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-card);background:var(--umds-color-surface);color:var(--umds-color-text);font-family:var(--umds-font-body);padding:var(--umds-space-6);box-shadow:var(--umds-shadow-dialog);font-size:var(--umds-type-body-size);font-weight:var(--umds-type-body-weight);line-height:var(--umds-type-body-line);}
 .umds-confirm::backdrop{background:var(--umds-color-overlay)}
 .umds-confirm h2,.umds-confirm h3{margin:0;font-size:var(--umds-type-heading-size);line-height:var(--umds-type-heading-line);font-weight:var(--umds-type-heading-weight)}
@@ -23,12 +23,12 @@
 .umds-data-grid thead,.umds-data-grid .umds-data-group{background:var(--umds-color-surface-subtle)}
 .umds-data-grid[data-density=compact] :is(th,td){height:var(--umds-row-compact);padding-block:var(--umds-space-1);}
 .umds-data-grid[data-density=comfortable] :is(th,td){height:var(--umds-row-comfortable)}
-.umds-data-grid input{box-sizing:border-box;max-width:100%;min-width:6rem;min-height:var(--umds-control-sm);padding:var(--umds-space-1) var(--umds-space-2);border:1px solid var(--umds-color-control-border);border-radius:var(--umds-radius-control);background:var(--umds-color-input-bg);color:inherit;font-size:var(--umds-type-input-size);font-weight:var(--umds-type-input-weight);line-height:var(--umds-type-input-line);}
-@media(pointer:coarse){.umds-pattern-button{min-height:var(--umds-touch-target);font-size:var(--umds-type-button-size);font-weight:var(--umds-type-button-weight);line-height:var(--umds-type-button-line);}.umds-data-grid input{;font-size:var(--umds-type-mobile-input-size);font-weight:var(--umds-type-mobile-input-weight);line-height:var(--umds-type-mobile-input-line);}}
+.umds-data-grid input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden],[type=button],[type=submit],[type=reset],[type=image]){box-sizing:border-box;max-width:100%;min-width:6rem;min-height:var(--umds-control-sm);padding:var(--umds-space-1) var(--umds-space-2);border:1px solid var(--umds-color-control-border);border-radius:var(--umds-radius-control);background:var(--umds-color-input-bg);color:inherit;font-size:var(--umds-type-input-size);font-weight:var(--umds-type-input-weight);line-height:var(--umds-type-input-line);}
+@media(pointer:coarse){.umds-pattern-button{min-height:var(--umds-touch-target);font-size:var(--umds-type-button-size);font-weight:var(--umds-type-button-weight);line-height:var(--umds-type-button-line);}.umds-data-grid input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden],[type=button],[type=submit],[type=reset],[type=image]){;font-size:var(--umds-type-mobile-input-size);font-weight:var(--umds-type-mobile-input-weight);line-height:var(--umds-type-mobile-input-line);}}
 
 .umds-data-grid td{font-size:var(--umds-type-data-size);font-weight:var(--umds-type-data-weight);line-height:var(--umds-type-data-line);}
 .umds-data-grid[data-density=compact] td{font-size:var(--umds-type-data-compact-size);font-weight:var(--umds-type-data-compact-weight);line-height:var(--umds-type-data-compact-line);}
-.umds-data-grid input{font-family:var(--umds-font-body)}
+.umds-data-grid input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden],[type=button],[type=submit],[type=reset],[type=image]){font-family:var(--umds-font-body)}
 .umds-data-grid [data-numeric]{font-variant-numeric:tabular-nums;text-align:end}
 
 /* Stable narrow column after record name for novelty, independent of business status. */

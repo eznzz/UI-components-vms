@@ -56,3 +56,6 @@ Freeze changes during exact-revision acceptance; new changes invalidate affected
 
 
 Catalog order: Buttons follows Spacing / Radius directly in the left Foundations column; Typography retains the adjacent Half region. On narrow screens the column stacks in source order. Button variants, sizes and controllers are unchanged.
+
+
+Data Grid row and select-all Checkbox reuse the canonical native Checkbox indicator (17px, theme Primary accent, identical state and focus presentation), via forms.css. Text-input editor rules exclude checkbox/radio and other non-text inputs. Grid labels provide a 24px desktop / 44px mobile or coarse-pointer hit area without changing the indicator size. Preserve keyboard, disabled, checked, partial selection and selection semantics. Dashboard and Compact inherit the same shared rules; their current grids have no selection checkbox specimens.

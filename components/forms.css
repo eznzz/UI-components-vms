@@ -10,3 +10,11 @@
 :is(.field,.umds-filter-field) input:focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px}
 :is(.field,.umds-filter-field) input:not([aria-invalid=true]):not(.success):focus-visible{border-color:var(--umds-color-focus)}
 @media(max-width:767px),(pointer:coarse){:is(.field,.umds-filter-field) input:not([type=checkbox],[type=radio],[type=file],[type=range],[type=hidden]){min-block-size:var(--umds-touch-target);font-size:var(--umds-type-mobile-input-size);font-weight:var(--umds-type-mobile-input-weight);line-height:var(--umds-type-mobile-input-line)}}
+
+/* Canonical native Checkbox, independent of placement. Switch retains its own implementation. */
+input[type=checkbox]:not([role=switch]){box-sizing:border-box;inline-size:var(--umds-checkbox-size);block-size:var(--umds-checkbox-size);min-inline-size:var(--umds-checkbox-size);min-block-size:var(--umds-checkbox-size);max-inline-size:var(--umds-checkbox-size);max-block-size:var(--umds-checkbox-size);flex:0 0 auto;margin:0;padding:0;accent-color:var(--umds-color-primary);cursor:pointer;vertical-align:middle}
+input[type=checkbox]:not([role=switch]):disabled{cursor:not-allowed}
+input[type=checkbox]:not([role=switch]):focus-visible{outline:2px solid var(--umds-color-focus);outline-offset:2px;box-shadow:none}
+.umds-checkbox-target{display:inline-flex;align-items:center;justify-content:center;min-inline-size:var(--umds-space-6);min-block-size:var(--umds-space-6);vertical-align:middle;cursor:pointer}
+.umds-checkbox-target:has(input:disabled){cursor:not-allowed}
+@media(max-width:767px),(pointer:coarse){.umds-checkbox-target{min-inline-size:var(--umds-touch-target);min-block-size:var(--umds-touch-target)}}
