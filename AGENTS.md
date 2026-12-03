@@ -18,9 +18,9 @@ Use canonical tokens, existing components and native semantics; preserve Light/D
 
 Before release review, follow [Integration](docs/integration.md) and [QA](docs/qa.md). Never import catalog-only scripts in consumers. Keep release candidate status until verification is recorded.
 
-Use the full documentation name Universal Monitoring Design System Kit. Keep examples sector-neutral and use canonical UMDS identifiers; preserve only the documented compatibility bridges. Synchronize consumers only after upstream approval.
+Use the full documentation name Universal Monitoring Design System Kit. Keep examples sector-neutral and use canonical UMDS identifiers; do not introduce retired namespace aliases; preserve the documented one-time preference migration and existing route redirects. Synchronize consumers only after upstream approval.
 
-Read [Namespace migration](docs/namespace-migration.md). Keep canonical code in the UMDS namespace; legacy names are permitted only for explicit compatibility and historical references.
+Read [Namespace migration](docs/namespace-migration.md). Keep canonical code in the UMDS namespace; retired namespace names are permitted only in migration documentation, historical records, regression tests and the isolated one-time preference migration.
 
 Flat UI is normative: no decorative shadows on permanent surfaces. Use semantic borders and backgrounds; temporary overlays may use approved popover/dialog elevation. Preserve focus indicators. Require manual visual acceptance before consumer synchronization.
 
@@ -89,4 +89,9 @@ Dashboard is the canonical shell/rail and Personal Cabinet reference for Dashboa
 
 
 ## Final refinement — modal, Checkbox order and Hint
-All Hint variants, including grouped, retain symmetric 16px block margins; parent gaps remain independent. Native Modal Dialog and Confirmation Dialog use fixed viewport inset and auto margins (Side Sheet remains right-aligned). Catalog order is Foundations → Buttons → Checkbox → Typography → remaining sections in DOM order; navigation follows the exact source sequence.
+All Hint variants, including grouped, retain symmetric 16px block margins; parent gaps remain independent. Native Modal Dialog and Confirmation Dialog use fixed viewport inset and auto margins (Side Sheet remains right-aligned). Catalog order: Typography (left) and Foundations (right) form the first pair of Half regions. Buttons and Checkbox form the next independent pair, followed by Text Fields and Select. On narrow containers each row stacks in source order. The menu follows the exact section source sequence. Foundations contains palettes, semantic states and Spacing / Radius only.
+
+
+## Final preparation — namespace cleanup and catalog sequence
+VMS namespace cleanup is owner-authorized: remove tokens/legacy-vms.css (220 CSS aliases) and the six obsolete browser global API aliases. Canonical UMDS token names, component classes, public UMDS APIs and CommonJS exports remain unchanged. The only runtime exception is the isolated, idempotent preference migration in script.js: copy a valid retired theme value only if the canonical theme key is absent, then remove the retired key; existing account preferences retain precedence. Never write the retired key or introduce new compatibility aliases. Old releases remain recoverable in Git; consumers must update imports and identifiers atomically and remain pinned until separately authorized. No consumer repository changed; available organization code search returned no matches for the retired stylesheet, which is not an exhaustive dependency audit. Require exact-revision static/browser/Pages and owner visual evidence before Final.
+Catalog order: Typography (left) and Foundations (right) form the first pair of Half regions. Buttons and Checkbox form the next independent pair, followed by Text Fields and Select. On narrow containers each row stacks in source order. The menu follows the exact section source sequence. Foundations contains palettes, semantic states and Spacing / Radius only.

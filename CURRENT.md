@@ -2,6 +2,12 @@
 
 **Status: release candidate; Final not yet authorized or certified.**
 
+VMS namespace cleanup is owner-authorized: remove tokens/legacy-vms.css (220 CSS aliases) and the six obsolete browser global API aliases. Canonical UMDS token names, component classes, public UMDS APIs and CommonJS exports remain unchanged. The only runtime exception is the isolated, idempotent preference migration in script.js: copy a valid retired theme value only if the canonical theme key is absent, then remove the retired key; existing account preferences retain precedence. Never write the retired key or introduce new compatibility aliases. Old releases remain recoverable in Git; consumers must update imports and identifiers atomically and remain pinned until separately authorized. No consumer repository changed; available organization code search returned no matches for the retired stylesheet, which is not an exhaustive dependency audit. Require exact-revision static/browser/Pages and owner visual evidence before Final.
+
+Catalog order: Typography (left) and Foundations (right) form the first pair of Half regions. Buttons and Checkbox form the next independent pair, followed by Text Fields and Select. On narrow containers each row stacks in source order. The menu follows the exact section source sequence. Foundations contains palettes, semantic states and Spacing / Radius only.
+
+Source cleanup commit: `4dc82d5d34199a33875ae43328c0de94d6c37ee6`; verification must target the final documentation-aligned revision.
+
 Owner has approved Pietra Noctis Light and Dark, with all individual neutral tokens frozen. The Components catalog is the visual reference; shared implementations are mandatory across Dashboard, Compact and Components. The current changes separate palette groups, move spacing after color groups and unify Notification Center counter colors. See [Final readiness dossier](docs/FINAL_READINESS.md) for exact evidence requirements and remaining blockers. Prior revision `02c36fe9d1ea10a6aab60481685949321f8a79d7` had successful Pages deployment and static job when inspected; browser job was still running. No prior result certifies a new revision. History follows below as archival context, superseded by current contracts and verified evidence.
 
 ---

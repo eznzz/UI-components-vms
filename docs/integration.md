@@ -7,7 +7,7 @@ Vendor approved files into consumer repositories; preserve local adapters and re
 
 For new shell integrations, use [Compact Shell](compact-shell.md) as canonical. Classic URL redirects to the canonical Dashboard; migrate consumers separately after review. Preserve control borders, focus, business behavior and local adapters.
 
-Minimal Enterprise synchronization must include tokens, legacy aliases, styles and updated role documentation together. Use control-border for necessary control boundaries; do not substitute it for all table/panel separators. Consumers review independently.
+Minimal Enterprise synchronization must include canonical tokens, styles and updated role documentation together. Use control-border for necessary control boundaries; do not substitute it for all table/panel separators. Consumers review independently.
 
 Analytical Edition supersedes the previous palette. Synchronize canonical tokens, shared CSS, Compact CSS, catalog specimens and documentation together; maintain existing aliases and APIs. Consumer adoption remains separately scoped.
 
@@ -24,3 +24,8 @@ Universal New/Unseen: data-umds-unseen=true on a row/list/card/item, subtle sele
 
 ## Final preparation / integration boundary
 Use reviewed immutable release snapshot only after explicit release approval; main remains RC. Import tokens and shared component CSS including forms, charts, notification-center and responsive as applicable. Preserve local Inter asset path and license. Theme-specific palette selection is tied to Liquid wallpaper preference; Solid uses the base palette. Notification Center count uses Primary/on-primary even for attention; backend attention logic, severity semantics and persistence remain host-owned. Both Pietra neutral sets are approved and frozen. No consumer repository has been synchronized. See [final readiness](FINAL_READINESS.md).
+
+
+## Final preparation — namespace cleanup and catalog sequence
+VMS namespace cleanup is owner-authorized: remove tokens/legacy-vms.css (220 CSS aliases) and the six obsolete browser global API aliases. Canonical UMDS token names, component classes, public UMDS APIs and CommonJS exports remain unchanged. The only runtime exception is the isolated, idempotent preference migration in script.js: copy a valid retired theme value only if the canonical theme key is absent, then remove the retired key; existing account preferences retain precedence. Never write the retired key or introduce new compatibility aliases. Old releases remain recoverable in Git; consumers must update imports and identifiers atomically and remain pinned until separately authorized. No consumer repository changed; available organization code search returned no matches for the retired stylesheet, which is not an exhaustive dependency audit. Require exact-revision static/browser/Pages and owner visual evidence before Final.
+Catalog order: Typography (left) and Foundations (right) form the first pair of Half regions. Buttons and Checkbox form the next independent pair, followed by Text Fields and Select. On narrow containers each row stacks in source order. The menu follows the exact section source sequence. Foundations contains palettes, semantic states and Spacing / Radius only.

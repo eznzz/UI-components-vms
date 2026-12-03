@@ -47,4 +47,4 @@ Pietra Noctis Light and Dark are owner-approved: Primary #3B3B3B / #DCDCDC. Both
 
 
 ## Final refinement — modal, Checkbox order and Hint
-All Hint variants, including grouped, retain symmetric 16px block margins; parent gaps remain independent. Native Modal Dialog and Confirmation Dialog use fixed viewport inset and auto margins (Side Sheet remains right-aligned). Catalog order is Foundations → Buttons → Checkbox → Typography → remaining sections in DOM order; navigation follows the exact source sequence.
+All Hint variants, including grouped, retain symmetric 16px block margins; parent gaps remain independent. Native Modal Dialog and Confirmation Dialog use fixed viewport inset and auto margins (Side Sheet remains right-aligned). Catalog order: Typography (left) and Foundations (right) form the first pair of Half regions. Buttons and Checkbox form the next independent pair, followed by Text Fields and Select. On narrow containers each row stacks in source order. The menu follows the exact section source sequence. Foundations contains palettes, semantic states and Spacing / Radius only.
