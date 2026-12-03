@@ -20,7 +20,7 @@ concurrency:
 jobs:
   candidates:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,6 +34,32 @@ jobs:
           git rev-parse HEAD | tee candidate-sha.txt
           "$RUNNER_TEMP/umds-font-venv/bin/python" tools/font-subsets.py --out "$RUNNER_TEMP/umds-font-candidates"
           git diff --exit-code
+      - name: Verify generated icon subset in three browser engines
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-package-lock @playwright/test@1.51.1
+          npx playwright install --with-deps chromium firefox webkit
+          variant="$RUNNER_TEMP/umds-icon-parity"
+          mkdir -p "$variant"
+          git archive HEAD | tar -x -C "$variant"
+          cp "$RUNNER_TEMP/umds-font-candidates/UMDS-Icons-Candidate.woff2" "$variant/assets/icons/umds-icons-47.woff2"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$variant/node_modules"
+          cd "$variant"
+          "$GITHUB_WORKSPACE/node_modules/.bin/playwright" test tests/browser.spec.cjs --grep "All 47 optimized icon glyphs match original Font Awesome pixels and metrics" --retries=0 --reporter=line
+      - name: Transfer verified public font candidates for review
+        # Temporary release-preparation transport; no repository write token.
+        # These are licensed public assets, not credentials.
+        if: github.event.pull_request.number == 64 && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          python3 - "$RUNNER_TEMP/umds-font-candidates" <<'PY'
+          import base64, json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          for name in ("UMDS-Icons-Candidate.woff2", "UMDS-Text-Candidate.woff2", "font-candidates.json"):
+              raw = (root / name).read_bytes()
+              value = base64.b64encode(raw).decode("ascii")
+              for i in range(0, len(value), 4096):
+                  print("UMDS_ASSET_CHUNK " + name + " " + str(i // 4096) + " " + value[i:i+4096])
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

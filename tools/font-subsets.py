@@ -120,12 +120,19 @@ def main():
     for cp in map(ord, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя"):
         if cp not in text:
             raise ValueError(f"Missing canonical Latin/Cyrillic U+{cp:04X}")
+    # The rasterizer uses Latin glyphs to derive auto-hinting metrics. Keeping
+    # only PUA mappings changes U+F00D at 24/44px despite equal outlines/hmtx.
+    # Retain the original Latin-1 cmap support; demo CSS still exposes 47 icons.
+    icon_cmap = TTFont(icons).getBestCmap()
+    icon_support = {cp for cp in icon_cmap if 0x20 <= cp <= 0xFF}
     reports = [
         make_subset(inter, out / "UMDS-Text-Candidate.woff2", text,
                     "UMDS Text Candidate", "UMDSTextCandidate"),
-        make_subset(icons, out / "UMDS-Icons-Candidate.woff2", glyphs,
+        make_subset(icons, out / "UMDS-Icons-Candidate.woff2", glyphs | icon_support,
                     "UMDS Icons Candidate", "UMDSIconsCandidate"),
     ]
+    reports[1]["demo_codepoints"] = len(glyphs)
+    reports[1]["rasterizer_support_codepoints"] = len(icon_support - glyphs)
     # Include redistribution terms for the experimental binaries.
     (out / "OFL-Inter.txt").write_bytes((ROOT/"assets/fonts/OFL-Inter.txt").read_bytes())
     (out / "LICENSE-Font-Awesome.txt").write_bytes((ROOT/"assets/icons/LICENSE-Font-Awesome.txt").read_bytes())
