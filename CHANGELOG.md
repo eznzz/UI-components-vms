@@ -288,3 +288,9 @@ Remove mobile header markup entirely; position Burger and bell independently, bo
 Vendor the unchanged Font Awesome Free 6.5.2 Solid font with only used glyph mappings and its upstream license. Eliminate runtime icon CDN on all three entry pages; preserve appearance and semantics. Add offline browser/source checks, exact-revision markers, external-resource counts and four-repeat CI comparisons. No Inter subsetting, bundling or lazy rendering shipped yet.
 
 Generate experimental font subset artifacts with coverage/metrics verification; do not activate them until visual/performance comparison. Add optional synthetic mobile network/CPU diagnostic and custom baseline selection, and pin PR benchmarks to their exact head SHA.
+
+
+### Immediate semantic rail selection
+Remove transitions on selected rail entries so the canonical primary fill and on-primary icon/text are painted together, including WebKit during initial navigation and fragment changes. Retain hover transitions for unselected entries. Add exact token/state checks without relaxing geometry or accessibility assertions.
+
+Activate the CI-generated 47-glyph icon subset (4,732 bytes, original retained only as a reference). Verify its hash, no full-font runtime request, and exact glyph rendering/metrics in all engines. Inter remains unmodified.

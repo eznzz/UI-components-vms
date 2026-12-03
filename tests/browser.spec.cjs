@@ -611,8 +611,11 @@ test("Liquid shell, catalog and floating surfaces have deliberate spacing",async
  await expect(toc.locator(".sidebar__logo")).toBeVisible();
  const active=toc.locator(".umds-catalog-nav a[aria-current=location]");
  await expect(active).toHaveCount(1);
- const navStyle=await active.evaluate(el=>({background:getComputedStyle(el).backgroundColor,color:getComputedStyle(el).color,icon:getComputedStyle(el.querySelector("i")).color,font:getComputedStyle(el).fontFamily}));
- expect(navStyle.background).not.toBe("rgba(0, 0, 0, 0)");expect(navStyle.icon).toBe(navStyle.color);expect(navStyle.font).toContain("Inter");
+ const readSelection=el=>{const s=getComputedStyle(el),probe=document.createElement("span");probe.style.color="var(--umds-color-primary)";el.append(probe);const primary=getComputedStyle(probe).color;probe.style.color="var(--umds-color-primary-hover)";const hover=getComputedStyle(probe).color;probe.style.color="var(--umds-color-on-primary)";const foreground=getComputedStyle(probe).color;probe.remove();return {background:s.backgroundColor,color:s.color,icon:getComputedStyle(el.querySelector("i")).color,font:s.fontFamily,duration:s.transitionDuration,primary,hover,foreground};};
+ const assertSelection=async()=>{const navStyle=await active.evaluate(readSelection);expect([navStyle.primary,navStyle.hover]).toContain(navStyle.background);expect(navStyle.color).toBe(navStyle.foreground);expect(navStyle.icon).toBe(navStyle.color);expect(navStyle.font).toContain("Inter");expect(navStyle.duration.split(",").every(x=>parseFloat(x)===0)).toBe(true);};
+ await assertSelection();
+ await page.evaluate(()=>location.hash="#foundations");await expect(active).toHaveAttribute("href","#foundations");await assertSelection();
+ await page.evaluate(()=>location.hash="#typography");await expect(active).toHaveAttribute("href","#typography");await assertSelection();
  const overview=page.locator("#charts .umds-overview-grid .umds-overview-card .umds-overview-value").first();
  await expect(overview).toBeVisible();expect(await overview.evaluate(el=>getComputedStyle(el).fontFamily)).toContain("Inter");
 
@@ -1320,8 +1323,22 @@ test("Local icon font loads offline with every canonical demo glyph",async({page
  const external=[];await page.route("**/*",route=>{const url=new URL(route.request().url());if(url.protocol.startsWith("http")&&!["127.0.0.1","localhost"].includes(url.hostname)){external.push(url.href);return route.abort();}return route.continue();});
  for(const path of ["/","/compact.html","/components/"]){
   await page.goto(path);await page.evaluate(()=>document.fonts.ready);
-  const result=await page.evaluate(()=>({loaded:document.fonts.check('900 16px "Font Awesome 6 Free"'),bad:[...document.querySelectorAll(".fa-solid")].filter(el=>{const s=getComputedStyle(el,"::before");return s.content==="none"||s.content==="normal"||s.content==='""'||!s.fontFamily.includes("Font Awesome 6 Free");}).map(el=>el.className),fonts:performance.getEntriesByType("resource").filter(e=>e.name.includes("fa-solid-900.woff2")).map(e=>new URL(e.name).origin)}));
-  expect(result.loaded).toBe(true);expect(result.bad).toEqual([]);expect(result.fonts.length).toBeGreaterThan(0);
+  const result=await page.evaluate(()=>({loaded:document.fonts.check('900 16px "Font Awesome 6 Free"'),bad:[...document.querySelectorAll(".fa-solid")].filter(el=>{const s=getComputedStyle(el,"::before");return s.content==="none"||s.content==="normal"||s.content==='""'||!s.fontFamily.includes("Font Awesome 6 Free");}).map(el=>el.className),fonts:performance.getEntriesByType("resource").filter(e=>e.name.includes("umds-icons-47.woff2")).map(e=>new URL(e.name).origin)}));
+  expect(result.loaded).toBe(true);expect(result.bad).toEqual([]);expect(result.fonts.length).toBeGreaterThan(0);expect(await page.evaluate(()=>performance.getEntriesByType("resource").some(e=>e.name.includes("fa-solid-900.woff2")))).toBe(false);
  }
  expect(external).toEqual([]);
+});
+
+
+test("All 47 optimized icon glyphs match original Font Awesome pixels and metrics",async({page})=>{
+ await page.goto("/");
+ const result=await page.evaluate(async()=>{
+  const original=await new FontFace("UMDSOriginalIcons","url(/assets/icons/fa-solid-900.woff2)",{weight:"900"}).load();
+  const reduced=await new FontFace("UMDSReducedIcons","url(/assets/icons/umds-icons-47.woff2)",{weight:"900"}).load();document.fonts.add(original);document.fonts.add(reduced);
+  const css=await (await fetch("/assets/icons/fontawesome-6.5.2.css")).text();const glyphs=[...css.matchAll(/\.fa-[a-z0-9-]+:before\{content:"\\([0-9a-f]+)"\}/gi)].map(m=>String.fromCodePoint(parseInt(m[1],16)));
+  const canvas=document.createElement("canvas");canvas.width=160;canvas.height=120;const ctx=canvas.getContext("2d",{willReadFrequently:true});const errors=[];
+  const paint=(glyph,family,size)=>{ctx.clearRect(0,0,160,120);ctx.font='900 '+size+'px "'+family+'"';ctx.fillStyle="#000";ctx.textBaseline="alphabetic";ctx.fillText(glyph,40,80);const m=ctx.measureText(glyph);return {pixels:ctx.getImageData(0,0,160,120).data,metrics:[m.width,m.actualBoundingBoxLeft,m.actualBoundingBoxRight,m.actualBoundingBoxAscent,m.actualBoundingBoxDescent]};};
+  for(const glyph of glyphs)for(const size of [16,24,44]){const a=paint(glyph,"UMDSOriginalIcons",size),b=paint(glyph,"UMDSReducedIcons",size);if(!a.pixels.some(x=>x!==0)||a.metrics.some((x,i)=>Math.abs(x-b.metrics[i])>0.001)||a.pixels.some((x,i)=>x!==b.pixels[i]))errors.push({glyph:glyph.codePointAt(0),size});}
+  return {count:glyphs.length,errors};
+ });expect(result.count).toBe(47);expect(result.errors).toEqual([]);
 });

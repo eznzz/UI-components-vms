@@ -3,7 +3,8 @@
 .umds-shell-compact .sidebar{position:sticky;inset:auto;top:0;transform:none;width:var(--sidebar-w);max-width:none;height:100vh;height:100dvh;flex-shrink:0;padding:var(--umds-space-2) var(--umds-space-1);background:var(--umds-color-surface-subtle);color:var(--umds-color-text);border:0;box-shadow:none;overflow:visible;z-index:var(--umds-z-sidebar)}
 .umds-shell-compact .sidebar__nav a .icon,.umds-shell-compact .sidebar__nav .umds-nav-inactive-module .icon{width:auto;font-size:var(--umds-icon-sm);color:var(--umds-color-muted)}
 .umds-shell-compact .sidebar__nav a.active .icon{color:inherit}
-.umds-shell-compact .sidebar__nav a.active{transition-property:background}
+/* Selection is semantic state, not a hover animation: paint it immediately in every engine. */
+.umds-shell-compact .sidebar__nav a:is(.active,[aria-current=location]){transition:none}
 .umds-shell-compact .sidebar__nav a.active,.umds-shell-compact .sidebar__nav a.active:hover,.umds-shell-compact .sidebar__nav a.active:focus-visible{background:var(--umds-color-primary);color:var(--umds-color-on-primary);font-size:var(--umds-type-rail-active-size);font-weight:var(--umds-type-rail-active-weight);line-height:var(--umds-type-rail-active-line);}
 .umds-shell-compact .sidebar__nav a.active:hover{background:var(--umds-color-primary-hover)}
 .umds-shell-compact .sidebar__nav a.active:active{background:var(--umds-color-primary-active)}

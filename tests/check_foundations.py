@@ -393,3 +393,10 @@ for p in [root/"index.html",root/"compact.html",root/"components/index.html",roo
     if p.suffix==".html":
         assert "assets/icons/fontawesome-6.5.2.css" in source and "cdnjs.cloudflare.com" not in source
 print("Local Font Awesome inventory and license checks passed")
+
+import hashlib
+subset_font=(root/"assets/icons/umds-icons-47.woff2").read_bytes()
+assert subset_font[:4] == b"wOF2" and len(subset_font)==4732
+assert hashlib.sha256(subset_font).hexdigest()=="4bed0943ddf24fbb61a0cf6632a3d4e7a67e3d0cb9831eadd0a12d4ea3ff0f07"
+assert "url(./umds-icons-47.woff2)" in icon_css and "url(./fa-solid-900.woff2)" not in icon_css
+print("Verified exact CI-generated 47-glyph icon subset")
