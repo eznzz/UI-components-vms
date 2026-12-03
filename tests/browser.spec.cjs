@@ -666,27 +666,49 @@ for(const width of [390,1440])test("right-side data sheet focus, dismissal and g
   await expect(button).toBeFocused();
  }
 });
-test("mobile header and Burger use static Liquid Glass without backdrop filters",async({page})=>{
+for(const path of ["/","/compact.html","/components/"])test("Mobile controls stay in place without a bar "+path,async({page})=>{
+ test.setTimeout(120000);
  await page.setViewportSize({width:390,height:844});
- await page.goto("/");
- await page.evaluate(()=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme:"light",appearance:"liquid",typography:"standard",wallpaper:"midnight"})));
- await page.reload();
- const body=page.locator("body");
- if(await body.getAttribute("data-liquid-capable")!=="true")test.skip(true,"Liquid material unsupported");
- const visual=await page.locator(".umds-mobile-header").evaluate(header=>{
-  const burger=header.querySelector(".umds-mobile-burger"),a=getComputedStyle(header),b=getComputedStyle(burger);
-  return {headerImage:a.backgroundImage,burgerImage:b.backgroundImage,burgerShadow:b.boxShadow,burgerBackdrop:b.backdropFilter||"none",height:Math.round(header.getBoundingClientRect().height)};
- });
- expect(visual.headerImage).not.toBe("none");
- expect(visual.burgerImage).not.toBe("none");
- expect(visual.burgerShadow).not.toBe("none");
- expect(visual.burgerBackdrop).toBe("none");
- expect(visual.height).toBe(56);
- const burger=page.locator("#umdsMobileBurger");
- await burger.click();
- await expect(page.locator("#sidebar")).toBeVisible();
- await page.keyboard.press("Escape");
- await expect(burger).toBeFocused();
+ for(const theme of ["light","dark"])for(const appearance of ["solid","liquid"]){
+  await page.goto(path);
+  await page.evaluate(({theme,appearance})=>localStorage.setItem("umds-preferences:demo",JSON.stringify({theme,appearance,typography:"standard",wallpaper:"midnight"})),{theme,appearance});
+  await page.reload();
+  const header=page.locator(".umds-mobile-header"),burger=page.locator("#umdsMobileBurger"),bell=page.locator(".umds-mobile-notifications");
+  await expect(header).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+  await expect(header).toHaveCSS("background-image","none");
+  await expect(header).toHaveCSS("box-shadow","none");
+  await expect(header).toHaveCSS("border-top-width","0px");
+  await expect(header).toHaveCSS("pointer-events","none");
+  await expect(header).toHaveCSS("position","sticky");
+  await expect(header.locator(".umds-mobile-brand")).toBeHidden();
+  await expect(burger).toHaveCSS("pointer-events","auto");
+  const geometry=await header.evaluate(h=>{
+   const a=getComputedStyle(h),b=h.querySelector(".umds-mobile-burger"),n=h.querySelector(".umds-mobile-notifications"),r=h.getBoundingClientRect(),br=b.getBoundingClientRect(),nr=n?.getBoundingClientRect(),bs=getComputedStyle(b);
+   return {height:r.height,burgerLeft:br.left-r.left,burgerCenter:br.top+br.height/2-r.top,burgerWidth:br.width,burgerHeight:br.height,paddingLeft:parseFloat(a.paddingLeft),paddingRight:parseFloat(a.paddingRight),bellRight:nr?r.right-nr.right:null,bellCenter:nr?nr.top+nr.height/2-r.top:null,bellHeight:nr?nr.height:null,burgerImage:bs.backgroundImage,burgerShadow:bs.boxShadow,burgerBackdrop:bs.backdropFilter||bs.webkitBackdropFilter||"none"};
+  });
+  expect(geometry.height).toBe(56);
+  expect(geometry.burgerLeft).toBeCloseTo(geometry.paddingLeft,0);
+  expect(geometry.burgerCenter).toBeCloseTo(28,0);
+  expect(geometry.burgerWidth).toBeGreaterThanOrEqual(44);
+  expect(geometry.burgerHeight).toBeGreaterThanOrEqual(44);
+  expect(geometry.burgerBackdrop).toBe("none");
+  if(appearance==="liquid"&&await page.locator("body").getAttribute("data-liquid-capable")==="true"){
+   expect(geometry.burgerImage).not.toBe("none");
+   expect(geometry.burgerShadow).not.toBe("none");
+  }
+  if(path!=="/components/"){
+   await expect(bell).toBeVisible();
+   await expect(bell).toHaveCSS("pointer-events","auto");
+   expect(geometry.bellRight).toBeCloseTo(geometry.paddingRight,0);
+   expect(geometry.bellCenter).toBeCloseTo(28,0);
+   expect(geometry.bellHeight).toBeGreaterThanOrEqual(44);
+   await bell.click();await expect(page.locator("#umdsNotificationPopup")).toBeVisible();
+   await page.keyboard.press("Escape");await expect(page.locator("#umdsNotificationPopup")).toBeHidden();await expect(bell).toBeFocused();
+  }else await expect(bell).toHaveCount(0);
+  await burger.click();await expect(page.locator("#sidebar")).toBeVisible();
+  await page.keyboard.press("Escape");await expect(page.locator("#sidebar")).toBeHidden();await expect(burger).toBeFocused();
+ }
+ await page.setViewportSize({width:1280,height:844});await expect(page.locator(".umds-mobile-header")).toBeHidden();
 });
 test("Side Sheet close guard prevents losing pending edits",async({page})=>{
  await page.goto("/components/");

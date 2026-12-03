@@ -64,9 +64,9 @@ Use `select.umds-select` and shared `components/select.css` for every native Sel
 
 Owner-approved material correction: Unified is the only layout; default Auto/Solid/Standard. The canonical Glass switch enables only Liquid, preserving Light/Dark/Auto, wallpaper and typography. Legacy glass migrates to liquid; solid and liquid are preserved. No Optical renderer. Wallpaper selector is conditional; unsupported live material retains opaque fallback.
 
-## Mobile Liquid Glass header refinement (candidate)
+## Mobile controls without a bar
 
-Under 768 CSS px, the existing 56px sticky mobile upper bar and its 44px Burger have separate Liquid Glass surfaces. The header uses canonical `--liquid-nav` and inset rim; the Burger uses `--liquid-card`, the shared static highlight and `--umds-glass-rim`, preserving the icon size, focus indication, badge semantics and drawer interactions. The catalog mobile navigation button follows the same materials. In Solid, unsupported Liquid or Reduced Transparency, controls remain opaque and keyboard/touch behavior is unchanged. No live backdrop-filter, extra shadow or layout-height change is introduced. Validate both themes, wallpaper families, 320/390/767px widths and scroll/overlay stacking on real devices.
+Under 768 CSS px, the shared sticky mobile controls keep their existing 56px layout reservation and edge offsets, but the continuous header surface and UMDS wordmark are removed. Only the existing Burger and, on Dashboard/Compact, Notification Center trigger are visible; the catalog retains its independent specimen rather than a second notification feed. The transparent wrapper does not intercept pointer events outside the controls. The 44px Burger retains its own static Liquid Glass material, and the bell retains the canonical Notification Center styling and count. Solid, Liquid and reduced-transparency fallback keep the same geometry, drawer offset, keyboard and touch behavior. No live backdrop-filter is introduced. Validate both themes, wallpaper families, 320/390/767px widths and scroll/overlay stacking on real devices.
 
 
 ## Current final-preparation override
