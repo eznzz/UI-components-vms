@@ -1209,3 +1209,17 @@ test("Final preparation: Foundations group order and theme-primary Notification 
   }
  }
 });
+
+
+test("Buttons directly follows Spacing in the Foundations column",async({page})=>{
+ await page.goto("/components/");
+ for(const width of [390,1440,2560]){
+  await page.setViewportSize({width,height:900});
+  const spacing=page.locator('#foundations > [data-palette-group="spacing"]'),buttons=page.locator("#foundations > #buttons");
+  await expect(buttons).toHaveCount(1);
+  expect(await spacing.evaluate(e=>e.nextElementSibling?.id)).toBe("buttons");
+  const a=await spacing.boundingBox(),b=await buttons.boundingBox();
+  expect(Math.abs(a.x-b.x)).toBeLessThanOrEqual(2);expect(Math.abs(a.width-b.width)).toBeLessThanOrEqual(2);expect(Math.abs(b.y-a.y-a.height-24)).toBeLessThanOrEqual(2);
+  await expect(page.locator('#buttons #save-btn')).toBeEnabled();
+ }
+});

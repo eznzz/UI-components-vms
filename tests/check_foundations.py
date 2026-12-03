@@ -322,3 +322,8 @@ notification_css=(root/"components/notification-center.css").read_text()
 assert ".umds-notification-count[data-count-kind=attention]" not in notification_css
 count_rule=notification_css.split(".umds-notification-count{",1)[1].split("}",1)[0]
 assert "background:var(--umds-color-primary)" in count_rule and "color:var(--umds-color-on-primary)" in count_rule
+
+# Buttons follows Spacing inside the Foundations column, before Typography.
+assert re.search(r'data-palette-group="spacing"[\s\S]*?<section id="buttons"[^>]*>[\s\S]*?</section>\s*</section>\s*<section id="typography"',catalog_html)
+assert catalog_html.count('id="buttons"') == 1
+assert re.search(r'<a href="#foundations">[\s\S]*?</a><a href="#buttons">',catalog_html)

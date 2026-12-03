@@ -53,3 +53,6 @@ Any failing required gate blocks stable release. Do not equate palette/style app
 ## Operational notes
 
 Freeze changes during exact-revision acceptance; new changes invalidate affected evidence. Preserve prior Git history and approved tags. The kit is a UI reference, not a notification backend, monitoring domain engine, or guarantee of production consumer integration. Host applications own event permissions, business data, persistence and security. A stable release is possible after all gates pass; current state is not ready to certify.
+
+
+Catalog order: Buttons follows Spacing / Radius directly in the left Foundations column; Typography retains the adjacent Half region. On narrow screens the column stacks in source order. Button variants, sizes and controllers are unchanged.
